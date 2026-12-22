@@ -27,6 +27,9 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
     check(nursery,'LUNA60-Nursery.html')
     call(nursery,sys.executable,'check.py')
     call(nursery,sys.executable,'gravity_test.py')
+    swarm = al/'swarm'
+    check(swarm,'LUNA60-Swarm.html')
+    call(swarm,sys.executable,'check.py')
     lab = al/'legacy/WaveLab'
     for test in ['physics.test.cjs', 'mesh.test.cjs', 'direction.test.cjs', 'patterns.test.cjs', 'recoil.test.cjs', 'external.test.cjs', 'sketch.test.cjs', 'illumination.test.cjs', 'bench-motion.test.cjs', 'bench-presets.test.cjs']:
         call(lab, 'node', test)
@@ -51,6 +54,12 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         out = call(studio,'node', test+'.cjs')
         assert out == (studio/'checks'/(test+'.csv')).read_bytes(), test
     if '--full' in sys.argv:
+        swarm_repeat = w/'swarm-repeat'
+        call(swarm,sys.executable,'run.py','--out',str(swarm_repeat))
+        expected = {f.name for f in swarm.glob('*.csv')} | {'results.json'}
+        assert {f.name for f in swarm_repeat.iterdir()}==expected, 'swarm file list'
+        for fn in sorted(expected):
+            assert digest(swarm/fn)==digest(swarm_repeat/fn), 'swarm '+fn
         replay = w/'nursery-repeat'
         for task in ('train.py','audit.py','longevity.py'):
             call(nursery,sys.executable,task,'--out',str(replay))
@@ -68,10 +77,12 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
             rel = Path('WaveLab-Studio/checks') / ('studio-'+fn)
             assert digest(w/rel) == digest(ROOT/rel), fn
     if '--ui' in sys.argv:
+        call(swarm,sys.executable,'qa.py')
+        call(swarm,sys.executable,'studio_qa.py')
         call(nursery,sys.executable,'qa.py')
         call(nursery,sys.executable,'studio_qa.py')
         call(sun,sys.executable,'qa.py')
         call(sun,sys.executable,'studio_qa.py')
         for test in ('vectors_qa.py','studio_qa.py','motion_qa.py','wave_flow_qa.py','recoil_qa.py','external_qa.py','bench_qa.py'):
             call(studio,sys.executable,test)
-    print('PASS seven builds, dynamics, conservation, and natural-light comparisons')
+    print('PASS eight builds, swarm network and transfer, dynamics, conservation, and natural-light comparisons')

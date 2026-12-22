@@ -6,6 +6,14 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 群体実験 SW01〜10
+
+[単体版](WaveLab-AL/swarm/LUNA60-Swarm.html) ／ [縦動画 59 秒](WaveLab-AL/swarm/LUNA60-Swarm-iPhone.mp4) ／ [実験結果と再現手順](WaveLab-AL/swarm/README.md) ／ [全 30 条件の集計](WaveLab-AL/swarm/summary.csv) ／ [三重星系](WaveLab-AL/swarm/triple.md)
+
+「プリセット」→「群体実験 SW01〜10」。SW05 で「脱落を試す」を押し、03・07・11 を停止して通信方式を切り替えます。「実験条件」には 100 体・1,000 体での円環と格子の比較もあります。
+
+通信ありで 12 時間の走光性試験に合格しましたが、24 時間では全方式で失敗しました。三重星系では停止予定の 3 体を除く 9 体が 365 日後も主星の周囲を公転し、終盤の集団維持には失敗しました。理想化した受信器と光圧制御を仮定した数値実験です。
+
 ## 物理人工生命の育成 AL15〜32
 
 [育成実験の単体 HTML](WaveLab-AL/nursery/LUNA60-Nursery.html) ／ [50 秒の縦動画](WaveLab-AL/nursery/LUNA60-Nursery-iPhone.mp4) ／ [全課題と再学習の手順](WaveLab-AL/nursery/README.md) ／ [再試験一覧](WaveLab-AL/nursery/retests.csv)

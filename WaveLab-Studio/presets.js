@@ -122,6 +122,8 @@ function openPresets(filter='all',key=null){
  if(filter==='all'){
   $('prHead').insertAdjacentHTML('afterbegin',btn('prSunlight','太陽光だけの軌道実験　AL9〜14　↗'));
   $('prHead').insertAdjacentHTML('afterbegin',btn('prNursery','物理人工生命の培養実験　AL15〜32　↗'));
+  $('prHead').insertAdjacentHTML('afterbegin',btn('prSwarm','群体実験　SW01〜10　↗'));
+  click('prSwarm',()=>openStudy(SWARM_STUDY,'群体実験 SW01〜10'));
   click('prNursery',()=>openStudy(NURSERY,'培養実験 AL15〜32'));
   click('prSunlight',()=>openStudy(SOLAR_STUDY,'太陽光だけの軌道実験 AL9〜14'))
  }
