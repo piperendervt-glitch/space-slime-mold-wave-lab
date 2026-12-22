@@ -15,6 +15,7 @@
 <aside id="deck" aria-label="個体ライブラリ" hidden></aside>
 <div id="toast" role="status" hidden></div>
 <nav id="actions" aria-label="操作" hidden></nav>
+<section id="voyage" hidden></section>
 <dialog id="panel" aria-labelledby="title"><div id="inside"></div></dialog>
 <div id="sculpt" hidden><div><button id="back">‹　実験場に戻る</button><button class="ok" id="take">造形を個体にする</button></div></div>
 <input hidden type="file" id="file" accept=".json,application/json">
@@ -26,4 +27,17 @@
 <script>__WORLD__</script>
 <script>__DECK__</script>
 <script>const StudioWeights=__LEGACY__, sculptSource="__SCULPT__";</script>
+<script id="orbital">__ORBITAL__</script>
+<script>const StudioTraining=__TRANSFER__;</script>
+<script>__COSMOS__</script>
+<script>__INSPECTOR__</script>
+<script>__CHRONICLE__</script>
+<script>__VOYAGE__</script>
+<script>const PassiveStudy=__PASSIVE__;</script>
+<script>__GRADIENT__</script>
+<script>__TETHER__</script>
+<script>__TRACES__</script>
+<script>__BUNDLE__</script>
+<script>__STRINGS__</script>
+<script>__FORMATIONSENSE__</script>
 <script>__GAME__</script></body></html>

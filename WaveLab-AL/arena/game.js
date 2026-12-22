@@ -14,7 +14,7 @@ const verdict=u=>!done(u)?'飛行中':u.result.passed?'通過':u.result.reached?
 const lockName=n=>['固定なし','第1層固定','第2層固定','全層固定'][n];
 const token='luna-'+Math.random().toString(36).slice(2)+'-';
 const key='luna60-arena-v1';
-let persist=true,tree=[],cleared=[];
+let persist=true,tree=[],cleared=[],cleanInspector=null;
 const presets=M.archive.map(a=>({id:'base'+a.missionId,name:'課題 '+pad(a.missionId)+'　'+a.name,h:a.h,locks:0,parent:null,kind:0}));
 presets.push({id:'studio',name:'旧設計工房　学習2層',h:StudioWeights,locks:0,parent:null,kind:0});
 function toast(s,ms=2800){
@@ -29,18 +29,19 @@ function update(){
 // request and recompute on resume so newly locked cells can never be replaced.
 function freezeForEdit(){if(busy)cancelWork()}
 function hideMenu(){menu.hidden=true}
-function close(){if(panel.open)panel.close();hideMenu()}
+function leaveInspector(){if(cleanInspector){cleanInspector();cleanInspector=null}}
+function close(){leaveInspector();if(panel.open)panel.close();hideMenu()}
 function on(id,f){$(id).onclick=f}
 function modal(caption,title,html,style=''){
- freezeForEdit();hideMenu();panel.className=style;
+ leaveInspector();freezeForEdit();hideMenu();panel.className=style;
  $('inside').innerHTML='<div class="cap">'+caption+'</div><div class="row"><h1 id="title">'+title+'</h1>'+
- (started?'<button class="quiet quit" id="x" aria-label="閉じる">×</button>':'')+'</div>'+html;
- if(started)on('x',close);
+ (started||voyage.live?'<button class="quiet quit" id="x" aria-label="閉じる">×</button>':'')+'</div>'+html;
+ if(started||voyage.live)on('x',close);
  if(!panel.open)panel.showModal();
  panel.scrollTop=0;
 }
-panel.oncancel=e=>{e.preventDefault();if(started)close()};
-panel.onclick=e=>{if(e.target===panel&&started)close()};
+panel.oncancel=e=>{e.preventDefault();if(started||voyage.live)close()};
+panel.onclick=e=>{if(e.target===panel&&(started||voyage.live))close()};
 const row=(k,v)=>'<div class="def"><span>'+k+'</span><b>'+v+'</b></div>';
 const btn=(id,label,style='')=>'<button id="'+id+'" class="'+style+'">'+label+'</button>';
 function emblem(m){
@@ -49,12 +50,20 @@ function emblem(m){
  '<path d="M42 52L'+x+' '+y+'" stroke-dasharray="3 3" stroke="#76f9e4"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+(r*.46)+'" stroke="#65ffdb" stroke-width="2.5"/>'+
  '<path d="M28 52L42 45L56 52L42 59Z" fill="#9ed6ff54" stroke="#9bd8ff"/><path d="M42 66l'+(-.38*m.angle)+' -14" stroke="#85ccff" stroke-width="3"/></svg>';
 }
+function sense(back,view='chain',world='earth',unit=active()){
+ sensingLab({modal,back,show:showWaves,unit,view,world,attach:f=>cleanInspector=f});
+}
 function environments(){
- modal('LUNA 60　/　ZERO GRAVITY','実験環境を選ぶ',
-  '<p>電磁波で個体を動かし、重心をリングに通そう。<br>無重力・真空　／　60 GHz　／　1体につき 2 W</p><div class="list">'+
+ modal('LUNA 60　/　WAVE LAB','実験環境を選ぶ',
+  '<div class="orbCards"><button id="earthRoute"><i class="orbEarth"></i><span>地球周回<small>高度 550 km</small></span></button><button id="sunRoute"><i class="orbSun"></i><span>太陽周回<small>距離 1 au</small></span></button></div>'+
+  '<small>周回環境には、育てた個体や保存した重みを投入できます。</small>'+
+  '<div class="row equal minor">'+btn('stringsStart','紐の群れ')+btn('senseStart','群れの測位')+btn('traceStart','電磁波の痕跡')+'</div>'+
+  '<h2>無重力でリングに挑戦</h2><small>真空　／　60 GHz　／　1体につき 2 W</small><div class="list">'+
   levels.map(({m,units})=>'<button data-level="'+m.id+'">'+emblem(m)+'<span><small class="cap">0'+m.id+'　'+['','BASIC','SHIFT','PRECISION'][m.id]+'</small><strong>'+m.name+'</strong><small>入射 '+m.angle+'°　許容 '+m.radius+' mm</small></span><em class="pass">'+
   (cleared.includes(m.id)?'✓ 達成':units.length?units.length+' 体':'挑戦　›')+'</em></button>').join('')+
   '</div><small>姿勢固定の数値実験。制限時間は40分、リングまでの高さは200 mm。入射角は ＋Z から ＋X 方向が正です。</small>','start');
+ on('stringsStart',()=>sense(environments,'bundle'));on('senseStart',()=>sense(environments));on('traceStart',()=>sense(environments,'trace'));
+ for(const id of ['earth','sun'])on(id+'Route',()=>voyage.setup(id));
  for(const b of panel.querySelectorAll('[data-level]'))b.onclick=()=>{
   cancelWork();close();disarm();board=levels[+b.dataset.level-1];started=true;
   $('hud').hidden=false;
@@ -94,7 +103,7 @@ function next(){
    const u=board.units.find(o=>o.id===a.id);
    u.generation++;u.trained=true;u.source=a.source;
    if(a.source){adopted++;u.received++}
-   solve(u,a.h);u.curve.push(u.result.error);
+   solve(u,a.h);u.curve.push(u.result.error);Chronicle.log(u,a);
   }
   board.exchanges+=adopted;board.t=0;
   if(adopted)toast('通信型 '+adopted+' 体が仲間の重みを採用',1600);
@@ -181,7 +190,8 @@ function status(){
 let last=performance.now();
 function frame(now){
  const dt=Math.max(0,Math.min(.25,(now-last)/1000));last=now;
- if($('sculpt').hidden){
+ if(voyage.live)voyage.frame(dt);
+ else if($('sculpt').hidden){
   if(started)advance(dt);
   world.frame(board.t);
   if(started)status();
@@ -221,7 +231,7 @@ function drop(x,y,kind){
   const u={id,kind:skill?skill.kind:kind,p,generation:0,source:null,received:0,learning:false,locks:skill?.locks||0,
    parent:skill?.id||null,trained:!!skill};
   solve(u,skill?skill.h:M.seed(id,kind));
-  u.initial=u.result.error;u.curve=[u.initial];board.units.push(u);
+  u.initial=u.result.error;u.curve=[u.initial];Chronicle.begin(u,board.m);board.units.push(u);
  }
  board.selected=board.units[board.units.length-batch].id;
  relaunch();world.fit();if(board.units.length>batch)toast(batch+' 体を追加　全員を出発点から再試験',1600);
@@ -268,7 +278,8 @@ function save(){
 }
 function normalize(a,id,parent){
  if(!School.valid(a.h)||typeof a.name!=='string'||![0,1,2,3].includes(a.locks)||![0,1,2].includes(a.kind))throw Error('対応する重みではありません');
- return Object.freeze({id,parent,h:Object.freeze(a.h.slice()),kind:a.kind,name:a.name.trim().slice(0,28)||'自作',locks:a.locks});
+ const trace=Chronicle.validate(a.trace);
+ return Object.freeze({id,parent,...(trace?{trace}:{}),h:Object.freeze(a.h.slice()),kind:a.kind,name:a.name.trim().slice(0,28)||'自作',locks:a.locks});
 }
 function parseTree(entries,prior=[]){
  if(!Array.isArray(entries)||entries.length+prior.length>96)throw Error('自作プリセットは96件までです');
@@ -285,7 +296,8 @@ try{
 }catch{persist=false}
 function record(a,parent){
  if(tree.length>=96)throw Error('保存上限です。ツリーを書き出してから確認してください');
- const entry=normalize(a,'user'+(tree.length+1),parent);
+ const trace=a.session?.events.length?a.session:undefined;
+ const entry=normalize({...a,trace},'user'+(tree.length+1),parent);
  tree.push(entry);save();return entry;
 }
 function download(){
@@ -295,7 +307,7 @@ function download(){
 }
 function apply(u,s){
  u.parent=s.id;u.locks=s.locks;u.trained=true;u.learning=false;u.generation=0;u.source=null;
- solve(u,s.h);u.curve=[u.result.error];board.selected=u.id;
+ solve(u,s.h);u.received=0;u.curve=[u.result.error];Chronicle.begin(u,board.m);board.selected=u.id;
  relaunch();toast('#'+pad(u.id)+' に「'+s.name+'」を適用');
 }
 function locks(n){
@@ -310,6 +322,7 @@ function skills(u,selected=u?.parent||presets[0].id){
   '<div class="tree">'+branches(null)+'</div><div class="gene"><canvas id="map" width="220" height="108"></canvas><span><b>'+escape(current.name)+'</b><small>'+lockName(current.locks)+'　／　'+names[current.kind]+'</small>'+
   '<span class="'+(r.passed?'pass':'miss')+'">予測 '+(r.passed?'通過':'失敗')+'　'+mm(r.error)+'</span></span></div>'+
   '<div class="row equal">'+btn('apply',u?'この個体に適用':'空間に投入 ×'+batch,'ok')+btn('fork','枝を作る')+'</div>'+
+  '<div class="row equal minor">'+btn('skillLog','学習の経緯')+btn('skillFlight','周回環境に投入')+'</div>'+
   (u?'<div class="row equal">'+btn('saveAs','今の個体を保存・固定')+'</div>':'')+
   '<hr><div class="row equal minor">'+btn('import','JSON 読込')+btn('export','ツリーを書出')+btn('edit','自由造形')+'</div><small class="storage">'+
   (persist?'自作 '+tree.length+' / 96 件　このブラウザに自動保存':'一時保存中。書き出して保管してください。')+'</small>');
@@ -318,6 +331,8 @@ function skills(u,selected=u?.parent||presets[0].id){
  drawMasks(current.h);
  on('apply',()=>u?apply(u,current):arm(current));
  on('fork',()=>editSkill(current,u,false));
+ on('skillLog',()=>showLog(current,()=>skills(u,selected)));
+ on('skillFlight',()=>voyage.setup('earth',current));
  if(u)on('saveAs',()=>editSkill(u,u,true));
  on('edit',sculpt);
  on('export',download);
@@ -325,7 +340,7 @@ function skills(u,selected=u?.parent||presets[0].id){
   const f=$('file');f.value='';f.onchange=async()=>{
    if(!f.files.length)return;
    try{
-    if(f.files[0].size>2000000)throw Error('最大2 MBです');
+    if(f.files[0].size>8000000)throw Error('最大8 MBです');
     const a=JSON.parse(await f.files[0].text());
     let id;
     if(a.format==='clay-1'&&a.mode==='plate'){
@@ -418,6 +433,8 @@ function chart(u){
 function details(u){
  const r=u.result,l=r.load;
  modal('SPECIMEN　/　'+pad(u.id),names[u.kind]+'　'+verdict(u),
+  '<div class="row equal minor">'+btn('optical','波と力を3Dで見る','ok')+btn('history','学習の経緯')+'</div>'+
+  '<div class="row equal minor">'+btn('toOrbit','この個体を周回環境に投入　↗')+'</div>'+
   '<p>重みが電磁波の出射方向を変え、入射と出射の運動量の差が個体に働きます。</p>'+
   row('入射 / 吸収',l.hit.toFixed(3)+' / '+l.abs.toFixed(3)+' W')+
   row('透過 / 反射',l.out.toFixed(3)+' / '+l.reflect.toFixed(3)+' W')+
@@ -430,6 +447,20 @@ function details(u){
   row('固定',lockName(u.locks))+(u.kind===2?row('仲間の重みを採用',u.received+' 回'+(u.source?'　直近 #'+u.source:'')):'')+
   '<div class="row equal">'+btn('genes','スキルツリー')+btn('study','個体を学習','ok')+'</div>'+chart(u));
  on('genes',()=>skills(u));on('study',()=>learn(false));
+ on('history',()=>showLog(u,()=>details(u)));
+ on('optical',()=>showWaves(u,{mission:board.m,t:board.t,angle:board.m.angle,watts:board.m.watts},()=>details(u)));
+ on('toOrbit',()=>voyage.setup('earth',u));
+}
+function showLog(u,back){
+ modal('LUNA 60　/　LEARNING','学習の経緯','<button id="logBack" class="minor">‹　戻る</button><div id="trace"></div>','journal');
+ on('logBack',back);
+ Chronicle.render($('trace'),u,allSkills(),escape);
+}
+function showWaves(u,opts,back){
+ modal('LUNA 60　/　DIFFRACTION','電磁波が力に変わるまで',
+  '<button id="waveBack" class="minor">‹　戻る</button><div id="waveInspector"></div>','inspector');
+ on('waveBack',back);
+ cleanInspector=inspectWaves($('waveInspector'),{h:u.h,id:u.id,initialH:Chronicle.original(u.sourceUnit||u,allSkills()),...opts});
 }
 function results(){
  const winners=board.units.filter(u=>u.result.passed&&done(u)),unique=new Set(winners.map(u=>JSON.stringify(u.h)));
@@ -471,6 +502,8 @@ function context(x,y,id=null){
   item('focus','個体を追う',()=>world.focus(u.id));
   entries.push(null);
  }
+ item('orbital','地球・太陽周回に投入',()=>voyage.setup('earth'),'↗');
+ item('sense','群れの測位・受動通信',()=>sense(close));
  item('openDeck','個体ライブラリ',showDeck,'L',!u);
  if(n){
   item('learnAll','全個体を学習',()=>learn(true),n+' 体',id===null);
@@ -532,11 +565,16 @@ canvas.addEventListener('pointerup',e=>{
 canvas.addEventListener('pointercancel',()=>{clearTimeout(longpress);pointer=null});
 canvas.oncontextmenu=e=>{e.preventDefault();pointer=null;context(e.clientX,e.clientY,world.pick(e.clientX,e.clientY))};
 window.addEventListener('keydown',e=>{
+ if(voyage.live){if(!panel.open)voyage.key(e);return}
  if(panel.open||!started||!$('sculpt').hidden||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
  if(e.key==='Escape'){if(armed!==null)disarm();else mainMenu()}
  if(e.key.toLowerCase()==='l')showDeck();
  if(e.code==='Space'&&board.units.length){e.preventDefault();toggle()}
 });
-window.arena={state:()=>({board,speed,batch,tree,busy,cleared,armed}),project:p=>world.project(p)};
+const voyage=createVoyage({modal,close,showLog,showWaves,sense,escape,allSkills,board:()=>board,levels,started:()=>started,
+ begin:()=>{cancelWork();close();disarm();hideDeck();$('hud').hidden=true;$('toast').hidden=true},
+ end:()=>{if(started){$('hud').hidden=false;if(!board.units.length)showDeck()}else environments()},
+ environments});
+window.arena={voyage,state:()=>({board,speed,batch,tree,busy,cleared,armed}),project:p=>world.project(p)};
 update();environments();requestAnimationFrame(frame);
 })();

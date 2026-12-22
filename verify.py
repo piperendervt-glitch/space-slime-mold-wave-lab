@@ -59,6 +59,9 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
     call(arena, 'node', 'model.test.cjs')
     call(arena, 'node', 'experiments.cjs', '--check')
     call(arena, 'node', 'school.test.cjs', '--check')
+    for test in ('orbital.test.cjs', 'passive.cjs', 'traces.test.cjs', 'gradient.test.cjs',
+                 'tether.test.cjs', 'chain-noise.cjs', 'bundle.test.cjs'):
+        call(arena, 'node', test, '--check')
     lab = al/'legacy/WaveLab'
     for test in ['physics.test.cjs', 'mesh.test.cjs', 'direction.test.cjs', 'patterns.test.cjs', 'recoil.test.cjs', 'external.test.cjs', 'sketch.test.cjs', 'illumination.test.cjs', 'bench-motion.test.cjs', 'bench-presets.test.cjs']:
         call(lab, 'node', test)
@@ -141,6 +144,8 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         call(clay,sys.executable,'qa.py')
         call(arena,sys.executable,'qa.py')
         call(arena,sys.executable,'qa_integration.py')
+        call(arena,sys.executable,'qa_voyage.py')
+        call(arena,sys.executable,'qa_strings.py')
         call(adaptive,sys.executable,'qa.py')
         call(adaptive,sys.executable,'studio_qa.py')
         call(assembly,sys.executable,'qa.py')

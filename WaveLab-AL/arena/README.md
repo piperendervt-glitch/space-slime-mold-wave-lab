@@ -4,6 +4,25 @@
 
 HTMLをダウンロードし、WebGL 2 対応ブラウザーで開く。ネット接続は不要。統合版では「光の実験場」、幅が狭いときは「プリセット」→「光の実験場」で入る。最初に表示される環境選択から始める。
 
+## 紐を何本も並べて測る
+
+[紐の群れの動画](LUNA60-Strings-iPhone.mp4) ／ [張力と測距の結果](bundle.md) ／ [152条件のCSV](bundle.csv)
+
+1. 環境選択から「紐の群れ」を開く。最初は地球高度550 km、全長10 kmに11体、計16本。ドラッグで視点を回し、ホイールかピンチで拡大する。個体の点は見やすく拡大。間隔を調整表示すると横方向を伸縮して整列させる。計算値は同じ。
+2. 地球で紐の全長を1 km、各11体、線密度1 mg/mとし、1本→16本→64本と比較。張力から推定した半径の標準偏差は42.29 mm→10.58 mm→5.30 mm。仮定した共通の感度誤差10 ppmに対応する偏りは約23 mのまま。数値は仮想的な計器の条件に依存する。
+3. 「進行方向のずれ」だけを変更する。全員が同じだけ進んでも相対配置や張力からは分からない。「紐 1 本」で既知の外部波を追加した場合の位相差を比較できる。[張力の計算](tether.md) と [受信誤差を含む別試験](chain-noise.md) を参照。
+4. 「交互に半径を変える」を押し、偶数番の半径差を +100 m にする。▶で基準円1周分を15秒で再生する。橙の紐は緑より遅く進む。数値は1・2本目の中心間の距離と、初期配置から生じた変化。時刻スライダーで戻せる。半径差がゼロなら相対配置は一定。太陽に切り替えると長さ・間隔と変位を太陽用の値に戻す。
+
+紐どうしは独立。紐の中の個体は径方向に並び、個体間隔は全長を区間数で割った値。測位とドリフトの実験は定常円運動の比較で、紐の柔軟性、破断、衝突、展開、閉ループ制御は扱っていない。地球と太陽で数千体の実機が安定して周回できるという意味ではない。
+
+## 群れの測位と周回
+
+[周回実験の動画](LUNA60-Orbits-iPhone.mp4) ／ [航法情報と光圧の検証](orbital.md)
+
+- 環境選択の「地球周回」「太陽周回」または個体メニューから、実験済みの形状と保存した重みを投入する。飛行中の個体詳細で受信情報、姿勢、光の運動量、学習履歴を確認できる。実験場での60 GHzの学習は人工ビームに適用し、太陽光への変換は仮定しない。
+- 周回では測位器と通信、姿勢変更を明示的に仮定する。センサーを持つ個体から近くの個体へ位置と速度の誤差を共有できる。紐の計器は別の実験で、周回側に推定値を自動で流し込まない。
+- 「群れの測位」から [大きな枠と回転軸](gradient.md)、[波の分岐と層数](passive.md)、[環境に残る熱の跡](traces.md) も試せる。それぞれに必要な外部基準や材料を分けている。
+
 ## 最初の成功を観察する
 
 1. 課題01「横へ進む」を選ぶ。無重力・真空、姿勢固定。1体ごとに60 GHz、2 Wの外部ビームを照射する。上にある水色のリングの中心から15 mm以内を40分以内に重心が横切れば成功。
@@ -52,9 +71,20 @@ python WaveLab-Studio/build.py
 node WaveLab-AL/arena/model.test.cjs
 node WaveLab-AL/arena/experiments.cjs --check
 node WaveLab-AL/arena/school.test.cjs --check
+node WaveLab-AL/arena/orbital.test.cjs --check
+node WaveLab-AL/arena/passive.cjs --check
+node WaveLab-AL/arena/traces.test.cjs --check
+node WaveLab-AL/arena/gradient.test.cjs --check
+node WaveLab-AL/arena/tether.test.cjs --check
+node WaveLab-AL/arena/chain-noise.cjs --check
+node WaveLab-AL/arena/bundle.test.cjs --check
+python WaveLab-AL/arena/qa_strings.py
+python WaveLab-AL/arena/qa_voyage.py
 python WaveLab-AL/arena/qa.py
 python WaveLab-AL/arena/qa_integration.py
 python WaveLab-AL/arena/film.py
+python WaveLab-AL/arena/voyage_film.py
+python WaveLab-AL/arena/sensing_film.py
 ```
 
 [単体試験と失敗例](experiments.csv)　／　[通信の有無と世代別結果](radio.csv)　／　[世代更新と固定処理](school.js)　／　[モデル](model.js)

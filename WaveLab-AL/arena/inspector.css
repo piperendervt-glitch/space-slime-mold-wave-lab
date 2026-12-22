@@ -1,0 +1,68 @@
+.waveInspect{container-type:inline-size;min-width:0;font-size:13px;color:var(--text);font-variant-numeric:tabular-nums}
+.waveInspect .wiTools,.waveInspect .wiGroup,.waveInspect .wiActions{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.waveInspect .wiTools{margin:9px 0 11px}
+.waveInspect button{padding:6px 11px;font-size:12px;min-height:33px;white-space:nowrap}
+.waveInspect .wiVerdict{margin-left:auto;font-weight:600;padding:0 5px}
+.waveInspect .wiBody{display:grid;grid-template-columns:minmax(0,1fr) 209px;gap:14px}
+.waveInspect .wiView{position:relative;background:radial-gradient(ellipse at 50% 54%,#192e45,transparent 67%),linear-gradient(165deg,#040c17,#071221 70%,#050d18);border:1px solid #80afcc36;border-radius:12px;min-height:clamp(345px,48dvh,462px);overflow:hidden}
+.waveInspect .wiSpace{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.waveInspect .wiSpace:active{cursor:grabbing}
+.waveInspect .wiSpace:focus-visible{outline:2px solid #7affde;outline-offset:-3px}
+.waveInspect .wiActions,.waveInspect .wiHint,.waveInspect .wiHeading,.waveInspect .wiAxes{position:absolute}
+.waveInspect .wiHint,.waveInspect .wiHeading,.waveInspect .wiAxes{pointer-events:none;text-shadow:0 2px 8px #000}
+.waveInspect .wiActions{top:10px;right:10px}
+.waveInspect .wiActions button{background:#071525cc;padding:5px 9px}
+.waveInspect .wiActions button:hover{background:#1a3546}
+.waveInspect .wiActions button:last-child{font:18px/1 "Segoe UI",sans-serif}
+.waveInspect .wiHeading{top:13px;left:13px;color:#b9cee1;font-size:12px}
+.waveInspect .wiHeading b{color:#e2f6ff;font-size:14px}
+.waveInspect .wiHeading small{font-size:11px;margin-top:2px}
+.waveInspect .wiHint{bottom:10px;left:12px;font-size:11px;color:#b7cddd}
+.waveInspect .wiAxes{width:68px;height:68px;bottom:4px;right:4px;font:600 10px "Segoe UI",sans-serif;text-anchor:middle;dominant-baseline:middle}
+.waveInspect .wiAxes line{stroke-width:1.6}
+.waveInspect .wiSide{display:flex;flex-direction:column;gap:11px;min-width:0}
+.waveInspect .wiReadings{display:grid;gap:4px}
+.waveInspect .wiReadings button{font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:4px;padding:7px 10px;border-color:#9fc8ed1c;background:#7acfff08;color:#afc6da}
+.waveInspect .wiReadings button[aria-pressed=true] strong{color:var(--ink)}
+.waveInspect .wiReadings button[aria-pressed=false]{opacity:.62}
+.waveInspect .wiReadings button:hover{border-color:var(--ink)}
+.waveInspect .wiReadings span:before{content:"";display:inline-block;width:8px;height:8px;vertical-align:1px;background:var(--ink);border-radius:50%;margin-right:7px}
+.waveInspect .wiReadings button[aria-pressed=false] span:before{background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}
+.waveInspect .wiTime,.waveInspect .wiExplain,.waveInspect .wiLegend{font-size:12px;color:#b6cee2}
+.waveInspect .wiTime b,.waveInspect .wiTime output{color:#f3faff;font-weight:600}
+.waveInspect .wiTime input{display:block;margin:2px 0 7px;width:100%;height:20px;cursor:pointer}
+.waveInspect .wiExplain{padding:10px 0 0;border-top:1px solid var(--line);line-height:1.7}
+.waveInspect .wiLegend{margin:9px 0}
+.waveInspect .wiLegend i{display:inline-block;width:23px;height:8px;border-radius:5px;background:linear-gradient(90deg,#ff436b,#628aff);margin-right:2px}
+.waveInspect details{border-top:1px solid var(--line);padding-top:9px}
+.waveInspect summary{cursor:pointer;color:var(--sea);padding:3px 0;font-weight:600}
+.waveInspect .wiMath{padding:8px 0;user-select:text}
+.waveInspect .wiBar{height:7px;display:flex;border-radius:5px;overflow:hidden;margin:7px 0;background:#6084a222}
+.waveInspect .wiSplit,.waveInspect .wiVectors div{display:flex;gap:3px 18px;justify-content:space-between;flex-wrap:wrap}
+.waveInspect .wiVectors{max-width:480px;color:#b6ccdf;font-size:12px}
+.waveInspect .wiVectors b{font-weight:500;color:#e1f4ff}
+@container(max-width:636px){
+ .waveInspect .wiBody{grid-template-columns:1fr;gap:9px}
+ .waveInspect .wiView{min-height:clamp(286px,41dvh,415px)}
+ .waveInspect .wiSide{gap:7px}
+ .waveInspect .wiReadings{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .waveInspect .wiReadings button{grid-column:span 2;flex-direction:column;gap:0;padding:4px;font-size:12px}
+ .waveInspect .wiReadings button:nth-child(n+4){grid-column:span 3}
+ .waveInspect .wiReadings span:before{width:6px;height:6px;margin-right:5px}
+ .waveInspect .wiTime label{display:flex;gap:4px;align-items:center;white-space:nowrap}
+ .waveInspect .wiTime input{min-width:0;flex:1;margin:0 4px 0 8px}
+ .waveInspect .wiTime div{display:inline-block;margin-right:8px}
+ .waveInspect .wiTools button{padding:4px 8px}
+ .waveInspect .wiVerdict{font-size:12px;padding:0}
+ .waveInspect .wiExplain{padding-top:6px}
+ .waveInspect .wiLegend{font-size:11px;margin:6px 0}
+ .waveInspect .wiAxes{width:54px;height:54px}
+}
+@container(max-width:321px){
+ .waveInspect .wiTools{justify-content:space-between}
+ .waveInspect .wiVerdict{width:100%;order:1}
+ .waveInspect .wiHint{font-size:10px;left:7px}
+ .waveInspect .wiHeading{left:8px;top:8px}
+ .waveInspect .wiActions{right:7px;top:7px}
+ .waveInspect .wiActions button{padding:3px 6px}
+}

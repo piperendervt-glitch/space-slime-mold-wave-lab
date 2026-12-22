@@ -6,6 +6,12 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 紐の群れと軌道のずれ
+
+[実験場を開く](WaveLab-AL/arena/LUNA60-Arena.html) ／ [紐の群れの動画](WaveLab-AL/arena/LUNA60-Strings-iPhone.mp4) ／ [張力・測距の152条件](WaveLab-AL/arena/bundle.md) ／ [周回と通信の動画](WaveLab-AL/arena/LUNA60-Orbits-iPhone.mp4) ／ [光圧と軌道修正](WaveLab-AL/arena/orbital.md)
+
+「光の実験場」→「紐の群れ」で、最大64本に各101体を配置できます。地球・太陽を切り替え、紐の長さ、隣の紐との間隔、個体数と本数を変更できます。「交互に半径を変える」→「▶」で、同じ列にいた紐が公転速度の違いで分離する様子を確認できます。重力と張力が釣り合う定常円運動を使い、柔らかい紐の振動や衝突は計算しません。
+
 ## 光の実験場　個体を投入してスキルを育てる
 
 **[3Dゲーム単体版](WaveLab-AL/arena/LUNA60-Arena.html)** ／ [操作動画](WaveLab-AL/arena/LUNA60-Arena-iPhone.mp4) ／ [遊び方とスキルツリー](WaveLab-AL/arena/README.md) ／ [物理モデル](WaveLab-AL/arena/physics.md) ／ [通信の比較](WaveLab-AL/arena/radio.md)

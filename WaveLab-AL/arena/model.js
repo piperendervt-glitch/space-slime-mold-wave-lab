@@ -75,7 +75,7 @@ function solve(h,mission=missions[0],start=[0,0,0]){
  const error=Math.hypot(...target.map((x,i)=>x-cross[i]));
  return {...solution,cross,time,error,reached,passed:reached&&error<=radius};
 }
-function train(h,mission=missions[0],number=1,steps=40,offset=0,locks=0){
+function train(h,mission=missions[0],number=1,steps=40,offset=0,locks=0,observer=null){
  if(![0,1,2,3].includes(locks))throw Error('固定する層を確認してください。');
  if(!Number.isInteger(steps)||steps<0||steps>10000||!Number.isSafeInteger(offset)||offset<0)throw Error('探索回数を確認してください。');
  const rnd=random(number^0x9e3779b9),before=solve(h,mission);
@@ -90,6 +90,7 @@ function train(h,mission=missions[0],number=1,steps=40,offset=0,locks=0){
   if(trial.reached!==after.reached?trial.reached:trial.error<after.error){
    after=trial;nAccepted++;
   }
+  if(observer)observer(i+1,after,after===trial);
  }
  return {h:after.h,before,after,nAccepted};
 }
