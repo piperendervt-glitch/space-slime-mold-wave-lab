@@ -1360,6 +1360,176 @@ dialog.evLab{width:1180px;max-height:calc(100dvh - 14px);max-width:calc(100vw - 
 @media(max-width:365px){
  .evTrack{min-width:45px}#evPick{width:73px}#evStage{width:75px}
 }
+
+/* The standalone preview and Studio iframe share this responsive dialog. */
+#sunStart{display:flex;align-items:center;width:100%;gap:12px;margin-top:8px;text-align:left;background:radial-gradient(ellipse at 2% 70%,#77512f88,transparent 60%),linear-gradient(105deg,#272633,#1b2433 72%,#17353d);border-color:#dbab638c;color:#ffe5b4}
+#sunStart svg{width:42px;height:42px;flex-shrink:0}#sunStart span{flex:1}#sunStart small{font-size:11px;color:#d2d6e4}
+#sunStart:hover{border-color:#fac577}
+dialog.evLab:has(#sunView){width:min(100%,1540px);max-height:calc(100dvh - 8px);max-width:calc(100vw - 8px)}
+#sunView{--sv-dim:#adc5d9;--sv-ice:#9bcaff;--sv-dawn:#ffca80;--sv-alert:#ff9681;font-size:12px;color:var(--sv-dim);line-height:1.55;letter-spacing:.01em}
+#sunView .svRow{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#sunView button{white-space:nowrap;color:var(--text)}
+#sunView button[aria-pressed=true],#sunView button:hover{color:var(--sea)}
+#sunView button.ok,#sunView button.ok:hover{color:#04231f}
+#sunView .svTop{margin:9px 0 10px;flex-wrap:wrap}
+#sunView .svTop label{display:flex;align-items:center;gap:7px}
+#sunView small{font-size:11px;color:var(--sv-dim)}
+#sunView .svTop .svField{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#sunView .svTop .svField:last-child{margin-left:auto}
+#sunView .svLayout{display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,30vw,422px);gap:14px}
+#sunView .svMain,#sunView .svSide{display:flex;flex-direction:column;gap:9px;min-width:0}
+#sunView .svStage{position:relative;isolation:isolate;flex:1;min-height:clamp(348px,calc(100dvh - 304px),740px);overflow:hidden;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at center,#122d48,#040b16)}
+#sunView .svStage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#sunView .svStage canvas:active{cursor:grabbing}
+#sunView .svHud,#sunView .svLegend,#sunView .svTools{position:absolute;top:13px;left:14px;text-shadow:0 1px 4px #000;pointer-events:none}
+#sunView .svHud strong{display:block;font-size:18px;color:var(--text)}
+#sunView .svHud small{letter-spacing:.04em}
+#sunView .svTools{right:12px;left:auto;pointer-events:auto;gap:4px}
+#sunView .svTools button{background-color:#071725d9}
+#sunView .svTools button[aria-pressed=true]{background:#133a3d}
+#sunView .svLegend{top:auto;bottom:10px;font-size:11px;color:#cee2f5}
+#sunView .svWait{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;text-align:center;background:#071523d6;backdrop-filter:blur(3px);padding:15px}
+#sunView .svWait b{font-size:14px;color:#e1fcff}#sunView .svWait progress{width:min(230px,82%);height:6px;accent-color:var(--sea)}
+#sunView .svTime input{flex:1;min-width:0;margin:0}
+#svClock{font-size:13px;color:var(--text);min-width:70px;text-align:center}
+#svPlay{width:36px}#svHome{font-size:16px;line-height:1}
+#sunView .svLine{border:1px solid var(--line);border-radius:12px;padding:8px 11px;background:#071423cc;gap:12px}
+#sunView .svLine b{color:var(--sea);font-size:13px}
+#sunView .svLine>div:first-child{min-width:86px}
+#sunView .svProgress{flex:1;min-width:64px;position:relative}
+#svMarks{height:24px;display:flex;align-items:flex-end;gap:3px;margin:0 7px;cursor:pointer}
+#svMarks i{display:block;background:#345269;flex:1;border-radius:2px 2px 0 0;min-height:3px}
+#svMarks i.svPast{background:#326f73}#svMarks i.svHere{background:var(--sea)}
+#svGen{display:block;width:100%;height:12px;margin:3px 0 0}
+#sunView .svCard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#061423a8}
+#sunView .svCard h2{margin:0;font-size:13px;color:var(--text);font-weight:600}
+#svInstant{font-size:28px;color:var(--text);font-weight:600;line-height:1.45}
+#svStatus{display:inline-flex;align-items:center;gap:5px;color:var(--sea);font-size:12px}
+#svStatus:before{content:'';background:currentColor;border-radius:50%;width:6px;height:6px;box-shadow:0 0 8px currentColor}
+#svStatus.svOut{color:var(--sv-alert)}
+#sunView .svSettings{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#sunView .svSettings button{padding:4px 7px;min-height:28px;flex:1;font-size:11px}
+#svPlot{margin:5px 0;cursor:crosshair;touch-action:none}
+#svPlot svg{display:block;width:100%;font-weight:500;font-size:11px;fill:#bdcfe2;overflow:visible}
+#sunView .svKey{display:flex;align-items:center;gap:8px;margin:5px 0 9px;font-size:11px}
+#sunView .svKey span:before{content:"";display:inline-block;width:14px;vertical-align:middle;border-top:2px solid currentColor;margin-right:4px}
+#sunView .svKey span:first-child{color:var(--sea)}
+#sunView .svKey span:nth-child(2){color:var(--sv-dawn)}
+#sunView .svKey span:not(:first-child):before{border-top-style:dashed}
+#sunView .svSense{display:grid;grid-template-columns:1fr 1fr;gap:6px 17px}
+#sunView .svSense span{display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap}
+#sunView .svSense b{font-weight:600;color:var(--text)}
+#svLight,#svHeat{color:var(--sv-dawn)!important}
+#svAction,#svForce{color:var(--sea)!important}
+#sunView .svCompare{flex:1;display:flex;flex-direction:column;gap:8px}
+#sunView .svBar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;overflow:hidden;min-height:33px;border:1px solid var(--line);padding:6px 9px;border-radius:7px;font-size:12px}
+#sunView .svBar:first-child{color:var(--sea)}
+#sunView .svBar i{position:absolute;top:0;bottom:0;left:0;background:currentColor;opacity:.15;pointer-events:none}
+#sunView .svBar b{color:var(--text);font-size:13px}
+#sunView .svBar[aria-pressed=true]{border-color:#ffca8099;color:var(--sv-dawn)}
+#sunView .svCompare p{margin:0;font-size:12px;line-height:1.65;color:var(--sv-dim)}
+#sunView .svCompare .svWarn{color:var(--sv-dawn)}
+#sunView .svMore{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
+#sunView details{margin:0;border-top:1px solid var(--line);padding:6px 2px;min-width:0}
+#sunView details>div{padding:7px 2px}
+#sunView details p{font-size:12px;margin:5px 0}
+#sunView .svMore table tr>:first-child{text-align:left}
+#sunView .svMore table button{font-size:11px;padding:2px 6px;min-height:24px}
+#sunView .svMore table td,#sunView .svMore table th{white-space:nowrap}
+#sunView .svMore .svTable{overflow:auto}
+#sunView .svMore .svChips{display:flex;gap:5px;flex-wrap:wrap}
+#sunView .svMore .svChips b{color:#c9e8f5;background:#12304a;padding:3px 6px;border-radius:4px;font-size:11px;font-weight:500}
+
+#svNotice:not(:empty){font-size:12px;color:var(--sv-dawn);margin:4px 1px 9px}
+#svNotice.svError{color:var(--sv-alert)}
+#svImport{border-color:#ffca8066}
+#sunView #svImport{color:var(--sv-dawn)}
+#svPick,#svCase{max-width:245px}
+#svPick{color:var(--sea);border-color:#65ebc988}
+#svGain{color:var(--sv-dawn);font-size:11px}
+#svSweep{color:var(--sea);min-width:94px}
+#svPlotType{padding:2px 5px;font-size:11px;min-height:26px}
+#svA,#svB{width:100%}
+#svA{color:var(--sea)}
+#svB{color:var(--sv-dawn)}
+#svComment{line-height:1.6}#svCompare{max-width:152px}
+#sunView .svTime select{padding:4px 7px}
+#svLink{color:var(--sv-ice)}
+@media(min-width:1350px){#sunView .svStage{min-height:clamp(435px,calc(100dvh - 316px),790px)}}
+@media(max-width:1130px){
+ #sunView .svTop,#sunView .svTop .svField{gap:5px}
+ #sunView .svTop .svField:last-child{margin-left:0}
+ #sunView .svTop select,#sunView .svTop button{font-size:11px;padding:5px}
+ #svPick,#svCase{max-width:196px}
+ #sunView .svStage{min-height:330px}
+ #sunView .svTop label{gap:4px}
+}
+@media(max-width:960px){
+ #sunView .svLayout{gap:8px;grid-template-columns:minmax(0,1fr) 307px}
+ #sunView .svCard{padding:8px}
+ #sunView .svSide,#sunView .svMain{gap:6px}
+ #sunView .svHud{top:9px;left:10px}
+ #sunView .svHud strong{font-size:15px}
+ #sunView .svTools{top:7px;right:8px}
+ #sunView .svLine{padding:6px;gap:6px}
+ #sunView .svSense{font-size:11px;gap:6px 12px}
+ #sunView .svLegend{font-size:10px;left:9px;bottom:8px}
+ #sunView .svTop{margin:5px 0 7px}
+ #sunView .svTime{gap:4px}
+ #svSweep{min-width:74px}
+ #svClock{font-size:12px;min-width:57px}
+}
+@media(max-width:760px){
+ #sunView .svLayout,#sunView .svMore{display:flex;flex-direction:column;gap:5px}
+ #sunView .svStage{min-height:clamp(245px,31dvh,420px)}
+ #sunView .svTop .svField{width:100%;display:flex}
+ #sunView .svTop select{min-width:0}
+ #sunView .svTop label,#svPick,#svCase{flex:auto}
+ #svPick,#svCase{width:0;max-width:none}
+ #sunView .svTop label select{flex:1}
+ #sunView .svTop .svField:last-child{font-size:11px}
+ #sunView .svHud small,#sunView .svLegend{font-size:10px}
+ #sunView .svHud strong{font-size:13px}
+ #sunView .svTools{gap:3px;right:5px;top:5px}
+ #sunView .svTools button{font-size:11px;min-height:27px;padding:2px 6px}
+ #sunView .svTime select{padding:3px}
+ #sunView .svLine{padding:4px 6px;font-size:11px}
+ #sunView .svLine>div:first-child{min-width:68px}
+ #sunView .svLine b{font-size:12px}
+ #sunView .svLine small{font-size:10px}
+ #svMarks{height:15px;gap:2px}
+ #svGen{margin-top:2px}
+ #svInstant{font-size:23px}
+ #svPlot svg{max-height:105px}
+ #sunView .svCard h2,#sunView .svCard{font-size:12px}
+ #sunView .svCard{padding:8px 10px}
+ #sunView .svKey{margin:3px 0 6px}
+ #sunView .svKey,#sunView .svSense{font-size:11px}
+ #sunView .svBar{padding:5px 7px;font-size:11px}
+ #svClock{font-size:11px}
+ #svPlay{width:30px}
+ #svLink{font-size:11px;padding:4px}
+ #svHome{font-size:14px}
+}
+@media(max-width:390px){
+ #sunView .svTop .svField{gap:4px}
+ #svPlotType{font-size:10px}
+ #svLink{font-size:10px;padding:3px}
+ #sunView .svLine{gap:4px}
+ #svCompare{max-width:127px}
+ #sunView .svTop .svField:last-child{gap:3px;font-size:10px}
+ #sunView .svTop .svField:last-child button,#sunView .svTop .svField:last-child select{font-size:10px;padding-inline:3px}
+ #svDays{max-width:72px}
+ #svLimit{max-width:75px}
+ #sunView .svCompare h2{font-size:11px}
+ #sunView .svSense{gap:4px 10px;font-size:10px}
+ #sunView .svSettings button{padding:3px;font-size:10px;min-height:25px}
+ #sunView .svCard{padding:7px}
+ #sunView .svTime select{font-size:10px;width:44px}
+ #sunView .svHud strong{max-width:150px}
+ #sunView .svKey{gap:4px;font-size:10px}
+ #svHome{min-width:24px}
+}
 </style></head>
 <body>
 <canvas id="space" aria-label="無重力の3D実験場。背景をドラッグで回転、ホイールで拡大。右クリックか長押しで操作。"></canvas>
@@ -14377,7 +14547,7 @@ function evoView(canvas){
 </script>
 <script>/* Replay exact genomes. The browser's worker uses the same deterministic
    search as evolution.cjs and writes new lineages separately from built-ins. */
-function mountEvolution(host,back){
+function mountEvolution(host,back,open097){
  'use strict';
  const $=id=>host.querySelector('#ev'+id),E=EvoOrbit,S=EvoSearch,F=EvoFaces;
  const button=(id,name)=>'<button id="ev'+id+'">'+name+'</button>';
@@ -14397,6 +14567,7 @@ function mountEvolution(host,back){
  <div class="evHead"><button id="evBack">‹ 戻る</button>
  ${select('Line','保存した系統',labels)}${select('Stage','実験環境',stages)}
  <button id="evNew">＋ 自動探索</button></div>
+ <div class="evFlex"><button id="ev097">#097　自由回転の試験へ ›</button></div>
  <div id="evQueue" hidden>
   <div class="evFlex">
    ${select('World','探索環境',{earth:'地球',sun:'太陽'})}
@@ -14636,6 +14807,7 @@ function mountEvolution(host,back){
  $('Seek').oninput=()=>seek(n('Seek'));
  $('Jump').onclick=()=>seek(!orbit?150:Math.ceil((run.first??run.laps)*(run.rows.length-1)/run.laps));
  $('Back').onclick=back;
+ $('097').onclick=open097;
  $('Data').onclick=()=>{
   const table=['id,stage,world,mode,sign,condition,ablation,t_s,x_m,y_m,z_m,compare_x_m,compare_y_m,compare_z_m,angle_or_tilt_deg,heat,action,hit_W,abs_W,body_Fx_nN,body_Fy_nN,body_Fz_nN,Tx_nNmm,Ty_nNmm,Tz_nNmm'];
   run.rows.forEach((r,i)=>table.push([chosen.id+1,$('Stage').value,orbit?world:'bench',mode,orbit?n('Sign'):'',orbit?$('Case').value:'',$('TestPanel').hidden?'none':$('Ablation').value,r.t,...r.p,...compare.rows[i].p,r.angle??r.tilt,r.heat,r.action,r.hit,r.abs,...r.force,...r.torque].join(',')));
@@ -15181,6 +15353,675 @@ function mountNavigation(host,back){
  return ()=>{cancelAnimationFrame(raf);view.dispose()};
 }
 </script>
+<script id="sunShapes">/* Descendants of the open, double-sided #097 pyramid. Same membrane area,
+   areal density and optics as EvoFaces. No support or hinge mass.
+   fold 0..80 deg, aspect .25..4, twist -90..90 deg, cut .10.. .85.
+   Before the Y twist, every mesh tiles one footprint without overlapping
+   XY interiors. Mirroring Y preserves height and coating, so in-plane
+   illumination leaves only Fx, Fz and pitch torque about the mass centre.
+   Multiple reflections, especially in the twin and saddle, are neglected. */
+const SunShapes=(()=>{
+ 'use strict';
+ const F=typeof EvoFaces==='undefined'?require('./evoFaces.js'):EvoFaces;
+ const names=Object.freeze({pyramid:'四角錐',oblique:'偏心四角錐',ridge097:'切妻型',frustum:'四角錐台',
+  twin:'双峰型',saddle:'鞍型',diamond:'六角錐',wing097:'翼付き四角錐'});
+ const kinds=Object.freeze(Object.keys(names));
+ function build(genome={}){
+  const g={...F.defaults,kind:'pyramid',cut:.45,...genome};
+  if(!kinds.includes(g.kind)||!Number.isFinite(g.cut)||g.cut<.1||g.cut>.85||
+     !Number.isFinite(g.fold)||g.fold<0||g.fold>80||
+     !Number.isFinite(g.aspect)||g.aspect<.25||g.aspect>4)throw Error('太陽周回の形状条件を確認してください');
+  if(g.kind==='pyramid')return F.build(g);
+  const q=g.cut,X=Math.sqrt(g.aspect)/2,Y=.25/X,Z=Math.min(X,Y)*Math.tan(g.fold*Math.PI/180);
+  const A=[-X,-Y,0],B=[X,-Y,0],C=[X,Y,0],D=[-X,Y,0],top=[0,0,Z];
+  const faces=[];
+  function tri(a,b,c,side){faces.push({a,b,c,side})}
+  function quad(a,b,c,d,s){tri(a,b,c,s);tri(a,c,d,s)}
+  function peak(ring,tip,signs=[0,1,0,-1]){
+   ring.forEach((p,i)=>tri(p,ring[(i+1)%ring.length],tip,signs[i]));
+  }
+  switch(g.kind){
+   case 'oblique': // apex offset as a fraction of half-width
+    peak([A,B,C,D],[X*q,0,Z]);
+    break;
+   case 'ridge097':{ // ridge length as a fraction of the Y span
+    const p=[0,-Y*q,Z],r=[0,Y*q,Z];
+    tri(A,B,p,0);quad(B,C,r,p,1);tri(C,D,r,0);quad(D,A,p,r,-1);
+    break;
+   }
+   case 'frustum':{ // top / base linear dimension, original side slopes
+    const [a,b,c,d]=[A,B,C,D].map(([x,y])=>[q*x,q*y,(1-q)*Z]);
+    quad(A,B,b,a,0);quad(B,C,c,b,1);quad(C,D,d,c,0);quad(D,A,a,d,-1);quad(a,b,c,d,0);
+    break;
+   }
+   case 'twin':{ // both peaks share a full seam, right height = q times Z
+    const a=[0,-Y,0],b=[0,Y,0];
+    peak([A,a,b,D],[-X/2,0,Z/2]);peak([a,B,C,b],[X/2,0,Z*q]);
+    break;
+   }
+   case 'saddle': // centre height between lateral valleys and end peaks
+    peak([A,[0,-Y,Z],B,C,[0,Y,Z],D],[0,0,Z*q],[-1,1,1,1,-1,-1]);
+    break;
+   case 'diamond': // width at the Y ends relative to width at the waist
+    peak([[-q*X,-Y,0],[q*X,-Y,0],[X,0,0],[q*X,Y,0],[-q*X,Y,0],[-X,0,0]],top,[0,1,1,0,-1,-1]);
+    break;
+   case 'wing097':{ // lateral flaps extend q times the half-width
+    const x=X*(1+q);
+    peak([A,B,C,D],top);
+    quad(B,[x,-Y,0],[x,Y,0],C,1);quad(D,[-x,Y,0],[-x,-Y,0],A,-1);
+    break;
+   }
+  }
+  let area=0;
+  for(const {a,b,c} of faces){
+   const [x,y,z]=b.map((v,i)=>v-a[i]),[u,v,w]=c.map((s,i)=>s-a[i]);
+   area+=.5*Math.hypot(y*w-z*v,z*u-x*w,x*v-y*u);
+  }
+  // EvoFaces keeps arbitrary mesh dimensions in metres. Scale once here,
+  // before it evaluates centre of mass, inertia, optical normals and twist.
+  const k=.0512/Math.sqrt(area),point=p=>p.map(x=>k*x);
+  const body=F.build({...g,kind:'mesh',faces:faces.map(({a,b,c,side})=>({a:point(a),b:point(b),c:point(c),side}))});
+  body.kind=g.kind;
+  return body;
+ }
+ return {names,kinds,build};
+})();
+if(typeof module!=='undefined')module.exports=SunShapes;
+</script>
+<script id="sunFlight">/* Nonlinear rotating Sun orbit. Mirror symmetry about y=0 leaves one
+   unconstrained attitude angle. SI except optical nN and nN mm. */
+const SunFlight=(()=>{
+ 'use strict';
+ const G=typeof SunShapes==='undefined'?require('./sunShapes.js'):SunShapes;
+ const F=typeof EvoFaces==='undefined'?require('./evoFaces.js'):EvoFaces;
+ const R=149597870700,mu=132712440041279420000,n2=mu/R**3,n=Math.sqrt(n2);
+ const turn=2*Math.PI,degree=turn/360,day=86400,period=turn/n;
+ // Store impulse in the transverse/radial basis of the incoming ray.
+ // Powers and impulses are interpolated together with non-negative weights.
+ function compile(g,res=720,levels=4){
+  const body=G.build(g),width=5*(levels+1),data=new Float64Array(width*(res+1));
+  for(let j=0;j<res;j++){
+   const t=j*turn/res,s=Math.sin(t),c=Math.cos(t),d=[s,0,c];
+   for(let k=0;k<=levels;k++){
+    const u=F.load(body,d,1361,2*k/levels-1),b=width*j+k*5;
+    data[b]=c*u.force[0]-s*u.force[2];data[b+1]=s*u.force[0]+c*u.force[2];
+    data[b+2]=u.torque[1];data[b+3]=u.abs;data[b+4]=u.hit;
+   }
+  }
+  data.set(data.subarray(0,width),res*width);
+  return {body,data,res,levels,width};
+ }
+ function run(g,{scenario={},mode='free',days=365,limit=10000,dt=30,record=true,stop=false,model=compile(g)}={}){
+  const {dv=-.4,pitch=0,spin=0,radial=0,offset=0,mass=1,light=1,wave=0,
+     phase=0,kick=0,when=90,shift=0}=scenario;
+  if(!['free','frozen','neutral','gravity','locked','memoryOff'].includes(mode)||
+     ![dv,pitch,spin,radial,offset,mass,light,wave,phase,kick,when,shift,days,limit,dt,g.tau,...g.w].every(Number.isFinite)
+     ||mass<=0||days<=0||days>3653||dt<.25||dt>120||limit<=0||g.tau<=0||Math.abs(wave)>1||light<0)throw Error('飛行条件を確認してください');
+  const {body,data,res,levels,width:W}=model,rows=[],end=days*day;
+  const I=body.inertia,forceScale=1e-9/(body.mass*mass),rotScale=1e-12/(I[1][1]*mass);
+  const ggx=3*n2*(I[0][0]-I[2][2])/I[1][1],ggz=3*n2*I[0][2]/I[1][1];
+  const w=g.w,wh=mode==='memoryOff'?0:w[2],frozen=mode==='frozen',locked=mode==='locked',dark=mode==='gravity';
+  const wind=turn/(27*day),hc=-Math.expm1(-dt/(2*g.tau)),pulse=kick?when*day:Infinity;
+  let x=offset*1000,z=0,vx=dv,vz=radial,theta=pitch*degree,omega=locked?0:spin*degree,heat=0,initial=0,t=0;
+  let first=null,tight=null,inside=0,max=0,cut=false,rate=0,actionMin=1,actionMax=-1,turns=0;
+  let prev=0,prevTime=0,out=false,returns=0,sq=0,samples=0,next=0;
+  let ax=0,az=0,alpha=0,heatGoal=0,action=0,irr=0,torque=0,hit=0,ft=0,fr=0,s=0,c=1;
+  function evaluate(){
+   const y=R+z,q=(x*x+z*z)/(R*R)+2*z/R,k=1/(1+q),inv=Math.sqrt(k),dx=x/R*inv,dz=y/R*inv;
+   // d = 1 - (R/r)^3 without cancellation at metre-scale separations.
+   const diff=q*(3+q*(3+q))*k*k*k/(1+k*inv);
+   const angle=Math.atan2(x,y)-theta;
+   s=Math.sin(angle);c=Math.cos(angle);
+   irr=dark?0:light*k*(wave?1+wave*Math.sin(t*wind+phase):1);
+   action=mode==='neutral'||dark?0:frozen&&t>0?initial:
+    Math.tanh((w[0]*s+w[1]*c)*irr+wh*heat+w[3]+shift);
+   if(t===0)initial=action;
+   let j=angle*(res/turn);j-=res*Math.floor(j/res);
+   const a=(action+1)*levels*.5,i=Math.min(levels-1,a|0),b=Math.min(res-1,j|0),u=a-i,v=j-b;
+   const l=(1-u)*(1-v)*irr,m=u*(1-v)*irr,h=(1-u)*v*irr,r=u*v*irr;
+   let o=b*W+i*5;
+   ft=l*data[o]+m*data[o+5]+h*data[o+W]+r*data[o+W+5];o++;
+   fr=l*data[o]+m*data[o+5]+h*data[o+W]+r*data[o+W+5];o++;
+   torque=l*data[o]+m*data[o+5]+h*data[o+W]+r*data[o+W+5];o++;
+   heatGoal=Math.min(1,(l*data[o]+m*data[o+5]+h*data[o+W]+r*data[o+W+5])/(1361*.0512**2));o++;
+   hit=l*data[o]+m*data[o+5]+h*data[o+W]+r*data[o+W+5];
+   ax=n2*diff*x+forceScale*(ft*dz+fr*dx);
+   az=n2*diff*y+forceScale*(fr*dz-ft*dx);
+   alpha=locked?0:rotScale*torque+k*inv*(ggx*s*c+ggz*(c*c-s*s));
+  }
+  evaluate();
+  for(;;){
+   if(t===pulse)vx+=kick;
+   const dist=Math.sqrt(x*x+z*z)/1000;
+   if(!Number.isFinite(dist+omega+action))throw Error('積分が不安定です');
+   if(t>0&&prev<=limit&&dist>limit&&first===null)first=(prevTime+(t-prevTime)*(limit-prev)/(dist-prev))/day;
+   if(t===0&&dist>limit)first=0;
+   if(dist>1000&&tight===null)tight=t?(prevTime+(t-prevTime)*(1000-prev)/(dist-prev))/day:0;
+   const outside=dist>limit,change=outside!==out;
+   if(out&&!outside)returns++;
+   out=outside;
+   if(!out)inside++;
+   sq+=dist*dist;samples++;
+   max=Math.max(max,dist);rate=Math.max(rate,Math.abs(omega));
+   actionMin=Math.min(actionMin,action);actionMax=Math.max(actionMax,action);
+   // End unresolved fast rotation instead of aliasing it as station keeping.
+   if(Math.abs(omega)>.015)cut=true;
+   const done=t>=end||cut||stop&&first!==null;
+   if(record&&(t>=next||done||change||t===pulse)){
+    rows.push({t,angle:theta/degree,spin:omega/degree,p:[x,0,z],v:[vx,0,vz],x:dist*1000,
+     force:[ft*c+fr*s,0,fr*c-ft*s],torque:[0,torque,0],dir:[s,0,c],flux:irr*1361,heat,action,phase:n*t,hit});
+    next=t+(t<7200?dt:t<day?Math.max(120,dt):Math.max(300,end/3000));
+   }
+   if(done)break;
+   prev=dist;prevTime=t;
+   const step=Math.min(dt,end-t,t<pulse?pulse-t:Infinity),half=step*.5;
+   const relax=step===dt?hc:-Math.expm1(-half/g.tau);
+   const ux=vx+half*(ax-2*n*vz),uz=vz+half*(az+2*n*vx);
+   x+=step*ux;z+=step*uz;
+   omega+=half*alpha;theta+=step*omega;
+   if(theta>Math.PI){theta-=turn;turns++}else if(theta< -Math.PI){theta+=turn;turns--}
+   // Exact relaxation over the step for the incident power sampled at its start.
+   heat+=relax*(2-relax)*(heatGoal-heat);t+=step;
+   evaluate();
+   // Complete the second kick, solving the Coriolis terms implicitly.
+   const a=ux+half*ax,b=uz+half*az,beta=n*step,den=1+beta*beta;
+   vx=(a-beta*b)/den;vz=(b+beta*a)/den;
+   omega+=half*alpha;
+  }
+  return {rows,first,tight,max,days:t/day,cut,returns,limit,period,inside:inside/samples,rms:Math.sqrt(sq/samples),
+    rate:rate/degree,turns,end:Math.hypot(x,z)/1000,actionMin,actionMax};
+ }
+ return {compile,run,period};
+})();
+if(typeof module!=='undefined')module.exports=SunFlight;
+</script>
+<script>const SunData={"entries":[{"id":"097","g":{"kind":"pyramid","fold":62.554198,"aspect":0.944803,"twist":33.011315,"absorb":0.245662,"reflect":0.07,"contrast":0.660557,"w":[-6.242318,3.42075,1.726895,2.015525],"tau":13762.502864,"horizon":0.775527},"parent":null,"gen":0,"score":102.696543,"life":[242.501376,199.658035,0,226.455022],"frozen":221.635794,"cut":1},{"id":"D0003","gen":1,"g":{"cut":0.85,"kind":"pyramid","fold":78,"aspect":0.696903,"twist":31.355123,"absorb":0.217765,"reflect":0.05,"contrast":0.266482,"w":[-3.737373,0.094506,3.88379,6.193203],"tau":1094.094032,"horizon":0.775527},"parent":"097","score":397.994532,"life":[448.755501,328.918517,730,369.429003],"frozen":448.911221,"cut":0},{"id":"D0015","gen":1,"g":{"cut":0.279511,"kind":"oblique","fold":60.200358,"aspect":2.18291,"twist":76,"absorb":0.172652,"reflect":0.225742,"contrast":0.728442,"w":[-2.419156,0.288474,1.861676,8.274816],"tau":16466.02192,"horizon":0.775527},"parent":"097","score":362.749753,"life":[382.260412,412.682412,342.468465,401.823278],"frozen":400.138123,"cut":0},{"id":"D0021","gen":1,"g":{"cut":0.429108,"kind":"ridge097","fold":78,"aspect":1.338344,"twist":27.51918,"absorb":0.359079,"reflect":0.05,"contrast":0.15,"w":[-10,0.249394,6.677634,4.154645],"tau":782.559217,"horizon":0.775527},"parent":"097","score":368.947231,"life":[595.260561,193.336529,561.517755,626.206164],"frozen":595.264746,"cut":0},{"id":"D0024","gen":1,"g":{"cut":0.45,"kind":"frustum","fold":62.554198,"aspect":0.944803,"twist":33.011315,"absorb":0.245662,"reflect":0.07,"contrast":0.660557,"w":[-6.242318,3.42075,1.726895,2.015525],"tau":13762.502864,"horizon":0.775527},"parent":"097","score":8.359595,"life":[0,186.176908,0,0],"frozen":193.313123,"cut":3},{"id":"D0039","gen":1,"g":{"cut":0.715669,"kind":"twin","fold":78,"aspect":1.237257,"twist":44.745579,"absorb":0.250346,"reflect":0.086795,"contrast":0.286067,"w":[-10,-2.507132,2.979417,-0.859347],"tau":9761.281851,"horizon":0.775527},"parent":"097","score":250.870193,"life":[254.032865,194.983777,730,227.186217],"frozen":730,"cut":0},{"id":"D0041","gen":1,"g":{"cut":0.127468,"kind":"saddle","fold":78,"aspect":1.054122,"twist":66.671147,"absorb":0.284128,"reflect":0.05,"contrast":0.975586,"w":[-9.564712,1.951269,3.500711,3.038094],"tau":2586.620533,"horizon":0.775527},"parent":"097","score":165.378775,"life":[169.980707,155.621694,214.955575,167.122735],"frozen":169.975435,"cut":0},{"id":"D0054","gen":1,"g":{"cut":0.756896,"kind":"diamond","fold":78,"aspect":0.38773,"twist":44.029976,"absorb":0.156638,"reflect":0.05,"contrast":1,"w":[-3.350209,5.775243,3.409598,9.77985],"tau":13159.908574,"horizon":0.775527},"parent":"097","score":499.492981,"life":[730,368.014923,730,404.055592],"frozen":730,"cut":0},{"id":"D0061","gen":1,"g":{"cut":0.448673,"kind":"wing097","fold":78,"aspect":0.865918,"twist":43.18219,"absorb":0.211688,"reflect":0.05,"contrast":1,"w":[-6.286706,3.425943,0.976929,1.440152],"tau":66415.316759,"horizon":0.775527},"parent":"097","score":271.472946,"life":[282.316314,309.824821,256.388588,300.162222],"frozen":282.327194,"cut":0},{"id":"D0063","gen":1,"g":{"cut":0.188189,"kind":"wing097","fold":78,"aspect":1.502553,"twist":45.290389,"absorb":0.081631,"reflect":0.161479,"contrast":0.448244,"w":[-8.065378,6.063814,-0.195291,-2.64613],"tau":2123.020405,"horizon":0.775527},"parent":"097","score":570.795032,"life":[576.233302,730,510.167573,730],"frozen":485.48763,"cut":0},{"id":"D0077","gen":2,"g":{"cut":0.279511,"kind":"oblique","fold":64.079583,"aspect":2.18291,"twist":71.21992,"absorb":0.172652,"reflect":0.225742,"contrast":0.728442,"w":[-3.155485,1.132413,1.200588,7.782438],"tau":16466.02192,"horizon":0.775527},"parent":"D0015","score":409.398206,"life":[416.498289,452.885941,393.662601,449.758188],"frozen":416.511591,"cut":0},{"id":"D0086","gen":2,"g":{"cut":0.442283,"kind":"ridge097","fold":78,"aspect":1.333771,"twist":27.51918,"absorb":0.337988,"reflect":0.05,"contrast":0.229829,"w":[-10,0.117989,6.677634,3.424927],"tau":1230.203065,"horizon":0.775527},"parent":"D0021","score":489.019872,"life":[503.669653,550.99886,465.986866,535.767275],"frozen":503.754322,"cut":0},{"id":"D0094","gen":2,"g":{"cut":0.471047,"kind":"frustum","fold":74.727592,"aspect":0.944803,"twist":33.011315,"absorb":0.247502,"reflect":0.07,"contrast":0.60842,"w":[-7.565487,5.134347,1.726895,2.015525],"tau":13762.502864,"horizon":0.775527},"parent":"D0024","score":275.021297,"life":[324.74014,239.164862,335.730375,283.103551],"frozen":311.23192,"cut":0},{"id":"D0097","gen":2,"g":{"cut":0.715669,"kind":"twin","fold":78,"aspect":1.572566,"twist":47.293198,"absorb":0.247992,"reflect":0.05,"contrast":0.322172,"w":[-10,-4.492791,2.979417,3.390558],"tau":3052.950843,"horizon":0.775527},"parent":"D0039","score":706.051064,"life":[730,730,674.979669,730],"frozen":556.589873,"cut":0},{"id":"D0109","gen":2,"g":{"cut":0.127468,"kind":"saddle","fold":65.648639,"aspect":1.054122,"twist":66.671147,"absorb":0.284128,"reflect":0.05,"contrast":1,"w":[-10,2.196122,4.521888,3.038094],"tau":7429.132711,"horizon":0.775527},"parent":"D0041","score":454.225467,"life":[470.852201,526.761981,428.249631,503.899977],"frozen":470.877727,"cut":0},{"id":"D0122","gen":2,"g":{"cut":0.274655,"kind":"wing097","fold":78,"aspect":0.865918,"twist":25.665653,"absorb":0.215198,"reflect":0.05,"contrast":1,"w":[-7.749952,3.450858,2.359813,1.003818],"tau":90000.280196,"horizon":0.775527},"parent":"D0061","score":730,"life":[730,730,730,730],"frozen":730,"cut":0},{"id":"D0131","gen":3,"g":{"cut":0.85,"kind":"pyramid","fold":78,"aspect":0.696903,"twist":31.355123,"absorb":0.212852,"reflect":0.05,"contrast":0.266482,"w":[-4.493595,0.094506,4.26141,6.193203],"tau":1094.094032,"horizon":0.775527},"parent":"D0003","score":403.474339,"life":[439.769218,346.648031,730,392.744028],"frozen":496.607399,"cut":0},{"id":"D0141","gen":3,"g":{"cut":0.279511,"kind":"oblique","fold":76.321741,"aspect":2.18291,"twist":76,"absorb":0.172652,"reflect":0.172186,"contrast":0.641853,"w":[-0.426266,3.186481,1.200588,7.293179],"tau":16466.02192,"horizon":0.775527},"parent":"D0077","score":426.743431,"life":[468.056428,530.97423,380.225628,503.172472],"frozen":467.998772,"cut":0},{"id":"D0164","gen":3,"g":{"cut":0.715669,"kind":"twin","fold":73.41978,"aspect":1.446197,"twist":47.293198,"absorb":0.247992,"reflect":0.05,"contrast":0.316813,"w":[-10,-3.436729,3.358485,4.695934],"tau":4864.769783,"horizon":0.775527},"parent":"D0097","score":734.141118,"life":[730,730,730,730],"frozen":670.841166,"cut":0},{"id":"D0169","gen":3,"g":{"cut":0.119696,"kind":"saddle","fold":65.648639,"aspect":1.054122,"twist":66.671147,"absorb":0.284128,"reflect":0.05,"contrast":0.953377,"w":[-10,2.196122,2.915622,3.215616],"tau":4145.472753,"horizon":0.775527},"parent":"D0109","score":482.368713,"life":[501.724849,559.104164,454.190209,533.839758],"frozen":501.741622,"cut":0},{"id":"D0181","gen":3,"g":{"cut":0.756896,"kind":"diamond","fold":72.406375,"aspect":0.38773,"twist":44.029976,"absorb":0.149151,"reflect":0.05,"contrast":1,"w":[-3.579574,5.775243,3.598316,9.77985],"tau":10622.19296,"horizon":0.775527},"parent":"D0054","score":626.703428,"life":[730,546.36165,730,730],"frozen":730,"cut":0},{"id":"D0195","gen":4,"g":{"cut":0.85,"kind":"pyramid","fold":78,"aspect":0.943772,"twist":33.321095,"absorb":0.212852,"reflect":0.05,"contrast":0.15,"w":[-4.784088,1.950525,4.475994,6.193203],"tau":1925.263661,"horizon":0.775527},"parent":"D0131","score":703.912449,"life":[730,683.622131,730,730],"frozen":730,"cut":0},{"id":"D0205","gen":4,"g":{"cut":0.353077,"kind":"oblique","fold":76.321741,"aspect":3,"twist":49.893832,"absorb":0.182401,"reflect":0.212491,"contrast":0.641853,"w":[-2.294708,6.67609,-4.181747,7.293179],"tau":79879.108374,"horizon":0.775527},"parent":"D0141","score":543.275639,"life":[588.505402,730,469.857839,629.041508],"frozen":495.763138,"cut":0},{"id":"D0214","gen":4,"g":{"cut":0.442283,"kind":"ridge097","fold":78,"aspect":1.333771,"twist":27.51918,"absorb":0.337988,"reflect":0.05,"contrast":0.17613,"w":[-9.956547,-0.580234,7.032524,3.424927],"tau":1230.203065,"horizon":0.775527},"parent":"D0086","score":500.373172,"life":[515.421894,562.720338,477.094286,547.157609],"frozen":515.561325,"cut":0},{"id":"D0249","gen":4,"g":{"cut":0.181213,"kind":"wing097","fold":78,"aspect":1.199447,"twist":45.290389,"absorb":0.081631,"reflect":0.161479,"contrast":0.448244,"w":[-8.065378,6.747438,-1.403538,-1.822084],"tau":2123.020405,"horizon":0.775527},"parent":"D0063","score":737,"life":[730,730,730,730],"frozen":597.151713,"cut":0},{"id":"D0259","gen":5,"g":{"cut":0.821199,"kind":"pyramid","fold":78,"aspect":0.963276,"twist":32.711427,"absorb":0.203529,"reflect":0.05,"contrast":0.154946,"w":[-3.869151,1.950525,4.475994,6.39838],"tau":1849.407709,"horizon":0.775527},"parent":"D0195","score":730,"life":[730,730,730,730],"frozen":730,"cut":0},{"id":"D0276","gen":5,"g":{"cut":0.442283,"kind":"ridge097","fold":78,"aspect":1.333771,"twist":32.172838,"absorb":0.318206,"reflect":0.05,"contrast":0.226344,"w":[-10,-0.580234,7.307606,3.057251],"tau":1346.599641,"horizon":0.775527},"parent":"D0214","score":414.751724,"life":[429.31357,469.488026,392.721654,462.538486],"frozen":429.804156,"cut":0},{"id":"D0281","gen":5,"g":{"cut":0.471047,"kind":"frustum","fold":78,"aspect":1.313572,"twist":33.011315,"absorb":0.238977,"reflect":0.05,"contrast":0.60842,"w":[-7.565487,5.766621,-0.695577,3.845264],"tau":21608.01363,"horizon":0.775527},"parent":"D0094","score":728.171775,"life":[730,726.749822,730,730],"frozen":730,"cut":0},{"id":"D0310","gen":5,"g":{"cut":0.756896,"kind":"diamond","fold":71.896189,"aspect":0.442872,"twist":41.571467,"absorb":0.149151,"reflect":0.051048,"contrast":1,"w":[-2.754116,5.172274,3.598316,9.77985],"tau":10622.19296,"horizon":0.775527},"parent":"D0181","score":730,"life":[730,730,730,730],"frozen":730,"cut":0},{"id":"D0317","gen":5,"g":{"cut":0.253095,"kind":"wing097","fold":78,"aspect":1.176384,"twist":45.290389,"absorb":0.085661,"reflect":0.161479,"contrast":0.414469,"w":[-8.87166,7.056233,-1.403538,-1.822084],"tau":2526.035473,"horizon":0.775527},"parent":"D0249","score":737,"life":[730,730,730,730],"frozen":516.482498,"cut":0},{"id":"D0320","gen":6,"g":{"cut":0.85,"kind":"pyramid","fold":78,"aspect":1.049172,"twist":31.974667,"absorb":0.194316,"reflect":0.072347,"contrast":0.15,"w":[-4.760623,1.792922,4.566433,6.193203],"tau":1783.894765,"horizon":0.775527},"parent":"D0195","score":730,"life":[730,730,730,730],"frozen":730,"cut":0},{"id":"D0342","gen":6,"g":{"cut":0.442283,"kind":"ridge097","fold":78,"aspect":1.619971,"twist":32.172838,"absorb":0.304249,"reflect":0.05,"contrast":0.206713,"w":[-10,-5.367824,10,-1.444307],"tau":1346.599641,"horizon":0.775527},"parent":"D0276","score":736.108566,"life":[730,730,730,730],"frozen":642.734765,"cut":0},{"id":"D0385","gen":7,"g":{"cut":0.85,"kind":"pyramid","fold":78,"aspect":1.049172,"twist":24.568698,"absorb":0.194316,"reflect":0.072347,"contrast":0.195712,"w":[-4.760623,1.917368,4.566433,6.349588],"tau":1960.234269,"horizon":0.775527},"parent":"D0320","score":730,"life":[730,730,730,730],"frozen":730,"cut":0},{"id":"D0395","gen":7,"g":{"cut":0.353077,"kind":"oblique","fold":76.321741,"aspect":3,"twist":52.658141,"absorb":0.194757,"reflect":0.237681,"contrast":0.619813,"w":[-2.923333,6.663144,-4.181747,7.293179],"tau":141567.902408,"horizon":0.775527},"parent":"D0205","score":705.69846,"life":[730,674.352818,730,730],"frozen":511.637039,"cut":0},{"id":"D0461","gen":8,"g":{"cut":0.215407,"kind":"oblique","fold":76.321741,"aspect":3,"twist":44.896665,"absorb":0.208062,"reflect":0.297353,"contrast":0.656135,"w":[-2.923333,6.663144,-5.806489,6.97153],"tau":327555.265793,"horizon":0.775527},"parent":"D0395","score":737,"life":[730,730,730,730],"frozen":461.80985,"cut":0},{"id":"D0540","gen":9,"g":{"cut":0.444797,"kind":"frustum","fold":78,"aspect":1.602824,"twist":33.011315,"absorb":0.238977,"reflect":0.05,"contrast":0.60842,"w":[-8.083356,5.637775,-1.193252,4.626753],"tau":21608.01363,"horizon":0.775527},"parent":"D0281","score":730,"life":[730,730,730,730],"frozen":730,"cut":0},{"id":"D0556","gen":9,"g":{"cut":0.119696,"kind":"saddle","fold":65.648639,"aspect":1.054122,"twist":65.968085,"absorb":0.284128,"reflect":0.05,"contrast":0.953377,"w":[-10,3.134719,2.651573,3.494577],"tau":4356.843125,"horizon":0.775527},"parent":"D0169","score":484.377782,"life":[503.504142,559.939717,456.524668,535.549793],"frozen":503.505669,"cut":0},{"id":"D0569","gen":9,"g":{"cut":0.159172,"kind":"wing097","fold":78,"aspect":1.199447,"twist":45.290389,"absorb":0.081631,"reflect":0.161479,"contrast":0.436874,"w":[-8.065378,6.222573,-1.606641,-1.468261],"tau":3135.123082,"horizon":0.775527},"parent":"D0249","score":737,"life":[730,730,730,730],"frozen":587.255944,"cut":0},{"id":"D0592","gen":10,"g":{"cut":0.508063,"kind":"ridge097","fold":78,"aspect":1.619971,"twist":32.172838,"absorb":0.294136,"reflect":0.05,"contrast":0.494284,"w":[-10,-5.137698,10,-4.118739],"tau":1346.599641,"horizon":0.775527},"parent":"D0342","score":737,"life":[730,730,730,730],"frozen":603.826705,"cut":0},{"id":"D0610","gen":10,"g":{"cut":0.715669,"kind":"twin","fold":73.270793,"aspect":1.446197,"twist":49.912319,"absorb":0.200714,"reflect":0.05,"contrast":0.674777,"w":[-9.470964,-3.436729,3.127253,2.354471],"tau":4864.769783,"horizon":0.775527},"parent":"D0164","score":737,"life":[730,730,730,730],"frozen":559.316668,"cut":0},{"id":"D0651","gen":11,"g":{"cut":0.215407,"kind":"oblique","fold":78,"aspect":3,"twist":34.167262,"absorb":0.208062,"reflect":0.297353,"contrast":0.715884,"w":[-1.657462,8.127994,-5.626164,5.464873],"tau":105702.204905,"horizon":0.775527},"parent":"D0461","score":737,"life":[730,730,730,730],"frozen":327.846341,"cut":0},{"id":"D0687","gen":11,"g":{"cut":0.119696,"kind":"saddle","fold":65.648639,"aspect":1.094554,"twist":59.278741,"absorb":0.284128,"reflect":0.05,"contrast":0.983114,"w":[-9.851567,3.134719,3.281339,3.494577],"tau":4356.843125,"horizon":0.775527},"parent":"D0556","score":508.844966,"life":[526.738457,575.097996,483.221127,558.198901],"frozen":526.74048,"cut":0},{"id":"D0706","gen":12,"g":{"cut":0.821199,"kind":"pyramid","fold":78,"aspect":0.963276,"twist":32.711427,"absorb":0.203529,"reflect":0.05,"contrast":0.1687,"w":[-4.506125,1.950525,4.475994,6.39838],"tau":1888.946081,"horizon":0.775527},"parent":"D0259","score":730,"life":[730,730,730,730],"frozen":730,"cut":0},{"id":"D0744","gen":12,"g":{"cut":0.1,"kind":"saddle","fold":65.648639,"aspect":1.094554,"twist":59.278741,"absorb":0.284128,"reflect":0.05,"contrast":1,"w":[-7.674013,1.262532,3.281339,3.494577],"tau":4356.843125,"horizon":0.775527},"parent":"D0687","score":519.988934,"life":[537.626837,586.404572,494.469396,569.373694],"frozen":537.7,"cut":0},{"id":"D0788","gen":13,"g":{"cut":0.508063,"kind":"ridge097","fold":78,"aspect":1.760601,"twist":43.868752,"absorb":0.294136,"reflect":0.05,"contrast":0.320582,"w":[-8.429477,-5.137698,9.285892,-1.616932],"tau":850.814043,"horizon":0.775527},"parent":"D0592","score":737,"life":[730,730,730,730],"frozen":581.584521,"cut":0},{"id":"D0805","gen":13,"g":{"cut":0.715669,"kind":"twin","fold":68.904139,"aspect":1.377587,"twist":49.912319,"absorb":0.171371,"reflect":0.05,"contrast":0.705097,"w":[-9.803831,-2.967304,3.127253,2.496249],"tau":3634.043825,"horizon":0.775527},"parent":"D0610","score":737,"life":[730,730,730,730],"frozen":562.012672,"cut":0},{"id":"D0851","gen":14,"g":{"cut":0.508063,"kind":"ridge097","fold":78,"aspect":1.619971,"twist":32.172838,"absorb":0.294136,"reflect":0.05,"contrast":0.494284,"w":[-10,-5.442075,10,-4.118739],"tau":1132.686504,"horizon":0.775527},"parent":"D0592","score":737,"life":[730,730,730,730],"frozen":603.745482,"cut":0},{"id":"D0873","gen":14,"g":{"cut":0.1,"kind":"saddle","fold":65.648639,"aspect":1.094554,"twist":59.278741,"absorb":0.284344,"reflect":0.053049,"contrast":0.955464,"w":[-6.997686,1.37591,2.703631,3.810461],"tau":3828.684321,"horizon":0.775527},"parent":"D0744","score":517.583008,"life":[534.960847,582.968365,492.392636,566.577973],"frozen":534.993037,"cut":0},{"id":"D0933","gen":15,"g":{"cut":0.741427,"kind":"twin","fold":73.270793,"aspect":1.446197,"twist":46.607081,"absorb":0.200714,"reflect":0.05,"contrast":0.674777,"w":[-9.073476,-3.436729,2.875561,0.970887],"tau":4864.769783,"horizon":0.775527},"parent":"D0610","score":737,"life":[730,730,730,730],"frozen":529.104171,"cut":0},{"id":"D0982","gen":16,"g":{"cut":0.508063,"kind":"ridge097","fold":78,"aspect":1.74205,"twist":43.868752,"absorb":0.271243,"reflect":0.080972,"contrast":0.320582,"w":[-9.16204,-5.180737,8.405334,-1.616932],"tau":896.249487,"horizon":0.775527},"parent":"D0788","score":737,"life":[730,730,730,730],"frozen":569.79769,"cut":0},{"id":"D1000","gen":16,"g":{"cut":0.1,"kind":"saddle","fold":65.648639,"aspect":1.420154,"twist":59.278741,"absorb":0.344586,"reflect":0.05,"contrast":0.95076,"w":[-5.717272,0.188177,2.703631,4.9137],"tau":2612.091858,"horizon":0.775527},"parent":"D0873","score":660.629788,"life":[706.001522,730,618.305777,730],"frozen":706.039037,"cut":0}],"champions":["097","D0063","D0122","D0164","D0249","D0317","D0342","D0385","D0461","D0569","D0592","D0651","D0706","D0805","D0851","D0933","D0982"],"picks":["097","D0805","D0310","D0540","D0249","D0385","D0651","D1000","D0982"],"best":"D0805","cases":[{"name":"基準 −400 mm/s","dv":-0.4},{"name":"−360 mm/s・姿勢 +2°","dv":-0.36,"pitch":2,"spin":0.001,"mass":1.02,"wave":0.001,"phase":1.3},{"name":"−440 mm/s・姿勢 −2°","dv":-0.44,"pitch":-2,"spin":-0.001,"mass":0.98,"wave":0.001,"phase":3.1},{"name":"90日目に +25 mm/s","dv":-0.4,"kick":0.025,"when":90,"radial":0.01,"light":0.998},{"name":"初速を反転 +400 mm/s","dv":0.4},{"name":"−320 mm/s・軽量","dv":-0.32,"pitch":4,"spin":-0.002,"mass":0.96,"light":1.002,"wave":0.001,"phase":0.4},{"name":"−480 mm/s・重量増","dv":-0.48,"pitch":-4,"spin":0.002,"mass":1.04,"light":0.998,"wave":0.001,"phase":2.9},{"name":"120日目に −40 mm/s","dv":-0.4,"kick":-0.04,"when":120,"radial":-0.015,"pitch":1,"wave":0.001,"phase":2.4},{"name":"位置ずれ +50 km・応答誤差","dv":-0.4,"offset":50,"shift":0.06,"pitch":3.5,"wave":0.001,"phase":4.2},{"name":"180日目に +50 mm/s","dv":-0.4,"kick":0.05,"when":180,"radial":0.012,"offset":-45,"spin":0.003,"shift":-0.04,"pitch":-3},{"name":"初期角速度 +0.01°/s","dv":-0.4,"spin":0.01,"pitch":5,"wave":0.002,"phase":0.9},{"name":"姿勢 −8°・複合外乱","dv":-0.42,"pitch":-8,"spin":-0.003,"offset":20,"light":1.003,"radial":-0.02,"mass":0.97,"kick":0.03,"when":60}],"tests":[{"id":"097","caseIndex":0,"mode":"free","first":241.433909,"tight":28.818411,"max":52266.653579,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.220286,"rms":28650.190793,"rate":0.248284,"turns":1,"end":52266.653579,"actionMin":-0.999923,"actionMax":1},{"id":"097","caseIndex":1,"mode":"free","first":199.850771,"tight":31.331821,"max":59733.229852,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.182346,"rms":33343.417859,"rate":0.242681,"turns":0,"end":59733.229852,"actionMin":-0.999923,"actionMax":1},{"id":"097","caseIndex":2,"mode":"free","first":305.742346,"tight":26.498497,"max":44269.558439,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.278962,"rms":23951.989342,"rate":0.251128,"turns":1,"end":44269.558439,"actionMin":-0.999923,"actionMax":1},{"id":"097","caseIndex":3,"mode":"free","first":226.270535,"tight":28.468289,"max":58768.388017,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.206451,"rms":32119.691049,"rate":0.248254,"turns":1,"end":58768.388017,"actionMin":-0.999921,"actionMax":1},{"id":"097","caseIndex":4,"mode":"free","first":90.313487,"tight":25.215862,"max":279509.908042,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.082403,"rms":162066.528651,"rate":0.244862,"turns":1,"end":279264.22832,"actionMin":-0.999923,"actionMax":1},{"id":"097","caseIndex":5,"mode":"free","first":157.660405,"tight":33.065771,"max":81348.190699,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.143851,"rms":46038.750872,"rate":0.250646,"turns":0,"end":81348.190699,"actionMin":-0.999925,"actionMax":1},{"id":"097","caseIndex":6,"mode":"free","first":665.191269,"tight":24.598196,"max":23050.744768,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.606926,"rms":11722.850631,"rate":0.244786,"turns":1,"end":23050.744768,"actionMin":-0.99992,"actionMax":1},{"id":"097","caseIndex":7,"mode":"free","first":254.555176,"tight":29.34674,"max":40639.344285,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.232258,"rms":23108.565544,"rate":0.247362,"turns":1,"end":40639.344285,"actionMin":-0.999923,"actionMax":1},{"id":"097","caseIndex":8,"mode":"free","first":237.641658,"tight":30.197222,"max":52346.704131,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.216826,"rms":28727.471291,"rate":0.24906,"turns":1,"end":52346.704131,"actionMin":-0.999911,"actionMax":1},{"id":"097","caseIndex":9,"mode":"free","first":240.386767,"tight":27.16847,"max":64058.472364,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.219331,"rms":34893.750549,"rate":0.248671,"turns":1,"end":64058.472364,"actionMin":-0.999929,"actionMax":1},{"id":"097","caseIndex":10,"mode":"free","first":236.688342,"tight":28.782454,"max":51390.176444,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.215957,"rms":28757.782245,"rate":0.247631,"turns":1,"end":51390.176444,"actionMin":-0.999924,"actionMax":1},{"id":"097","caseIndex":11,"mode":"free","first":231.71526,"tight":28.794952,"max":63208.872483,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.211419,"rms":33825.929066,"rate":0.256615,"turns":1,"end":63208.872483,"actionMin":-0.999926,"actionMax":1},{"id":"097","caseIndex":0,"mode":"frozen","first":221.558398,"tight":28.629389,"max":48484.13935,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.202152,"rms":27928.244708,"rate":0.241482,"turns":0,"end":48484.13935,"actionMin":0.999962,"actionMax":0.999962},{"id":"097","caseIndex":1,"mode":"frozen","first":190.762035,"tight":31.050294,"max":52234.799089,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.174053,"rms":30928.698388,"rate":0.238244,"turns":1,"end":52234.799089,"actionMin":0.999976,"actionMax":0.999976},{"id":"097","caseIndex":2,"mode":"frozen","first":275.737153,"tight":26.392005,"max":47402.53767,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.251585,"rms":25942.216558,"rate":0.249111,"turns":0,"end":47402.53767,"actionMin":0.999941,"actionMax":0.999941},{"id":"097","caseIndex":3,"mode":"frozen","first":211.707528,"tight":28.290475,"max":54375.431872,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.193164,"rms":31133.924903,"rate":0.242258,"turns":0,"end":54375.431872,"actionMin":0.999962,"actionMax":0.999962},{"id":"097","caseIndex":4,"mode":"frozen","first":89.6812,"tight":25.114734,"max":276297.601002,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.081826,"rms":161337.681234,"rate":0.241482,"turns":0,"end":275663.297854,"actionMin":0.999962,"actionMax":0.999962},{"id":"097","caseIndex":5,"mode":"frozen","first":153.335105,"tight":32.677373,"max":68273.622801,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.139905,"rms":41431.862269,"rate":0.243295,"turns":0,"end":68273.622801,"actionMin":0.999984,"actionMax":0.999984},{"id":"097","caseIndex":6,"mode":"frozen","first":443.120753,"tight":24.545527,"max":27160.434902,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.404307,"rms":14195.316597,"rate":0.241476,"turns":1,"end":27160.434902,"actionMin":0.999907,"actionMax":0.999907},{"id":"097","caseIndex":7,"mode":"frozen","first":236.272122,"tight":29.141822,"max":37027.037437,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.215577,"rms":21764.923044,"rate":0.248021,"turns":0,"end":37027.037437,"actionMin":0.99997,"actionMax":0.99997},{"id":"097","caseIndex":8,"mode":"frozen","first":222.160843,"tight":29.945708,"max":40546.517397,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.202702,"rms":24765.274521,"rate":0.23933,"turns":1,"end":40546.517397,"actionMin":0.999984,"actionMax":0.999984},{"id":"097","caseIndex":9,"mode":"frozen","first":218.838703,"tight":27.040539,"max":67041.578722,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.19967,"rms":36877.493612,"rate":0.244783,"turns":0,"end":67041.578722,"actionMin":0.99992,"actionMax":0.99992},{"id":"097","caseIndex":10,"mode":"frozen","first":221.30716,"tight":28.527803,"max":37981.712637,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.201923,"rms":23986.553428,"rate":0.239532,"turns":1,"end":37981.712637,"actionMin":0.999987,"actionMax":0.999987},{"id":"097","caseIndex":11,"mode":"frozen","first":213.483455,"tight":28.716113,"max":47055.098509,"days":757.665625,"cut":true,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.281765,"rms":25121.373719,"rate":0.859567,"turns":360,"end":47055.098509,"actionMin":0.999773,"actionMax":0.999773},{"id":"097","caseIndex":0,"mode":"gravity","first":131.867101,"tight":29.919987,"max":114568.420837,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.120317,"rms":66763.693929,"rate":0.000008,"turns":0,"end":113595.475524,"actionMin":0,"actionMax":0},{"id":"097","caseIndex":4,"mode":"gravity","first":131.868871,"tight":29.919976,"max":114578.341313,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.120318,"rms":66765.651987,"rate":0.000008,"turns":0,"end":113607.6814,"actionMin":0,"actionMax":0},{"id":"097","caseIndex":0,"mode":"locked","first":969.571156,"tight":29.186614,"max":14814.581299,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.884645,"rms":5612.124929,"rate":0,"turns":0,"end":14814.581299,"actionMin":0.999962,"actionMax":0.999974},{"id":"097","caseIndex":4,"mode":"locked","first":94.013325,"tight":25.978532,"max":216124.890503,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.085779,"rms":130334.292147,"rate":0,"turns":0,"end":212619.268524,"actionMin":0.999962,"actionMax":0.999974},{"id":"097","caseIndex":0,"mode":"neutral","first":213.560154,"tight":28.56369,"max":49611.041342,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.194854,"rms":28707.615887,"rate":0.235617,"turns":0,"end":49611.041342,"actionMin":0,"actionMax":0},{"id":"097","caseIndex":4,"mode":"neutral","first":89.407669,"tight":25.064547,"max":277497.01681,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.081577,"rms":162133.450772,"rate":0.235752,"turns":0,"end":276828.092504,"actionMin":0,"actionMax":0},{"id":"097","caseIndex":0,"mode":"memoryOff","first":240.276071,"tight":28.814532,"max":51008.05623,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.21923,"rms":28317.857755,"rate":0.243138,"turns":0,"end":51008.05623,"actionMin":-0.999926,"actionMax":1},{"id":"097","caseIndex":4,"mode":"memoryOff","first":90.311641,"tight":25.21868,"max":278524.544028,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.082401,"rms":161734.411995,"rate":0.243257,"turns":0,"end":278219.265991,"actionMin":-0.999926,"actionMax":1},{"id":"D0805","caseIndex":0,"mode":"free","first":null,"tight":29.756458,"max":3501.846948,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":1,"rms":2046.16384,"rate":0.131425,"turns":1,"end":1468.263938,"actionMin":-0.999937,"actionMax":1},{"id":"D0805","caseIndex":1,"mode":"free","first":null,"tight":32.817541,"max":6757.107003,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":1,"rms":4391.714933,"rate":0.126713,"turns":1,"end":5569.605248,"actionMin":-0.999692,"actionMax":1},{"id":"D0805","caseIndex":2,"mode":"free","first":null,"tight":27.081511,"max":8558.052573,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":1,"rms":4527.607879,"rate":0.133919,"turns":1,"end":6629.890731,"actionMin":-0.999962,"actionMax":1},{"id":"D0805","caseIndex":3,"mode":"free","first":null,"tight":29.439597,"max":4810.761319,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":1,"rms":2604.284045,"rate":0.123515,"turns":0,"end":4057.037978,"actionMin":-0.997035,"actionMax":1},{"id":"D0805","caseIndex":4,"mode":"free","first":96.854458,"tight":26.428315,"max":230075.206215,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.088371,"rms":134534.57048,"rate":0.132941,"turns":1,"end":229271.601157,"actionMin":-0.999968,"actionMax":1},{"id":"D0805","caseIndex":5,"mode":"free","first":381.984611,"tight":35.622569,"max":24380.296944,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.348526,"rms":15116.528035,"rate":0.131035,"turns":1,"end":24380.296944,"actionMin":-0.999735,"actionMax":1},{"id":"D0805","caseIndex":6,"mode":"free","first":515.845581,"tight":24.878949,"max":26502.666976,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.470662,"rms":14840.54932,"rate":0.130453,"turns":0,"end":24734.375646,"actionMin":-0.999969,"actionMax":1},{"id":"D0805","caseIndex":7,"mode":"free","first":1011.640132,"tight":30.196367,"max":10296.042447,"days":1096,"cut":false,"returns":1,"limit":10000,"period":31558196.015473,"inside":0.928897,"rms":5364.24724,"rate":0.133195,"turns":0,"end":9910.736044,"actionMin":-0.999971,"actionMax":1},{"id":"D0805","caseIndex":8,"mode":"free","first":null,"tight":31.228352,"max":2672.700658,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":1,"rms":1851.510667,"rate":0.132771,"turns":0,"end":248.908268,"actionMin":-0.999961,"actionMax":1},{"id":"D0805","caseIndex":9,"mode":"free","first":740.16191,"tight":28.030739,"max":15023.505693,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.67533,"rms":8247.270112,"rate":0.132781,"turns":1,"end":15023.505693,"actionMin":-0.999968,"actionMax":1},{"id":"D0805","caseIndex":10,"mode":"free","first":null,"tight":29.508801,"max":2674.144774,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":1,"rms":1935.651529,"rate":0.133436,"turns":0,"end":674.929137,"actionMin":-0.999974,"actionMax":1},{"id":"D0805","caseIndex":11,"mode":"free","first":1083.45586,"tight":29.521702,"max":10475.028968,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.988554,"rms":5640.981351,"rate":0.134654,"turns":0,"end":10475.028968,"actionMin":-0.999961,"actionMax":1},{"id":"D0805","caseIndex":0,"mode":"frozen","first":562.536458,"tight":29.39543,"max":45494.000577,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.513263,"rms":19520.570095,"rate":0.114742,"turns":0,"end":45494.000577,"actionMin":-0.439051,"actionMax":-0.439051},{"id":"D0805","caseIndex":1,"mode":"frozen","first":667.812098,"tight":32.473471,"max":35158.410914,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.609317,"rms":14132.723105,"rate":0.113352,"turns":0,"end":35158.410914,"actionMin":-0.128905,"actionMax":-0.128905},{"id":"D0805","caseIndex":2,"mode":"frozen","first":495.45438,"tight":26.753929,"max":59020.885452,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.452057,"rms":26444.169185,"rate":0.117288,"turns":0,"end":59020.885452,"actionMin":-0.670435,"actionMax":-0.670435},{"id":"D0805","caseIndex":3,"mode":"frozen","first":611.206726,"tight":29.090982,"max":38582.423543,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.55767,"rms":16092.084698,"rate":0.114593,"turns":0,"end":38582.423543,"actionMin":-0.434248,"actionMax":-0.434248},{"id":"D0805","caseIndex":4,"mode":"frozen","first":96.385678,"tight":26.429191,"max":187402.976946,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.087943,"rms":115284.971821,"rate":0.114763,"turns":0,"end":181891.201123,"actionMin":-0.439051,"actionMax":-0.439051},{"id":"D0805","caseIndex":5,"mode":"frozen","first":899.543462,"tight":35.230824,"max":23234.533092,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.820751,"rms":8302.343699,"rate":0.11669,"turns":0,"end":23234.533092,"actionMin":0.211378,"actionMax":0.211378},{"id":"D0805","caseIndex":6,"mode":"frozen","first":247.978686,"tight":24.614108,"max":77810.122989,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.226258,"rms":37092.657632,"rate":0.115293,"turns":0,"end":77810.122989,"actionMin":-0.814848,"actionMax":-0.814848},{"id":"D0805","caseIndex":7,"mode":"frozen","first":502.400639,"tight":29.871848,"max":55640.484193,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.458395,"rms":24704.555277,"rate":0.114692,"turns":0,"end":55640.484193,"actionMin":-0.292585,"actionMax":-0.292585},{"id":"D0805","caseIndex":8,"mode":"frozen","first":541.934237,"tight":30.97639,"max":49060.506081,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.494466,"rms":21338.356301,"rate":0.114776,"turns":0,"end":49060.506081,"actionMin":0.192609,"actionMax":0.192609},{"id":"D0805","caseIndex":9,"mode":"frozen","first":617.858781,"tight":27.604466,"max":38834.952223,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.56374,"rms":15772.639585,"rate":0.116459,"turns":0,"end":38834.952223,"actionMin":-0.769898,"actionMax":-0.769898},{"id":"D0805","caseIndex":10,"mode":"frozen","first":527.641458,"tight":29.414435,"max":53376.708627,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.481425,"rms":23264.83118,"rate":0.115032,"turns":0,"end":53376.708627,"actionMin":0.37257,"actionMax":0.37257},{"id":"D0805","caseIndex":11,"mode":"frozen","first":544.541112,"tight":28.899363,"max":56396.263735,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.496844,"rms":23662.897624,"rate":0.123673,"turns":0,"end":56396.263735,"actionMin":-0.94879,"actionMax":-0.94879},{"id":"D0805","caseIndex":0,"mode":"gravity","first":131.867101,"tight":29.919987,"max":114568.420837,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.120317,"rms":66763.693929,"rate":0.000011,"turns":0,"end":113595.475524,"actionMin":0,"actionMax":0},{"id":"D0805","caseIndex":4,"mode":"gravity","first":131.868871,"tight":29.919976,"max":114578.341313,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.120318,"rms":66765.651987,"rate":0.000011,"turns":0,"end":113607.6814,"actionMin":0,"actionMax":0},{"id":"D0805","caseIndex":0,"mode":"locked","first":326.96672,"tight":28.473148,"max":143008.200443,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.298327,"rms":61458.015516,"rate":0,"turns":0,"end":143008.200443,"actionMin":-0.439051,"actionMax":-0.199356},{"id":"D0805","caseIndex":4,"mode":"locked","first":95.337977,"tight":26.501718,"max":106738.730341,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.086987,"rms":77421.366722,"rate":0,"turns":0,"end":85501.319472,"actionMin":-0.439051,"actionMax":-0.192767},{"id":"D0805","caseIndex":0,"mode":"neutral","first":545.649437,"tight":29.400353,"max":49283.464875,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.497855,"rms":21300.354107,"rate":0.116492,"turns":0,"end":49283.464875,"actionMin":0,"actionMax":0},{"id":"D0805","caseIndex":4,"mode":"neutral","first":96.590358,"tight":26.470482,"max":183998.795237,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.08813,"rms":113548.406367,"rate":0.11649,"turns":0,"end":178160.890865,"actionMin":0,"actionMax":0},{"id":"D0805","caseIndex":0,"mode":"memoryOff","first":920.00966,"tight":29.734957,"max":14695.743064,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.839425,"rms":6526.760009,"rate":0.121613,"turns":0,"end":14695.743064,"actionMin":-0.991869,"actionMax":1},{"id":"D0805","caseIndex":4,"mode":"memoryOff","first":96.850022,"tight":26.421196,"max":214157.882333,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.088367,"rms":127446.203608,"rate":0.121541,"turns":1,"end":212001.672245,"actionMin":-0.991503,"actionMax":1},{"id":"D0310","caseIndex":0,"mode":"free","first":null,"tight":29.25601,"max":6052.461347,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":1,"rms":3920.804686,"rate":0.181352,"turns":0,"end":3358.596575,"actionMin":0.999291,"actionMax":1},{"id":"D0310","caseIndex":4,"mode":"free","first":93.890262,"tight":25.930334,"max":227075.849762,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.085666,"rms":135506.133861,"rate":0.181415,"turns":0,"end":224627.182475,"actionMin":0.999291,"actionMax":1},{"id":"D0540","caseIndex":0,"mode":"free","first":null,"tight":30.146914,"max":3208.844045,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":1,"rms":2019.838781,"rate":0.171002,"turns":1,"end":1998.490408,"actionMin":-0.999952,"actionMax":1},{"id":"D0540","caseIndex":4,"mode":"free","first":98.430315,"tight":26.608435,"max":229516.038169,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.089809,"rms":133220.175205,"rate":0.171004,"turns":0,"end":229132.93291,"actionMin":-0.999952,"actionMax":1},{"id":"D0249","caseIndex":0,"mode":"free","first":null,"tight":29.804031,"max":3544.078303,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":1,"rms":2301.712743,"rate":0.128744,"turns":0,"end":2064.465228,"actionMin":-1,"actionMax":1},{"id":"D0249","caseIndex":4,"mode":"free","first":96.867381,"tight":26.421949,"max":226569.633002,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.088383,"rms":133776.457316,"rate":0.128744,"turns":0,"end":225178.790891,"actionMin":-1,"actionMax":1},{"id":"D0385","caseIndex":0,"mode":"free","first":null,"tight":30.109104,"max":5577.726037,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":1,"rms":2948.971311,"rate":0.128813,"turns":0,"end":5315.717243,"actionMin":0.900107,"actionMax":1},{"id":"D0385","caseIndex":4,"mode":"free","first":98.190583,"tight":26.602619,"max":230723.917165,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.08959,"rms":134678.273782,"rate":0.128813,"turns":0,"end":230152.611234,"actionMin":0.900107,"actionMax":1},{"id":"D0651","caseIndex":0,"mode":"free","first":966.632757,"tight":28.799948,"max":17711.596078,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.881964,"rms":6847.500776,"rate":0.265719,"turns":0,"end":17711.596078,"actionMin":-0.996042,"actionMax":1},{"id":"D0651","caseIndex":4,"mode":"free","first":91.988613,"tight":25.644072,"max":206440.031824,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.083931,"rms":127872.911347,"rate":0.265719,"turns":0,"end":199976.166669,"actionMin":-0.996043,"actionMax":1},{"id":"D1000","caseIndex":0,"mode":"free","first":706.342261,"tight":28.106994,"max":48628.30839,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.644473,"rms":17670.912079,"rate":0.042741,"turns":0,"end":48628.30839,"actionMin":0.999926,"actionMax":1},{"id":"D1000","caseIndex":4,"mode":"free","first":90.24988,"tight":25.406934,"max":189357.314653,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.082345,"rms":120450.764939,"rate":0.042741,"turns":0,"end":179200.67342,"actionMin":0.999926,"actionMax":1},{"id":"D0982","caseIndex":0,"mode":"free","first":null,"tight":27.410888,"max":4627.644607,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":1,"rms":2175.610079,"rate":0.090182,"turns":1,"end":1248.450161,"actionMin":-1,"actionMax":1},{"id":"D0982","caseIndex":4,"mode":"free","first":91.176466,"tight":25.636896,"max":228866.620489,"days":1096,"cut":false,"returns":0,"limit":10000,"period":31558196.015473,"inside":0.08319,"rms":135924.124609,"rate":0.090205,"turns":0,"end":226817.709318,"actionMin":-1,"actionMax":1}],"options":{"dt":30,"res":720,"levels":4}}
+;</script>
+<script>/* #097 trial viewer. Only the worker advances the dynamics. The body
+   display uses the same geometry and measured samples, including pitch.
+   Long-run samples are unevenly spaced. Scrubbing always uses SI time. */
+function mountSunView(host,back){
+ 'use strict';
+ const $=k=>host.querySelector('#sv'+k),D=SunData,day=86400;
+ const all=new Map(D.entries.map(e=>[e.id,e])),at=id=>all.get(id);
+ const names=SunShapes.names,kind=e=>names[e.g.kind],title=e=>'#'+e.id+' '+kind(e);
+ const modes={ancestor:'祖先 #097',frozen:'投入時の応答に固定',locked:'姿勢を固定',gravity:'重力のみ',memoryOff:'記憶を使わない',neutral:'応答を中立に固定'};
+ const fmt=(x,d=2)=>x.toLocaleString('ja-JP',{maximumFractionDigits:d});
+ const sign=(x,d=2)=>(x>0?'＋':'')+fmt(x,d);
+ const set=(k,v)=>$(k).textContent=v,press=(k,on)=>$(k).setAttribute('aria-pressed',String(on));
+ const get=k=>+$(k).value;
+ const hrs=t=>t>=day?fmt(t/day,3)+' 日':t>=3600?fmt(t/3600,2)+' 時間':fmt(t,0)+' 秒';
+ const km=x=>Math.abs(x)<1000?fmt(x,1)+' m':fmt(x/1000,x<1e5?2:1)+' km';
+ const status=(a,places=2)=>a.first!=null?fmt(a.first,places)+' 日で離脱':a.cut?'判定保留':fmt(a.days)+' 日維持';
+ const opts=map=>Object.entries(map).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+ const available=[...new Set([D.best,...D.picks,'097',...D.champions,...all.keys()])];
+ const download=(name,content)=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'}));
+  a.download='LUNA60-Sun097-'+name+'.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ };
+ host.innerHTML=`
+ <div class="svRow svTop">
+  <div class="svField">
+   <button id="svBack">‹ 戻る</button>
+   <select id="svPick" aria-label="試す個体"></select>
+   <select id="svCase" aria-label="初期条件と外乱"></select>
+  </div>
+  <div class="svField">
+   <label>期間<select id="svDays">${opts({1:'1日',30:'30日',365:'365日',1096:'1,096日',3653:'3,653日'})}</select></label>
+   <label>許容<select id="svLimit">${opts({1000:'1,000 km',10000:'10,000 km'})}</select></label>
+   <button id="svImport" title="夜間探索の候補をJSONから読み込んで再試験">夜間読込</button>
+   <input hidden type="file" id="svFile" accept=".json,application/json">
+   <button id="svData" aria-label="飛行記録をCSV形式で保存">CSV</button>
+  </div>
+ </div>
+ <div id="svNotice" role="status"></div>
+ <div class="svLayout">
+  <div class="svMain">
+   <div class="svStage">
+    <canvas id="svBody" aria-label="受光面、入射光と合力。ドラッグで回転、ホイールで拡大"></canvas>
+    <canvas id="svGlobe" hidden aria-label="太陽と目標、選択した個体と対照の軌道"></canvas>
+    <div class="svHud"><strong id="svName"></strong><small id="svPose"></small></div>
+    <div class="svTools svRow">
+     <button id="svShape" aria-pressed="true">個体</button>
+     <button id="svOrbit" aria-pressed="false">全軌道</button>
+     <button id="svHome" aria-label="視点を戻す" title="視点を戻す">↺</button>
+    </div>
+    <span id="svLegend" class="svLegend"></span>
+    <div class="svWait" id="svWait" hidden role="status">
+     <b id="svProgress"></b><progress id="svBusy" aria-label="試験を計算中"></progress>
+     <button id="svRetry" hidden>再試行</button>
+    </div>
+   </div>
+   <div class="svRow svTime">
+    <button id="svPlay" class="ok" aria-label="飛行を再生" aria-pressed="false">▶</button>
+    <span id="svClock">0 秒</span>
+    <input type="range" id="svSeek" min="0" step="any" max="1" value="0" aria-label="経過時間">
+    <select id="svRate" aria-label="再生倍率"><option value=".1">0.1×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="4">4×</option></select>
+    <button id="svJump">離脱へ</button>
+   </div>
+   <div class="svRow svLine">
+    <div><b id="svIndex"></b><small id="svBirth"></small></div>
+    <div class="svProgress"><div id="svMarks"></div><input id="svGen" aria-label="世代ごとの代表" type="range" min="0" step="1" value="0"></div>
+    <button id="svLink" title="親を表示">親へ</button>
+    <button id="svSweep" aria-pressed="false">▶ 進化を再生</button>
+   </div>
+  </div>
+  <div class="svSide">
+   <div class="svCard">
+    <div class="svRow"><h2>目標点からの距離</h2><b id="svStatus">計算中</b></div>
+    <div class="svRow"><strong id="svInstant">—</strong>
+     <select id="svPlotType" aria-label="グラフの量">${opts({x:'位置ずれ',angle:'姿勢角',action:'材料応答'})}</select>
+    </div>
+    <div id="svPlot" aria-label="時間変化。グラフを押して時刻を移動"></div>
+    <div class="svKey"><span>選択個体</span><span id="svRefKey"></span><span id="svThreshold">許容</span></div>
+    <div class="svSettings">
+     <button data-end="7200">最初の2時間</button><button data-end="86400">1日</button><button data-end="2592000">30日</button><button data-end="0">全期間</button>
+    </div>
+   </div>
+   <section class="svCard svCompare">
+    <div class="svRow"><h2>初離脱まで・30秒刻み</h2><select id="svCompare" aria-label="比較対象">${opts(modes)}</select></div>
+    <div class="svBar" id="svA"><i></i><span></span><b></b></div>
+    <div class="svBar" id="svB"><i></i><span></span><b></b></div>
+    <p id="svComment"></p><small id="svUncertainty"></small>
+   </section>
+   <div class="svCard svSense">
+    <span>受光<b id="svLight"></b></span><span>記憶<b id="svHeat"></b></span>
+    <span>材料応答<b id="svAction"></b></span><span>合力<b id="svForce"></b></span>
+    <span>回転<b id="svSpin"></b></span><span>トルク<b id="svTorque"></b></span>
+   </div>
+  </div>
+ </div>
+ <div class="svMore">
+  <details id="svTrials"><summary>保存した試験結果を比較</summary><div class="svTable" id="svRecords"></div></details>
+  <details id="svDetail"><summary>受光と回転の仕組み・計算条件</summary><div id="svInfo"></div></details>
+ </div>`;
+ const pickText=id=>(id===D.best?'★ ':id==='097'?'祖先 ':D.picks.includes(id)?'形態代表 ':'')+title(at(id));
+ for(const id of available)$('Pick').add(new Option(pickText(id),id));
+ D.cases.forEach((c,i)=>$('Case').add(new Option(c.name,String(i))));
+ $('Pick').value=D.best;
+ $('Days').value='365';$('Limit').value='10000';
+ $('Gen').max=D.champions.length-1;
+ const maxScore=Math.max(...D.champions.map(id=>at(id).score))||1;
+ $('Marks').innerHTML=D.champions.map((id,i)=>'<i data-gen="'+i+'" title="'+(i?'第'+i+'世代':'祖先')+'　'+title(at(id))+'" style="height:'+Math.max(8,100*at(id).score/maxScore)+'%"></i>').join('');
+ const model=evoView($('Body'));
+ let globe,wide=false,dead=false,anim,worker,chosen,frame=0,clock=0,prev=0,run,ref,playing=false,sweep=false,sweepStart=0;
+ let stopT=0,windowT=0,gen=0,busy=false,legend='',cursor=()=>{},range=0,lastGlobe=0;
+ const memo=new Map(),refLabel=()=>modes[$('Compare').value];
+
+ // External files are data only. Never trust archived scores as flight results
+ // and never merge them into a built-in generation, lineage or test table.
+ const night=new Set();
+ function parseNight(obj){
+  const bad=()=>{throw Error('invalid night data')};
+  const int=n=>Number.isSafeInteger(n)&&n>=0;
+  if(obj?.format!=='sun-night-1'||!int(obj.generation)||!Array.isArray(obj.entries)||
+    !obj.entries.length||obj.entries.length>12)bad();
+  const seen=new Set();
+  return obj.entries.map(e=>{
+   if(!e||typeof e.id!=='string'||!/^N[0-9]{1,9}$/.test(e.id)||seen.has(e.id)||!int(e.stage)||
+      e.stage>4||!Number.isFinite(e.score))bad();
+   const raw=e.g;
+   if(!raw||!SunShapes.kinds.includes(raw.kind)||!Array.isArray(raw.w)||raw.w.length!==4||
+      !raw.w.every(x=>Number.isFinite(x)&&Math.abs(x)<Number.MAX_VALUE/100))bad();
+   const g={kind:raw.kind,w:[...raw.w]};
+   for(const k of ['fold','aspect','twist','absorb','reflect','contrast','tau','horizon','cut']){
+    if((k==='cut'&&raw.kind==='pyramid'||k==='horizon')&&raw[k]===undefined)continue;
+    if(!Number.isFinite(raw[k]))bad();
+    g[k]=raw[k];
+   }
+   if(g.tau<=0||('cut' in g&&(g.cut<.1||g.cut>.85))||
+      Object.keys(raw).some(k=>!Object.hasOwn(g,k)))bad();
+   SunShapes.build(g);
+   seen.add(e.id);
+   return {id:e.id,g,score:e.score,stage:e.stage,gen:0,parent:null,nightGen:obj.generation};
+  });
+ }
+ let request=0;
+ $('Import').onclick=()=>$('File').click();
+ $('File').onchange=async()=>{
+  const file=$('File').files[0];$('File').value='';if(!file)return;
+  const ticket=++request;
+  let entries;
+  try{
+   entries=parseNight(JSON.parse(await file.text()));
+  }catch{
+   if(!dead&&ticket===request){
+    set('Notice','夜間探索の結果を読み込めません。best.json（sun-night-1 形式・候補1〜12件）を指定してください。');
+    $('Notice').className='svError';
+   }
+   return;
+  }
+  if(dead||ticket!==request)return;
+  stop();cancel();memo.clear();
+  for(const k of night)all.delete(k);
+  night.clear();$('Pick').querySelector('optgroup')?.remove();
+  const group=document.createElement('optgroup');group.label='夜間探索';
+  for(const e of entries){
+   all.set(e.id,e);night.add(e.id);
+   group.append(new Option('夜間 '+title(e)+'　段階 '+e.stage,e.id));
+  }
+  $('Pick').prepend(group);$('Compare').value='ancestor';
+  choose(entries[0].id);
+ };
+ function pause(){
+  playing=false;press('Play',false);set('Play','▶');$('Play').setAttribute('aria-label','飛行を再生');
+ }
+ function stop(){
+  pause();sweep=false;press('Sweep',false);set('Sweep','▶ 進化を再生');
+ }
+ function cancel(){
+  if(worker){worker.terminate();worker=null}
+ }
+ function progress(message,error=false){
+  busy=!!message;
+  $('Wait').hidden=!busy;$('Retry').hidden=!error;$('Busy').hidden=error;
+  set('Progress',message);
+  for(const k of ['Play','Seek','Jump','Data','PlotType','Orbit','Shape'])$(k).disabled=busy;
+  if(busy){
+   set('Status',error?'未完了':'計算中');$('Status').className='';
+   set('Instant','—');set('Clock','—');$('Seek').value=0;
+   set('Comment',message);set('Uncertainty','');$('Plot').innerHTML='';$('Plot').style.minHeight='92px';
+   for(const k of ['Light','Heat','Action','Force','Spin','Torque'])set(k,'—');
+   for(const k of ['A','B']){const b=$(k);b.querySelector('b').textContent='—';b.querySelector('i').style.width='0%'}
+  }else $('Plot').style.minHeight='';
+ }
+
+ function dispatch(){
+  cancel();run=null;ref=null;
+  const id=chosen.id,scenario=D.cases[get('Case')],days=get('Days'),limit=get('Limit');
+  const rival=$('Compare').value,control=rival==='ancestor'?'097':id;
+  const pair=[[id,'free'],[control,rival==='ancestor'?'free':rival]];
+  const names=pair.map(([i,mode])=>[i,mode,get('Case'),days,limit].join('/'));
+  $('A').querySelector('span').textContent='#'+id+'　自由回転';
+  $('B').querySelector('span').textContent=refLabel();
+  set('RefKey',refLabel());
+  const tasks=[];
+  for(const [j,[i,mode]] of pair.entries())if(!memo.has(names[j]))tasks.push({genome:at(i).g,scenario,days,mode,limit,key:names[j]});
+  function ready(){
+   cancel();progress('');
+   run=memo.get(names[0]);ref=memo.get(names[1]);
+   for(const name of names){const item=memo.get(name);memo.delete(name);memo.set(name,item)}
+   while(memo.size>6)memo.delete(memo.keys().next().value);
+   stopT=run.rows.at(-1).t;
+   frame=clock=0;
+   if(wide)setupGlobe();
+   compare();setRange(range);sweepStart=performance.now();
+  }
+  if(!tasks.length){ready();return}
+  const message=n=>'飛行を計算中　'+n+' / '+tasks.length+(days>1096?'　長期試験には時間がかかります':'');
+  progress(message(1));
+  function failed(m){cancel();stop();progress(m||'計算を完了できませんでした',true)}
+  const source=['evoFaces','sunShapes','sunFlight'].map(k=>document.getElementById(k).textContent).join('\n')+
+   '\nonmessage=({data})=>{try{let g,model;for(const item of data){const key=JSON.stringify(item.genome);if(key!==g){g=key;model=SunFlight.compile(item.genome)}postMessage({key:item.key,run:SunFlight.run(item.genome,{...item,record:true,model})})}}catch(e){postMessage({error:e.message})}}';
+  const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+  try{worker=new Worker(url)}catch{failed('この環境では別スレッドを起動できません');return}finally{URL.revokeObjectURL(url)}
+  const current=worker;let done=0;
+  worker.onmessage=({data})=>{
+   if(dead||current!==worker)return;
+   if(data.error){failed(data.error);return}
+   memo.set(data.key,data.run);
+   if(++done===tasks.length)ready();else set('Progress',message(done+1));
+  };
+  worker.onerror=()=>{if(!dead&&current===worker)failed()};
+  worker.postMessage(tasks);
+ }
+ function choose(id,i=null){
+  const e=at(id),external=night.has(id);
+  $('Notice').className='';
+  set('Notice',external?'夜間探索の best.json から第'+e.nightGen+'世代までの候補'+night.size+'件を読込。段階 '+e.stage+' の個体を画面の条件で再計算します。下の保存試験表は内蔵の個体のみです。':'');
+  gen=i??Math.max(0,e.gen);chosen=e;
+  $('Pick').value=id;
+  $('Gen').value=gen;
+  [...$('Marks').children].forEach((m,j)=>m.className=external?'':gen===j?'svHere':j<gen?'svPast':'');
+  set('Index',gen?'第'+gen+' / '+$('Gen').max+'世代':'祖先 #097');
+  set('Birth',gen?(D.champions[gen]===id?'世代代表':'誕生世代')+'　#'+id:'開始個体');
+  if(external){set('Index','夜間探索');set('Birth','#'+id)}
+  $('Link').disabled=!e.parent;
+  set('Link',e.parent?'親 #'+e.parent:'親なし');
+  const g=e.g,body=SunShapes.build(g);
+  model.update(body);
+  $('Compare').querySelector('option[value="ancestor"]').disabled=id==='097';
+  if(id==='097'&&$('Compare').value==='ancestor')$('Compare').value='frozen';
+  else if(sweep&&id!=='097')$('Compare').value='ancestor';
+  set('Name',title(e));set('Pose','1 au　回転自由');
+  const c=D.cases[get('Case')];
+  if(!wide)model.draw({dir:[-Math.sin((c.pitch||0)*Math.PI/180),0,Math.cos((c.pitch||0)*Math.PI/180)],angle:c.pitch||0,
+   force:[0,0,0],action:0,heat:0,flux:1361*(c.light??1)});
+  const condition=['進行 '+sign(c.dv??-.4,4)+' m/s','半径 '+sign(c.radial||0,4)+' m/s','初期ずれ '+sign(c.offset||0)+' km',
+   '姿勢 '+sign(c.pitch||0)+'°','角速度 '+sign(c.spin||0,6)+'°/s','質量 '+fmt(body.mass*1000*(c.mass??1),3)+' g','日射 '+fmt((c.light??1)*100,2)+'%'];
+  if(c.wave)condition.push('27日周期 ±'+fmt(c.wave*100,3)+'%');
+  if(c.kick)condition.push((c.when??90)+'日目に '+sign(c.kick,4)+' m/s');
+  if(c.shift)condition.push('応答バイアス '+sign(c.shift,4));
+  const dims=['折り '+fmt(g.fold,2)+'°','取付 '+sign(g.twist,2)+'°','縦横比 '+fmt(g.aspect,3),
+   '反射 '+fmt(g.reflect*100,2)+'%','吸収 '+fmt(g.absorb*100,2)+'%','変調 '+fmt(g.contrast,3),'記憶 '+fmt(g.tau,1)+' s'];
+  const cutName={oblique:'頂点のずれ',ridge097:'棟の長さ',frustum:'上辺の比',twin:'右峰の比',saddle:'中心高の比',diamond:'端の幅',wing097:'翼の幅'};
+  if(cutName[g.kind])dims.splice(3,0,cutName[g.kind]+' '+fmt((g.cut??.45)*100,1)+'%');
+  const chips=list=>'<div class="svChips">'+list.map(v=>'<b>'+v+'</b>').join('')+'</div>';
+  $('Info').innerHTML='<b>'+c.name+'</b>'+chips(condition)+'<p>'+title(e)+'　'+(external?'夜間の候補':e.parent?'親 #'+e.parent:'元の系統')+'　総膜面積 '+fmt(body.area*1e4)+' cm²</p>'+chips(dims)+
+   '<p>光の方向と強度、吸収の記憶、定数に重み ['+g.w.map(v=>fmt(v,3)).join(' / ')+'] を掛け合わせ、和を tanh で −1〜＋1 に変換。左右で反射と透過の配分が変わります。面色は反射率、発光点は記憶の表示です。</p>'+
+   '<p>回転は軌道面に垂直な軸のまわりの1自由度。光圧トルクと重力勾配で姿勢が変化します。時計や外部測位で目標を読み取る機能はありません。惑星の摂動、熱放射の反動、反射後の再衝突は省略。材料は仮想の特性です。</p>'+
+   '<p>棒グラフは世代ごとに保存した代表の探索得点。複数条件で離脱までの長さを評価しています。各世代の代表には異なる親を持つ個体も含みます。★ は候補を精密に再試験した選抜個体です。</p>'+
+   '<p>長期の表示では計算点を間引くため、速い回転の向きが逆に見える場合があります。「最初の2時間」で動きを確認してください。回転が速すぎるとその時点で計算を打ち切り、維持とは数えません。</p>';
+  dispatch();
+ }
+ function compare(){
+  const id=$('Compare').value;
+  for(const [k,r] of [['A',run],['B',ref]]){
+   const bar=$(k);
+   bar.querySelector('i').style.width=100*(r.first??r.days)/get('Days')+'%';
+   bar.querySelector('b').textContent=status(r,2)+(r.cut&&r.first!=null?' *':'');
+  }
+  const messages={
+   ancestor:'同じ初期条件で #097 も自由に回転させます。',
+   frozen:'形をそろえて、対照の材料応答を投入時の値に固定します。',
+   memoryOff:'対照は過去の吸収を使う重みをゼロにします。',
+   locked:'対照の姿勢を軌道座標で保持し、回転を拘束します。',
+   gravity:'対照は光圧ゼロで飛行します。',
+   neutral:'対照は左右の反射率を基準値にそろえます。'
+  };
+  const gap=(run.first??run.days)-(ref.first??ref.days);
+  let note=messages[id];
+  if(run.cut||ref.cut)note='高速回転で'+(run.cut&&ref.cut?'両方':run.cut?'選択個体':'対照')+'を途中で打ち切り。打ち切り後の結果は不明です。';
+  else if(run.first==null&&ref.first==null)note+=' 両方とも全期間で圏内です。';
+  else if(Math.abs(gap)*day<30)note+=' 記録上の差は計算刻み未満です。';
+  else note+=' '+(gap>0?'選択個体':'対照')+'が'+(run.first==null||ref.first==null?'少なくとも ':' ')+fmt(Math.abs(gap),Math.abs(gap)<.1?4:2)+' 日長く圏内を維持。';
+  note+=' 最大ずれ '+km(run.max*1000)+'、再進入 '+run.returns+' 回。';
+  set('Comment',note);
+  const caseNo=get('Case'),sensitive=chosen.id==='D0805'&&get('Days')===1096&&get('Limit')===10000&&[1,7].includes(caseNo);
+  set('Uncertainty',sensitive?'判定は不確実。保存試験の30秒刻みでは'+(caseNo===1?'維持、15秒の高精度試験では1,091日で離脱。':'1,012日で離脱、15秒の高精度試験では維持。'):'回転の差が積み重なるため、計算刻みや実行環境によって日数や判定が変わります。');
+  $('Uncertainty').className=sensitive?'svWarn':'';
+  set('Jump',run.first!=null?'離脱へ':run.cut?'中断へ':'終点へ');
+  $('Info').querySelector('.svResult')?.remove();
+  $('Info').insertAdjacentHTML('afterbegin','<p class="svResult">圏内 '+fmt(run.inside*100,2)+'%　最大角速度 '+fmt(run.rate,5)+'°/s　応答範囲 '+fmt(run.actionMin,6)+' 〜 '+fmt(run.actionMax,6)+'</p>');
+ }
+
+ // Sampling is much denser during initial rotation. Never infer time from
+ // a row number, or connect wrapped angles across the ±180° boundary.
+ function indexAt(rows,t){
+  let a=0,b=rows.length-1;
+  while(a<b){const c=(a+b+1)>>1;if(rows[c].t>t)b=c-1;else a=c}
+  return a;
+ }
+ function plot(){
+  const axis=$('PlotType').value,dist=axis==='x',limit=get('Limit')*1000;
+  const num=r=>r[axis];
+  const A=run.rows.slice(0,indexAt(run.rows,windowT)+1),B=ref.rows.slice(0,indexAt(ref.rows,windowT)+1);
+  let max=dist?Math.max(1,...A.map(num),...B.map(num)):axis==='angle'?180:1;
+  const clipLine=dist&&max<limit*.12;
+  if(dist&&!clipLine)max=Math.max(limit,max);
+  const log=dist&&max>limit*6;
+  const relative=x=>log?Math.log1p(x/limit)/Math.log1p(max/limit):x/max;
+  const x=t=>10+310*t/windowT;
+  const y=v=>dist?102-78*relative(v):63-39*relative(v);
+  const tick=v=>dist?km(v):fmt(v,2)+(axis==='angle'?'°':'');
+  const grid=Array.from({length:5},(_,i)=>'M'+(10+i*310/4)+' 21v81 M10 '+(24+i*78/4)+'h310').join(' ');
+  const line=rows=>rows.map((r,i)=>(i&&!(axis==='angle'&&Math.abs(num(r)-num(rows[i-1]))>180)?'L':'M')+x(r.t).toFixed(2)+' '+y(num(r)).toFixed(2)).join('');
+  const guide=clipLine?'':'<path d="M10 '+y(dist?limit:0)+'h310" stroke="#acc1d0" stroke-dasharray="3 4"/>';
+  const c=D.cases[get('Case')],impulse=(c.when??90)*day;
+  const marker=c.kick&&impulse<=windowT?'<line x1="'+x(impulse)+'" x2="'+x(impulse)+'" y1="22" y2="102" stroke="#e89af4" stroke-dasharray="2 3"/>':'';
+  set('Threshold',dist?(clipLine?'許容は枠外':'許容 '+fmt(limit/1000,0)+' km'):'ゼロ');
+  $('Plot').innerHTML=`<svg viewBox="0 0 330 124" preserveAspectRatio="none" role="img" aria-label="${$('PlotType').selectedOptions[0].text}の時系列">
+   <path fill="none" stroke="#426888" opacity=".35" d="${grid}"/>${guide}${marker}
+   <path fill="none" stroke="#ffca80" d="${line(B)}" stroke-width="1.5" stroke-dasharray="4 3"/>
+   <path fill="none" stroke="#73f4d9" d="${line(A)}" stroke-width="1.7"/>
+   <text x="10" y="13">${dist?'':'±'}${tick(max)}${log?'　対数目盛':''}</text>
+   <text x="320" y="13" text-anchor="end">${marker?'外乱 '+(c.when??90)+'日目':''}</text>
+   <text x="10" y="119">0</text><text x="165" y="119" text-anchor="middle">${hrs(windowT/2)}</text>
+   <text x="320" y="119" text-anchor="end">${hrs(windowT)}</text>
+   <line id="svMarker" y1="20" y2="102" stroke="#fff" opacity=".6"/><circle id="svDot" r="3.2" fill="#defeef"/>
+  </svg>`;
+  cursor=r=>{const u=x(r.t);$('Marker').setAttribute('x1',u);$('Marker').setAttribute('x2',u);
+   $('Dot').setAttribute('cx',u);$('Dot').setAttribute('cy',y(num(r)))};
+ }
+ function setupGlobe(){
+  if(!globe)globe=cosmos($('Globe'));
+  const mm=v=>v.map(x=>x*1000),paired=ref.rows.at(-1).t>=stopT;
+  const rows=run.rows.map(r=>{
+   const p=mm(r.p),base=[0,0,0];
+   if(paired){
+    const i=indexAt(ref.rows,r.t),a=ref.rows[i],b=ref.rows[i+1];
+    const f=b?(r.t-a.t)/(b.t-a.t):0;
+    for(let k=0;k<3;k++)base[k]=(a.p[k]+(b?(b.p[k]-a.p[k])*f:0))*1000;
+   }
+   return {t:r.t,phase:r.phase,units:[{id:1,origin:[0,0,0],p,base}]};
+  });
+  globe.update({world:'sun',radius:149597870700,duration:run.period,rows,
+   summary:[{max:run.max*1e6,baseMax:paired?ref.max*1e6:0}]});
+  legend=paired?'実線 選択　破線 対照':'対照は途中で打ち切り　破線 基準';
+ }
+ function orbitFrame(){
+  const a=globe.frame(frame,1);
+  set('Legend',legend+'　ずれ ×'+fmt(a.factor,a.factor<10?2:0));
+ }
+ function draw(){
+  const r=run.rows[frame];
+  $('Seek').value=r.t;cursor(r);
+  set('Clock',hrs(r.t));set('Instant',km(r.x));
+  const outside=r.x>get('Limit')*1000;
+  const stopped=frame===run.rows.length-1,returned=run.first!=null&&run.first*day<r.t;
+  set('Status',stopped&&run.cut?'判定保留':outside?'離脱':returned?'再進入':stopped?'維持':'判定中');
+  $('Status').className=outside||stopped&&run.cut?'svOut':'';
+  set('Pose',wide?'太陽 1 au　'+fmt(r.t/run.period,3)+' 周':'姿勢 '+sign(r.angle,1)+'°　1軸自由');
+  set('Light',fmt(r.hit,3)+' W');set('Heat',fmt(r.heat*100,2)+'%');
+  set('Action',fmt(r.action,5));set('Force',fmt(Math.hypot(...r.force),3)+' nN');
+  set('Spin',sign(r.spin,4)+'°/s');set('Torque',sign(r.torque[1],3)+' nN·mm');
+  if(wide)orbitFrame();
+  else{model.draw(r);set('Legend',(windowT<=7200?'入射と合力の方向':'回転は「最初の2時間」で確認'))}
+ }
+ function seek(t){
+  if(!run||busy)return;
+  clock=Math.min(windowT,Math.max(0,t));frame=indexAt(run.rows,clock);
+  draw();
+ }
+ function setRange(seconds){
+  range=seconds;
+  const buttons=host.querySelectorAll('[data-end]');
+  if(seconds>=stopT&&seconds!==7200)range=0;
+  if(stopT<=7200)range=0;
+  windowT=range?run.rows[indexAt(run.rows,range)].t:stopT;
+  for(const b of buttons){
+   b.setAttribute('aria-pressed',String(+b.dataset.end===range));
+   b.disabled=+b.dataset.end>=stopT;
+  }
+  $('Seek').max=windowT;
+  plot();seek(0);
+ }
+ function refresh(keepSweep=false){
+  if(!keepSweep)stop();
+  choose($('Pick').value,gen);
+ }
+ function mode(orbit){
+  wide=orbit;
+  press('Shape',!orbit);press('Orbit',orbit);
+  $('Globe').hidden=!orbit;$('Body').hidden=orbit;
+  if(!run||busy)return;
+  if(orbit)setupGlobe();
+  draw();
+ }
+ function generation(i){
+  choose(D.champions[i],i);
+ }
+ function tick(t){
+  if(dead)return;
+  const dt=prev?Math.min(150,t-prev):0;prev=t;
+  if(!busy&&run){
+   if(sweep&&t-sweepStart>820){
+    if(gen<D.champions.length-1)generation(gen+1);else stop();
+   }else if(playing){
+    clock=Math.min(windowT,clock+get('Rate')*dt*windowT/15000);
+    const i=indexAt(run.rows,clock);
+    if(i!==frame){frame=i;draw()}
+    if(clock>=windowT)pause();
+   }
+   if(wide&&t-lastGlobe>=50&&!busy&&run){orbitFrame();lastGlobe=t}
+  }
+  anim=requestAnimationFrame(tick);
+ }
+ $('Play').onclick=()=>{
+  const was=playing;stop();if(was||!run)return;
+  if(clock>=windowT)seek(0);
+  playing=true;set('Play','Ⅱ');press('Play',true);$('Play').setAttribute('aria-label','飛行を一時停止');
+ };
+ $('Seek').oninput=()=>{stop();seek(get('Seek'))};
+ $('Jump').onclick=()=>{
+  stop();setRange(0);
+  const row=run.rows.find(r=>r.x>1000*get('Limit'));seek(row?.t??stopT);
+ };
+ $('Back').onclick=back;
+ $('Pick').onchange=()=>{stop();choose($('Pick').value)};
+ $('Gen').oninput=()=>{stop();generation(get('Gen'))};
+ $('Marks').onclick=e=>{if(e.target.dataset.gen!=null){stop();generation(+e.target.dataset.gen)}};
+ $('Sweep').onclick=()=>{
+  const was=sweep;stop();if(was)return;
+  sweep=true;set('Sweep','Ⅱ 進化を停止');press('Sweep',true);generation(0);
+ };
+ $('Link').onclick=()=>{if(chosen.parent){stop();choose(chosen.parent)}};
+ for(const k of ['Case','Days','Limit','Compare','Retry'])$(k)[k==='Retry'?'onclick':'onchange']=()=>refresh();
+ $('PlotType').onchange=()=>{if(!busy&&run){plot();draw()}};
+ $('Plot').onpointerdown=e=>{
+  if(busy||!run)return;
+  const rect=$('Plot').querySelector('svg').getBoundingClientRect();stop();
+  seek(((e.clientX-rect.left)/rect.width*330-10)*windowT/310);
+ };
+ for(const b of host.querySelectorAll('[data-end]'))b.onclick=()=>{if(!busy&&run){stop();setRange(+b.dataset.end)}};
+ $('Orbit').onclick=()=>mode(true);$('Shape').onclick=()=>mode(false);
+ $('Home').onclick=()=>wide?globe?.home():model.home();
+ $('Data').onclick=()=>{
+  const header='id,case_index,mode,limit_km,t_s,x_m,z_m,distance_m,x_speed_mps,z_speed_mps,pitch_deg,spin_degps,action,memory,hit_W,body_fx_nN,body_fz_nN,torque_nNmm';
+  const lines=[header],rival=$('Compare').value;
+  for(const [series,id,m] of [[run,chosen.id,'free'],[ref,rival==='ancestor'?'097':chosen.id,rival==='ancestor'?'free':rival]]){
+   for(const r of series.rows)lines.push([id,get('Case'),m,get('Limit'),r.t,r.p[0],r.p[2],r.x,r.v[0],r.v[2],r.angle,r.spin,r.action,r.heat,r.hit,r.force[0],r.force[2],r.torque[1]].join(','));
+  }
+  download(chosen.id+'-'+get('Case')+'-'+rival,lines.join('\n')+'\n');
+ };
+
+ // The sensitivity matrix always refers to the archived high-resolution
+ // tests, not a user's changed duration or threshold in the live controls.
+ function records(){
+  const result=(id,i,mode='free')=>D.tests.find(r=>r.id===id&&r.caseIndex===i&&r.mode===mode);
+  const cell=(id,i,m)=>{
+   const r=result(id,i,m);
+   return !r?'—':r.first!=null?fmt(r.first,1):r.cut?'保留':'維持';
+  };
+  const rows=D.cases.map((c,i)=>'<tr><td><button data-trial="'+i+'">'+(i<4?'学':'検')+' '+c.name+'</button></td><td>'+cell('097',i)+'</td><td class="pass">'+cell(D.best,i)+'</td><td>'+cell(D.best,i,'frozen')+'</td></tr>');
+  const groups=D.picks.map(id=>'<tr><td><button data-pick="'+id+'">'+title(at(id))+'</button></td><td>'+cell(id,0)+'</td><td>'+cell(id,4)+'</td></tr>');
+  $('Records').innerHTML='<b>初離脱の日数　1,096日間・許容10,000 km</b><p>保存値は30秒刻み。D0805 の −360 mm/s と120日目の衝撃は、高精度な15秒刻みでは判定が逆転しました。ブラウザーでの再計算でも差が出ます。</p><p>学は学習、検は選抜後の検証。祖先と選抜個体を自由回転で試し、選抜個体の応答を投入時に固定した条件と比べました。初離脱がなければ維持です。行のボタンで再試験できます。</p>'+
+    '<table><thead><tr><th>条件</th><th>#097</th><th>#'+D.best+'</th><th>応答固定</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>'+
+    '<p>形態ごとの代表　初速差を反転した影響</p><table><thead><tr><th>個体</th><th>−400 mm/s</th><th>＋400 mm/s</th></tr></thead><tbody>'+groups.join('')+'</tbody></table>';
+  $('Records').onclick=e=>{
+   const {trial,pick}=e.target.dataset;if(trial==null&&!pick)return;
+   stop();range=0;$('Case').value=trial??'0';$('Limit').value=10000;$('Days').value=1096;
+   $('Compare').value=pick==='097'?'frozen':'ancestor';
+   choose(pick||D.best);host.closest('dialog').scrollTop=0;
+  };
+ }
+ records();choose(D.best);
+ anim=requestAnimationFrame(tick);
+ return ()=>{dead=true;cancelAnimationFrame(anim);cancel();memo.clear();model.dispose();globe?.dispose()};
+}
+</script>
 <script>(()=>{
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('space'),panel=$('panel'),menu=$('actions'),deck=$('deck');
@@ -15249,10 +16090,15 @@ function navigationLab(){
  modal('LUNA 60　/　NAVIGATION','光で位置を知る','<div id="nv"></div>','nvLab');
  cleanInspector=mountNavigation($('nv'),environments);
 }
+function open097(back){
+ modal('LUNA 60　/　EVOLUTION LAB','太陽周回 #097　自由回転','<div id="sunView"></div>','evLab');
+ cleanInspector=mountSunView($('sunView'),back);
+}
 function environments(){
  modal('LUNA 60　/　WAVE LAB','実験環境を選ぶ',
   '<div class="orbCards"><button id="earthRoute"><i class="orbEarth"></i><span>地球周回<small>高度 550 km</small></span></button><button id="sunRoute"><i class="orbSun"></i><span>太陽周回<small>距離 1 au</small></span></button></div>'+
   '<small>周回環境には、育てた個体や保存した重みを投入できます。</small>'+
+  '<button id="sunStart"><svg viewBox="0 0 48 48" fill="none" stroke="#ffcc80" stroke-width="1.5"><circle cx="24" cy="24" r="15" stroke-dasharray="3 4"/><path d="M7 31L24 9L42 30L25 39Z M7 31L26 26L42 30 M24 9L26 26L25 39" stroke="#75efda"/><circle cx="40" cy="14" r="3" fill="#ffcc80"/></svg><span><b>太陽周回 #097　自由回転</b><small>8形態の進化　／　外乱と軌道のずれ</small></span>›</button>'+
   '<button id="evoStart"><svg viewBox="0 0 48 48" fill="none" stroke="#90f6e2" stroke-width="1.5"><path d="M5 28L23 7L43 25L24 41Z M23 7L24 41 M5 28L27 23L43 25 M12 32L23 7L35 32"/><circle cx="23" cy="7" r="3" fill="#ffcb76"/></svg><span><b>Evolution Lab　太陽光で進化</b><small>世代をたどる　／　自動探索・周回試験</small></span>›</button>'+
   '<button id="navStart"><svg viewBox="0 0 48 42" fill="none" stroke="#71edda" stroke-width="1.5"><circle cx="23" cy="20" r="10"/><circle cx="23" cy="20" r="18" stroke-opacity=".4"/><path d="M23 0v14M23 26v16M3 20h14m12 0h15"/><circle cx="32" cy="11" r="3" fill="#ffbe70" stroke="none"/></svg><span><b>光で位置を知る</b><small>明暗・記憶・紐の視差・自然光での周回</small></span>›</button>'+
   '<button id="fieldStart"><i></i><span><b>場を読む飛行</b><small>単体の学習　／　電磁場を見て進み方を変える</small></span>›</button>'+
@@ -15262,9 +16108,10 @@ function environments(){
   levels.map(({m,units})=>'<button data-level="'+m.id+'">'+emblem(m)+'<span><small class="cap">0'+m.id+'　'+['','BASIC','SHIFT','PRECISION'][m.id]+'</small><strong>'+m.name+'</strong><small>入射 '+m.angle+'°　許容 '+m.radius+' mm</small></span><em class="pass">'+
   (cleared.includes(m.id)?'✓ 達成':units.length?units.length+' 体':'挑戦　›')+'</em></button>').join('')+
   '</div><small>姿勢固定の数値実験。制限時間は40分、リングまでの高さは200 mm。入射角は ＋Z から ＋X 方向が正です。</small>','start');
+ on('sunStart',()=>open097(environments));
  on('evoStart',()=>{
   modal('LUNA 60　/　SOLAR EVOLUTION','Evolution Lab　太陽光で進化','<div id="evo"></div>','evLab');
-  cleanInspector=mountEvolution($('evo'),environments);
+  cleanInspector=mountEvolution($('evo'),environments,()=>open097(()=>{environments();$('evoStart').click()}));
  });
  on('navStart',navigationLab);
  on('fieldStart',()=>fieldLab());

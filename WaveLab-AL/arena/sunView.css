@@ -1,0 +1,169 @@
+/* The standalone preview and Studio iframe share this responsive dialog. */
+#sunStart{display:flex;align-items:center;width:100%;gap:12px;margin-top:8px;text-align:left;background:radial-gradient(ellipse at 2% 70%,#77512f88,transparent 60%),linear-gradient(105deg,#272633,#1b2433 72%,#17353d);border-color:#dbab638c;color:#ffe5b4}
+#sunStart svg{width:42px;height:42px;flex-shrink:0}#sunStart span{flex:1}#sunStart small{font-size:11px;color:#d2d6e4}
+#sunStart:hover{border-color:#fac577}
+dialog.evLab:has(#sunView){width:min(100%,1540px);max-height:calc(100dvh - 8px);max-width:calc(100vw - 8px)}
+#sunView{--sv-dim:#adc5d9;--sv-ice:#9bcaff;--sv-dawn:#ffca80;--sv-alert:#ff9681;font-size:12px;color:var(--sv-dim);line-height:1.55;letter-spacing:.01em}
+#sunView .svRow{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#sunView button{white-space:nowrap;color:var(--text)}
+#sunView button[aria-pressed=true],#sunView button:hover{color:var(--sea)}
+#sunView button.ok,#sunView button.ok:hover{color:#04231f}
+#sunView .svTop{margin:9px 0 10px;flex-wrap:wrap}
+#sunView .svTop label{display:flex;align-items:center;gap:7px}
+#sunView small{font-size:11px;color:var(--sv-dim)}
+#sunView .svTop .svField{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#sunView .svTop .svField:last-child{margin-left:auto}
+#sunView .svLayout{display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,30vw,422px);gap:14px}
+#sunView .svMain,#sunView .svSide{display:flex;flex-direction:column;gap:9px;min-width:0}
+#sunView .svStage{position:relative;isolation:isolate;flex:1;min-height:clamp(348px,calc(100dvh - 304px),740px);overflow:hidden;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at center,#122d48,#040b16)}
+#sunView .svStage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#sunView .svStage canvas:active{cursor:grabbing}
+#sunView .svHud,#sunView .svLegend,#sunView .svTools{position:absolute;top:13px;left:14px;text-shadow:0 1px 4px #000;pointer-events:none}
+#sunView .svHud strong{display:block;font-size:18px;color:var(--text)}
+#sunView .svHud small{letter-spacing:.04em}
+#sunView .svTools{right:12px;left:auto;pointer-events:auto;gap:4px}
+#sunView .svTools button{background-color:#071725d9}
+#sunView .svTools button[aria-pressed=true]{background:#133a3d}
+#sunView .svLegend{top:auto;bottom:10px;font-size:11px;color:#cee2f5}
+#sunView .svWait{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;text-align:center;background:#071523d6;backdrop-filter:blur(3px);padding:15px}
+#sunView .svWait b{font-size:14px;color:#e1fcff}#sunView .svWait progress{width:min(230px,82%);height:6px;accent-color:var(--sea)}
+#sunView .svTime input{flex:1;min-width:0;margin:0}
+#svClock{font-size:13px;color:var(--text);min-width:70px;text-align:center}
+#svPlay{width:36px}#svHome{font-size:16px;line-height:1}
+#sunView .svLine{border:1px solid var(--line);border-radius:12px;padding:8px 11px;background:#071423cc;gap:12px}
+#sunView .svLine b{color:var(--sea);font-size:13px}
+#sunView .svLine>div:first-child{min-width:86px}
+#sunView .svProgress{flex:1;min-width:64px;position:relative}
+#svMarks{height:24px;display:flex;align-items:flex-end;gap:3px;margin:0 7px;cursor:pointer}
+#svMarks i{display:block;background:#345269;flex:1;border-radius:2px 2px 0 0;min-height:3px}
+#svMarks i.svPast{background:#326f73}#svMarks i.svHere{background:var(--sea)}
+#svGen{display:block;width:100%;height:12px;margin:3px 0 0}
+#sunView .svCard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#061423a8}
+#sunView .svCard h2{margin:0;font-size:13px;color:var(--text);font-weight:600}
+#svInstant{font-size:28px;color:var(--text);font-weight:600;line-height:1.45}
+#svStatus{display:inline-flex;align-items:center;gap:5px;color:var(--sea);font-size:12px}
+#svStatus:before{content:'';background:currentColor;border-radius:50%;width:6px;height:6px;box-shadow:0 0 8px currentColor}
+#svStatus.svOut{color:var(--sv-alert)}
+#sunView .svSettings{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#sunView .svSettings button{padding:4px 7px;min-height:28px;flex:1;font-size:11px}
+#svPlot{margin:5px 0;cursor:crosshair;touch-action:none}
+#svPlot svg{display:block;width:100%;font-weight:500;font-size:11px;fill:#bdcfe2;overflow:visible}
+#sunView .svKey{display:flex;align-items:center;gap:8px;margin:5px 0 9px;font-size:11px}
+#sunView .svKey span:before{content:"";display:inline-block;width:14px;vertical-align:middle;border-top:2px solid currentColor;margin-right:4px}
+#sunView .svKey span:first-child{color:var(--sea)}
+#sunView .svKey span:nth-child(2){color:var(--sv-dawn)}
+#sunView .svKey span:not(:first-child):before{border-top-style:dashed}
+#sunView .svSense{display:grid;grid-template-columns:1fr 1fr;gap:6px 17px}
+#sunView .svSense span{display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap}
+#sunView .svSense b{font-weight:600;color:var(--text)}
+#svLight,#svHeat{color:var(--sv-dawn)!important}
+#svAction,#svForce{color:var(--sea)!important}
+#sunView .svCompare{flex:1;display:flex;flex-direction:column;gap:8px}
+#sunView .svBar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;overflow:hidden;min-height:33px;border:1px solid var(--line);padding:6px 9px;border-radius:7px;font-size:12px}
+#sunView .svBar:first-child{color:var(--sea)}
+#sunView .svBar i{position:absolute;top:0;bottom:0;left:0;background:currentColor;opacity:.15;pointer-events:none}
+#sunView .svBar b{color:var(--text);font-size:13px}
+#sunView .svBar[aria-pressed=true]{border-color:#ffca8099;color:var(--sv-dawn)}
+#sunView .svCompare p{margin:0;font-size:12px;line-height:1.65;color:var(--sv-dim)}
+#sunView .svCompare .svWarn{color:var(--sv-dawn)}
+#sunView .svMore{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
+#sunView details{margin:0;border-top:1px solid var(--line);padding:6px 2px;min-width:0}
+#sunView details>div{padding:7px 2px}
+#sunView details p{font-size:12px;margin:5px 0}
+#sunView .svMore table tr>:first-child{text-align:left}
+#sunView .svMore table button{font-size:11px;padding:2px 6px;min-height:24px}
+#sunView .svMore table td,#sunView .svMore table th{white-space:nowrap}
+#sunView .svMore .svTable{overflow:auto}
+#sunView .svMore .svChips{display:flex;gap:5px;flex-wrap:wrap}
+#sunView .svMore .svChips b{color:#c9e8f5;background:#12304a;padding:3px 6px;border-radius:4px;font-size:11px;font-weight:500}
+
+#svNotice:not(:empty){font-size:12px;color:var(--sv-dawn);margin:4px 1px 9px}
+#svNotice.svError{color:var(--sv-alert)}
+#svImport{border-color:#ffca8066}
+#sunView #svImport{color:var(--sv-dawn)}
+#svPick,#svCase{max-width:245px}
+#svPick{color:var(--sea);border-color:#65ebc988}
+#svGain{color:var(--sv-dawn);font-size:11px}
+#svSweep{color:var(--sea);min-width:94px}
+#svPlotType{padding:2px 5px;font-size:11px;min-height:26px}
+#svA,#svB{width:100%}
+#svA{color:var(--sea)}
+#svB{color:var(--sv-dawn)}
+#svComment{line-height:1.6}#svCompare{max-width:152px}
+#sunView .svTime select{padding:4px 7px}
+#svLink{color:var(--sv-ice)}
+@media(min-width:1350px){#sunView .svStage{min-height:clamp(435px,calc(100dvh - 316px),790px)}}
+@media(max-width:1130px){
+ #sunView .svTop,#sunView .svTop .svField{gap:5px}
+ #sunView .svTop .svField:last-child{margin-left:0}
+ #sunView .svTop select,#sunView .svTop button{font-size:11px;padding:5px}
+ #svPick,#svCase{max-width:196px}
+ #sunView .svStage{min-height:330px}
+ #sunView .svTop label{gap:4px}
+}
+@media(max-width:960px){
+ #sunView .svLayout{gap:8px;grid-template-columns:minmax(0,1fr) 307px}
+ #sunView .svCard{padding:8px}
+ #sunView .svSide,#sunView .svMain{gap:6px}
+ #sunView .svHud{top:9px;left:10px}
+ #sunView .svHud strong{font-size:15px}
+ #sunView .svTools{top:7px;right:8px}
+ #sunView .svLine{padding:6px;gap:6px}
+ #sunView .svSense{font-size:11px;gap:6px 12px}
+ #sunView .svLegend{font-size:10px;left:9px;bottom:8px}
+ #sunView .svTop{margin:5px 0 7px}
+ #sunView .svTime{gap:4px}
+ #svSweep{min-width:74px}
+ #svClock{font-size:12px;min-width:57px}
+}
+@media(max-width:760px){
+ #sunView .svLayout,#sunView .svMore{display:flex;flex-direction:column;gap:5px}
+ #sunView .svStage{min-height:clamp(245px,31dvh,420px)}
+ #sunView .svTop .svField{width:100%;display:flex}
+ #sunView .svTop select{min-width:0}
+ #sunView .svTop label,#svPick,#svCase{flex:auto}
+ #svPick,#svCase{width:0;max-width:none}
+ #sunView .svTop label select{flex:1}
+ #sunView .svTop .svField:last-child{font-size:11px}
+ #sunView .svHud small,#sunView .svLegend{font-size:10px}
+ #sunView .svHud strong{font-size:13px}
+ #sunView .svTools{gap:3px;right:5px;top:5px}
+ #sunView .svTools button{font-size:11px;min-height:27px;padding:2px 6px}
+ #sunView .svTime select{padding:3px}
+ #sunView .svLine{padding:4px 6px;font-size:11px}
+ #sunView .svLine>div:first-child{min-width:68px}
+ #sunView .svLine b{font-size:12px}
+ #sunView .svLine small{font-size:10px}
+ #svMarks{height:15px;gap:2px}
+ #svGen{margin-top:2px}
+ #svInstant{font-size:23px}
+ #svPlot svg{max-height:105px}
+ #sunView .svCard h2,#sunView .svCard{font-size:12px}
+ #sunView .svCard{padding:8px 10px}
+ #sunView .svKey{margin:3px 0 6px}
+ #sunView .svKey,#sunView .svSense{font-size:11px}
+ #sunView .svBar{padding:5px 7px;font-size:11px}
+ #svClock{font-size:11px}
+ #svPlay{width:30px}
+ #svLink{font-size:11px;padding:4px}
+ #svHome{font-size:14px}
+}
+@media(max-width:390px){
+ #sunView .svTop .svField{gap:4px}
+ #svPlotType{font-size:10px}
+ #svLink{font-size:10px;padding:3px}
+ #sunView .svLine{gap:4px}
+ #svCompare{max-width:127px}
+ #sunView .svTop .svField:last-child{gap:3px;font-size:10px}
+ #sunView .svTop .svField:last-child button,#sunView .svTop .svField:last-child select{font-size:10px;padding-inline:3px}
+ #svDays{max-width:72px}
+ #svLimit{max-width:75px}
+ #sunView .svCompare h2{font-size:11px}
+ #sunView .svSense{gap:4px 10px;font-size:10px}
+ #sunView .svSettings button{padding:3px;font-size:10px;min-height:25px}
+ #sunView .svCard{padding:7px}
+ #sunView .svTime select{font-size:10px;width:44px}
+ #sunView .svHud strong{max-width:150px}
+ #sunView .svKey{gap:4px;font-size:10px}
+ #svHome{min-width:24px}
+}

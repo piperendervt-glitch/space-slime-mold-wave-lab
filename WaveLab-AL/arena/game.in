@@ -70,4 +70,8 @@
 <script>__EVOLAB__</script>
 <script>__NAVVIEW__</script>
 <script>__NAVLAB__</script>
+<script id="sunShapes">__SUNSHAPES__</script>
+<script id="sunFlight">__SUNFLIGHT__</script>
+<script>const SunData=__SUNDATA__;</script>
+<script>__SUNVIEW__</script>
 <script>__GAME__</script></body></html>

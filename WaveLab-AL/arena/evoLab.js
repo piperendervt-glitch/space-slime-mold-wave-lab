@@ -1,6 +1,6 @@
 /* Replay exact genomes. The browser's worker uses the same deterministic
    search as evolution.cjs and writes new lineages separately from built-ins. */
-function mountEvolution(host,back){
+function mountEvolution(host,back,open097){
  'use strict';
  const $=id=>host.querySelector('#ev'+id),E=EvoOrbit,S=EvoSearch,F=EvoFaces;
  const button=(id,name)=>'<button id="ev'+id+'">'+name+'</button>';
@@ -20,6 +20,7 @@ function mountEvolution(host,back){
  <div class="evHead"><button id="evBack">‹ 戻る</button>
  ${select('Line','保存した系統',labels)}${select('Stage','実験環境',stages)}
  <button id="evNew">＋ 自動探索</button></div>
+ <div class="evFlex"><button id="ev097">#097　自由回転の試験へ ›</button></div>
  <div id="evQueue" hidden>
   <div class="evFlex">
    ${select('World','探索環境',{earth:'地球',sun:'太陽'})}
@@ -259,6 +260,7 @@ function mountEvolution(host,back){
  $('Seek').oninput=()=>seek(n('Seek'));
  $('Jump').onclick=()=>seek(!orbit?150:Math.ceil((run.first??run.laps)*(run.rows.length-1)/run.laps));
  $('Back').onclick=back;
+ $('097').onclick=open097;
  $('Data').onclick=()=>{
   const table=['id,stage,world,mode,sign,condition,ablation,t_s,x_m,y_m,z_m,compare_x_m,compare_y_m,compare_z_m,angle_or_tilt_deg,heat,action,hit_W,abs_W,body_Fx_nN,body_Fy_nN,body_Fz_nN,Tx_nNmm,Ty_nNmm,Tz_nNmm'];
   run.rows.forEach((r,i)=>table.push([chosen.id+1,$('Stage').value,orbit?world:'bench',mode,orbit?n('Sign'):'',orbit?$('Case').value:'',$('TestPanel').hidden?'none':$('Ablation').value,r.t,...r.p,...compare.rows[i].p,r.angle??r.tilt,r.heat,r.action,r.hit,r.abs,...r.force,...r.torque].join(',')));

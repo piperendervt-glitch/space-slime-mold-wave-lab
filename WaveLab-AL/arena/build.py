@@ -45,13 +45,13 @@ def build():
     for row in csv.DictReader(read(ROOT/'fieldFlights.csv').splitlines()):
         counts.setdefault(row['scenario'],{}).setdefault(row['shape'],{})[row['policy']] = int(row['passes'])
     triple = [row for row in csv.DictReader(read(ROOT/'evoTriple.csv').splitlines()) if row['steps']=='5760']
-    parts = dict(evoHistory=read(ROOT/'evoHistory.json'),evoReport=read(ROOT/'evoReport.json'),evoTriple=json.dumps(triple),
-                 navCounts=navigation_results(), fieldCounts=json.dumps(counts,separators=(',',':')), css='\n'.join(read(ROOT/s) for s in ('game.css','voyage.css','inspector.css','loom.css','loomTrials.css','loomFleet.css','loomDiagnosis.css','loomGuide.css','fieldLab.css','navLab.css','evoLab.css')),
+    parts = dict(sunData=read(ROOT/'sunData.json'),evoHistory=read(ROOT/'evoHistory.json'),evoReport=read(ROOT/'evoReport.json'),evoTriple=json.dumps(triple),
+                 navCounts=navigation_results(), fieldCounts=json.dumps(counts,separators=(',',':')), css='\n'.join(read(ROOT/s) for s in ('game.css','voyage.css','inspector.css','loom.css','loomTrials.css','loomFleet.css','loomDiagnosis.css','loomGuide.css','fieldLab.css','navLab.css','evoLab.css','sunView.css')),
                  fieldBank=read(ROOT/'fieldBank.json'), passive=json.dumps(json.loads(read(ROOT/'passive.json')),separators=(',',':')),
                  transfer=json.dumps(transfer,separators=(',',':')), three='/*\n'+read(STUDIO/'LICENSE-Three.txt')+'\n*/\n'+
                  read(ROOT.parent/'legacy/WaveLab/three.min.js'), physics=read(STUDIO/'physics.js'),
                  plate=read(CLAY/'plate.js'), sculpt=payload, legacy=json.dumps(archive,separators=(',',':')))
-    for key in ('model','school','world','deck','orbital','cosmos','waveProbe','inspector','chronicle','voyageStream','voyage','gradient','tether','traces','bundle','strings','loomModel','loomPhysics','loomView','loomSearch','loomFit','loomForces','loomJobs','loomGuide','loomDiagnosis','loomFleet','loomTrials','loom','formationSense','fieldFlight','fieldVolume','fieldLab','mapNav','arrayNav','sunNav','navView','navLab','evoFaces','evoOrbit','evoBench','evoSearch','evoView','evoLab','game'):
+    for key in ('model','school','world','deck','orbital','cosmos','waveProbe','inspector','chronicle','voyageStream','voyage','gradient','tether','traces','bundle','strings','loomModel','loomPhysics','loomView','loomSearch','loomFit','loomForces','loomJobs','loomGuide','loomDiagnosis','loomFleet','loomTrials','loom','formationSense','fieldFlight','fieldVolume','fieldLab','mapNav','arrayNav','sunNav','navView','navLab','evoFaces','evoOrbit','evoBench','evoSearch','evoView','evoLab','sunShapes','sunFlight','sunView','game'):
         parts[key] = read(ROOT/(key+'.js'))
     for key, source in parts.items():
         tag = '__'+key.upper()+'__'
