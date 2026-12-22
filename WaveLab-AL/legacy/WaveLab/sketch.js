@@ -188,12 +188,30 @@ const LabSketch=(()=>{
    g.restore();
  }
 
+ // A transform always samples the original plane once; outside the
+ // editable aperture the value is zero, never wrapped to the other side.
+ function transform(v,operation,dx=0,dy=0){
+   if(!['move','cw','flipX','flipY','clear'].includes(operation))throw RangeError('Unknown plane transform');
+   const out=new Float64Array(count);
+   if(operation==='clear')return out;
+   for(let i=0;i<count;i++){
+     const x=i%N,y=i>>6;
+     let u=x,vv=y;
+     if(operation==='move'){u-=Math.round(dx);vv-=Math.round(dy)}
+     if(operation==='cw'){u=N-1-y;vv=x}
+     if(operation==='flipX')u=N-1-x;
+     if(operation==='flipY')vv=N-1-y;
+     if(u>=0&&u<N&&vv>=0&&vv<N)out[i]=v[u+N*vv]
+   }
+   return out
+ }
  function create(canvas,{read,settings,preview:live=()=>{},commit}){
    let drag=null,point=null;
    const touch=canvas.style.touchAction,cursor=canvas.style.cursor;
    canvas.style.touchAction='none';canvas.style.cursor='crosshair';
    function redraw(){
-     grid(canvas,drag?drag.current:read(),drag,point,settings());
+     const opts=settings();
+     grid(canvas,drag?drag.current:read(),drag,opts.tool==='move'?null:point,opts);
    }
    function resize(){
      const rect=canvas.getBoundingClientRect();
@@ -225,8 +243,10 @@ const LabSketch=(()=>{
    function start(e){
      if(drag||e.button!==0||e.isPrimary===false)return;
      e.preventDefault();canvas.setPointerCapture(e.pointerId);
-     const origin=locate(e),params=parameters(settings()),base=Float64Array.from(read());
-     drag={id:e.pointerId,origin,settings:params,base,draw:stroke(base,params,origin)};
+     const origin=locate(e),opts=settings(),moving=opts.tool==='move';
+     const params=moving?opts:parameters(opts),base=Float64Array.from(read());
+     drag={id:e.pointerId,origin,settings:params,base,draw:moving?
+       ([x,y])=>transform(base,'move',x-origin[0],y-origin[1]):stroke(base,params,origin)};
      move(e);
    }
    function end(e){
@@ -253,6 +273,6 @@ const LabSketch=(()=>{
    }
    return {redraw,destroy};
  }
- return {motifs,tools,preset,stroke,preview,create};
+ return {motifs,tools,preset,stroke,preview,transform,create};
 })();
 if(typeof module==='object'&&module.exports)module.exports=LabSketch;

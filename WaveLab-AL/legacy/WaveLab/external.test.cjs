@@ -171,7 +171,7 @@ test('Training shares one fixed design, preserves locks, supports a bare plate',
 test('Reject acoustic or invalid conditions rather than inventing a photon transfer',()=>{
  assert.throws(()=>E.measure(new W({mode:'sound'}),0));
  const m=sample();
- for(const opts of [{angleA:61},{angleB:-61},{wattsA:-1},{switchTime:601},
+ for(const opts of [{angleA:Infinity},{angleB:NaN},{wattsA:-1},{switchTime:601},
                     {switchTime:201},{mass:0},{wattsB:NaN},{targetA:Infinity}]){
   assert.throws(()=>E.run(m,opts))
  }

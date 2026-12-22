@@ -7,12 +7,20 @@ const ExternalLab=(()=>{
  const D=Math.PI/180,scale=1e9/299792458,T=600,dt=T/240;
  const dot=(a,b)=>a.reduce((r,x,j)=>r+x*b[j],0),mag=a=>Math.hypot(...a);
  const mul=(v,k)=>v.map(x=>x*k),sum=(a,b)=>a.map((x,j)=>x+b[j]);
- const dir=d=>[0,Math.sin(d*D),Math.cos(d*D)];
+ const wrap=d=>d>180||d< -180?((d%360)+540)%360-180:d;
+ const dir=d=>[0,Math.sin(wrap(d)*D),Math.cos(wrap(d)*D)];
+ // Requested intercepted watts are held through 60 degrees from either
+ // normal. Outside that cone the incident irradiance is capped, so a plate
+ // parallel to the beam receives no energy. No edge area is modeled.
+ function powerFactor(angle){
+  const z=Math.abs(dir(angle)[2]);
+  return z<1e-12?0:z>=.5-1e-12?1:2*z
+ }
  const field=n=>({re:new Float64Array(n),im:new Float64Array(n)});
  function beam(m,angle){
   if(m.config.mode!=='em')throw Error('外部照射の反作用試験は電磁波専用です。');
-  if(!Number.isFinite(angle)||Math.abs(angle)>60)throw Error('入射角は ±60° の範囲です。');
-  const incident=dir(angle),n=m.n,feed=field(n*n),modes=[];
+  if(!Number.isFinite(angle))throw Error('入射角を確認してください。');
+  const incident=dir(angle),back=incident[2]<-1e-12,n=m.n,feed=field(n*n),modes=[];
   if(m.lambda<=2*m.dx*(1+Math.abs(incident[1])))throw Error('選択した波長は格子の分解能を超えています。');
   for(let j=0;j<n*n;j++){
    const col=j%n,row=(j/n)|0,phase=m.k*incident[1]*(row-(n-1)/2)*m.dx;
@@ -22,9 +30,9 @@ const ExternalLab=(()=>{
    const step=m.lambda/(n*m.dx);
    const x=(col<n/2?col:col-n)*step;
    const y=incident[1]+(row<n/2?row:row-n)*step,z2=1-x*x-y*y;
-   if(z2>0)modes.push([4*row*n+2*col,x,y,Math.sqrt(z2)])
+   if(z2>0)modes.push([4*row*n+2*col,x,y,(back?-1:1)*Math.sqrt(z2)])
   }
-  return {incident,feed,modes}
+  return {incident,feed,modes,back}
  }
  // Borrow the propagation, mask and layer arrays; never replace the editor's
  // guided inputs, selected ports or objective. All beams share the same design.
@@ -42,8 +50,32 @@ const ExternalLab=(()=>{
   }
   return v
  }
- function observe(m,index,{incident,modes,feed}){
-  const res=m.forward(index),n=m.n;
+ // A rear beam meets the outermost phase screen first. Keep physical X,Y
+ // unchanged, and let propagation distance increase toward negative Z.
+ function gate(f,phase,sign){
+  const z=field(f.re.length);
+  for(let i=0;i<z.re.length;i++){
+   const c=Math.cos(phase[i]),s=sign*Math.sin(phase[i]);
+   z.re[i]=f.re[i]*c-f.im[i]*s;z.im[i]=f.re[i]*s+f.im[i]*c
+  }
+  return z
+ }
+ function reverse(m,input,feed){
+  const planes=[];let f=feed;
+  for(let j=m.phases.length-1;j>=0;j--){
+   const after=gate(f,m.phases[j],1);planes.push(after);
+   f=m._propagate(after,m.gap)
+  }
+  const out=field(m.n*m.n);
+  for(let i=0;i<out.re.length;i++){
+   out.re[i]=f.re[i]*m.mask[i];out.im[i]=f.im[i]*m.mask[i]
+  }
+  planes.push(out);
+  const emitted=dot(planes[0].re,planes[0].re)+dot(planes[0].im,planes[0].im);
+  return {input,feed,planes,preMask:f,rx:m._propagate(out,m.distance),emitted}
+ }
+ function observe(m,index,{incident,modes,feed,back}){
+  const res=back?reverse(m,index,feed):m.forward(index),n=m.n;
   const a=W.angularSpectrum(rotate(res.planes.at(-1),feed,n,-1));
   // Power-normalized channels: |A|²/N² is the normal flux fraction by
   // Parseval. The incidence angle is already accounted for in intercepted W.
@@ -58,7 +90,7 @@ const ExternalLab=(()=>{
   if(!(fraction<=1+1e-10&&mag(outgoing)<=fraction+1e-10))throw Error('照射の収支を確認してください。');
   // Suppress round-off in the exact uniform, unchanged-beam limit.
   const q=incident.map((x,i)=>Math.abs(x-outgoing[i])<1e-13?0:x-outgoing[i]);
-  const item={incident,outgoing,fraction:Math.min(1,fraction),force:mul(q,scale),res};
+  const item={back,incident,outgoing,fraction:Math.min(1,fraction),force:mul(q,scale),res};
   // dS = 2 Re <adj,dE>. q is the dimensionless momentum delivered.
   function adjoint(dSdq){
    const g=field(a.re.length);
@@ -83,7 +115,8 @@ const ExternalLab=(()=>{
   if(![wattsA,wattsB,switchTime,mass,targetA,targetB].every(Number.isFinite)||
      wattsA<0||wattsB<0||mass<=0||switchTime<=0||switchTime>T||
      (switched&&switchTime===T)||!Number.isInteger(switchTime/dt)||
-     Math.abs(targetA)>90||Math.abs(targetB)>90)throw Error('照射条件または目標方向を確認してください。');
+     Math.abs(targetA)>180||Math.abs(targetB)>180)throw Error('照射条件または目標方向を確認してください。');
+  cfg.wattsA*=powerFactor(angleA);cfg.wattsB*=powerFactor(angleB);
   const inputs=[beam(m,angleA)];
   if(switched)inputs.push(beam(m,angleB));
   const view=setup(m,inputs);
@@ -138,6 +171,30 @@ const ExternalLab=(()=>{
   if(ea+eb>0)add(v,cfg.targetB,b?[wa,wb]:[1]);
   if(!gradient)return score;
   // Reuse the existing propagation adjoint, including inter-layer diffraction.
+  if(results.some(r=>r.item.back)){
+   // Reverse-mode derivative through the actual ordering for each side.
+   const mask=new Float64Array(view.n*view.n),phases=view.phases.map(()=>new Float64Array(mask.length));
+   results.forEach(({item,adjoint},id)=>{
+    const {res,back}=item;
+    let a=adjoint(derivatives[id]);
+    const atMask=f=>{
+     for(let i=0;i<mask.length;i++){
+      mask[i]+=2*(a.re[i]*f.re[i]+a.im[i]*f.im[i]);
+      a.re[i]*=view.mask[i];a.im[i]*=view.mask[i]
+     }
+    };
+    if(back)atMask(res.preMask);
+    for(let step=0;step<phases.length;step++){
+     const j=back?step:phases.length-step-1,f=res.planes[phases.length-step-(back?1:0)];
+     if(back)a=view._propagate(a,-view.gap);
+     for(let i=0;i<mask.length;i++)phases[j][i]+=2*(a.im[i]*f.re[i]-a.re[i]*f.im[i]);
+     a=gate(a,view.phases[j],-1);
+     if(!back)a=view._propagate(a,-view.gap)
+    }
+    if(!back)atMask(res.feed)
+   });
+   return {mask,phases,score}
+  }
   const cached=Object.create(view);
   cached.forward=i=>results[i].item.res;
   const g=cached.gradient((_,res,adj)=>{
@@ -185,7 +242,7 @@ const ExternalLab=(()=>{
   }
   return m.iteration-start
  }
- return {measure,run,train,gradient:(m,cfg)=>objective(configure(m,cfg),true),
+ return {measure,run,train,powerFactor,gradient:(m,cfg)=>objective(configure(m,cfg),true),
          score:(m,cfg)=>objective(configure(m,cfg),false)}
 })();
 if(typeof module==='object'&&module.exports)module.exports=ExternalLab;

@@ -8,9 +8,9 @@ function installExternalLab(api){
  const deg=x=>x==null?'—':fmt(x,1)+'°',mm=x=>fmt(x)+' mm';
  const stat=(s,v,c='')=>'<div><small>'+s+'</small><strong class="'+c+'">'+v+'</strong></div>';
  const defaults=()=>({angleA:0,angleB:40,wattsA:2,wattsB:4,switchTime:300,mass:10,targetA:0,targetB:35,switched:true});
- const spec={angleA:[-60,60,1],angleB:[-60,60,1],wattsA:[0,10,.25],wattsB:[0,10,.25],
-  targetA:[-90,90,1],targetB:[-90,90,1],mass:[1,50,1],switchTime:[60,540,15]};
- const names={angle:'入射角',watts:'受ける電力',target:'目標の速度角'};
+ const spec={angleA:[-360,360,1],angleB:[-360,360,1],wattsA:[0,10,.25],wattsB:[0,10,.25],
+  targetA:[-180,180,1],targetB:[-180,180,1],mass:[1,50,1],switchTime:[60,540,15]};
+ const names={angle:'入射角',watts:'設定電力',target:'目標の速度角'};
  const buttons=(data,pairs)=>pairs.map(([id,label])=>'<button data-'+data+'="'+id+'">'+label+'</button>').join('');
  function choose(data,val){
   for(const b of all('[data-'+data+']')){
@@ -23,18 +23,20 @@ function installExternalLab(api){
  }
  function column(id){
   return '<section class="beIllum" id="beCol'+id+'"><b>'+id+'　'+(id==='A'?'最初の照射':'切替後の照射')+'</b>'+
-   Object.entries(names).map(([key,name])=>slider(key+id,name,key==='watts'?' W':'°',spec[key+id])).join('')+'</section>'
+   Object.entries(names).map(([key,name])=>key==='angle'?BenchPanel.dial(id,name):slider(key+id,name,key==='watts'?' W':'°',spec[key+id])).join('')+'</section>'
  }
  const brush={tool:'brush',width:3,bend:7,pitch:6,count:5,value:1};
- const hints={brush:'なぞって透過する部分を描きます。',erase:'なぞった部分の振幅をゼロに戻します。',
+ let surface=0,ink=1,phaseInk=.5;
+ const planeData=()=>surface?m.phases[surface-1].map(x=>x/(Math.PI*2)):m.mask;
+ const hints={move:'ドラッグまたは矢印キーで移動。枠の外は切り捨てます。',brush:'なぞって透過する部分を描きます。',erase:'なぞった部分の振幅をゼロに戻します。',
   line:'始点から終点へドラッグします。',curve:'始点と終点を結び、中央を曲げます。',taper:'細い側から太い側へドラッグします。',
   ring:'中心から外側へドラッグして輪を描きます。',disc:'中心から外側へドラッグして円を塗ります。',grating:'ドラッグした線に沿って複数の溝を並べます。'};
- let m,cfg,origin,scene,pad,mode=0,part=0,index=240,prior,result,reference,job=0,busy=false;
+ let bench,m,cfg,origin,scene,pad,mode=0,part=0,index=240,prior,result,reference,job=0,busy=false;
  let running=false,raf=0,showWave=true,anim=true,plane=1,history=[],future=[],tag='',noticeTimer;
  function layout(){
   dlg.innerHTML=`<div class="beBar">
    <div><small>WAVE LAB　/　EXTERNAL</small><b id="beTitle">外部照射実験室</b></div>
-   <nav id="beNav">${buttons('step',[[0,'01　自由造形'],[1,'02　外部照射'],[2,'03　直進・転向']])}</nav>
+   <nav id="beNav">${buttons('step',[[0,'01　自由造形'],[1,'02　外部照射'],[2,'03　直進・転向'],[3,'04　組合せ実験']])}</nav>
    <div class="beActions"><button id="beFiles">保存・読込</button><button id="beExit" aria-label="実験室を閉じる">✕</button></div>
   </div>
   <div id="beGrid">
@@ -53,6 +55,11 @@ function installExternalLab(api){
     <div id="beDesign">
      <div class="beLine"><b>格子の下絵</b><button id="beSource">波動設計から</button><button id="beUndo" title="元に戻す">↶ 戻す</button><button id="beRedo" title="やり直す">↷</button></div>
      <div id="beMotifs">${S.motifs.map(([k,label])=>'<button data-motif="'+k+'"><canvas width="128" height="128"></canvas>'+label+'</button>').join('')}<button id="beEnlarge" aria-pressed="false"><span>⤢</span>拡大作図</button></div>
+     <div id="beTransform"><select id="beObject" aria-label="編集する面"></select>
+      <button id="beMoveTool" title="選択面の移動 G">✥ 移動</button>
+      <button id="beCW" title="時計回りに90°回転 R">↻ 90°</button>
+      <button id="beFlipX" title="左右反転">↔ X</button><button id="beFlipY" title="上下反転">↕ Y</button>
+     </div>
      <div id="beDrawing"><canvas id="bePad" aria-label="格子の作図面"></canvas>
       <div><div id="beTools">${buttons('tool',S.tools)}</div><p id="beHint"></p><small>64 × 64　／　51.2 mm</small></div>
      </div>
@@ -65,7 +72,7 @@ function installExternalLab(api){
      ${column('A')}${column('B')}
      ${slider('switchTime','切替時刻',' s',spec.switchTime)}${slider('mass','機体質量',' g',spec.mass)}
      <div class="beLine"><label for="beFreq">周波数</label><select id="beFreq">${[55,60,65].map(n=>'<option value="'+n+'">'+n+' GHz</option>').join('')}</select><label for="beGap">層間隔</label><select id="beGap">${[4,8,12,16,20].map(n=>'<option value="'+n+'">'+n+' mm</option>').join('')}</select></div>
-     <p>0°は ＋Z、正は ＋Y 側です。受ける電力は板に届いた合計です。目標は切替時と600秒後の速度の向きです。</p>
+     <p>表裏の法線から60°までは設定電力が届き、真横に近づくと減少します。90°・270°では投影面積がゼロです。目標の速度角は採点と学習に使います。</p>
     </div>
     <div id="beTrial">
      <div class="beLine"><b id="beVerdict"></b><span id="beGoal"></span></div>
@@ -83,9 +90,9 @@ function installExternalLab(api){
     <details id="beWhy"><summary>なぜ動く？　計算条件と判定</summary>
      <p>入ってくる電磁波の運動量から、出ていく運動量を引いた分が機体に渡ります。波を右へ曲げると、その分、機体は左へ押されます。波をそのまま通せば力はゼロです。</p>
      <p>1 W を全吸収すると約 3.34 nN。同じ格子と位相層で応答を比べます。同一方向からの強さだけを変えても、この線形系が静止から進む向きは変わりません。</p>
-     <p>静止から600秒、姿勢固定で無重力。切替時と終点で速度の3次元の角度誤差が各5°以内、目標軸への変位が切替時0.25 mm 以上、終点1 mm 以上で成功。一方向の試験は終点のみで判定します。力の切替後も、それまでの速度が残ります。</p>
+     <p>静止から600秒、無重力。「03」は姿勢固定、「04」は移動とX軸回転を選べます。切替時と終点で速度の3次元の角度誤差が各5°以内、目標軸への変位が切替時0.25 mm 以上、終点1 mm 以上で成功。一方向の試験は終点のみで判定します。力の切替後も、それまでの速度が残ります。</p>
      <p>白紙は全吸収、全面は格子で全透過。線や円は振幅マスクです。赤青は電場の正負で明るさは表示用に調整し、矢印は方向を示します。3Dの凹凸は振幅0.5の境界です。</p>
-     <p>スカラー回折近似。前方に透過しない分は吸収、再放熱の正味の力はゼロと仮定します。実導波路の結合、共振、反射、偏波、熱変形、トルクは解きません。機内放射や軌道試験とは別の実験です。</p>
+     <p>スカラー回折近似。前方に透過しない分は吸収、再放熱の正味の力はゼロと仮定します。実導波路の結合、共振、反射、偏波、熱変形は解きません。「04」のトルクは強度重心からの推定です。機内放射や軌道試験とは別の実験です。</p>
     </details>
    </div>
   </div>
@@ -101,34 +108,59 @@ function installExternalLab(api){
   noticeTimer=setTimeout(()=>$('Toast').hidden=true,3100)
  }
  function signal(key,v){
-  const el=$(key),out=$(key+'Val');el.value=v;
+  const el=$(key),out=$(key+'Val');el.value=v;if(!out)return;
   if(['width','pitch','bend'].includes(key))v=fmt(.8*v,1);
-  if(key==='value')v=Math.round(v*100);
+  if(key==='value')v=Math.round(v*(surface?360:100));
   out.textContent=(+v>0&&/^(angle|target)/.test(key)?'+':'')+v+out.dataset.unit
  }
  function tool(key){
   brush.tool=key;choose('tool',key);
+  $('MoveTool').classList.toggle('active',key==='move');$('Pad').style.cursor=key==='move'?'move':'crosshair';
+  $('Brush').hidden=key==='move';
   for(const k of ['width','bend','pitch','count','value']){
    signal(k,brush[k]);$(k).parentElement.hidden=!(k==='width'?key!=='disc':k==='value'?key!=='erase':k==='bend'?['curve','grating'].includes(key):key==='grating')
   }
   $('Hint').textContent=hints[key];pad?.redraw()
  }
- function state(){return {model:m.dump(),tag,cfg:{...cfg}}}
+ function editSurface(n){
+  surface=n;
+  const list=['格子',...m.phases.map((_,i)=>'位相層 '+(i+1))];
+  if($('Object').options.length!==list.length)$('Object').innerHTML=list.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('');
+  $('Object').value=n;
+  $('value').parentNode.firstElementChild.textContent=n?'位相':'透過振幅';
+  $('valueVal').dataset.unit=n?'°':' %';$('value').max=n?.95:1;
+  brush.value=n?phaseInk:ink;
+  if(n)$('LockHint').textContent='位相層 '+n+' を編集中。明るさは位相です。格子の下絵を選ぶと格子の編集に戻ります。';
+  tool(brush.tool)
+ }
+ function editPlane(data){
+  if(!surface)return replaceMask(data);
+  remember();
+  const j=surface-1,locked=m.phaseLocks[j],old=m.phases[j],normal=planeData();
+  const phases=m.phases.slice();
+  phases[j]=data.map((v,i)=>locked[i]||normal[i]===v?old[i]:v*2*Math.PI%(2*Math.PI));
+  m.phases=phases;m.iteration=0;prior=null;refresh();
+  if(locked.some(Boolean))tell('固定したセルを保持しました')
+ }
+ function transform(op,x,y){
+  if(mode===0&&!busy)editPlane(S.transform(planeData(),op,x,y))
+ }
+ function state(){return {model:m.dump(),tag,surface,cfg:{...cfg},motion:bench.get()}}
  function remember(){history.push(state());if(history.length>26)history.shift();future=[]}
  function undo(from,to){
   if(!from.length||busy)return;
-  to.push(state());const d=from.pop();m=new W(d.model);cfg=d.cfg;tag=d.tag;prior=null;part=0;refresh()
+  to.push(state());const d=from.pop();m=new W(d.model);cfg=d.cfg;tag=d.tag;bench.set(d.motion);surface=d.surface||0;prior=null;part=0;refresh()
  }
  function replaceMask(mask,key=''){
-  remember();const draft=Float64Array.from(mask);let locked=false;
+  remember();surface=0;const draft=Float64Array.from(mask);let locked=false;
   for(let i=0;i<draft.length;i++)if(m.locks[i]){draft[i]=m.mask[i];locked=true}
   tag=key;m.mask=draft;m.iteration=0;prior=null;refresh();
   if(locked)tell('波動設計で固定したセルを保持しました')
  }
  function head(){
-  const second=part&&cfg.switched,id=second?'B':'A',power=cfg['watts'+id],val=second?result.b:result.a;
+  const second=part&&cfg.switched,id=second?'B':'A',power=cfg['watts'+id]*E.powerFactor(cfg['angle'+id]),val=second?result.b:result.a;
   choose('part',+second);
-  $('Label').textContent=id+'　'+cfg['angle'+id]+'°　'+power+' W';
+  $('Label').textContent=id+'　'+cfg['angle'+id]+'°　'+fmt(power)+' W';
   $('Power').textContent=m.config.freq+' GHz　'+(m.phases.length?'NN '+m.phases.length+' 層':'格子のみ');
   if(scene)scene.update(m,val,power);
   if(mode!==2){
@@ -150,13 +182,13 @@ function installExternalLab(api){
   if(h)$('Change').textContent='終点の誤差　学習前 '+deg(h.errorB)+'　→　現在 '+deg(g.errorB);
   $('Summary').textContent=(s?'A '+cfg.angleA+'° / '+cfg.wattsA+' W　→　'+cfg.switchTime+' s で B '+cfg.angleB+'° / '+cfg.wattsB+' W':'一方向　'+cfg.angleA+'° / '+cfg.wattsA+' W　600 s 連続')+'　・　'+cfg.mass+' g'+
    (s&&cfg.angleA===cfg.angleB?'。同じ入射角では、強さを変えても力の向きは変わりません。':s&&!cfg.wattsB?'。切替後は惰性で飛行します。':'');
-  $('Reset').disabled=!prior;$('Fit').disabled=!(cfg.wattsA||(s&&cfg.wattsB));
+  $('Reset').disabled=!prior;$('Fit').disabled=!(cfg.wattsA*E.powerFactor(cfg.angleA)||(s&&cfg.wattsB*E.powerFactor(cfg.angleB)));
   $('Progress').textContent=(prior?'更新 '+(m.iteration-prior.iteration)+' 回。':'')+(m.phases.length?'格子を保ち、位相層を':'格子の透過振幅を')+'飛行前に最大12回更新します。'
  }
  function refresh(resetIndex=true){
   stop();if(!cfg.switched)part=0;
   result=E.run(m,cfg);reference=prior?E.run(prior,cfg):null;
-  if(resetIndex)index=240;
+  if(resetIndex)index=mode===3?0:240;
   if(mode===2)part=+(cfg.switched&&index*2.5>=cfg.switchTime);
   dlg.dataset.view=String(mode);
   choose('step',mode);choose('motif',tag);choose('nn',m.phases.length);choose('switch',+cfg.switched);
@@ -166,19 +198,19 @@ function installExternalLab(api){
   $('ColB').hidden=$('switchTime').parentElement.hidden=$('AB').hidden=!cfg.switched;
   $('Undo').disabled=!history.length;$('Redo').disabled=!future.length;
   $('LockHint').textContent=m.locks.some(Boolean)?'固定セルは波動設計で解除できます。':tag==='blank'?'白紙は全吸収です。明るく描くほど透過します。':tag==='open'?'全面は格子の透過振幅が1です。':'明るい部分が透過、暗い部分は吸収の近似です。';
-  $('Next').hidden=mode===2;$('Next').textContent=mode===0?'照射条件へ　→':'この設計で試験　→';
-  $('Train').hidden=$('Playback').hidden=$('Plot').hidden=mode!==2;
-  if(mode===0)pad?.redraw();
-  head();status();if(mode===2)paint()
+  $('Next').hidden=mode>=2;$('Next').textContent=mode===0?'照射条件へ　→':'この設計で試験　→';
+  $('Train').hidden=$('Playback').hidden=mode<2;$('Plot').hidden=mode!==2;
+  editSurface(Math.min(surface,m.phases.length));
+  head();status();bench.sync();if(mode===2)paint()
  }
  function go(i,run=false){
   if(busy)return;
-  if(mode===2&&i!==2)part=0;
+  if(mode>=2&&i!==mode)part=0;
   mode=i;refresh();$('Controls').scrollTop=0;$('Grid').scrollTop=0;
   if(run)play()
  }
  function demo(key){
-  remember();cfg=defaults();tag=key==='straight'?'ring':'discs';cfg.switched=key!=='straight';
+  remember();surface=0;cfg=defaults();tag=key==='straight'?'ring':'discs';cfg.switched=key!=='straight';
   if(key==='same')cfg.angleB=0;
   m=new W({mask:S.preset(tag),layers:cfg.switched?2:0});prior=null;plane=1;part=0;
   showWave=true;anim=true;scene?.waves(true);scene?.play(true);camera();go(2,true)
@@ -187,20 +219,22 @@ function installExternalLab(api){
   $('Waves').textContent=showWave?'構造だけ':'波を表示';
   $('Anim').textContent=anim?'波を停止':'波を再生';$('Anim').disabled=!showWave
  }
- function stop(){running=false;cancelAnimationFrame(raf);$('Play').textContent='再生'}
+ function stop(){running=false;bench?.running(false);cancelAnimationFrame(raf);$('Play').textContent='再生'}
  function play(){
   if(running){stop();return}
   if(index===240)index=0;
-  let start=performance.now()-index*40;running=true;$('Play').textContent='停止';paint();
+  const ms=mode===3?2500/bench.get().rate:40;
+  let start=performance.now()-index*ms;running=true;bench.running(true);$('Play').textContent='停止';paint();
   function tick(now){
    if(!running||!dlg.open)return;
-   index=Math.min(240,Math.max(0,Math.floor((now-start)/40)));paint();
+   index=Math.min(240,Math.max(0,Math.floor((now-start)/ms)));paint();
    if(index===240)stop();else raf=requestAnimationFrame(tick)
   }
   raf=requestAnimationFrame(tick)
  }
  // Same scale on both axes for all traces. Physical velocity is continuous at A → B.
  function paint(){
+  if(mode===3&&dlg.open)return bench.paint(index);
   if(!result||mode!==2||!dlg.open)return;
   const {path}=result,d=path[index],p=+(cfg.switched&&d.t>=cfg.switchTime);
   if(p!==part){part=p;head()}
@@ -273,7 +307,7 @@ function installExternalLab(api){
  function csv(){
   const q=cfg,lines=['time_s,beam,angle_deg,watts,target_deg,x_mm,y_mm,z_mm,vx_mm_s,vy_mm_s,vz_mm_s,fx_nN,fy_nN,fz_nN,mass_g,frequency_GHz,layers,gap_mm,switch_s,transmitted_W'];
   for(const {t,p,v,f} of result.path){
-   const b=q.switched&&t>=q.switchTime,k=b?'B':'A',w=q['watts'+k];
+   const b=q.switched&&t>=q.switchTime,k=b?'B':'A',w=q['watts'+k]*E.powerFactor(q['angle'+k]);
    lines.push([t,k,q['angle'+k],w,q['target'+k],...p,...v,...f,q.mass,m.config.freq,m.phases.length,m.gap,q.switched?q.switchTime:'',w*(b?result.b:result.a).fraction].join(','))
   }
   api.save('LUNA60-External.csv',new Blob([lines.join('\r\n')],{type:'text/csv'}))
@@ -297,12 +331,25 @@ function installExternalLab(api){
    }
    const next=loadModel(data.model);E.run(next,r);
    if(id!==job||!dlg.open)return;
-   remember();m=next;cfg=r;tag=S.motifs.some(([k])=>k===data.tag)?data.tag:'';
+   remember();surface=Number.isInteger(data.surface)&&data.surface>=0?Math.min(data.surface,next.phases.length):0;bench.set(data.motion);m=next;cfg=r;tag=S.motifs.some(([k])=>k===data.tag)?data.tag:'';
    prior=null;part=0;$('Menu').close();go(0);tell('照射条件と設計を復元しました')
   }catch{if(id===job){$('Menu').close();tell('外部照射実験室で保存した JSON を選んでください')}}
  }
  function setup(){
   layout();
+  bench=BenchPanel.create({
+   read:()=>({m,cfg,scene,mode,prior,result,reference,busy}),choose,stat,defaults,save:api.save,
+   tab:go,pause:stop,play,notify:tell,
+   light:()=>{showWave=true;scene?.waves(true);camera()},
+   onAngle(id,v){
+    if(!dlg.open||mode!==1)return;
+    cfg['angle'+id]=v;part=+(id==='B');refresh()
+   },
+   install(model,settings,old){
+    remember();surface=0;m=model;cfg=settings;tag='';prior=old;part=0;
+    showWave=anim=true;scene?.play(true);scene?.waves(true);camera();go(3)
+   }
+  });
   for(const b of all('[data-step]'))b.onclick=()=>go(+b.dataset.step);
   for(const b of all('[data-tool]'))b.onclick=()=>tool(b.dataset.tool);
   for(const b of all('[data-motif]')){
@@ -312,14 +359,15 @@ function installExternalLab(api){
   for(const b of all('[data-switch]'))b.onclick=()=>{cfg.switched=!!+b.dataset.switch;part=0;refresh()};
   for(const b of all('[data-part]'))b.onclick=()=>{
    const n=+b.dataset.part;
-   if(mode===2){stop();index=n?cfg.switchTime/2.5:0;paint()}else{part=n;head()}
+   if(mode>=2){stop();index=n?cfg.switchTime/2.5:0;paint()}else{part=n;head()}
   };
   for(const b of all('[data-nn]'))b.onclick=()=>{
    const n=+b.dataset.nn;if(m.phases.length===n)return;
    remember();m=new W({...m.dump(),layers:n,iteration:0});prior=null;refresh()
   };
-  for(const k of Object.keys(brush))if(k!=='tool')$(k).oninput=()=>{brush[k]=+$(k).value;signal(k,brush[k]);pad.redraw()};
+  for(const k of Object.keys(brush))if(k!=='tool')$(k).oninput=()=>{brush[k]=+$(k).value;if(k==='value'){if(surface)phaseInk=brush.value;else ink=brush.value}signal(k,brush[k]);pad.redraw()};
   for(const k of Object.keys(spec)){
+   if(k.startsWith('angle'))continue;
    $(k).oninput=()=>signal(k,+$(k).value);
    $(k).onchange=()=>{
     cfg[k]=+$(k).value;
@@ -331,9 +379,19 @@ function installExternalLab(api){
    remember();m=new W({...m.dump(),freq:+$('Freq').value,gap:+$('Gap').value,iteration:0});prior=null;refresh()
   };
   bind('Source',()=>{
-   remember();const d=origin.model;
+   remember();surface=0;const d=origin.model;
    m=new W({...d,mode:'em',freq:[55,60,65].includes(d.freq)?d.freq:60,gap:[4,8,12,16,20].includes(d.gap)?d.gap:12});
    tag='';prior=null;refresh();tell('波動設計から格子と位相層をコピーしました　'+m.config.freq+' GHz')
+  });
+  $('Object').onchange=()=>{surface=+$('Object').value;refresh();if(surface)bench.setSection('layers')};
+  bind('MoveTool',()=>tool(brush.tool==='move'?'brush':'move'));
+  bind('CW',()=>transform('cw'));bind('FlipX',()=>transform('flipX'));bind('FlipY',()=>transform('flipY'));
+  dlg.addEventListener('keydown',e=>{
+   if(mode!==0||busy||e.metaKey||e.ctrlKey||e.altKey||e.target.matches('input,select,textarea')||all('dialog[open]').length)return;
+   if(e.key.toLowerCase()==='g')tool('move');
+   if(e.key.toLowerCase()==='r')transform('cw');
+   const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,-1],ArrowUp:[0,1]}[e.key];
+   if(dir&&brush.tool==='move'){e.preventDefault();transform('move',...dir.map(v=>v*(e.shiftKey?4:1)))}
   });
   bind('Enlarge',()=>{
    const large=dlg.classList.toggle('beLarge');
@@ -344,7 +402,7 @@ function installExternalLab(api){
   bind('Next',()=>go(mode+1,mode===1));bind('Back',()=>go(0));bind('Tune',()=>go(1));
   bind('Undo',()=>undo(history,future));bind('Redo',()=>undo(future,history));
   bind('Straight',()=>demo('straight'));bind('Demo',()=>demo('turn'));bind('Same',()=>demo('same'));
-  bind('Home',()=>scene?.home());bind('Waves',()=>{showWave=!showWave;scene?.waves(showWave);camera()});
+  bind('Home',()=>{scene?.home();$('View').value=$('Sections').querySelector('[data-section=slice]').classList.contains('active')?'right':'iso'});bind('Waves',()=>{showWave=!showWave;scene?.waves(showWave);camera()});
   bind('Anim',()=>{anim=!anim;scene?.play(anim);camera()});
   bind('Play',play);bind('Plane',()=>{plane=1-plane;paint()});
   $('Time').oninput=()=>{stop();index=+$('Time').value;paint()};
@@ -364,7 +422,7 @@ function installExternalLab(api){
   });
   new ResizeObserver(()=>{if(dlg.open&&mode===2)paint()}).observe($('Plot'));
   dlg.addEventListener('close',()=>{
-   job++;stop();pad?.destroy();pad=null;scene?.destroy();scene=null;setBusy(false);
+   job++;stop();bench.close();pad?.destroy();pad=null;scene?.destroy();scene=null;setBusy(false);
    $('Toast').hidden=true;api.restore()
   })
  }
@@ -376,9 +434,9 @@ function installExternalLab(api){
   dlg.showModal();mode=0;part=0;setBusy(false);
   try{scene=BeamView.create($('Scene'));scene.waves(showWave);scene.play(anim)}
   catch{tell('3D表示には WebGL 2 が必要です。形状と軌跡は操作できます。')}
-  pad=S.create($('Pad'),{read:()=>m.mask,settings:()=>({...brush}),
-    preview:mask=>{if(mask.every((v,i)=>v===m.mask[i]))head();else scene?.preview(mask)},commit:mask=>replaceMask(mask)});
-  camera();tool(brush.tool);go(0)
+  pad=S.create($('Pad'),{read:planeData,settings:()=>({...brush}),
+    preview:mask=>{if(surface)return;if(mask.every((v,i)=>v===m.mask[i]))head();else scene?.preview(mask)},commit:editPlane});
+  camera();tool(brush.tool);bench.setSection('full');go(0)
  }
  bind('Open',open)
 }

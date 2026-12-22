@@ -69,6 +69,22 @@ def exercise(page, errors, linked):
     choose('tool', 'grating')
     inspect()
     first, _ = save()
+    # Edit a phase plane independently, move and undo on the same editor grid.
+    page.select_option('#beObject', '1')
+    click('CW')
+    rotated, _ = save()
+    assert rotated['model']['mask'] == first['model']['mask']
+    assert rotated['model']['phases'][1] == first['model']['phases'][1]
+    assert rotated['model']['phases'][0] != first['model']['phases'][0]
+    click('Undo')
+    page.select_option('#beObject', '0')
+    click('MoveTool')
+    page.keyboard.press('ArrowRight')
+    shifted, _ = save()
+    assert shifted['model']['mask'] != first['model']['mask']
+    click('Undo')
+    choose('tool', 'grating')
+    assert save()[0]['model']['mask'] == first['model']['mask']
     pad = page.locator('#bePad')
     pad.evaluate("c => c.scrollIntoView({block:'center'})")
     box = pad.bounding_box()

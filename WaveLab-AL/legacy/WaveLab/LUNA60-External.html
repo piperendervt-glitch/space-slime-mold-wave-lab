@@ -314,6 +314,150 @@ button.hint{font-size:12px;padding:5px 10px}table{width:100%;border-collapse:col
  #beOpen i{display:none}
  #beLab #beNav button{letter-spacing:-.04em;font-size:10px}
 }
+
+/* External laboratory: camera and field tools stay with the viewport. */
+#beLab{--corner:6px;--fontmono:Consolas,"SFMono-Regular",monospace}
+#beLab .beBar{padding:9px 15px}
+#beLab button,#beLab select{border-radius:var(--corner)}
+#beViewportBar,#beSections,#beGuide,.bmHead,.bmRow,#beModes,.bmSwitch,.bmSnap{display:flex;align-items:center;gap:6px}
+#beViewportBar,.bmHead,.bmRow,.bmSwitch{justify-content:space-between}
+#beViewportBar{padding:7px 12px;background:#0b1420;border-bottom:1px solid var(--line);flex:none}
+#beLab #beViewportBar button,#beLab #beViewportBar select{min-height:28px;padding:5px 9px;font-size:12px}
+#beLab #beViewportBar select{width:91px}
+#beLab #beViewportBar option{color:#d3e2f1}
+#beSections{gap:3px}
+#beGuide{flex:none;padding:10px 14px;background:#0e1f2b;border-top:1px solid #294353;gap:12px}
+#beGuide div{flex:1;min-width:0}
+#beGuide b{font-size:12px;color:#83e9df}
+#beGuide canvas,#beCards canvas,#beProbe{border-radius:5px;border:1px solid #275060}
+#beGuide canvas{width:46px;height:46px}
+#beGuide small{font-size:11px;margin-top:2px;color:#bacee0}
+#beLab #beGallery,#beLab #beInspect,#beLab #beDetails{color:#80efe1;border-color:#317069;background:#113036}
+#beLab #beGallery:hover,#beLab #beInspect:hover,#beLab #beDetails:hover{background:#164844}
+#beInspect{width:100%}
+.bmDirection{display:grid;grid-template-columns:minmax(96px,35%) minmax(0,1fr);gap:10px;align-items:center;margin:2px 0 6px}
+.bmCompass svg{height:auto;width:100%;max-width:142px;display:block;margin:auto;cursor:crosshair;touch-action:none;user-select:none}
+.bmCompass text{text-anchor:middle;font:9px var(--fontmono);fill:#b4cde1}
+.bmCompass svg:focus-visible{outline:1px solid var(--mint);border-radius:12px}
+.bmRingTools label{display:flex;justify-content:space-between;align-items:center}
+.bmRingTools input[type=number]{background:#040e19;padding:5px 1px 5px 6px;font:600 15px var(--fontmono);color:var(--mint);border:1px solid #37635d;text-align:right;width:75px;border-radius:5px}
+.bmRingTools input[type=range]{width:100%;margin:9px 0 5px}
+#beLab .bmSnap button{min-width:0;flex:1;min-height:26px;padding:4px 2px;font-size:11px}
+#beLab .bmRingTools small{color:#82d8f4;font-size:11px;margin-top:5px}
+#beLab p.bmMessage{padding:2px 0 5px;color:#bed0e5}
+#beLab .beIllum{padding:10px 12px}
+#beLab .bmPopup{padding:16px 18px 20px;background:#0d1928;width:min(415px,94vw);max-height:88dvh;overflow:auto;border:1px solid #31546c}
+#beLab .bmPopup h3{margin:0;font-size:16px}
+#beLab .bmPopup p{font-size:13px;margin:10px 0;color:#afc1d6}
+#beLab #beCatalog{width:min(730px,95vw)}
+#beCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:8px}
+#beLab #beCards button{display:grid;grid-template-columns:60px 1fr 12px;gap:10px;white-space:normal;text-align:left;padding:10px}
+#beLab #beCards button:first-child{border-color:#30665f}
+#beLab #beCards button strong{font-size:14px;color:#def3fb}
+#beLab #beCards small{font-size:11px;line-height:1.45;margin-top:3px}
+#beLab #beCards small:first-of-type{color:#7ddad2}
+#beCards canvas{width:60px;height:60px}
+#beLab .bmSwitch{cursor:pointer;border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:12px;background:#101f2c}
+#beLab .bmSwitch b{color:#e8f2fb;font-size:14px}
+.bmSwitch input{appearance:none;position:relative;flex:none;width:44px;height:25px;margin:0;border:1px solid #476075;border-radius:16px;background:#203346;cursor:pointer}
+.bmSwitch input:before{content:"";position:absolute;width:17px;height:17px;left:3px;top:3px;border-radius:50%;background:#b4c9db}
+.bmSwitch input:checked{background:#145147;border-color:#2d9e87}
+.bmSwitch input:checked:before{left:22px;background:#73fae2}
+#beModes{gap:6px;margin:8px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#beModes span{color:#a8bbcf;border:1px solid var(--line);background:#0a1420;font-size:12px;padding:4px 9px;border-radius:5px}
+#beModes span.bmLit{color:#7eeeda;border-color:#277568}
+#beModes #beMassLabel{margin-left:auto;background:none;border:none}
+.bmAxes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0}
+.bmAxes span{white-space:nowrap;padding:7px;border-radius:6px;background:#070f19;border:1px solid var(--line);font:14px var(--fontmono)}
+.bmAxes em{font-style:normal;font-weight:700;color:#ff8086}
+.bmAxes span:nth-child(2) em{color:#83d8a1}
+.bmAxes span:nth-child(3) em{color:#85bdff}
+.bmRow{color:#a5bbcf;font-size:12px;padding:6px 0;border-bottom:1px solid #1a2b3c}
+.bmRow strong{color:#e0ebf7;font:13px var(--fontmono)}
+#beJudgment{margin:10px 0 12px;padding:9px 10px;border:1px solid #2b4254;border-radius:7px;font-size:12px;background:#0c1c2a}
+#beJudgment b{color:#afdbff;font-size:14px}
+#beJudgment.good b{color:var(--mint)}
+#beJudgment.bad b{color:var(--warm)}
+#beStack{display:grid;grid-template-columns:82px 1fr;gap:10px;align-items:center;margin:7px 0 10px}
+#beProbe{width:82px;height:82px;display:block;image-rendering:pixelated}
+#beNodes{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}
+#beLab #beNodes button{padding:4px 8px;min-height:29px;font-size:11px}
+#beLab[data-view="3"] #beWorld{min-height:120px}
+#beLab[data-view="3"] #beTime{accent-color:#83e8dd}
+#beLab #beDrawing #beTools button.active{box-shadow:inset 2px 0 var(--mint)}
+#beLab #beDrawing #beTools button{text-align:left}
+#beLab[data-view="1"] #bePresets{display:none}
+@media(max-width:1080px){
+ #beLab #beNav button{min-width:0;padding:7px 9px}
+ #beLab .beBar{padding:8px 10px;gap:6px}
+ #beLab .beBar small{font-size:8px}
+}
+@media(max-width:925px){
+ #beLab #beNav button{padding:7px 6px;font-size:11px}
+ #beViewportBar{gap:4px;padding:6px}
+ #beLab #beViewportBar button,#beLab #beViewportBar select{padding:4px 6px;font-size:11px}
+ #beLab #beViewportBar select{width:78px}
+ #beGuide{padding:7px 8px;gap:7px}
+ #beGuide canvas{width:38px;height:38px}
+ #beGuide b{font-size:11px}
+ #beGuide small{font-size:10px}
+ #beLab .bmAxes span{font-size:12px;padding:6px 4px}
+}
+@media(max-width:800px){
+ #beLab .beBar{grid-template-columns:1fr auto}
+ #beNav{grid-row:2;grid-column:1/3}
+ #beLab #beNav button{flex:1;font-size:11px;padding:6px 1px;min-height:28px}
+}
+@media(max-width:740px) and (orientation:portrait),(max-width:640px){
+ #beLab #beViewportBar button,#beLab #beViewportBar select{min-height:25px}
+ #beLab[data-view="3"] #beWorld{height:clamp(229px,32dvh,390px)}
+ #beLab .beBar{gap:4px}
+ #beLab #beGuide{padding:6px 10px}
+ #beLab #beGuide small{line-height:1.25}
+ #beLab #beControls{padding-top:8px}
+ #beLab .bmRow{padding:4px 0}
+ #beLab #beModes{padding-bottom:6px;margin:5px 0 7px}
+ #beLab #beSettings .beIllum{padding:8px}
+}
+@media(max-width:379px){
+ #beLab #beNav button{font-size:10px;letter-spacing:-.03em}
+ #beLab .bmRow strong{font-size:11px}
+ #beLab .bmRow{font-size:11px}
+ #beLab .bmSwitch small{font-size:11px}
+ #beLab #beViewportBar button,#beLab #beViewportBar select{padding:4px}
+ #beLab #beViewportBar select{width:68px}
+ #beLab #beGuide canvas{display:none}
+ #beLab .bmSnap{gap:3px}
+ #beLab #beModes span{padding:4px 6px}
+}
+@media(max-height:590px) and (orientation:landscape) and (min-width:641px){
+ #beLab .beBar{display:flex;justify-content:space-between;padding:3px 6px}
+ #beLab #beNav button{font-size:10px;padding:3px 5px}
+ #beLab #beNav{gap:2px}
+ #beLab #beGuide{padding:4px 6px}
+ #beLab #beGuide small{display:none}
+ #beLab #beGuide canvas{width:28px;height:28px}
+ #beLab #beViewportBar{padding:3px}
+ #beLab #beCamera{bottom:4px}
+ #beLab #beCamera button{padding:3px 6px;font-size:10px;min-height:22px}
+ #beLab #beMeters{padding:4px 8px}
+ #beLab #beWorld{min-height:0}
+}
+
+#beTransform{display:grid;grid-template-columns:1.55fr 1fr 1fr .83fr .83fr;gap:5px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+#beLab #beTransform button,#beLab #beTransform select{min-width:0;padding:6px 3px;font-size:12px}
+#beLab #beObject{color:#9cf4e4;background:#0c222d;border-color:#29525c}
+#beLab #beMoveTool.active{border-color:#64e6cf}
+#beLab #beDrawing{margin:9px 0}
+@media(max-width:925px){
+ #beTransform{gap:3px}
+ #beLab #beTransform select,#beLab #beTransform button{font-size:11px;min-height:29px}
+}
+@media(max-width:365px){
+ #beTransform{grid-template-columns:1.45fr 1fr .95fr .7fr .7fr}
+ #beLab #beTransform button{font-size:10px}
+ #beLab #beTransform select{padding:3px}
+}
 </style></head>
 <body data-external>
 <header>
@@ -5728,12 +5872,30 @@ const LabSketch=(()=>{
    g.restore();
  }
 
+ // A transform always samples the original plane once; outside the
+ // editable aperture the value is zero, never wrapped to the other side.
+ function transform(v,operation,dx=0,dy=0){
+   if(!['move','cw','flipX','flipY','clear'].includes(operation))throw RangeError('Unknown plane transform');
+   const out=new Float64Array(count);
+   if(operation==='clear')return out;
+   for(let i=0;i<count;i++){
+     const x=i%N,y=i>>6;
+     let u=x,vv=y;
+     if(operation==='move'){u-=Math.round(dx);vv-=Math.round(dy)}
+     if(operation==='cw'){u=N-1-y;vv=x}
+     if(operation==='flipX')u=N-1-x;
+     if(operation==='flipY')vv=N-1-y;
+     if(u>=0&&u<N&&vv>=0&&vv<N)out[i]=v[u+N*vv]
+   }
+   return out
+ }
  function create(canvas,{read,settings,preview:live=()=>{},commit}){
    let drag=null,point=null;
    const touch=canvas.style.touchAction,cursor=canvas.style.cursor;
    canvas.style.touchAction='none';canvas.style.cursor='crosshair';
    function redraw(){
-     grid(canvas,drag?drag.current:read(),drag,point,settings());
+     const opts=settings();
+     grid(canvas,drag?drag.current:read(),drag,opts.tool==='move'?null:point,opts);
    }
    function resize(){
      const rect=canvas.getBoundingClientRect();
@@ -5765,8 +5927,10 @@ const LabSketch=(()=>{
    function start(e){
      if(drag||e.button!==0||e.isPrimary===false)return;
      e.preventDefault();canvas.setPointerCapture(e.pointerId);
-     const origin=locate(e),params=parameters(settings()),base=Float64Array.from(read());
-     drag={id:e.pointerId,origin,settings:params,base,draw:stroke(base,params,origin)};
+     const origin=locate(e),opts=settings(),moving=opts.tool==='move';
+     const params=moving?opts:parameters(opts),base=Float64Array.from(read());
+     drag={id:e.pointerId,origin,settings:params,base,draw:moving?
+       ([x,y])=>transform(base,'move',x-origin[0],y-origin[1]):stroke(base,params,origin)};
      move(e);
    }
    function end(e){
@@ -5793,7 +5957,7 @@ const LabSketch=(()=>{
    }
    return {redraw,destroy};
  }
- return {motifs,tools,preset,stroke,preview,create};
+ return {motifs,tools,preset,stroke,preview,transform,create};
 })();
 if(typeof module==='object'&&module.exports)module.exports=LabSketch;
 
@@ -5807,12 +5971,20 @@ const ExternalLab=(()=>{
  const D=Math.PI/180,scale=1e9/299792458,T=600,dt=T/240;
  const dot=(a,b)=>a.reduce((r,x,j)=>r+x*b[j],0),mag=a=>Math.hypot(...a);
  const mul=(v,k)=>v.map(x=>x*k),sum=(a,b)=>a.map((x,j)=>x+b[j]);
- const dir=d=>[0,Math.sin(d*D),Math.cos(d*D)];
+ const wrap=d=>d>180||d< -180?((d%360)+540)%360-180:d;
+ const dir=d=>[0,Math.sin(wrap(d)*D),Math.cos(wrap(d)*D)];
+ // Requested intercepted watts are held through 60 degrees from either
+ // normal. Outside that cone the incident irradiance is capped, so a plate
+ // parallel to the beam receives no energy. No edge area is modeled.
+ function powerFactor(angle){
+  const z=Math.abs(dir(angle)[2]);
+  return z<1e-12?0:z>=.5-1e-12?1:2*z
+ }
  const field=n=>({re:new Float64Array(n),im:new Float64Array(n)});
  function beam(m,angle){
   if(m.config.mode!=='em')throw Error('外部照射の反作用試験は電磁波専用です。');
-  if(!Number.isFinite(angle)||Math.abs(angle)>60)throw Error('入射角は ±60° の範囲です。');
-  const incident=dir(angle),n=m.n,feed=field(n*n),modes=[];
+  if(!Number.isFinite(angle))throw Error('入射角を確認してください。');
+  const incident=dir(angle),back=incident[2]<-1e-12,n=m.n,feed=field(n*n),modes=[];
   if(m.lambda<=2*m.dx*(1+Math.abs(incident[1])))throw Error('選択した波長は格子の分解能を超えています。');
   for(let j=0;j<n*n;j++){
    const col=j%n,row=(j/n)|0,phase=m.k*incident[1]*(row-(n-1)/2)*m.dx;
@@ -5822,9 +5994,9 @@ const ExternalLab=(()=>{
    const step=m.lambda/(n*m.dx);
    const x=(col<n/2?col:col-n)*step;
    const y=incident[1]+(row<n/2?row:row-n)*step,z2=1-x*x-y*y;
-   if(z2>0)modes.push([4*row*n+2*col,x,y,Math.sqrt(z2)])
+   if(z2>0)modes.push([4*row*n+2*col,x,y,(back?-1:1)*Math.sqrt(z2)])
   }
-  return {incident,feed,modes}
+  return {incident,feed,modes,back}
  }
  // Borrow the propagation, mask and layer arrays; never replace the editor's
  // guided inputs, selected ports or objective. All beams share the same design.
@@ -5842,8 +6014,32 @@ const ExternalLab=(()=>{
   }
   return v
  }
- function observe(m,index,{incident,modes,feed}){
-  const res=m.forward(index),n=m.n;
+ // A rear beam meets the outermost phase screen first. Keep physical X,Y
+ // unchanged, and let propagation distance increase toward negative Z.
+ function gate(f,phase,sign){
+  const z=field(f.re.length);
+  for(let i=0;i<z.re.length;i++){
+   const c=Math.cos(phase[i]),s=sign*Math.sin(phase[i]);
+   z.re[i]=f.re[i]*c-f.im[i]*s;z.im[i]=f.re[i]*s+f.im[i]*c
+  }
+  return z
+ }
+ function reverse(m,input,feed){
+  const planes=[];let f=feed;
+  for(let j=m.phases.length-1;j>=0;j--){
+   const after=gate(f,m.phases[j],1);planes.push(after);
+   f=m._propagate(after,m.gap)
+  }
+  const out=field(m.n*m.n);
+  for(let i=0;i<out.re.length;i++){
+   out.re[i]=f.re[i]*m.mask[i];out.im[i]=f.im[i]*m.mask[i]
+  }
+  planes.push(out);
+  const emitted=dot(planes[0].re,planes[0].re)+dot(planes[0].im,planes[0].im);
+  return {input,feed,planes,preMask:f,rx:m._propagate(out,m.distance),emitted}
+ }
+ function observe(m,index,{incident,modes,feed,back}){
+  const res=back?reverse(m,index,feed):m.forward(index),n=m.n;
   const a=W.angularSpectrum(rotate(res.planes.at(-1),feed,n,-1));
   // Power-normalized channels: |A|²/N² is the normal flux fraction by
   // Parseval. The incidence angle is already accounted for in intercepted W.
@@ -5858,7 +6054,7 @@ const ExternalLab=(()=>{
   if(!(fraction<=1+1e-10&&mag(outgoing)<=fraction+1e-10))throw Error('照射の収支を確認してください。');
   // Suppress round-off in the exact uniform, unchanged-beam limit.
   const q=incident.map((x,i)=>Math.abs(x-outgoing[i])<1e-13?0:x-outgoing[i]);
-  const item={incident,outgoing,fraction:Math.min(1,fraction),force:mul(q,scale),res};
+  const item={back,incident,outgoing,fraction:Math.min(1,fraction),force:mul(q,scale),res};
   // dS = 2 Re <adj,dE>. q is the dimensionless momentum delivered.
   function adjoint(dSdq){
    const g=field(a.re.length);
@@ -5883,7 +6079,8 @@ const ExternalLab=(()=>{
   if(![wattsA,wattsB,switchTime,mass,targetA,targetB].every(Number.isFinite)||
      wattsA<0||wattsB<0||mass<=0||switchTime<=0||switchTime>T||
      (switched&&switchTime===T)||!Number.isInteger(switchTime/dt)||
-     Math.abs(targetA)>90||Math.abs(targetB)>90)throw Error('照射条件または目標方向を確認してください。');
+     Math.abs(targetA)>180||Math.abs(targetB)>180)throw Error('照射条件または目標方向を確認してください。');
+  cfg.wattsA*=powerFactor(angleA);cfg.wattsB*=powerFactor(angleB);
   const inputs=[beam(m,angleA)];
   if(switched)inputs.push(beam(m,angleB));
   const view=setup(m,inputs);
@@ -5938,6 +6135,30 @@ const ExternalLab=(()=>{
   if(ea+eb>0)add(v,cfg.targetB,b?[wa,wb]:[1]);
   if(!gradient)return score;
   // Reuse the existing propagation adjoint, including inter-layer diffraction.
+  if(results.some(r=>r.item.back)){
+   // Reverse-mode derivative through the actual ordering for each side.
+   const mask=new Float64Array(view.n*view.n),phases=view.phases.map(()=>new Float64Array(mask.length));
+   results.forEach(({item,adjoint},id)=>{
+    const {res,back}=item;
+    let a=adjoint(derivatives[id]);
+    const atMask=f=>{
+     for(let i=0;i<mask.length;i++){
+      mask[i]+=2*(a.re[i]*f.re[i]+a.im[i]*f.im[i]);
+      a.re[i]*=view.mask[i];a.im[i]*=view.mask[i]
+     }
+    };
+    if(back)atMask(res.preMask);
+    for(let step=0;step<phases.length;step++){
+     const j=back?step:phases.length-step-1,f=res.planes[phases.length-step-(back?1:0)];
+     if(back)a=view._propagate(a,-view.gap);
+     for(let i=0;i<mask.length;i++)phases[j][i]+=2*(a.im[i]*f.re[i]-a.re[i]*f.im[i]);
+     a=gate(a,view.phases[j],-1);
+     if(!back)a=view._propagate(a,-view.gap)
+    }
+    if(!back)atMask(res.feed)
+   });
+   return {mask,phases,score}
+  }
   const cached=Object.create(view);
   cached.forward=i=>results[i].item.res;
   const g=cached.gradient((_,res,adj)=>{
@@ -5985,10 +6206,600 @@ const ExternalLab=(()=>{
   }
   return m.iteration-start
  }
- return {measure,run,train,gradient:(m,cfg)=>objective(configure(m,cfg),true),
+ return {measure,run,train,powerFactor,gradient:(m,cfg)=>objective(configure(m,cfg),true),
          score:(m,cfg)=>objective(configure(m,cfg),false)}
 })();
 if(typeof module==='object'&&module.exports)module.exports=ExternalLab;
+
+;
+// Fixed laboratory beam and a passive plate. Coordinates in mm, g and seconds.
+// Forces are nN, torques nN mm. Translation and the one permitted rotation
+// (right-handed X gimbal through the mass center) are independently constrained.
+// Only the angular dynamics are approximate; impulse is the change in wave
+// momentum. Rotational Doppler shifts and finite beam edges are neglected.
+const BenchMotion=(()=>{
+ 'use strict';
+ const E=typeof ExternalLab==='undefined'?require('./external.js'):ExternalLab;
+ const D=Math.PI/180,K=1e9/299792458,dt=2.5,T=600;
+ const norm=v=>Math.hypot(...v),scale=(v,s)=>v.map(x=>x*s);
+ const dot=(v,w)=>v.reduce((a,x,i)=>a+x*w[i],0);
+ const axis=a=>[0,Math.sin(D*a),Math.cos(D*a)];
+ const wrap=a=>a>180||a< -180?((a%360+540)%360)-180:a;
+ function rot(v,degrees){
+  const c=Math.cos(D*degrees),s=Math.sin(D*degrees);
+  return [v[0],c*v[1]-s*v[2],s*v[1]+c*v[2]]
+ }
+ // First-moment approximation. Replace the transmitted distribution by its
+ // vector sum at the intensity centroid on the last aperture; no intrinsic
+ // angular momentum, polarization or force-distribution correlations modeled.
+ function centroid(m,res){
+  const f=res.planes.at(-1);
+  let power=0,y=0;
+  for(let j=0;j<f.re.length;j++){
+   const u=f.re[j]**2+f.im[j]**2;
+   power+=u;y+=u*((j/m.n|0)-(m.n-1)/2)
+  }
+  return power>0?m.dx*y/power:0
+ }
+ // Sample the body-frame transfer at lazily visited angular knots. Rotate
+ // outgoing momentum into an incidence-aligned basis BEFORE interpolation.
+ // Convex weights preserve passivity and exactly unchanged transmission.
+ function transfer(m,step){
+  const grid=new Map();
+  function knot(a){
+   if(!grid.has(a)){
+    const r=E.measure(m,a);
+    grid.set(a,{out:rot(r.outgoing,a),y:centroid(m,r.res),fraction:r.fraction})
+   }
+   return grid.get(a)
+  }
+  return function at(a,exact){
+   if(exact)return knot(a);
+   const l=Math.floor(a/step)*step,r=Math.ceil(a/step)*step;
+   if(l===r)return knot(a);
+   // Never mix forward and reverse layer order across a grazing attitude.
+   // At exact grazing intercepted power is zero, handled before interpolation.
+   const near=q=>Math.abs(q)===90?q+Math.sign(a-q)*1e-6:q;
+   const p=knot(near(l)),q=knot(near(r)),t=(a-l)/step;
+   return {out:p.out.map((v,i)=>v+t*(q.out[i]-v)),y:p.y+t*(q.y-p.y),
+           fraction:p.fraction+t*(q.fraction-p.fraction)}
+  }
+ }
+ function angle(v,u){
+  if(Math.min(norm(v),norm(u))<=1e-14)return null;
+  const [x,y,z]=v,[a,b,c]=u;
+  return Math.atan2(Math.hypot(y*c-z*b,z*a-x*c,x*b-y*a),dot(v,u))/D
+ }
+ function grade(path,c){
+  const a=path[c.switchTime/dt],b=path.at(-1);
+  const u=axis(c.targetA),v=axis(c.targetB);
+  const heading=w=>norm(w)>1e-14?Math.atan2(w[1],w[2])/D:null;
+  const angleA=heading(a.v),angleB=heading(b.v),turn=angle(a.v,b.v);
+  const errorA=angle(a.v,u),errorB=angle(b.v,v);
+  const alongA=dot(a.p,u),alongB=dot(b.p,v);
+  return {angleA,angleB,turn,errorA,errorB,alongA,alongB,
+   ok:errorA!==null&&errorB!==null&&errorA<=5&&errorB<=5&&alongB>=1&&(!c.switched||alongA>=.25)}
+ }
+ function run(m,cfg={},options={}){
+  const c={angleA:0,angleB:30,wattsA:2,wattsB:2,switchTime:300,mass:10,
+   targetA:0,targetB:15,switched:true,...cfg};
+  if(!c.switched)Object.assign(c,{angleB:c.angleA,wattsB:c.wattsA,targetB:c.targetA,switchTime:T});
+  const {angleA,angleB,wattsA,wattsB,mass,switchTime,targetA,targetB}=c;
+  const {move=false,rotate=false,duration=T,angularStep=1,substeps=10}=options;
+  if(m.config.mode!=='em'||![angleA,angleB,wattsA,wattsB,mass,switchTime,targetA,targetB,duration].every(Number.isFinite)||
+     mass<=0||Math.min(wattsA,wattsB)<0||
+     Math.max(Math.abs(targetA),Math.abs(targetB))>180||switchTime<=0||switchTime>T||
+     (c.switched&&switchTime===T)||!Number.isInteger(switchTime/dt)||
+     duration<=0||duration>T||!Number.isInteger(duration/dt)||![1,.5,.25,.125].includes(angularStep)||
+     !Number.isInteger(substeps)||substeps<1||substeps>100)throw Error('照射条件と計算範囲を確認してください');
+  // Uniform box spanning mask and last phase plate. Zero depth for a bare sheet.
+  const depth=m.phases.length*m.gap,com=depth/2,inertia=mass*(m.size**2+depth**2)/12;
+  const lookup=transfer(m,angularStep);
+  const clean=x=>Math.abs(x)<1e-12?0:x;
+  function load(theta,part){
+   const alpha=wrap(part?angleB:angleA),base=part?wattsB:wattsA;
+   // R_x(-theta) maps a +Z to +Y lab incidence alpha to alpha+theta.
+   const relative=wrap(alpha+theta);
+   // Constant incident irradiance. Retain nominal intercepted watts within
+   // ±60° of either side's normal. Near grazing, limit the incident flux.
+   const normal=a=>Math.abs(Math.cos(D*a));
+   const watts=normal(relative)<1e-12?0:base*(normal(relative)/Math.max(.5,normal(alpha)));
+   if(!watts)return {part,relative,watts,f:[0,0,0],torque:0,fraction:0};
+   const {out,y,fraction}=lookup(relative,!rotate);
+   const incoming=axis(relative),outgoing=rot(out,-relative);
+   const body=incoming.map((v,j)=>clean(v-outgoing[j]));
+   const f=scale(rot(body,theta),K*watts);
+   // r_in=(0,0,-z), r_out=(x_c,y_c,+z). Reverse the two faces for rear light.
+   // (r × p)_x=y p_z-z p_y. Energy not transmitted is assumed absorbed.
+   const z=Math.abs(relative)>90?-com:com;
+   const torque=K*watts*clean(z*incoming[1]-y*outgoing[2]+z*outgoing[1]);
+   return {part,relative,watts,f,torque,fraction}
+  }
+  const path=[],n=rotate?substeps:1,h=dt/n;
+  let p=[0,0,0],v=[0,0,0],theta=0,omega=0,q=load(0,0);
+  for(let i=0;i<=duration/dt;i++){
+   const t=i*dt;
+   // Finish the full preceding segment under A, then change only the force.
+   if(c.switched&&t===switchTime)q=load(theta,1);
+   path.push({t,p:p.slice(),v:v.slice(),theta,omega,...q,f:q.f.slice()});
+   if(t===duration)break;
+   // Velocity Verlet. Force/torque depend on pose only for each source.
+   // 1 nN/g = 0.001 mm/s². 1 nN mm/(g mm²) = 0.001 rad/s².
+   for(let s=0;s<n;s++){
+    let next=q;
+    if(rotate){
+     omega+=.5*h*.001*q.torque/(inertia*D);
+     theta+=h*omega;
+     next=load(theta,q.part);
+     omega+=.5*h*.001*next.torque/(inertia*D)
+    }
+    if(move)for(let j=0;j<3;j++){
+     v[j]+=.5*h*.001*q.f[j]/mass;p[j]+=h*v[j];
+     v[j]+=.5*h*.001*next.f[j]/mass
+    }
+    q=next
+   }
+  }
+  return {path,stopped:false,reason:'',com,inertia,grade:move&&duration===T?grade(path,c):null}
+ }
+ return {run}
+})();
+if(typeof module==='object'&&module.exports)module.exports=BenchMotion;
+
+;
+// Verified fixed-attitude aperture recipes. Coordinates in editor grid cells;
+// (0,0) is bottom-left. Each call uses the same rasterizer as the pointer tool.
+// Rebuild the selected design lazily, including the deterministic phase updates.
+const BenchPresets=(()=>{
+ 'use strict';
+ const W=typeof WavePhysics==='undefined'?require('./physics.js'):WavePhysics;
+ const S=typeof LabSketch==='undefined'?require('./sketch.js'):LabSketch;
+ const E=typeof ExternalLab==='undefined'?require('./external.js'):ExternalLab;
+ const recipes={
+  guideRing(draw){
+   draw('ring',[32,32],[49,32],4);
+   for(const y of [8,56])draw('line',[2,y],[62,y],4);
+   for(const x of [9,55])draw('disc',[x,32],[x+3,32]);
+  },
+  twinRing(draw){
+   draw('ring',[32,32],[57,32],6);
+   draw('ring',[32,32],[47,32],6);
+   draw('disc',[32,32],[38,32]);
+  },
+  ripple(draw){
+   draw('grating',[5,28],[59,28],5,{bend:9,pitch:8,count:6});
+  },
+  honey(draw){
+   for(let j=0;j<5;j++)for(let i=0;i<5-j%2;i++){
+    const x=8+12*i+6*(j%2),y=10+11*j;
+    draw('disc',[x,y],[x+5.25,y]);
+   }
+  },
+  wings(draw){
+   for(const sign of [-1,1]){
+    draw('taper',[32,32],[32+sign*23,32],15);
+    for(const y of [14,50]){
+      draw('curve',[32,32],[32+sign*23,y],9,{bend:sign*(y-32)/3});
+    }
+   }
+  },
+  crossGrid(draw){
+   draw('grating',[4,32],[60,32],3,{bend:0,pitch:10,count:6});
+   draw('grating',[32,4],[32,60],3,{bend:0,pitch:10,count:6});
+  },
+  twinSlit(draw){
+   for(const sign of [-1,1]){
+    draw('curve',[7,32+sign*8],[57,32+sign*8],12,{bend:sign*10});
+   }
+   draw('line',[13,32],[51,32],5);
+  },
+  quadrant(draw){
+   for(const x of [17,47])for(const y of [17,47]){
+     draw('disc',[x,y],[x+13,y]);draw('ring',[x,y],[x+7,y],3,{value:0})
+   }
+  },
+  iris(draw){
+    draw('ring',[32,32],[57,32],8);
+    for(const [x,y] of [[47,32],[32,47],[17,32],[32,17]])
+      draw('taper',[32,32],[x,y],15)
+  }
+ };
+ function makeMask(key){
+  let mask=S.preset('blank');
+  recipes[key]((tool,a,b,width=3,params={})=>{mask=S.stroke(mask,{tool,width,...params},a)(b)});
+  return mask
+ }
+ function straight(angleA){
+  return {switched:false,angleA,angleB:angleA,wattsA:2,wattsB:2,targetA:0,targetB:0,switchTime:300,mass:10}
+ }
+ function turn(sign){
+  return {...straight(0),switched:true,angleB:40*sign,targetB:35*sign,wattsB:4}
+ }
+ // The first item is a control with zero initial phase, deliberately untrained.
+ const cases=[
+  ['guideRing','対称リング','上下の線を中央から等距離に。正面照射で回転を許し、リングをずらした場合と比べましょう。',1,straight(0)],
+  ['twinRing','二重リング','線幅 4.8 mm の輪を同心に重ね、−12° 入射で位相層だけを学習します。',1,straight(-12)],
+  ['ripple','波形格子','間隔 6.4 mm で曲線を6本に。3層と1層で横方向の力を比べましょう。',3,straight(8)],
+  ['honey','千鳥配列','円板を半ピッチずつずらし、2層を通す前後の出射方向を見比べます。',2,straight(-12)],
+  ['wings','扇形分岐','中央から両側へ同じ太さに広げ、＋Y と −Y の偏りを確認します。',2,straight(8)],
+  ['crossGrid','交差格子','同じ間隔の格子を縦横に重ねます。300秒で照射を切り替え、速度と力を比べましょう。',2,turn(1)],
+  ['twinSlit','対向する弧','上下の弧を外向きに反らせ、中央の線を残して、斜め入射の横力を抑えるよう学習します。',1,straight(-12)],
+  ['quadrant','四つの輪','4つの輪の間隔をそろえ、後半は −40° から照射します。負の向きへの転向を確認しましょう。',1,turn(-1)],
+  ['iris','十字と外周','外周の輪を残し、中央から四方へ広げます。入射を16°から23°に変え、限界を試しましょう。',1,straight(16)]
+ ];
+ const summary={
+  guideRing:{"before":{"angleA":0,"angleB":0,"errorA":0,"errorB":0,"turn":0,"ok":true,"alongA":101.30400277,"alongB":101.30400277},"grade":{"angleA":0,"angleB":0,"errorA":0,"errorB":0,"turn":0,"ok":true,"alongA":101.30400277,"alongB":101.30400277}},
+  twinRing:{"before":{"angleA":-12.30849973,"angleB":-12.30849973,"errorA":12.30873411,"errorB":12.30873411,"turn":0,"ok":false,"alongA":83.13956632,"alongB":83.13956632},"grade":{"angleA":-1.36936848,"angleB":-1.36936848,"errorA":1.36944949,"errorB":1.36944949,"turn":0,"ok":true,"alongA":100.37963085,"alongB":100.37963085}},
+  ripple:{"before":{"angleA":9.19101036,"angleB":9.19101036,"errorA":9.19108995,"errorB":9.19108995,"turn":0,"ok":false,"alongA":90.80483749,"alongB":90.80483749},"grade":{"angleA":-0.02048273,"angleB":-0.02048273,"errorA":0.29571357,"errorB":0.29571357,"turn":0,"ok":true,"alongA":99.70609076,"alongB":99.70609076}},
+  honey:{"before":{"angleA":-13.17203321,"angleB":-13.17203321,"errorA":13.17256297,"errorB":13.17256297,"turn":0,"ok":false,"alongA":81.49897125,"alongB":81.49897125},"grade":{"angleA":-0.66185752,"angleB":-0.66185752,"errorA":0.66185827,"errorB":0.66185827,"turn":0,"ok":true,"alongA":95.92882883,"alongB":95.92882883}},
+  wings:{"before":{"angleA":8.14308649,"angleB":8.14308649,"errorA":8.14316085,"errorB":8.14316085,"turn":0,"ok":false,"alongA":82.6294115,"alongB":82.6294115},"grade":{"angleA":0.13536799,"angleB":0.13536799,"errorA":0.13562944,"errorB":0.13562944,"turn":0,"ok":true,"alongA":97.35128418,"alongB":97.35128418}},
+  crossGrid:{"before":{"angleA":-0.16045042,"angleB":29.01983473,"errorA":0.27019909,"errorB":5.98046542,"turn":29.1806129,"ok":false,"alongA":23.1726956,"alongB":108.6031502},"grade":{"angleA":-0.11184111,"angleB":34.30162604,"errorA":0.12769564,"errorB":0.69850406,"turn":34.41349218,"ok":true,"alongA":25.16660699,"alongB":117.13671866}},
+  twinSlit:{"before":{"angleA":-12.23130843,"angleB":-12.23130843,"errorA":12.23180272,"errorB":12.23180272,"turn":0,"ok":false,"alongA":76.26089387,"alongB":76.26089387},"grade":{"angleA":-0.0737128,"angleB":-0.0737128,"errorA":0.08244816,"errorB":0.08244816,"turn":0,"ok":true,"alongA":94.56374326,"alongB":94.56374326}},
+  quadrant:{"before":{"angleA":0.26797835,"angleB":-28.78862406,"errorA":0.33867039,"errorB":6.21235634,"turn":29.05664512,"ok":false,"alongA":22.06775804,"alongB":101.70358959},"grade":{"angleA":-0.30677459,"angleB":-34.85859428,"errorA":0.33698201,"errorB":0.15336941,"turn":34.55185597,"ok":true,"alongA":24.2874478,"alongB":114.57047163}},
+  iris:{"before":{"angleA":16.74255456,"angleB":16.74255456,"errorA":16.74255637,"errorB":16.74255637,"turn":0,"ok":false,"alongA":68.58390623,"alongB":68.58390623},"grade":{"angleA":1.62312307,"angleB":1.62312307,"errorA":1.62436344,"errorB":1.62436344,"turn":0,"ok":true,"alongA":86.98401048,"alongB":86.98401048}}
+ };
+ const list=cases.map(([id,name,hint,layers,cfg])=>({
+  id,name,hint,layers,cfg,steps:id==='guideRing'?0:12,...summary[id]
+ }));
+ const masks=new Map();
+ function raw(id){
+  if(!Object.hasOwn(recipes,id))throw new RangeError('Unknown design');
+  if(!masks.has(id))masks.set(id,makeMask(id));
+  return masks.get(id)
+ }
+ function mask(id){return raw(id).slice()}
+ function initial(id,layers){
+  const m=new W({mask:mask(id),layers,seed:1,freq:60,gap:12});
+  if(id==='guideRing')m.phases.forEach(v=>v.fill(0));
+  return m
+ }
+ function load(id,trained=true){
+  const item=list.find(x=>x.id===id);
+  if(!item)throw new RangeError('Unknown design');
+  const model=initial(id,item.layers),cfg={...item.cfg};
+  if(trained&&item.steps)E.train(model,cfg,item.steps);
+  return {model,cfg}
+ }
+ // Soft Dice overlap of the transmission amplitudes. Pooling in 8×8 blocks
+ // keeps small shifts comparable, without treating empty space as a match.
+ function pooled(v){
+  const p=new Float64Array(64);
+  for(let i=0;i<v.length;i++)p[(i>>9)*8+((i>>3)&7)]+=v[i];
+  return p
+ }
+ function overlap(a,b){
+  let dot=0,power=0;
+  for(let i=0;i<a.length;i++){dot+=a[i]*b[i];power+=a[i]*a[i]+b[i]*b[i]}
+  return power?2*dot/power:0
+ }
+ // A uniform plate overlaps all filled pixels, but has no spatial pattern.
+ function contrast(a,b){
+  let x=0,y=0,dot=0,power=0;
+  for(let i=0;i<a.length;i++){
+   x+=a[i];y+=b[i];dot+=a[i]*b[i];power+=a[i]**2+b[i]**2
+  }
+  return Math.max(0,2*(dot-x*y/a.length)/(power-(x*x+y*y)/a.length))
+ }
+ function nearest(m,cfg){
+  let best=null;
+  const v=m.mask,p=pooled(v),layers=m.phases.length;
+  for(const item of list){
+   const b=raw(item.id),q=item.cfg;
+   const shape=.50*overlap(v,b)+.25*overlap(p,pooled(b))+.25*contrast(v,b);
+   const alignment=(key,range)=>Number.isFinite(cfg[key])?Math.max(0,1-Math.abs(q[key]-cfg[key])/range):0;
+   const bearing=k=>(alignment('angle'+k,60)+alignment('target'+k,90))/2;
+   const incidence=q.switched&&cfg.switched?(bearing('A')+bearing('B'))/2:bearing('A');
+   const fit=.72+.12*(1-Math.abs(item.layers-layers)/3)+.08*(q.switched===cfg.switched)+.08*incidence;
+   const similarity=Math.min(1,shape*fit);
+   if(!best||best.similarity<similarity)best={item,similarity}
+  }
+  return best
+ }
+ return {list,mask,load,nearest,initial,straight,turn}
+})();
+if(typeof module==='object'&&module.exports)module.exports=BenchPresets;
+
+;
+// Laboratory controls shared by the stand-alone editor and Studio.
+const BenchPanel=(()=>{
+ const $=k=>document.getElementById('be'+k),q=s=>Array.from($('Lab').querySelectorAll(s));
+ const round=(x,n=1)=>x==null?'—':Number(x.toFixed(n)).toFixed(n);
+ const degrees=(x,n=1)=>x==null?'—':round(x,n)+'°';
+ const length=v=>Math.hypot(...v);
+ const btn=(k,t)=>'<button id="be'+k+'">'+t+'</button>';
+ const lines=(data,pairs)=>pairs.map(([k,v])=>'<button data-'+data+'="'+k+'">'+v+'</button>').join('');
+ function dial(id,title){
+  // Y–Z projection. A rightward drag selects +Y; up is +Z.
+  const key='angle'+id;
+  return `<div class="bmDirection"><div class="bmCompass">
+   <svg data-compass="${id}" viewBox="0 0 120 120" role="slider" tabindex="0" aria-label="照射 ${id} の入射角" aria-valuemin="0" aria-valuemax="360">
+    <circle cx="60" cy="60" r="42" fill="#091621" stroke="#3d6179"/>
+    <circle cx="60" cy="60" r="36" fill="none" stroke="#314e65" stroke-width="5" stroke-dasharray="1 8.425"/>
+    <path d="M23 60H97M60 23V97" stroke="#284053"/>
+    <path d="M37 61H83" stroke="#afbbca" stroke-width="3"/>
+    <text x="60" y="12">0°</text><text x="110" y="63">90°</text>
+    <text x="60" y="118">180°</text><text x="10" y="63">270°</text>
+    <g id="beNeedle${id}"><path d="M60 92V22" stroke="#7eeedb" stroke-width="2.2"/>
+     <path d="M60 18L53 31L60 28L67 31Z" fill="#69f7dc"/>
+     <circle cx="60" cy="18" r="4.5" fill="#cbfff8" stroke="#45baa8"/></g>
+    <circle cx="60" cy="60" r="3" fill="#f9d496"/>
+   </svg>
+  </div><div class="bmRingTools">
+   <label>${title}<span><input type="number" min="-360" max="360" step="1" id="be${key}" aria-label="入射角 ${id} 度"> °</span></label>
+   <input id="beArc${id}" type="range" min="0" max="360" step="1" aria-label="角度スライダー ${id}">
+   <div class="bmSnap">${[0,90,180,270].map(v=>'<button data-snap="'+id+v+'">'+v+'°</button>').join('')}</div>
+   <small id="beFace${id}"></small></div></div>`
+ }
+ function drawDial(id,v){
+  const a=v<0?v+360:v;
+  $('Needle'+id).setAttribute('transform','rotate('+a+' 60 60)');
+  $('Needle'+id).parentNode.setAttribute('aria-valuenow',a);
+  $('Arc'+id).value=a;
+  const f=ExternalLab.powerFactor(v);
+  $('Face'+id).textContent=(!f?'真横':a>90&&a<270?'裏面から':'表面から')+'　実効 '+round(f*+$('watts'+id).value,2)+' W'
+ }
+ function bindDial(id,onAngle){
+  const area=$('Needle'+id).parentNode,num=$('angle'+id),range=$('Arc'+id);
+  let pointer=null,pending=null,last=0;
+  function change(x,release=false){
+   const value=Math.min(360,Math.max(-360,Math.round(x)));
+   num.value=value;drawDial(id,value);clearTimeout(pending);
+   const flush=()=>{last=performance.now();onAngle(id,value)};
+   if(release||performance.now()-last>140)flush();else pending=setTimeout(flush,145)
+  }
+  function move(e,done=false){
+   if(e.pointerId!==pointer)return;
+   const b=area.getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2;
+   if(Math.hypot(dx,dy)>4)change((Math.atan2(dx,-dy)*180/Math.PI+360)%360,done)
+  }
+  area.onpointerdown=e=>{
+   if(pointer!==null||e.button!==0)return;
+   pointer=e.pointerId;area.setPointerCapture(pointer);move(e)
+  };
+  area.onpointermove=e=>move(e);
+  area.onpointerup=e=>{move(e,true);pointer=null};
+  area.onpointercancel=area.onlostpointercapture=()=>{pointer=null};
+  area.onkeydown=e=>{
+   const by=e.shiftKey?15:1,step={ArrowUp:by,ArrowRight:by,ArrowDown:-by,ArrowLeft:-by}[e.key];
+   if(step){e.preventDefault();change((+range.value+step+360)%360,true)}
+  };
+  for(const b of q('[data-snap^="'+id+'"]'))b.onclick=()=>change(+b.dataset.snap.slice(1),true);
+  num.oninput=()=>{if(num.value)drawDial(id,+num.value)};
+  num.onchange=()=>change(+num.value,true);
+  num.onkeydown=e=>{if(e.key==='Enter')num.blur()};
+  range.oninput=()=>change(+range.value);
+  range.onchange=()=>change(+range.value,true);
+  return ()=>clearTimeout(pending)
+ }
+ function layout(){
+  $('World').insertAdjacentHTML('beforebegin',`
+   <div id="beViewportBar"><label><select id="beView" aria-label="視点">
+    <option value="iso">斜め</option><option value="top">上面 +Z</option><option value="bottom">下面 −Z</option>
+    <option value="front">正面 −Y</option><option value="back">背面 +Y</option><option value="right">右 +X</option><option value="left">左 −X</option>
+   </select></label>
+   <div id="beSections">${lines('section',[['full','立体波'],['slice','断面'],['layers','層別']])}</div>
+   ${btn('Keys','操作 ?')}</div>`);
+  $('Meters').insertAdjacentHTML('afterend',`<div id="beGuide">
+   <canvas id="beNearPic" width="96" height="96"></canvas><div><b id="beNearTitle"></b><small id="beTip"></small></div>
+   <button id="beGallery">成功例 ›</button></div>`);
+  $('Design').insertAdjacentHTML('beforebegin',`<div id="beBench" hidden>
+   <div class="bmHead"><b>運動の拘束</b>${btn('Details','詳細設定')}</div>
+   <div id="beModes"><span id="beMov"></span><span id="beRot"></span><span id="beMassLabel"></span></div>
+   <div class="bmHead"><b>機体全体の力</b><small>実験室座標 ／ nN</small></div>
+   <div class="bmAxes" id="beForce"></div>
+   <div class="bmRow"><span>X 軸トルク</span><strong id="beTorque"></strong></div>
+   <div class="bmRow"><span>回転角・角速度</span><strong id="beAttitude"></strong></div>
+   <div class="bmRow"><span>機体への入射角</span><strong id="beRelative"></strong></div>
+   <div class="bmRow"><span>速度・原点からの距離</span><strong id="bePosition"></strong></div>
+   <div id="beJudgment"></div>
+   <div id="beStackLine" class="bmHead"><b>内部の波</b><small>入射側から順に選択</small></div>
+   <div id="beStack"><canvas id="beProbe" width="256" height="256"></canvas><div><div id="beNodes"></div><small id="beProbeInfo"></small></div></div>
+   <div class="bmHead"><button id="beTurnDemo">非対称の回転例</button><button id="beBenchCsv">運動 CSV</button></div>
+  </div>`);
+  $('Trial').insertAdjacentHTML('beforeend','<button id="beInspect">この設計で力と回転を調べる　→</button>');
+  $('Settings').insertAdjacentHTML('afterbegin','<p class="bmMessage">円の周りをドラッグするか、度数を入力します。矢印は波の進む向きです。0° は ＋Z、90° は ＋Y、180° は −Z、270° は −Y です。</p>');
+  $('Lab').insertAdjacentHTML('beforeend',`
+   <dialog id="beMotion" class="bmPopup">
+    <div class="bmHead"><h3>詳細設定</h3><button data-dismiss="Motion" aria-label="設定を閉じる">✕</button></div>
+    <p>移動と回転は別々に解放できます。設定を適用すると0秒から計算し直します。</p>
+    <label class="bmSwitch"><span><b>移動</b><small>合力に応じて X・Y・Z 方向へ</small></span><input id="beMove" type="checkbox"></label>
+    <label class="bmSwitch"><span><b>回転</b><small>重心を通る X 軸のトルクで回転</small></span><input id="beRotate" type="checkbox"></label>
+    <div class="bmHead">再生速度<select id="beRate">${[5,15,30,60,120].map(n=>'<option value="'+n+'">'+n+'×</option>').join('')}</select></div>
+    <p>初速・初期角速度はゼロ。入射は実験室に固定され、板が傾くと受ける電力も変化します。入出射の作用点からトルクを近似し、一様な板の慣性で計算します。軌道重力・反射・3軸自由姿勢は含みません。</p>
+    <div class="bmHead">${btn('Fix','両方を固定')}<button class="beGo" id="beApplyMotion">適用して再生</button></div>
+   </dialog>
+   <dialog id="beCatalog" class="bmPopup">
+    <div class="bmHead"><h3>成功した設計</h3><button data-dismiss="Catalog" aria-label="一覧を閉じる">✕</button></div>
+    <p>形状と照射条件を一緒に読み込みます。数値は姿勢固定・移動ありでの600秒後の誤差です。回転を解放すると結果が変わります。</p>
+    <div id="beCards"></div><p id="beWait" role="status"></p>
+   </dialog>
+   <dialog id="beShortcuts" class="bmPopup">
+    <div class="bmHead"><h3>ビューポートの操作</h3><button data-dismiss="Shortcuts" aria-label="操作説明を閉じる">✕</button></div>
+    <p>ドラッグで視点を回転、ホイールまたはピンチで拡大・縮小。Shift＋ドラッグまたは中ボタンで平行移動します。</p>
+    <p>1 で正面、3 で右側、7 で上面、F で全体に戻ります。Space は試験の再生・停止です。作図は「01 自由造形」で格子を選び、方眼をドラッグ。編集面を選び、G で移動、矢印キーで1セルずつ、Shift 併用で4セルずつ移動。R で90°回転、Ctrl＋Z で元に戻せます。</p>
+    <p>照射方向は「02 外部照射」の円か数値で指定します。「目標の速度角」は採点と学習の目標です。「03 直進・転向」は姿勢固定の予測、「04 組合せ実験」は拘束を選べる試験です。</p>
+    <p>断面は中央の Y–Z 面、層別は各面を通った直後の電場。赤と青は電場の正負です。内部の強度図は面ごとに明るさを正規化しています。</p>
+   </dialog>`)
+ }
+ function create(api){
+  layout();
+  const P=BenchPresets,el=(k,fn)=>$(k).onclick=fn;
+  const read=api.read,scene=()=>read().scene;
+  let flags={move:false,rotate:false,rate:60},section='full',nearest=null;
+  let trace=null,cached=null,stamp=null,layer=0,token=0,playing=false;
+  const cancel=['A','B'].map(id=>bindDial(id,api.onAngle));
+  const refreshAngles=()=>{for(const id of ['A','B'])drawDial(id,read().cfg['angle'+id])};
+  function setSection(next){
+   section=next;scene()?.section(next);api.choose('section',next);
+   if(next==='slice')$('View').value='right';
+   if(next!=='full')api.light();
+   if(read().mode===3){stamp=null;paint(+$('Time').value)}
+  }
+  for(const b of q('[data-section]'))b.onclick=()=>setSection(b.dataset.section);
+  $('Lab').addEventListener('beamview',e=>{$('View').value=e.detail});
+  const view=k=>{$('View').value=k;scene()?.view(k)};
+  $('View').onchange=()=>view($('View').value);
+  for(const b of q('[data-dismiss]'))b.onclick=()=>$(b.dataset.dismiss).close();
+  el('Keys',()=>$('Shortcuts').showModal());
+  $('Lab').addEventListener('keydown',e=>{
+   if(q('dialog[open]').length||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,textarea,[role="slider"]')||read().busy)return;
+   const v={'1':'front','3':'right','7':'top'}[e.key];
+   if(v){view(v);e.preventDefault()}
+   if(e.key.toLowerCase()==='f')$('Home').click();
+   if(e.code==='Space'&&read().mode>=2&&e.target.tagName!=='BUTTON'){e.preventDefault();$('Play').click()}
+  });
+  function guide(){
+   const {m,cfg}=read();
+   nearest=P.nearest(m,cfg);
+   const {item,similarity}=nearest;
+   LabSketch.preview($('NearPic'),P.mask(item.id));
+   $('NearTitle').textContent=(similarity<.25?'参考例':'近い成功例')+'　'+item.name+'　／　'+item.layers+'層';
+   let hint=item.hint;
+   if(!(cfg.wattsA||(cfg.switched&&cfg.wattsB)))hint='入射電力がゼロです。「02 外部照射」で電力を上げてください。';
+   else if(!ExternalLab.powerFactor(cfg.angleA))hint='真横からの照射では板の投影面積がゼロです。角度を変えてみましょう。';
+   else if(cfg.switched&&Math.abs((cfg.angleB-cfg.angleA)%360)<1e-9&&cfg.targetA!==cfg.targetB)
+    hint='姿勢固定では強さだけで転向できません。照射 B の角度も変えてみましょう。';
+   else if(!m.mask.some(v=>v>0))hint='白紙は全吸収のため、位相層へ波が届きません。まず透過する部分を描きます。';
+   else if(Math.cos(cfg.angleA*Math.PI/180)<0&&cfg.targetA===0)hint='裏から入射しています。正面への直進を狙うなら表面へ戻すか、目標の速度角を見直します。';
+   else if(!m.phases.length&&cfg.targetA===0)hint='正面から照射し、上下の形をそろえます。斜め照射なら位相層を加えて学習を試せます。';
+   $('Tip').textContent=hint;
+   $('Guide').title='振幅分布と層数・条件を比較した近さ '+Math.round(100*similarity)+'%。成功確率ではありません。'
+  }
+  function gallery(){
+   api.pause();const box=$('Cards');
+   const items=P.list.slice().sort((a,b)=>+(b.id===nearest.item.id)-+(a.id===nearest.item.id));
+   box.replaceChildren();$('Wait').textContent='';
+   const serial=++token;
+   for(const t of items){
+    const b=document.createElement('button');b.dataset.winner=t.id;
+    const x=t.cfg,angles=x.switched?x.angleA+'° → '+x.angleB+'°':x.angleA+'°';
+    b.innerHTML='<canvas width="128" height="128"></canvas><div><strong>'+t.name+'　'+t.layers+'層</strong>'+
+     '<small>'+(x.switched?'転向':'直進')+'　入射 '+angles+'　／　誤差 '+degrees(t.grade.errorB,2)+'</small><small>'+t.hint+'</small></div><span>›</span>';
+    LabSketch.preview(b.querySelector('canvas'),P.mask(t.id));
+    b.onclick=()=>{
+     box.inert=true;b.querySelector('span').textContent='…';$('Wait').textContent='設計を再計算中…';
+     requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(serial!==token||!$('Catalog').open)return;
+      try{
+       const sample=P.load(t.id),prior=t.steps?P.load(t.id,false).model:null;
+       if(!ExternalLab.run(sample.model,sample.cfg).grade.ok)throw Error('保存した試験結果を再現できませんでした。');
+       $('Catalog').close();api.install(sample.model,sample.cfg,prior);
+       api.notify(t.name+'　姿勢固定での成功例を再現しました')
+      }catch(e){$('Wait').textContent=e.message}
+      finally{box.inert=false}
+     }))
+    };
+    box.append(b)
+   }
+   box.inert=false;$('Catalog').showModal();$('Catalog').scrollTop=0
+  }
+  el('Gallery',gallery);
+  el('Inspect',()=>api.tab(3));
+  el('TurnDemo',()=>{
+   const mask=LabSketch.preset('ring');mask.fill(0,0,2048);
+   const model=new WavePhysics({mask,layers:2});
+   flags={move:true,rotate:true,rate:60};
+   api.install(model,{...api.defaults(),switched:false},null);api.play()
+  });
+  el('Details',()=>{
+   api.pause();$('Move').checked=flags.move;$('Rotate').checked=flags.rotate;$('Rate').value=flags.rate;
+   $('Motion').showModal()
+  });
+  el('Fix',()=>{$('Move').checked=$('Rotate').checked=false});
+  el('ApplyMotion',()=>{
+   flags={move:$('Move').checked,rotate:$('Rotate').checked,rate:+$('Rate').value};
+   $('Motion').close();api.tab(3);api.play()
+  });
+  function probe(row,item){
+   const {m}=read(),n=m.phases.length,rev=item.back&&n>0;
+   const names=['格子',...m.phases.map((_,i)=>'層 '+(i+1))];
+   if(rev)names.reverse();
+   layer=Math.min(layer,n);
+   const key=names.join('-');
+   if($('Nodes').dataset.key!==key){
+    $('Nodes').dataset.key=key;
+    $('Nodes').innerHTML=lines('node',names.map((v,i)=>[i,v]));
+    for(const b of q('[data-node]'))b.onclick=()=>{layer=+b.dataset.node;stamp=null;paint(+$('Time').value)}
+   }
+   api.choose('node',layer);
+   const data=item.res.planes[layer],cv=$('Probe'),c=cv.getContext('2d'),values=new Float64Array(data.re.length);
+   let peak=0,power=0;
+   for(let i=0;i<values.length;i++){
+    const a=values[i]=row.watts*(data.re[i]**2+data.im[i]**2);
+    peak=Math.max(peak,a);power+=a
+   }
+   for(let i=0;i<values.length;i++){
+    const f=peak?Math.sqrt(values[i]/peak):0;
+    c.fillStyle='rgb('+Math.floor(6+228*f*f)+','+Math.floor(16+235*f)+','+Math.floor(28+212*Math.sqrt(f))+')';
+    c.fillRect((i%64)*4,(63-(i>>6))*4,4,4)
+   }
+   $('ProbeInfo').textContent=names[layer]+' 直後　相対強度 ／ 入射基準の合計 '+(row.watts?round(power*100/row.watts)+'%':'—')
+  }
+  const label=(id,base,v)=>{$(id).textContent=base+' '+(v?'ON':'OFF');$(id).classList.toggle('bmLit',v)};
+  function sync(){
+   const {m,cfg,mode,prior}=read();cancel.forEach(f=>f());refreshAngles();guide();
+   $('Bench').hidden=mode!==3;$('Presets').hidden=mode===3;
+   $('Guide').hidden=mode===2;
+   $('ViewportBar').hidden=mode===2;
+   stamp=cached=null;trace=null;
+   if(mode!==3){scene()?.pose(null);return}
+   label('Mov','移動',flags.move);label('Rot','回転 X',flags.rotate);
+   $('MassLabel').textContent=cfg.mass+' g　'+flags.rate+'×';
+   trace=BenchMotion.run(m,cfg,flags);
+   const g=trace.grade;
+   const v=$('Judgment'),ref=read().result.grade;
+   const prev=read().reference?.grade;
+   const fixed=(prev?'学習前 '+degrees(prev.errorB,2)+' → ':'')+degrees(ref.errorB,2);
+   v.className=g?(g.ok?'good':'bad'):'';
+   const reason=!g?'移動を固定中':g.ok?'成功':g.errorB==null?'失敗・静止':(g.alongB<1||(cfg.switched&&g.alongA<.25))?'失敗・変位不足':'失敗・角度超過';
+   v.innerHTML='<b>'+reason+'</b>　'+(g?'終点誤差 '+degrees(g.errorB,2):'詳細設定で移動を ON')+
+    '<small>姿勢固定での終点誤差　'+fixed+'</small>'+
+    (g&&cfg.switched?'<small>切替時の誤差 '+degrees(g.errorA,2)+'　／　速度の転向 '+degrees(g.turn,2)+'</small>':'');
+   $('Time').max=trace.path.length-1;
+   $('Progress').textContent=(prior?'学習前と比較中。':'')+(m.phases.length?'格子を保ち位相層だけを':'格子の振幅を')+'姿勢固定の条件で学習し、現在の拘束で再試験します。';
+   paint(0)
+  }
+  function paint(i){
+   if(!trace||read().mode!==3)return;
+   const row=trace.path[i],{m,cfg,result}=read();
+   const id=row.part?'B':'A',now=performance.now();
+   if(stamp===i)return;
+   if(!cached||cached.angle!==row.relative||cached.watts!==row.watts||cached.part!==row.part){
+    // At rest, reuse the two fields computed by the fixed-attitude solver.
+    const item=row.theta===0?(row.part?result.b:result.a):ExternalLab.measure(m,row.relative);
+    cached={angle:row.relative,watts:row.watts,part:row.part,item};
+    scene()?.update(m,item,row.watts)
+   }
+   scene()?.pose(row,trace.com,trace.path);
+   if(stamp===null||!playing||trace.path[stamp]?.part!==row.part||now-(cached.probed||0)>120){
+    probe(row,cached.item);cached.probed=now
+   }
+   stamp=i;
+   $('Time').value=i;$('Now').textContent=row.t+' s';api.choose('part',row.part);
+   $('Label').textContent=id+'　'+cfg['angle'+id]+'°　'+round(row.watts,2)+' W';
+   $('Legend').textContent=section==='slice'?'中央 Y–Z 断面　／　赤・青は電場の正負':section==='layers'?'位相層と通過直後の電場':'矢印は向きのみ　／　軌跡は実寸';
+   $('Meters').innerHTML=api.stat('入射',round(row.watts,2)+' W')+api.stat('透過',round(row.watts*row.fraction,2)+' W','beBlue')+api.stat('合力',round(length(row.f),3)+' nN','beOrange');
+   $('Force').innerHTML=row.f.map((v,j)=>'<span><em>'+'XYZ'[j]+'</em> '+(v>=.0005?'+':'')+round(v,3)+'</span>').join('');
+   $('Torque').textContent=round(row.torque,3)+' nN·mm';
+   $('Attitude').textContent=degrees(row.theta,2)+' ／ '+degrees(row.omega,3)+'/s';
+   $('Relative').textContent=degrees(row.relative)+'　'+(!row.watts?'照射なし':cached.item.back?'裏面':'表面');
+   $('Position').textContent=round(length(row.v),3)+' mm/s ／ '+round(length(row.p),2)+' mm'
+  }
+  function exportRun(){
+   if(!trace)return;
+   const {cfg,m}=read();
+   const rows=['t_s,beam,angle_deg,intercepted_W,incidence_local_deg,transmitted_W,x_mm,y_mm,z_mm,vx_mm_s,vy_mm_s,vz_mm_s,fx_nN,fy_nN,fz_nN,torque_x_nNmm,theta_x_deg,omega_x_deg_s,move,rotate,mass_g,frequency_GHz,layers,gap_mm,com_z_mm,inertia_g_mm2,target_A_deg,target_B_deg'];
+   for(const r of trace.path)rows.push([r.t,r.part?'B':'A',cfg[r.part?'angleB':'angleA'],r.watts,r.relative,r.watts*r.fraction,...r.p,...r.v,...r.f,r.torque,r.theta,r.omega,+flags.move,+flags.rotate,cfg.mass,m.config.freq,m.phases.length,m.gap,trace.com,trace.inertia,cfg.targetA,cfg.switched?cfg.targetB:cfg.targetA].join(','));
+   api.save('LUNA60-Bench.csv',new Blob([rows.join('\r\n')],{type:'text/csv'}))
+  }
+  el('BenchCsv',exportRun);
+  return {sync,paint,view,setSection,guide,refreshAngles,
+   close(){token++;cancel.forEach(fn=>fn());trace=cached=null},
+   get:()=>({...flags}),set:v=>{flags={move:v?.move===true,rotate:v?.rotate===true,rate:[5,15,30,60,120].includes(v?.rate)?v.rate:60}},
+   running:on=>{playing=on}}
+ }
+ return {dial,create}
+})();
 
 ;
 // The field here is for a free-space plane wave, not the side-fed waveguide.
@@ -5998,10 +6809,16 @@ const BeamView=(()=>{
  const TAU=2*Math.PI,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
  const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
  const vertexShader=`varying vec3 p,n;
+ uniform mat4 worldToBody;
  void main(){
    n=normal;
-   p=(modelMatrix*vec4(position,1.)).xyz;
-   gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+   vec4 world=modelMatrix*vec4(position,1.);
+   #ifdef FIXED_GRID
+    p=world.xyz;
+   #else
+    p=(worldToBody*world).xyz;
+   #endif
+   gl_Position=projectionMatrix*viewMatrix*world;
  }`;
  const grid=`
  void main(){
@@ -6009,7 +6826,7 @@ const BeamView=(()=>{
    vec2 d=abs(fract(g-.5)-.5)/max(vec2(.0001),fwidth(g));
    float line=1.-smoothstep(.0,.85,min(d.x,d.y));
    float point=1.-smoothstep(.0,1.5,length(d));
-   float f=exp(-dot(p.xy,p.xy)*.00035);
+   float f=.14+.86*exp(-dot(p.xy,p.xy)*.00035);
    vec3 c=vec3(.023,.037,.059)+f*(vec3(.013,.03,.05)
      +line*vec3(.042,.078,.105)+point*vec3(.1,.18,.22));
    gl_FragColor=vec4(c,1.);
@@ -6031,7 +6848,7 @@ const BeamView=(()=>{
  const wave=`
  uniform vec2 clockPhase;
  uniform vec3 k,ray;
- uniform float height,dz,lastGap,depth,intervals,tailSteps,tail,amplitude;
+ uniform float height,dz,lastGap,depth,intervals,tailSteps,tail,amplitude,rear;
  uniform sampler2D plate;
  precision highp sampler3D;
  uniform sampler3D volume;
@@ -6042,6 +6859,7 @@ const BeamView=(()=>{
    float v=dot(a,k);
    return vec2(cos(v),sin(v));
  }
+ vec3 beamCoord(vec3 a){return vec3(a.xy,rear>.5?lastGap-a.z:a.z);}
  vec2 transmitted(vec3 a){
    // Each phase plate is a separate pair of slices. Never interpolate
    // across the deliberately discontinuous phase on opposite faces.
@@ -6056,7 +6874,8 @@ const BeamView=(()=>{
  void main(){
    vec2 uv=p.xy/51.2+.5;
    float val=texture2D(plate,uv).r;
-   float s=dot(incoming(vec3(p.xy,0.)),clockPhase);
+   vec2 e=rear>.5&&lit>0.?transmitted(vec3(p.xy,lastGap)):incoming(vec3(p.xy,0.));
+   float s=dot(e,clockPhase);
    vec3 c=mix(vec3(.075,.12,.16),vec3(.22,.34,.4),val);
    c+=lit*color(s)*abs(s)*(.045+.22*val);
    if(abs(n.z)<.5)c*=.45;
@@ -6065,8 +6884,41 @@ const BeamView=(()=>{
  const paint=`
  void main(){
    float val=texture2D(plate,p.xy/51.2+.5).r;
-   float s=dot(incoming(vec3(p.xy,0.)),clockPhase);
+   vec2 e=rear>.5?transmitted(vec3(p.xy,lastGap)):incoming(vec3(p.xy,0.));
+   float s=dot(e,clockPhase);
    gl_FragColor=vec4(.6*val*abs(s)*color(s),1.);
+ }`;
+ // Sample the central section directly. The incoming solution and the
+ // propagated field meet at the first surface seen by the beam.
+ const sectionField=`
+ uniform float lit;
+ void main(){
+   vec3 q=beamCoord(vec3(0.,p.yz));
+   float amp=texture2D(plate,q.xy/51.2+.5).r;
+   vec3 ink=vec3(.028,.062,.108);
+   if(lit>0.){
+     vec2 e=q.z<0.?incoming(q):transmitted(q);
+     float s=dot(e,clockPhase);
+     ink+=color(s)*(.1*length(e)+.89*min(abs(s),1.));
+     ink+=.24*smoothstep(.9,2.,abs(s));
+   }
+   if(p.z<0.&&p.z>-1.12)ink=mix(vec3(.067,.156,.233),vec3(.67,.94,1.),amp);
+   float j=floor(p.z/dz+.5);
+   if(j>=1.&&j*dz<=lastGap+.01){
+     float width=max(.135,fwidth(p.z)*.47);
+     float edge=smoothstep(width,2.*width,abs(p.z-j*dz));
+     ink=mix(vec3(.76,.76,1.),ink,edge);
+   }
+   gl_FragColor=vec4(ink,1.);
+ }`;
+ // Draw the signed electric field at the output face of each plate.
+ // Offset toward the outgoing side in propagation coordinates.
+ const phaseExit=`
+ void main(){
+   vec2 e=transmitted(beamCoord(p)+vec3(0.,0.,.0001));
+   float s=dot(e,clockPhase);
+   float a=min(1.,.09*length(e)+.91*abs(s));
+   gl_FragColor=vec4(color(s)*(.51+.55*a),.69*a);
  }`;
  // Volume shading emphasizes a thin vertical section for clarity when
  // viewed obliquely. Sample spacing is independent of the animation clock.
@@ -6075,16 +6927,17 @@ const BeamView=(()=>{
    vec3 a=vec3(-25.6,-25.6,${above?'0.':'-24.'});
    vec3 b=vec3(25.6,25.6,${above?'height':'-1.14'});
    vec3 dir=mix(ray,vec3(.00001),lessThan(abs(ray),vec3(.00001)));
-   vec3 d=max((a-p)/dir,(b-p)/dir);
+   vec3 org=beamCoord(p);
+   vec3 d=max((a-org)/dir,(b-org)/dir);
    float len=max(0.,min(d.x,min(d.y,d.z)));
    float stepLen=len/48.;
    vec4 c=vec4(0.);
    for(int i=0;i<48;i++){
-     vec3 pos=p+ray*((float(i)+.5)*stepLen);
+     vec3 pos=org+ray*((float(i)+.5)*stepLen);
      vec2 e=${above?'transmitted':'incoming'}(pos);
      float s=dot(e,clockPhase);
      float v=abs(s);
-     float focus=exp(-.24*pow(abs(dot(pos.xy,normalize(ray.xy))),2.));
+     float focus=exp(-.24*pow(abs(dot(pos.xy,ray.xy/max(.0001,length(ray.xy)))),2.));
      float edge=1.-smoothstep(19.,25.6,max(abs(pos.x),abs(pos.y)));
      float fade=${above?'smoothstep(.5,2.,pos.z)*(1.-smoothstep(height-4.,height,pos.z))':'smoothstep(-24.,-17.,pos.z)'};
      float alpha=1.-exp(-(${above?'.013+.44*focus':'.004+.23*focus'})*
@@ -6114,25 +6967,30 @@ const BeamView=(()=>{
    const t=new T.DataTexture(new Uint8Array(64*64*4),64,64,T.RGBAFormat);
    t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t
   }
-  const maskMap=texture();
+  const maskMap=texture(),body=new T.Group();
+  scene.add(body);
   const u={};
   for(const [key,value] of Object.entries({
    plate:maskMap,clockPhase:new T.Vector2(1,0),ray:V(),k:V(),
-   height:1,dz:1,lastGap:0,depth:1,intervals:1,tailSteps:1,tail:1,lit:0,
-   volume:null,amplitude:1
+   height:1,dz:1,rear:0,lastGap:0,depth:1,intervals:1,tailSteps:1,tail:1,lit:0,
+   volume:null,amplitude:1,worldToBody:new T.Matrix4()
   }))u[key]={value};
   function shader(code,opts={}){
    return new T.ShaderMaterial({vertexShader,fragmentShader:'varying vec3 p,n;\n'+code,uniforms:u,...opts})
   }
   function insert(obj,order,z=0){
-   obj.position.z=z;obj.renderOrder=order;scene.add(obj);return obj
+   obj.position.z=z;obj.renderOrder=order;body.add(obj);return obj
   }
   const mesh=(g,m,...args)=>insert(new T.Mesh(g,m),...args);
   const lines=(g,col,opacity,ord,z=0)=>insert(new T.LineSegments(g,
    new T.LineBasicMaterial({color:col,transparent:true,depthWrite:false,opacity})),ord,z);
-  mesh(new T.PlaneGeometry(800,800),shader(grid),-4,-27);
+  // Keep the lab grid fixed in inertial space; all other meshes move
+  // together. It must never occlude a plate tilted through that plane.
+  const floor=new T.Mesh(new T.PlaneGeometry(40000,40000),
+    shader(grid,{defines:{FIXED_GRID:1},side:T.DoubleSide,depthWrite:false}));
+  floor.position.z=-27;floor.renderOrder=-4;scene.add(floor);
   const support=mesh(new T.BoxGeometry(51.2,51.2,1.12),shader(wave+base),0,-.56);
-  lines(new T.EdgesGeometry(support.geometry),0x90bdce,.76,2,-.56);
+  const lowerEdge=lines(new T.EdgesGeometry(support.geometry),0x90bdce,.76,2,-.56);
   const relief=mesh(new T.BufferGeometry(),shader(alloy,{polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),1);
   const rim=lines(new T.BufferGeometry(),0xe6f7ff,.8,3);
   const gleam=mesh(new T.PlaneGeometry(51.2,51.2),shader(wave+paint,{
@@ -6141,11 +6999,22 @@ const BeamView=(()=>{
    const t=texture(),g=new T.PlaneGeometry(51.2,51.2);
    const layer=mesh(g,new T.MeshBasicMaterial({map:t,side:T.DoubleSide,transparent:true,depthWrite:false}),5+i);
    const outline=lines(new T.EdgesGeometry(g),0xabb9ff,.57,9+i);
-   return {layer,outline,t}
+   const exit=mesh(new T.PlaneGeometry(51.2,51.2),shader(wave+phaseExit,{
+    side:T.DoubleSide,transparent:true,depthWrite:false}),12+i);
+   return {layer,outline,t,exit}
   });
   const gas={transparent:true,depthWrite:false,premultipliedAlpha:true};
   const input=mesh(new T.BoxGeometry(51.2,51.2,22.86),shader(cloud(false),gas),-1,-12.57);
   const output=mesh(new T.BoxGeometry(51.2,51.2,1),shader(cloud(true),gas),8);
+  const cross=mesh(new T.PlaneGeometry(51.2,1).rotateX(Math.PI/2).rotateZ(Math.PI/2),
+   shader(wave+sectionField,{side:T.DoubleSide}),1);
+  const crossEdges=lines(new T.EdgesGeometry(cross.geometry),0x82a4c3,.54,2);
+  let lastMask,lastPhases;
+  // Learning can modify a mask or phase array in place. Rebuild only
+  // after an actual edit; a rigid pose or new incidence reuses the mesh.
+  const changed=(a,b)=>a.length!==b?.length||a.some((x,i)=>x!==b[i]);
+  let motion=null,mode='full',com=0,route=[],lastCamera=null,preset='iso';
+  const pan=V(),axes=[];
   let model,data,watts=0,pendingMask=null,haveField=false,enabled=true,playing=true,alive=true;
   let az=1.05,el=.385,zoom=1,clock=0,previous=0,raf=0,w=0,h=0;
   function geometry(mask){
@@ -6160,10 +7029,10 @@ const BeamView=(()=>{
    relief.visible=!!geometry.index.count;rim.visible=!!edges.attributes.position.count
   }
   function phasePlates(){
-   plates.forEach(({layer,outline,t},j)=>{
+   plates.forEach(({layer,outline,t,exit},j)=>{
     const phase=model.phases[j];layer.visible=outline.visible=!!phase;
     if(!phase)return;
-    layer.position.z=outline.position.z=(j+1)*model.gap;
+    layer.position.z=outline.position.z=exit.position.z=(j+1)*model.gap;
     const a=t.image.data;
     for(let i=0;i<phase.length;i++){
      a[i*4]=78+55*Math.cos(phase[i]);a[i*4+1]=140+82*Math.cos(phase[i]+1.7);
@@ -6208,60 +7077,213 @@ const BeamView=(()=>{
    output.scale.z=height;output.position.z=height/2;
    haveField=true
   }
+  const rad=Math.PI/180;
+  function projection(vec){
+   const q=vec.clone().project(camera);return [(1+q.x)*w/2,(1-q.y)*h/2]
+  }
+  function look(view){
+   const angles={top:[0,Math.PI/2],bottom:[0,-Math.PI/2],front:[0,0],back:[Math.PI,0],
+    right:[Math.PI/2,0],left:[-Math.PI/2,0],iso:[1.05,.385]};
+   [az,el]=angles[view]||angles.iso;
+   pan.set(0,0,0);zoom=1;preset=view;
+   host.dispatchEvent(new CustomEvent('beamview',{bubbles:true,detail:view}));schedule()
+  }
+  function section(next){
+   if(next===mode)return;
+   if(next==='slice'){
+    lastCamera={az,el,zoom,preset,pan:pan.clone()};look('right')
+   }else if(mode==='slice'&&lastCamera){
+    ({az,el,zoom,preset}=lastCamera);pan.copy(lastCamera.pan);lastCamera=null;
+    host.dispatchEvent(new CustomEvent('beamview',{bubbles:true,detail:preset}))
+   }
+   mode=next;schedule()
+  }
   function frame(show){
    const c=Math.cos(el),s=Math.sin(el),a=Math.cos(az),b=Math.sin(az);
-   const span=51.2*(Math.abs(a)+Math.abs(b));
-   const top=show?u.height.value:model.gap*model.phases.length+1.3;
-   const bottom=show?-24:-1.1;
-   const aspect=w/h;
-   const extent=Math.max((top-bottom)*c+s*span,50);
-   const frustum=Math.max((show?1.02:1.22)*extent,(show?1.24:1.1)*span/aspect)/zoom;
+   const dir=V(b*c,-a*c,s),right=V(a,b,0),up=V(-s*b,s*a,c);
+   camera.up.copy(up);
+   const back=!!data.back,last=model.gap*model.phases.length;
+   // Leave room for both illumination directions when rotating through
+   // grazing incidence or switching sources. The camera must not jump.
+   const tail=u.height.value-last,reach=Math.max(tail,24);
+   const top=show&&mode!=='layers'?last+(motion?reach:back?24:tail):last+1.3;
+   const bottom=show&&mode!=='layers'?-(motion?reach:back?tail:24):-1.12;
+   const aspect=w/h,mid=(top+bottom)*.5,half=(top-bottom)*.5;
+   const center=V(0,0,mid),pivot=V(0,0,com);
+   const rot=(motion?.theta||0)*rad;
+   body.rotation.x=rot;
+   body.position.copy(pivot).sub(pivot.clone().applyQuaternion(body.quaternion));
+   if(motion)body.position.add(V(...motion.p));
+   body.updateMatrixWorld(true);
+   u.worldToBody.value.copy(body.matrixWorld).invert();
+   u.ray.value.copy(dir).negate().applyQuaternion(body.quaternion.clone().invert());
+   u.rear.value=+back;
+   if(back)u.ray.value.z*=-1;
+   if(motion&&Number.isFinite(motion.relative)){
+    const incidence=motion.relative*rad;
+    u.k.value.set(0,Math.sin(incidence),Math.abs(Math.cos(incidence))).multiplyScalar(model.k)
+   }else u.k.value.set(data.incident[0],data.incident[1],Math.abs(data.incident[2])).multiplyScalar(model.k);
+   // Project the complete run once per camera pose for a steady frame.
+   // For exceptional runs longer than several body lengths, follow the
+   // specimen at a bounded scale rather than reducing it to a single pixel.
+   let frustum;
+   if(!motion&&mode==='full'&&!back){
+    const span=51.2*(Math.abs(a)+Math.abs(b));
+    const extent=Math.max((top-bottom)*Math.abs(c)+Math.abs(s)*span,50);
+    frustum=Math.max((show?1.02:1.22)*extent,(show?1.24:1.1)*span/aspect)
+   }else{
+    function bounds(axis){
+     let min=Infinity,max=-Infinity;
+     for(const row of (route.length?route:[motion])){
+      const t=(row?.theta||0)*rad,k=Math.cos(t),l=Math.sin(t);
+      const z=-axis.y*l+axis.z*k,y=axis.y*k+axis.z*l;
+      const p=row?.p||[0,0,0];
+      const d=p[0]*axis.x+p[1]*axis.y+(p[2]+com)*axis.z+(mid-com)*z;
+      const radius=25.6*((mode==='slice'?0:Math.abs(axis.x))+Math.abs(y))+half*Math.abs(z);
+      min=Math.min(min,d-radius);max=Math.max(max,d+radius)
+     }
+     return {span:max-min,mid:(max+min)*.5}
+    }
+    const bx=bounds(right),by=bounds(up);
+    frustum=Math.max(53,by.span*1.15,bx.span*(mode==='slice'?1.55:1.22)/aspect);
+    const far=3*Math.max(76,2*half,65/aspect);
+    const chase=Math.max(0,1-far/frustum);
+    center.applyMatrix4(body.matrixWorld);
+    const focusX=center.dot(right),focusY=center.dot(up);
+    center.addScaledVector(right,(bx.mid-focusX)*(1-chase)).addScaledVector(up,(by.mid-focusY)*(1-chase));
+    frustum=Math.min(far,frustum)
+   }
+   frustum/=zoom;center.add(pan);
    camera.top=frustum/2;camera.bottom=-frustum/2;camera.right=frustum*aspect/2;camera.left=-camera.right;
-   const center=V(0,0,(top+bottom)*.5),dir=V(b*c,-a*c,s);
    camera.position.copy(center).addScaledVector(dir,250);
-   camera.lookAt(center);camera.updateProjectionMatrix();camera.updateMatrixWorld();
-   u.ray.value.copy(dir).negate()
+   camera.lookAt(center);camera.updateProjectionMatrix();camera.updateMatrixWorld()
+  }
+  function label(x,y,text,color,align='center',size=11){
+   ctx.save();ctx.font='600 '+size+'px "Yu Gothic UI",sans-serif';ctx.textBaseline='middle';ctx.textAlign=align;
+   ctx.strokeStyle='#03101f';ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeText(text,x,y);
+   ctx.fillStyle=color;ctx.fillText(text,x,y);ctx.restore()
+  }
+  function line(x,y,u,v,col,width=1){
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.lineWidth=width;ctx.strokeStyle=col;ctx.stroke()
+  }
+  function dot(x,y,r,col){
+   ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill()
+  }
+  // Small, clickable world compass. Farther ends are drawn first when
+  // looking along one axis. A drag anywhere else remains an orbit gesture.
+  function compass(){
+   const small=h<270||w<420,r=small?18:25;
+   const x=w-(small?33:47),y=h-(small?51:65);
+   const q=camera.quaternion.clone().invert();
+   const pairs=[['X','#ff8585','right','left'],['Y','#80efb6','back','front'],['Z','#77bcff','top','bottom']];
+   axes.length=0;
+   for(let i=0;i<3;i++){
+    const [key,color,front,back]=pairs[i];
+    for(const sign of [-1,1]){
+     const v=V().setComponent(i,sign).applyQuaternion(q);
+     axes.push({x:x+v.x*r,y:y-v.y*r,z:v.z,key,color,view:sign>0?front:back,sign})
+    }
+   }
+   axes.sort((a,b)=>a.z-b.z);
+   dot(x,y,r+9,'#06101980');
+   for(const p of axes){
+    if(p.z<-.97)continue;
+    line(x,y,p.x,p.y,p.color+(p.sign>0?'de':'6d'),1.4);
+    dot(p.x,p.y,p.sign>0?7:4,p.sign>0?p.color:'#0b1c28');
+    if(p.sign>0){
+     ctx.save();ctx.fillStyle='#03111e';ctx.font='bold 10px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+     ctx.fillText(p.key,p.x,p.y+.5);ctx.restore()
+    }else{
+     ctx.strokeStyle=p.color;ctx.lineWidth=1.3;ctx.stroke()
+    }
+   }
+  }
+  function structureLabels(){
+   if(mode==='full')return;
+   let prev=null;
+   for(let i=0;i<=model.phases.length;i++){
+    const [x,y]=projection(V(mode==='slice'?0:25.6,25.6,i*model.gap).applyMatrix4(body.matrixWorld));
+    const dx=x>w/2?1:-1,tx=clamp(x+dx*17,36,w-36);
+    let ty=y;
+    if(prev!=null&&Math.abs(y-prev)<13)ty=prev-13;
+    if(ty<9||ty>h-8)continue;
+    const color=i?'#bebdff':'#9beedf';
+    line(x,y,tx,ty,color+'c0');dot(x,y,2,color);
+    label(tx+dx*3,ty,i?'NN '+i:'格子',color,dx>0?'left':'right',10);
+    prev=ty
+   }
+  }
+  function trail(){
+   if(!motion)return;
+   const path=[];
+   for(const r of route){
+    if(r.t>motion.t)break;
+    path.push(projection(V(...r.p).add(V(0,0,com))))
+   }
+   const [x,y]=projection(V(...motion.p).add(V(0,0,com)));
+   const [a,b]=projection(V(0,0,com));
+   if(Math.hypot(x-a,y-b)>12){
+    ctx.save();ctx.beginPath();ctx.moveTo(a,b);
+    for(const p of path)ctx.lineTo(...p);
+    ctx.lineTo(x,y);ctx.lineWidth=4;ctx.strokeStyle='#00121dcc';ctx.stroke();
+    ctx.lineWidth=1.65;ctx.strokeStyle='#64f5dc';ctx.stroke();
+    dot(a,b,4,'#87ffe2');dot(a,b,2,'#05232b');label(a-9,b,'始点','#aaffeb','right',10);
+    for(let i=0;i<path.length;i+=Math.max(1,Math.round(route.length/12))){
+     dot(...path[i],1.8,'#c4fff5')
+    }
+    ctx.restore()
+   }
+   return [x,y]
   }
   function arrows(show){
    ctx.clearRect(0,0,w,h);
-   if(!show)return;
+   structureLabels();
+   const point=trail();
    const sx=Math.min(w*.325,h*.49),len=clamp(Math.min(w,h)*.205,24,84);
    const y0=h*.245,y1=h*.76;
-   function arrow(vec,x,y,label,col,pulse){
+   function arrow(vec,x,y,title,col,pulse,anchor=0){
     const size=Math.hypot(...vec);
     if(size<1e-12)return;
-    const dir=V(...vec).normalize().applyQuaternion(camera.quaternion.clone().invert());
+    const d3=V(...vec).normalize();
+    if(!anchor)d3.applyQuaternion(body.quaternion);
+    const dir=d3.applyQuaternion(camera.quaternion.clone().invert());
     const dx=dir.x*len/2,dy=-dir.y*len/2,d=Math.hypot(dx,dy);
-    const angle=Math.atan2(dy,dx),r=Math.min(9,d*.45);
+    const angle=Math.atan2(dy,dx),r=Math.min(8,d*.5);
+    const end=anchor?d*anchor:d,start=anchor?0:-d;
     ctx.save();ctx.translate(x,y);
     ctx.lineCap='round';ctx.lineJoin='round';
-    ctx.strokeStyle=col;ctx.fillStyle=col;
     ctx.shadowBlur=3;ctx.shadowColor='#040a12';
-    if(d>5){
-     ctx.rotate(angle);ctx.beginPath();ctx.moveTo(-d,0);ctx.lineTo(d-r,0);
-     ctx.strokeStyle='#020816d0';ctx.lineWidth=4.6;ctx.stroke();
-     ctx.strokeStyle=col;ctx.lineWidth=2.3;ctx.stroke();
-     ctx.beginPath();ctx.moveTo(d,0);ctx.lineTo(d-r*1.45,-r*.62);
-     ctx.lineTo(d-1.11*r,0);ctx.lineTo(d-r*1.45,r*.62);ctx.closePath();ctx.fill();
-     if(pulse){
-      ctx.beginPath();ctx.arc(-d+(2*d-r*1.2)*((clock/TAU)%1),0,2.2,0,TAU);
-      ctx.fillStyle='#fff';ctx.fill()
-     }
+    if(d>4){
+     ctx.rotate(angle);
+     line(start,0,end-r*.65,0,'#020816e0',4.6);line(start,0,end-r*.65,0,col,2.3);
+     ctx.beginPath();ctx.moveTo(end,0);ctx.lineTo(end-r*1.45,-r*.62);
+     ctx.lineTo(end-1.11*r,0);ctx.lineTo(end-r*1.45,r*.62);ctx.closePath();ctx.fillStyle=col;ctx.fill();
+     if(pulse)dot(start+(end-start-r)*((clock/TAU)%1),0,2.2,'#fff')
     }else{
-     ctx.lineWidth=1.7;ctx.beginPath();ctx.arc(0,0,7,0,TAU);ctx.stroke();ctx.beginPath();
-     if(dir.z>0){ctx.arc(0,0,2,0,TAU);ctx.fill()}
-     else{ctx.moveTo(-3,-3);ctx.lineTo(3,3);ctx.moveTo(3,-3);ctx.lineTo(-3,3);ctx.stroke()}
+     const radius=anchor>2?11:7;
+     ctx.lineWidth=1.7;ctx.beginPath();ctx.arc(0,0,radius,0,TAU);ctx.strokeStyle=col;ctx.stroke();
+     if(dir.z>0)dot(0,0,2.3,col);
+     else{line(-3,-3,3,3,col,1.8);line(-3,3,3,-3,col,1.8)}
     }
-    ctx.restore();ctx.save();
-    ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.font='bold '+clamp(h*.04,10,13)+'px "Yu Gothic UI", sans-serif';
-    const lx=clamp(x+(x<w/2?-1:1)*(Math.abs(dx)+21),16,w-16);
-    ctx.strokeStyle='#05111e';ctx.lineJoin='round';ctx.lineWidth=3.7;
-    ctx.strokeText(label,lx,y);ctx.fillStyle=col;ctx.fillText(label,lx,y);ctx.restore()
+    ctx.restore();
+    const off=anchor>2?-1:1;
+    const lx=anchor?x+anchor*dx+off*17:x+(x<w/2?-1:1)*(Math.abs(dx)+21);
+    const ly=anchor?y+anchor*dy+off*4:y;
+    label(clamp(lx,16,w-16),clamp(ly,10,h-10),title,col,'center',clamp(h*.04,10,13))
    }
-   arrow(data.incident,w/2-sx,y1,'入射','#97d8ff',true);
-   arrow(data.outgoing,w/2-sx,y0,'出射','#7cffe0',true);
-   arrow(data.force,w/2+sx,h*.36,'力','#ffac69',false)
+   const inc=Number.isFinite(motion?.relative)?[0,Math.sin(motion.relative*rad),Math.cos(motion.relative*rad)]:data.incident;
+   const fromTop=!!data.back!==(V(0,0,1).applyQuaternion(body.quaternion).dot(camera.up)<-1e-8);
+   if(show||(!watts&&enabled))arrow(inc,w/2-sx,fromTop?y0:y1,'入射',show?'#97d8ff':'#8093a3',show);
+   if(show)arrow(data.outgoing,w/2-sx,fromTop?y1:y0,'出射','#7cffe0',true);
+   if(motion){
+    arrow(motion.v,...point,'速度','#72beff',false,2.45);
+    arrow(motion.f,...point,'力','#ffac69',false,1.48);
+    dot(...point,3,'#e0f8ff')
+   }else if(show&&mode!=='full'){
+    const center=projection(V(0,0,model.gap*model.phases.length*.5));
+    arrow(data.force,...center,'力','#ffac69',false,1.48)
+   }else if(show)arrow(data.force,w/2+sx,h*.36,'力','#ffac69',false);
+   compass()
   }
   function schedule(){
    if(alive&&w&&h&&!raf)raf=requestAnimationFrame(render)
@@ -6272,6 +7294,7 @@ const BeamView=(()=>{
    if(!model||!alive||!w||!h||!host.clientWidth||!host.clientHeight)return;
    if(needGeometry){
     geometry(pendingMask||model.mask);phasePlates();
+    lastMask=model.mask.slice();lastPhases=model.phases.map(p=>p.slice());
     needGeometry=false;pendingMask=null
    }
    const show=enabled&&!previewing&&watts>0;
@@ -6279,9 +7302,28 @@ const BeamView=(()=>{
    if(playing&&show&&previous)clock+=TAU*Math.min(.14,(time-previous)*.00077);
    previous=playing&&show?time:0;
    u.clockPhase.value.set(Math.cos(clock),Math.sin(clock));
-   u.lit.value=+show;input.visible=gleam.visible=show;output.visible=show&&data.res.emitted>0;
-   for(const {layer} of plates)layer.material.opacity=show?.25:.45;
-   frame(enabled&&watts>0);
+   const slice=mode==='slice',stack=mode==='layers',last=model.phases.length*model.gap;
+   const height=last+Math.min(model.distance,last?17:26);
+   u.lit.value=+show;u.lastGap.value=last;u.dz.value=model.gap;u.height.value=height;
+   support.visible=lowerEdge.visible=!slice;
+   relief.visible=!slice&&!!relief.geometry.index?.count;rim.visible=!slice&&!!rim.geometry.attributes.position?.count;
+   gleam.visible=show&&!slice;input.visible=show&&!slice&&!stack;
+   output.visible=input.visible&&data.res.emitted>0;
+   input.position.z=data.back?last+12.57:-12.57;
+   output.position.z=data.back?last-height/2:height/2;
+   cross.visible=crossEdges.visible=slice;
+   cross.scale.z=crossEdges.scale.z=height+24;
+   cross.position.z=crossEdges.position.z=data.back?last-(height-24)/2:(height-24)/2;
+   frame(slice||enabled);
+   const fromBelow=u.ray.value.z*(data.back?-1:1)>0;
+   plates.forEach(({layer,outline,exit},j)=>{
+    layer.visible=outline.visible=!slice&&j<model.phases.length;
+    layer.material.opacity=stack?.68:show?.25:.45;
+    exit.visible=show&&stack&&layer.visible;
+    const order=5+3*(fromBelow?2-j:j);
+    layer.renderOrder=stack?order:5+j;
+    exit.renderOrder=order+1;outline.renderOrder=stack?order+2:9+j
+   });
    renderer.render(scene,camera);
    arrows(show);if(playing&&show)schedule()
   }
@@ -6296,24 +7338,42 @@ const BeamView=(()=>{
   }
   const ro=new ResizeObserver(resize);ro.observe(host);resize();
   const points=new Map();
-  const magnify=f=>{zoom=clamp(zoom*f,.46,4.5);schedule()};
+  const magnify=f=>{zoom=clamp(zoom*f,.35,7);schedule()};
+  function move(dx,dy){
+   const k=(camera.top-camera.bottom)/h;
+   pan.addScaledVector(V(1,0,0).applyQuaternion(camera.quaternion),-dx*k);
+   pan.addScaledVector(camera.up,dy*k);schedule()
+  }
+  const pick=e=>{
+   const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+   return axes.filter(a=>a.z>=-.97&&Math.hypot(x-a.x,y-a.y)<9).at(-1)
+  };
   canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-.0011*e.deltaY))};
   canvas.onpointerdown=e=>{
-   canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';
-   points.set(e.pointerId,[e.clientX,e.clientY])
+   if(e.button>1)return;
+   e.preventDefault();canvas.setPointerCapture(e.pointerId);
+   const axis=e.button===0&&!e.shiftKey&&pick(e);
+   canvas.style.cursor=axis?'pointer':'grabbing';
+   points.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===1,axis});
+   if(points.size>1)for(const p of points.values())p.axis=null
   };
   canvas.onpointermove=e=>{
-   const p=points.get(e.pointerId);if(!p)return;
-   const x=e.clientX,y=e.clientY;
+   const p=points.get(e.pointerId);
+   if(!p){canvas.style.cursor=pick(e)?'pointer':'grab';return}
+   const x=e.clientX,y=e.clientY,dx=x-p.x,dy=y-p.y;
    if(points.size>1){
     const a=Array.from(points.values()).find(q=>q!==p);
-    magnify(Math.hypot(x-a[0],y-a[1])/Math.max(1,Math.hypot(p[0]-a[0],p[1]-a[1])))
-   }else{
-    az-=(x-p[0])*.009;el=clamp(el+(y-p[1])*.008,.028,Math.PI/2-.001);schedule()
+    magnify(Math.hypot(x-a.x,y-a.y)/Math.max(1,Math.hypot(p.x-a.x,p.y-a.y)));
+    move(dx*.5,dy*.5)
+   }else if(p.pan||e.shiftKey)move(dx,dy);
+   else if(!p.axis||Math.hypot(dx,dy)>3){
+    p.axis=null;az-=dx*.009;el+=dy*.008;schedule()
    }
-   points.set(e.pointerId,[x,y])
+   p.x=x;p.y=y
   };
   canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{
+   const p=points.get(e.pointerId);
+   if(e.type==='pointerup'&&p?.axis&&pick(e)?.view===p.axis.view)look(p.axis.view);
    points.delete(e.pointerId);if(!points.size)canvas.style.cursor='grab'
   };
   function destroy(){
@@ -6327,13 +7387,18 @@ const BeamView=(()=>{
    update(m,item,power){
     if(!alive)return;
     if(item.res!==data?.res||m!==model)haveField=false;
-    model=m;data=item;watts=power;needGeometry=true;pendingMask=null;previewing=false;
-    u.k.value.set(...data.incident).multiplyScalar(model.k);schedule()
+    if(previewing||m!==model||changed(m.mask,lastMask)||m.phases.length!==lastPhases?.length||
+     m.phases.some((v,i)=>changed(v,lastPhases[i])))needGeometry=true;
+    model=m;data=item;watts=power;pendingMask=null;previewing=false;
+    schedule()
    },
    preview(mask){if(model){pendingMask=mask;previewing=needGeometry=true;schedule()}},
    waves(on){enabled=!!on;schedule()},
    play(on){playing=!!on;previous=0;schedule()},
-   home(){az=1.05;el=.385;zoom=1;schedule()},destroy
+   pose(row,comZ,path){
+    motion=row||null;com=motion?comZ??model.gap*model.phases.length/2:0;route=motion?path||[motion]:[];schedule()
+   },
+   section,view:look,home(){look(mode==='slice'?'right':'iso')},destroy
   }
  }
  return {create}
@@ -6350,9 +7415,9 @@ function installExternalLab(api){
  const deg=x=>x==null?'—':fmt(x,1)+'°',mm=x=>fmt(x)+' mm';
  const stat=(s,v,c='')=>'<div><small>'+s+'</small><strong class="'+c+'">'+v+'</strong></div>';
  const defaults=()=>({angleA:0,angleB:40,wattsA:2,wattsB:4,switchTime:300,mass:10,targetA:0,targetB:35,switched:true});
- const spec={angleA:[-60,60,1],angleB:[-60,60,1],wattsA:[0,10,.25],wattsB:[0,10,.25],
-  targetA:[-90,90,1],targetB:[-90,90,1],mass:[1,50,1],switchTime:[60,540,15]};
- const names={angle:'入射角',watts:'受ける電力',target:'目標の速度角'};
+ const spec={angleA:[-360,360,1],angleB:[-360,360,1],wattsA:[0,10,.25],wattsB:[0,10,.25],
+  targetA:[-180,180,1],targetB:[-180,180,1],mass:[1,50,1],switchTime:[60,540,15]};
+ const names={angle:'入射角',watts:'設定電力',target:'目標の速度角'};
  const buttons=(data,pairs)=>pairs.map(([id,label])=>'<button data-'+data+'="'+id+'">'+label+'</button>').join('');
  function choose(data,val){
   for(const b of all('[data-'+data+']')){
@@ -6365,18 +7430,20 @@ function installExternalLab(api){
  }
  function column(id){
   return '<section class="beIllum" id="beCol'+id+'"><b>'+id+'　'+(id==='A'?'最初の照射':'切替後の照射')+'</b>'+
-   Object.entries(names).map(([key,name])=>slider(key+id,name,key==='watts'?' W':'°',spec[key+id])).join('')+'</section>'
+   Object.entries(names).map(([key,name])=>key==='angle'?BenchPanel.dial(id,name):slider(key+id,name,key==='watts'?' W':'°',spec[key+id])).join('')+'</section>'
  }
  const brush={tool:'brush',width:3,bend:7,pitch:6,count:5,value:1};
- const hints={brush:'なぞって透過する部分を描きます。',erase:'なぞった部分の振幅をゼロに戻します。',
+ let surface=0,ink=1,phaseInk=.5;
+ const planeData=()=>surface?m.phases[surface-1].map(x=>x/(Math.PI*2)):m.mask;
+ const hints={move:'ドラッグまたは矢印キーで移動。枠の外は切り捨てます。',brush:'なぞって透過する部分を描きます。',erase:'なぞった部分の振幅をゼロに戻します。',
   line:'始点から終点へドラッグします。',curve:'始点と終点を結び、中央を曲げます。',taper:'細い側から太い側へドラッグします。',
   ring:'中心から外側へドラッグして輪を描きます。',disc:'中心から外側へドラッグして円を塗ります。',grating:'ドラッグした線に沿って複数の溝を並べます。'};
- let m,cfg,origin,scene,pad,mode=0,part=0,index=240,prior,result,reference,job=0,busy=false;
+ let bench,m,cfg,origin,scene,pad,mode=0,part=0,index=240,prior,result,reference,job=0,busy=false;
  let running=false,raf=0,showWave=true,anim=true,plane=1,history=[],future=[],tag='',noticeTimer;
  function layout(){
   dlg.innerHTML=`<div class="beBar">
    <div><small>WAVE LAB　/　EXTERNAL</small><b id="beTitle">外部照射実験室</b></div>
-   <nav id="beNav">${buttons('step',[[0,'01　自由造形'],[1,'02　外部照射'],[2,'03　直進・転向']])}</nav>
+   <nav id="beNav">${buttons('step',[[0,'01　自由造形'],[1,'02　外部照射'],[2,'03　直進・転向'],[3,'04　組合せ実験']])}</nav>
    <div class="beActions"><button id="beFiles">保存・読込</button><button id="beExit" aria-label="実験室を閉じる">✕</button></div>
   </div>
   <div id="beGrid">
@@ -6395,6 +7462,11 @@ function installExternalLab(api){
     <div id="beDesign">
      <div class="beLine"><b>格子の下絵</b><button id="beSource">波動設計から</button><button id="beUndo" title="元に戻す">↶ 戻す</button><button id="beRedo" title="やり直す">↷</button></div>
      <div id="beMotifs">${S.motifs.map(([k,label])=>'<button data-motif="'+k+'"><canvas width="128" height="128"></canvas>'+label+'</button>').join('')}<button id="beEnlarge" aria-pressed="false"><span>⤢</span>拡大作図</button></div>
+     <div id="beTransform"><select id="beObject" aria-label="編集する面"></select>
+      <button id="beMoveTool" title="選択面の移動 G">✥ 移動</button>
+      <button id="beCW" title="時計回りに90°回転 R">↻ 90°</button>
+      <button id="beFlipX" title="左右反転">↔ X</button><button id="beFlipY" title="上下反転">↕ Y</button>
+     </div>
      <div id="beDrawing"><canvas id="bePad" aria-label="格子の作図面"></canvas>
       <div><div id="beTools">${buttons('tool',S.tools)}</div><p id="beHint"></p><small>64 × 64　／　51.2 mm</small></div>
      </div>
@@ -6407,7 +7479,7 @@ function installExternalLab(api){
      ${column('A')}${column('B')}
      ${slider('switchTime','切替時刻',' s',spec.switchTime)}${slider('mass','機体質量',' g',spec.mass)}
      <div class="beLine"><label for="beFreq">周波数</label><select id="beFreq">${[55,60,65].map(n=>'<option value="'+n+'">'+n+' GHz</option>').join('')}</select><label for="beGap">層間隔</label><select id="beGap">${[4,8,12,16,20].map(n=>'<option value="'+n+'">'+n+' mm</option>').join('')}</select></div>
-     <p>0°は ＋Z、正は ＋Y 側です。受ける電力は板に届いた合計です。目標は切替時と600秒後の速度の向きです。</p>
+     <p>表裏の法線から60°までは設定電力が届き、真横に近づくと減少します。90°・270°では投影面積がゼロです。目標の速度角は採点と学習に使います。</p>
     </div>
     <div id="beTrial">
      <div class="beLine"><b id="beVerdict"></b><span id="beGoal"></span></div>
@@ -6425,9 +7497,9 @@ function installExternalLab(api){
     <details id="beWhy"><summary>なぜ動く？　計算条件と判定</summary>
      <p>入ってくる電磁波の運動量から、出ていく運動量を引いた分が機体に渡ります。波を右へ曲げると、その分、機体は左へ押されます。波をそのまま通せば力はゼロです。</p>
      <p>1 W を全吸収すると約 3.34 nN。同じ格子と位相層で応答を比べます。同一方向からの強さだけを変えても、この線形系が静止から進む向きは変わりません。</p>
-     <p>静止から600秒、姿勢固定で無重力。切替時と終点で速度の3次元の角度誤差が各5°以内、目標軸への変位が切替時0.25 mm 以上、終点1 mm 以上で成功。一方向の試験は終点のみで判定します。力の切替後も、それまでの速度が残ります。</p>
+     <p>静止から600秒、無重力。「03」は姿勢固定、「04」は移動とX軸回転を選べます。切替時と終点で速度の3次元の角度誤差が各5°以内、目標軸への変位が切替時0.25 mm 以上、終点1 mm 以上で成功。一方向の試験は終点のみで判定します。力の切替後も、それまでの速度が残ります。</p>
      <p>白紙は全吸収、全面は格子で全透過。線や円は振幅マスクです。赤青は電場の正負で明るさは表示用に調整し、矢印は方向を示します。3Dの凹凸は振幅0.5の境界です。</p>
-     <p>スカラー回折近似。前方に透過しない分は吸収、再放熱の正味の力はゼロと仮定します。実導波路の結合、共振、反射、偏波、熱変形、トルクは解きません。機内放射や軌道試験とは別の実験です。</p>
+     <p>スカラー回折近似。前方に透過しない分は吸収、再放熱の正味の力はゼロと仮定します。実導波路の結合、共振、反射、偏波、熱変形は解きません。「04」のトルクは強度重心からの推定です。機内放射や軌道試験とは別の実験です。</p>
     </details>
    </div>
   </div>
@@ -6443,34 +7515,59 @@ function installExternalLab(api){
   noticeTimer=setTimeout(()=>$('Toast').hidden=true,3100)
  }
  function signal(key,v){
-  const el=$(key),out=$(key+'Val');el.value=v;
+  const el=$(key),out=$(key+'Val');el.value=v;if(!out)return;
   if(['width','pitch','bend'].includes(key))v=fmt(.8*v,1);
-  if(key==='value')v=Math.round(v*100);
+  if(key==='value')v=Math.round(v*(surface?360:100));
   out.textContent=(+v>0&&/^(angle|target)/.test(key)?'+':'')+v+out.dataset.unit
  }
  function tool(key){
   brush.tool=key;choose('tool',key);
+  $('MoveTool').classList.toggle('active',key==='move');$('Pad').style.cursor=key==='move'?'move':'crosshair';
+  $('Brush').hidden=key==='move';
   for(const k of ['width','bend','pitch','count','value']){
    signal(k,brush[k]);$(k).parentElement.hidden=!(k==='width'?key!=='disc':k==='value'?key!=='erase':k==='bend'?['curve','grating'].includes(key):key==='grating')
   }
   $('Hint').textContent=hints[key];pad?.redraw()
  }
- function state(){return {model:m.dump(),tag,cfg:{...cfg}}}
+ function editSurface(n){
+  surface=n;
+  const list=['格子',...m.phases.map((_,i)=>'位相層 '+(i+1))];
+  if($('Object').options.length!==list.length)$('Object').innerHTML=list.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('');
+  $('Object').value=n;
+  $('value').parentNode.firstElementChild.textContent=n?'位相':'透過振幅';
+  $('valueVal').dataset.unit=n?'°':' %';$('value').max=n?.95:1;
+  brush.value=n?phaseInk:ink;
+  if(n)$('LockHint').textContent='位相層 '+n+' を編集中。明るさは位相です。格子の下絵を選ぶと格子の編集に戻ります。';
+  tool(brush.tool)
+ }
+ function editPlane(data){
+  if(!surface)return replaceMask(data);
+  remember();
+  const j=surface-1,locked=m.phaseLocks[j],old=m.phases[j],normal=planeData();
+  const phases=m.phases.slice();
+  phases[j]=data.map((v,i)=>locked[i]||normal[i]===v?old[i]:v*2*Math.PI%(2*Math.PI));
+  m.phases=phases;m.iteration=0;prior=null;refresh();
+  if(locked.some(Boolean))tell('固定したセルを保持しました')
+ }
+ function transform(op,x,y){
+  if(mode===0&&!busy)editPlane(S.transform(planeData(),op,x,y))
+ }
+ function state(){return {model:m.dump(),tag,surface,cfg:{...cfg},motion:bench.get()}}
  function remember(){history.push(state());if(history.length>26)history.shift();future=[]}
  function undo(from,to){
   if(!from.length||busy)return;
-  to.push(state());const d=from.pop();m=new W(d.model);cfg=d.cfg;tag=d.tag;prior=null;part=0;refresh()
+  to.push(state());const d=from.pop();m=new W(d.model);cfg=d.cfg;tag=d.tag;bench.set(d.motion);surface=d.surface||0;prior=null;part=0;refresh()
  }
  function replaceMask(mask,key=''){
-  remember();const draft=Float64Array.from(mask);let locked=false;
+  remember();surface=0;const draft=Float64Array.from(mask);let locked=false;
   for(let i=0;i<draft.length;i++)if(m.locks[i]){draft[i]=m.mask[i];locked=true}
   tag=key;m.mask=draft;m.iteration=0;prior=null;refresh();
   if(locked)tell('波動設計で固定したセルを保持しました')
  }
  function head(){
-  const second=part&&cfg.switched,id=second?'B':'A',power=cfg['watts'+id],val=second?result.b:result.a;
+  const second=part&&cfg.switched,id=second?'B':'A',power=cfg['watts'+id]*E.powerFactor(cfg['angle'+id]),val=second?result.b:result.a;
   choose('part',+second);
-  $('Label').textContent=id+'　'+cfg['angle'+id]+'°　'+power+' W';
+  $('Label').textContent=id+'　'+cfg['angle'+id]+'°　'+fmt(power)+' W';
   $('Power').textContent=m.config.freq+' GHz　'+(m.phases.length?'NN '+m.phases.length+' 層':'格子のみ');
   if(scene)scene.update(m,val,power);
   if(mode!==2){
@@ -6492,13 +7589,13 @@ function installExternalLab(api){
   if(h)$('Change').textContent='終点の誤差　学習前 '+deg(h.errorB)+'　→　現在 '+deg(g.errorB);
   $('Summary').textContent=(s?'A '+cfg.angleA+'° / '+cfg.wattsA+' W　→　'+cfg.switchTime+' s で B '+cfg.angleB+'° / '+cfg.wattsB+' W':'一方向　'+cfg.angleA+'° / '+cfg.wattsA+' W　600 s 連続')+'　・　'+cfg.mass+' g'+
    (s&&cfg.angleA===cfg.angleB?'。同じ入射角では、強さを変えても力の向きは変わりません。':s&&!cfg.wattsB?'。切替後は惰性で飛行します。':'');
-  $('Reset').disabled=!prior;$('Fit').disabled=!(cfg.wattsA||(s&&cfg.wattsB));
+  $('Reset').disabled=!prior;$('Fit').disabled=!(cfg.wattsA*E.powerFactor(cfg.angleA)||(s&&cfg.wattsB*E.powerFactor(cfg.angleB)));
   $('Progress').textContent=(prior?'更新 '+(m.iteration-prior.iteration)+' 回。':'')+(m.phases.length?'格子を保ち、位相層を':'格子の透過振幅を')+'飛行前に最大12回更新します。'
  }
  function refresh(resetIndex=true){
   stop();if(!cfg.switched)part=0;
   result=E.run(m,cfg);reference=prior?E.run(prior,cfg):null;
-  if(resetIndex)index=240;
+  if(resetIndex)index=mode===3?0:240;
   if(mode===2)part=+(cfg.switched&&index*2.5>=cfg.switchTime);
   dlg.dataset.view=String(mode);
   choose('step',mode);choose('motif',tag);choose('nn',m.phases.length);choose('switch',+cfg.switched);
@@ -6508,19 +7605,19 @@ function installExternalLab(api){
   $('ColB').hidden=$('switchTime').parentElement.hidden=$('AB').hidden=!cfg.switched;
   $('Undo').disabled=!history.length;$('Redo').disabled=!future.length;
   $('LockHint').textContent=m.locks.some(Boolean)?'固定セルは波動設計で解除できます。':tag==='blank'?'白紙は全吸収です。明るく描くほど透過します。':tag==='open'?'全面は格子の透過振幅が1です。':'明るい部分が透過、暗い部分は吸収の近似です。';
-  $('Next').hidden=mode===2;$('Next').textContent=mode===0?'照射条件へ　→':'この設計で試験　→';
-  $('Train').hidden=$('Playback').hidden=$('Plot').hidden=mode!==2;
-  if(mode===0)pad?.redraw();
-  head();status();if(mode===2)paint()
+  $('Next').hidden=mode>=2;$('Next').textContent=mode===0?'照射条件へ　→':'この設計で試験　→';
+  $('Train').hidden=$('Playback').hidden=mode<2;$('Plot').hidden=mode!==2;
+  editSurface(Math.min(surface,m.phases.length));
+  head();status();bench.sync();if(mode===2)paint()
  }
  function go(i,run=false){
   if(busy)return;
-  if(mode===2&&i!==2)part=0;
+  if(mode>=2&&i!==mode)part=0;
   mode=i;refresh();$('Controls').scrollTop=0;$('Grid').scrollTop=0;
   if(run)play()
  }
  function demo(key){
-  remember();cfg=defaults();tag=key==='straight'?'ring':'discs';cfg.switched=key!=='straight';
+  remember();surface=0;cfg=defaults();tag=key==='straight'?'ring':'discs';cfg.switched=key!=='straight';
   if(key==='same')cfg.angleB=0;
   m=new W({mask:S.preset(tag),layers:cfg.switched?2:0});prior=null;plane=1;part=0;
   showWave=true;anim=true;scene?.waves(true);scene?.play(true);camera();go(2,true)
@@ -6529,20 +7626,22 @@ function installExternalLab(api){
   $('Waves').textContent=showWave?'構造だけ':'波を表示';
   $('Anim').textContent=anim?'波を停止':'波を再生';$('Anim').disabled=!showWave
  }
- function stop(){running=false;cancelAnimationFrame(raf);$('Play').textContent='再生'}
+ function stop(){running=false;bench?.running(false);cancelAnimationFrame(raf);$('Play').textContent='再生'}
  function play(){
   if(running){stop();return}
   if(index===240)index=0;
-  let start=performance.now()-index*40;running=true;$('Play').textContent='停止';paint();
+  const ms=mode===3?2500/bench.get().rate:40;
+  let start=performance.now()-index*ms;running=true;bench.running(true);$('Play').textContent='停止';paint();
   function tick(now){
    if(!running||!dlg.open)return;
-   index=Math.min(240,Math.max(0,Math.floor((now-start)/40)));paint();
+   index=Math.min(240,Math.max(0,Math.floor((now-start)/ms)));paint();
    if(index===240)stop();else raf=requestAnimationFrame(tick)
   }
   raf=requestAnimationFrame(tick)
  }
  // Same scale on both axes for all traces. Physical velocity is continuous at A → B.
  function paint(){
+  if(mode===3&&dlg.open)return bench.paint(index);
   if(!result||mode!==2||!dlg.open)return;
   const {path}=result,d=path[index],p=+(cfg.switched&&d.t>=cfg.switchTime);
   if(p!==part){part=p;head()}
@@ -6615,7 +7714,7 @@ function installExternalLab(api){
  function csv(){
   const q=cfg,lines=['time_s,beam,angle_deg,watts,target_deg,x_mm,y_mm,z_mm,vx_mm_s,vy_mm_s,vz_mm_s,fx_nN,fy_nN,fz_nN,mass_g,frequency_GHz,layers,gap_mm,switch_s,transmitted_W'];
   for(const {t,p,v,f} of result.path){
-   const b=q.switched&&t>=q.switchTime,k=b?'B':'A',w=q['watts'+k];
+   const b=q.switched&&t>=q.switchTime,k=b?'B':'A',w=q['watts'+k]*E.powerFactor(q['angle'+k]);
    lines.push([t,k,q['angle'+k],w,q['target'+k],...p,...v,...f,q.mass,m.config.freq,m.phases.length,m.gap,q.switched?q.switchTime:'',w*(b?result.b:result.a).fraction].join(','))
   }
   api.save('LUNA60-External.csv',new Blob([lines.join('\r\n')],{type:'text/csv'}))
@@ -6639,12 +7738,25 @@ function installExternalLab(api){
    }
    const next=loadModel(data.model);E.run(next,r);
    if(id!==job||!dlg.open)return;
-   remember();m=next;cfg=r;tag=S.motifs.some(([k])=>k===data.tag)?data.tag:'';
+   remember();surface=Number.isInteger(data.surface)&&data.surface>=0?Math.min(data.surface,next.phases.length):0;bench.set(data.motion);m=next;cfg=r;tag=S.motifs.some(([k])=>k===data.tag)?data.tag:'';
    prior=null;part=0;$('Menu').close();go(0);tell('照射条件と設計を復元しました')
   }catch{if(id===job){$('Menu').close();tell('外部照射実験室で保存した JSON を選んでください')}}
  }
  function setup(){
   layout();
+  bench=BenchPanel.create({
+   read:()=>({m,cfg,scene,mode,prior,result,reference,busy}),choose,stat,defaults,save:api.save,
+   tab:go,pause:stop,play,notify:tell,
+   light:()=>{showWave=true;scene?.waves(true);camera()},
+   onAngle(id,v){
+    if(!dlg.open||mode!==1)return;
+    cfg['angle'+id]=v;part=+(id==='B');refresh()
+   },
+   install(model,settings,old){
+    remember();surface=0;m=model;cfg=settings;tag='';prior=old;part=0;
+    showWave=anim=true;scene?.play(true);scene?.waves(true);camera();go(3)
+   }
+  });
   for(const b of all('[data-step]'))b.onclick=()=>go(+b.dataset.step);
   for(const b of all('[data-tool]'))b.onclick=()=>tool(b.dataset.tool);
   for(const b of all('[data-motif]')){
@@ -6654,14 +7766,15 @@ function installExternalLab(api){
   for(const b of all('[data-switch]'))b.onclick=()=>{cfg.switched=!!+b.dataset.switch;part=0;refresh()};
   for(const b of all('[data-part]'))b.onclick=()=>{
    const n=+b.dataset.part;
-   if(mode===2){stop();index=n?cfg.switchTime/2.5:0;paint()}else{part=n;head()}
+   if(mode>=2){stop();index=n?cfg.switchTime/2.5:0;paint()}else{part=n;head()}
   };
   for(const b of all('[data-nn]'))b.onclick=()=>{
    const n=+b.dataset.nn;if(m.phases.length===n)return;
    remember();m=new W({...m.dump(),layers:n,iteration:0});prior=null;refresh()
   };
-  for(const k of Object.keys(brush))if(k!=='tool')$(k).oninput=()=>{brush[k]=+$(k).value;signal(k,brush[k]);pad.redraw()};
+  for(const k of Object.keys(brush))if(k!=='tool')$(k).oninput=()=>{brush[k]=+$(k).value;if(k==='value'){if(surface)phaseInk=brush.value;else ink=brush.value}signal(k,brush[k]);pad.redraw()};
   for(const k of Object.keys(spec)){
+   if(k.startsWith('angle'))continue;
    $(k).oninput=()=>signal(k,+$(k).value);
    $(k).onchange=()=>{
     cfg[k]=+$(k).value;
@@ -6673,9 +7786,19 @@ function installExternalLab(api){
    remember();m=new W({...m.dump(),freq:+$('Freq').value,gap:+$('Gap').value,iteration:0});prior=null;refresh()
   };
   bind('Source',()=>{
-   remember();const d=origin.model;
+   remember();surface=0;const d=origin.model;
    m=new W({...d,mode:'em',freq:[55,60,65].includes(d.freq)?d.freq:60,gap:[4,8,12,16,20].includes(d.gap)?d.gap:12});
    tag='';prior=null;refresh();tell('波動設計から格子と位相層をコピーしました　'+m.config.freq+' GHz')
+  });
+  $('Object').onchange=()=>{surface=+$('Object').value;refresh();if(surface)bench.setSection('layers')};
+  bind('MoveTool',()=>tool(brush.tool==='move'?'brush':'move'));
+  bind('CW',()=>transform('cw'));bind('FlipX',()=>transform('flipX'));bind('FlipY',()=>transform('flipY'));
+  dlg.addEventListener('keydown',e=>{
+   if(mode!==0||busy||e.metaKey||e.ctrlKey||e.altKey||e.target.matches('input,select,textarea')||all('dialog[open]').length)return;
+   if(e.key.toLowerCase()==='g')tool('move');
+   if(e.key.toLowerCase()==='r')transform('cw');
+   const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,-1],ArrowUp:[0,1]}[e.key];
+   if(dir&&brush.tool==='move'){e.preventDefault();transform('move',...dir.map(v=>v*(e.shiftKey?4:1)))}
   });
   bind('Enlarge',()=>{
    const large=dlg.classList.toggle('beLarge');
@@ -6686,7 +7809,7 @@ function installExternalLab(api){
   bind('Next',()=>go(mode+1,mode===1));bind('Back',()=>go(0));bind('Tune',()=>go(1));
   bind('Undo',()=>undo(history,future));bind('Redo',()=>undo(future,history));
   bind('Straight',()=>demo('straight'));bind('Demo',()=>demo('turn'));bind('Same',()=>demo('same'));
-  bind('Home',()=>scene?.home());bind('Waves',()=>{showWave=!showWave;scene?.waves(showWave);camera()});
+  bind('Home',()=>{scene?.home();$('View').value=$('Sections').querySelector('[data-section=slice]').classList.contains('active')?'right':'iso'});bind('Waves',()=>{showWave=!showWave;scene?.waves(showWave);camera()});
   bind('Anim',()=>{anim=!anim;scene?.play(anim);camera()});
   bind('Play',play);bind('Plane',()=>{plane=1-plane;paint()});
   $('Time').oninput=()=>{stop();index=+$('Time').value;paint()};
@@ -6706,7 +7829,7 @@ function installExternalLab(api){
   });
   new ResizeObserver(()=>{if(dlg.open&&mode===2)paint()}).observe($('Plot'));
   dlg.addEventListener('close',()=>{
-   job++;stop();pad?.destroy();pad=null;scene?.destroy();scene=null;setBusy(false);
+   job++;stop();bench.close();pad?.destroy();pad=null;scene?.destroy();scene=null;setBusy(false);
    $('Toast').hidden=true;api.restore()
   })
  }
@@ -6718,9 +7841,9 @@ function installExternalLab(api){
   dlg.showModal();mode=0;part=0;setBusy(false);
   try{scene=BeamView.create($('Scene'));scene.waves(showWave);scene.play(anim)}
   catch{tell('3D表示には WebGL 2 が必要です。形状と軌跡は操作できます。')}
-  pad=S.create($('Pad'),{read:()=>m.mask,settings:()=>({...brush}),
-    preview:mask=>{if(mask.every((v,i)=>v===m.mask[i]))head();else scene?.preview(mask)},commit:mask=>replaceMask(mask)});
-  camera();tool(brush.tool);go(0)
+  pad=S.create($('Pad'),{read:planeData,settings:()=>({...brush}),
+    preview:mask=>{if(surface)return;if(mask.every((v,i)=>v===m.mask[i]))head();else scene?.preview(mask)},commit:editPlane});
+  camera();tool(brush.tool);bench.setSection('full');go(0)
  }
  bind('Open',open)
 }

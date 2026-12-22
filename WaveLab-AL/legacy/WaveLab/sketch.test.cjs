@@ -10,6 +10,13 @@ function valid(mask) {
 }
 assert.equal(blank.some(Boolean),false);
 assert(open.every(v=>v===1));
+const mark=blank.slice();mark[3*64+7]=.6;
+assert.equal(at(S.transform(mark,'cw'),3,56),.6);
+assert.equal(at(S.transform(mark,'flipX'),56,3),.6);
+assert.equal(at(S.transform(mark,'flipY'),7,60),.6);
+assert.equal(at(S.transform(mark,'move',1,-2),8,1),.6);
+assert.deepEqual(S.transform(mark,'move',-8,0),blank);
+assert.deepEqual([0,1,2,3].reduce(v=>S.transform(v,'cw'),mark),mark);
 assert.throws(()=>S.preset('constructor'),RangeError);
 assert.throws(()=>S.stroke(open,{tool:'unknown'},[0,0]),RangeError);
 assert.throws(()=>S.stroke([1],{},[0,0]),RangeError);

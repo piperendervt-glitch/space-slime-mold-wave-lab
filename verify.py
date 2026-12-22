@@ -20,10 +20,12 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         shutil.copytree(ROOT/name, w/name, ignore=shutil.ignore_patterns('__pycache__','*.mp4'))
     al, studio = w/'WaveLab-AL', w/'WaveLab-Studio'
     lab = al/'legacy/WaveLab'
-    for test in ['physics.test.cjs', 'mesh.test.cjs', 'direction.test.cjs', 'patterns.test.cjs', 'recoil.test.cjs', 'external.test.cjs', 'sketch.test.cjs']:
+    for test in ['physics.test.cjs', 'mesh.test.cjs', 'direction.test.cjs', 'patterns.test.cjs', 'recoil.test.cjs', 'external.test.cjs', 'sketch.test.cjs', 'illumination.test.cjs', 'bench-motion.test.cjs', 'bench-presets.test.cjs']:
         call(lab, 'node', test)
     call(lab, 'node', 'recoil-bench.cjs', '--check')
     call(lab, 'node', 'external-bench.cjs', '--check')
+    call(lab, 'node', 'bench-motion-bench.cjs', '--check')
+    call(lab, 'node', 'design-search.cjs', '--check')
     direct = digest(lab/'LUNA60-External.html')
     check(lab, 'LUNA60-WaveLab.html')
     assert direct == digest(lab/'LUNA60-External.html')
@@ -41,12 +43,13 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         out = call(studio,'node', test+'.cjs')
         assert out == (studio/'checks'/(test+'.csv')).read_bytes(), test
     if '--full' in sys.argv:
+        call(lab,'node','preset-motion.cjs','--check')
         for test in ('studio-experiments','screen','mass'):
             call(studio,'node', test+'.cjs')
         for fn in ('trials.json','benchmark.csv','mass.csv','trace.csv','random.csv'):
             rel = Path('WaveLab-Studio/checks') / ('studio-'+fn)
             assert digest(w/rel) == digest(ROOT/rel), fn
     if '--ui' in sys.argv:
-        for test in ('vectors_qa.py','studio_qa.py','motion_qa.py','wave_flow_qa.py','recoil_qa.py','external_qa.py'):
+        for test in ('vectors_qa.py','studio_qa.py','motion_qa.py','wave_flow_qa.py','recoil_qa.py','external_qa.py','bench_qa.py'):
             call(studio,sys.executable,test)
     print('PASS five builds, dynamics, conservation, and natural-light comparisons')
