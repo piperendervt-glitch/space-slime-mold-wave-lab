@@ -42,7 +42,7 @@ function mountLoomDiagnosis(root,input){
   '<div class="ldBody"><section class="ldView"><canvas id="ldCanvas" aria-label="個体を押して力を確認。ドラッグで回転"></canvas><canvas id="ldOverlay" aria-hidden="true"></canvas>'+
    '<div class="ldTools"><select id="ldLayer" aria-label="表示するベクトル"></select><div>'+
    ['iso','xy','xz','yz'].map((cam,i)=>'<button data-ld-camera="'+cam+'">'+['斜め','XY','XZ','YZ'][i]+'</button>').join('')+'</div></div>'+
-   '<div class="ldKey"><b id="ldSpan">'+(full?'1周':'1/12周')+'・自動修正なし</b><b id="ldVector"></b><span>破線は目標位置</span><span id="ldScale"></span></div></section>'+
+   '<div class="ldKey"><b id="ldSpan">'+(full?'第'+(r.lap||1)+'周':'1/12周')+'・自動修正なし</b><b id="ldVector"></b><span>破線は目標位置</span><span id="ldScale"></span></div></section>'+
    '<section class="ldPanel"><div class="ldEvent"><div class="ldRow"><strong id="ldVerdict"></strong><button id="ldJump"></button></div>'+
     '<p id="ldCause"></p><small id="ldWhy"></small>'+
     '<div id="ldEvents" hidden><button id="ldShort">1/12周</button><button id="ldPeak">最大ずれ</button><button id="ldReturn">再進入</button></div>'+
@@ -54,7 +54,7 @@ function mountLoomDiagnosis(root,input){
      '<p id="ldState"></p><small>重心を基準円軌道に置いた相対運動の計算です。自律的な推力や軌道修正は含みません。</small></div></section></div>'+
    '<div class="ldPlayback"><button id="ldPlay"></button><button id="ldStart" aria-label="最初へ">↶</button>'+
     '<span id="ldTime"></span><div class="ldSeek"><input id="ldScrub" aria-label="分析時刻" type="range" min="0" max="'+end+'" step="1"><i id="ldMark"></i></div>'+
-    '<span id="ldEnd">'+time(r.duration)+'</span><select id="ldSpeed" aria-label="再生倍率"></select></div>';
+    '<span id="ldEnd">'+time(r.frames[end].time)+'</span><select id="ldSpeed" aria-label="再生倍率"></select></div>';
  $('Close').textContent=input.backLabel||'‹ 周回へ';
  $('Name').textContent=(sun?'太陽':'地球')+'　/　'+entry.name;
  const listing=[...root.querySelectorAll('[data-ld-force]')];
@@ -75,7 +75,7 @@ function mountLoomDiagnosis(root,input){
   const edge=probe.edges[wire],section=edge?unit(edge.a)+'–'+unit(edge.b):'';
   const pos=alert.kind!=='strain'?'個体 '+unit(alert.unit)+' のずれ '+length(alert.distance)+'（許容 '+length(limit)+'）':'';
   const stretch=edge?'区間 '+section+' の伸び '+percent(alert.strain)+'（許容 '+percent(strainLimit)+'）':'';
-  $('Verdict').textContent=!valid?'計算条件外':first?'最初の超過　'+time(alert.time):'全区間で基準内';
+  $('Verdict').textContent=!valid?'計算条件外':first?'最初の超過　'+time(alert.time):(r.lap>1?'この周は基準内':'全区間で基準内');
   $('Verdict').style.color=!valid?'#ffbe6f':first?'#ff947c':'#64f4d7';
   $('Cause').textContent=[pos,stretch].filter(Boolean).join('　');
   let why='';
@@ -103,6 +103,7 @@ function mountLoomDiagnosis(root,input){
   $('Mark').style.left=(100*alert.frame/end)+'%';
   $('Mark').style.color=!valid?'#ffbe6f':first?'#ff947c':'#64f4d7';
   $('Events').hidden=$('Now').hidden=!full;
+  $('Short').hidden=r.lap>1;
   $('Return').hidden=!reentry;
   $('Peak').title='全個体の位置ずれが最大になる記録　'+time(peakPosition.time);
   if(reentry)$('Return').title='最初の超過後に全体が許容内に戻った記録　'+time(reentry.time);

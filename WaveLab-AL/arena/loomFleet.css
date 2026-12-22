@@ -194,3 +194,37 @@
  .lfFootnote{font-size:9px}
  .lfLeft{min-width:260px}
 }
+
+/* Recalculate in one-lap chunks, outside the 3D rendering thread. */
+#lfLaps{color:var(--lf-mint);border-color:#39887e;background:#123033;max-width:170px;text-overflow:ellipsis;overflow:hidden}
+#lfHistory{font-weight:500}
+#lfLapPrefs,#lfCalculating{position:absolute;inset:0;background:#020813c9;display:grid;place-items:center;padding:14px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#lfLapPrefs form,#lfCalculating>div{padding:17px;width:min(400px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;border:1px solid var(--lf-line);border-radius:14px;background:#0d1f2e}
+#lfLapPrefs label{display:flex;align-items:center;gap:8px;padding:7px 0;color:#d9e8f8;font-size:13px}
+#lfLapPrefs p,#lfLapPrefs small,#lfLapProgress{color:#abc6d8;font-size:12px;line-height:1.55;margin:9px 0}
+#lfLapPrefs #lfLapNow{color:var(--lf-mint)}
+#lfLapPrefs #lfLapMessage{color:#ffbb93;display:block}
+#lfLapPrefs #lfLapMessage:empty{display:none}
+#lfLapPrefs .lfExtra{display:flex;gap:8px;margin:8px 0 12px}
+#lfLapPrefs .lfExtra button{flex:1;min-width:0}
+#lfLapPrefs #lfApplyLaps{background:var(--lf-mint);color:#071a21;width:100%}
+#lfLapPrefs .lfState{display:flex}
+#lfLapLimit{background:#081724;border:1px solid #44777d;color:var(--lf-mint);font-size:16px;border-radius:7px;padding:6px 9px;min-width:0;flex:1;text-align:right}
+#lfLapLimit:disabled{opacity:.36}
+#lfContinuous{width:18px;height:18px;margin:0;accent-color:var(--lf-mint)}
+#lfCalculating>div{text-align:center}
+@media(max-width:790px){
+ .lfHeader strong,.lfRun{display:none}
+ .lfHeader .lfWorld{margin-right:auto;padding:0;border:0}
+ #lfLaps{max-width:117px;font-size:11px;min-width:78px;padding:6px}
+}
+@media(max-width:460px){
+ .lfHeader{gap:4px;padding-left:6px;padding-right:6px}
+ .lfHeader .lfWorld{font-size:10px}
+ #lfLaps,#lfDiagnose,#lfHelp,#lfBack{font-size:11px;line-height:1.4;padding:7px 5px}
+ #lfLaps{max-width:92px;min-width:68px}
+}
+@media(max-width:360px){
+ .lfHeader .lfWorld{max-width:41px;white-space:normal;text-align:center;line-height:1.3}
+ #lfLaps{max-width:76px}
+}

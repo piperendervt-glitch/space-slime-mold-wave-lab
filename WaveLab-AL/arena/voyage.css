@@ -154,3 +154,41 @@
 #strNow{min-width:42px;text-align:right}
 .strLead[hidden],#strFit[hidden]{display:none}
 @media(max-width:400px){.strMode button{padding:6px 4px;font-size:10px}.strMode,#strClock:not([hidden]){gap:3px}}
+
+/* The lap target is separate from the per-orbit timeline. */
+.odRange,.odPresets,.odLapControls{display:flex;align-items:center;gap:6px}
+.odRange{margin:16px 0 6px;justify-content:space-between;flex-wrap:wrap}
+.odRange label{color:var(--text);font-weight:600;font-size:14px}
+.odPresets{gap:3px}
+.odPresets button{padding:6px 10px;font-size:12px}
+#odLaps{background:#05121c;border:1px solid var(--line);border-radius:7px;text-align:center;width:85px;padding:6px 4px;font-size:13px}
+#odLaps::placeholder{color:var(--sea);opacity:1}
+#odSpan{display:block;font-size:12px}
+#odLaps:invalid{border-color:#ff917a}
+.odRange:has(:invalid) + #odSpan{color:#ff987f}
+.odLapControls{margin-top:8px;pointer-events:auto;text-shadow:none}
+#voyage #odLap,#voyage #odNext{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#voyage #odLap{color:#67f4d4;background:#0b2a31e6;border-color:#59dcc874}
+#odNext{color:#d7ebff}
+.odSave{margin-top:16px}
+.odHistory{padding:10px;border:1px solid var(--line);border-radius:11px;background:#061421}
+.odHistory svg{display:block;width:100%}
+#odTime{white-space:nowrap;font-variant-numeric:tabular-nums}
+#voyage #odRate{font-variant-numeric:tabular-nums}
+@media(max-width:460px),(max-height:560px){
+ .odRange label{font-size:12px}
+ .odRange{gap:5px}
+ .odPresets button{font-size:11px;padding:6px 7px}
+ #odLaps{width:60px}
+ #voyage #odLap,#voyage #odNext{padding:6px 9px;font-size:11px}
+ .odLapControls{margin-top:3px}
+ #voyage #odRate{padding:7px 3px}
+}
+@media(max-width:371px){
+ .odRange label{width:100%}
+ .odPresets button{padding:6px 5px}
+ #odTime{font-size:10px}
+}
+@media(max-height:460px){
+ .odTitle .cap,.odTitle small{display:none}
+}

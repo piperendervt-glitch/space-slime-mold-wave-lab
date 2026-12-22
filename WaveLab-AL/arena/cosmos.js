@@ -197,6 +197,8 @@ function cosmos(canvas){
  }
  reference.set(refPts);ticks.set(tickPts);
  const mark=segments(system,REF,.96),orbitLine=segments(system,ACTUAL,1,true),baseLine=segments(system,BASE,.93);
+ const pastLine=segments(system,ACTUAL,.36),pastBase=segments(system,BASE,.32);
+ let past=null,fromScale=1,toScale=1;
  const trace=segments(local,ACTUAL,.94,true),baseTrace=segments(local,BASE,.93);
  const contacts=segments(local,LINK,.92,true),arrows=segments(local,0xffac49,.99),axes=segments(local,REF,.46);
  const plane=segments(local,REF,.13),ground=[];
@@ -245,21 +247,39 @@ function cosmos(canvas){
   const d=u.origin[0]/radiusMM,c=Math.cos(d),s=Math.sin(d),[x,y,z]=u[key];
   return V(radiusMM*s+x*c+z*s,y,-2*radiusMM*Math.sin(d/2)**2+z*c-x*s);
  }
- function update(input){
+ function update(input,prior=null){
+  past=prior;
   data=input;radiusMM=input.radius*1000;cache=null;
   solar.value=data.world==='sun';
   const radius=solar.value?22:37;
   planet.scale.setScalar(radius);corona.scale.setScalar(radius);localScale=1;
   ids=new Map(data.rows[0].units.map((u,i)=>[u.id,i]));
-  let max=0;
-  for(const row of data.rows)for(const u of row.units)max=Math.max(max,u.error,u.baseError);
-  factor=max>0?.26*radiusMM/max:1;
+  // The same magnification is used for both tracks, including the prior arc.
+  function fit(run){
+   let max=0;
+   for(const s of run.cumulative||run.summary)max=Math.max(max,s.max,s.baseMax);
+   return max>0?.26*radiusMM/max:1;
+  }
+  toScale=fit(input);fromScale=prior?fit(prior):toScale;factor=fromScale;
   positions=[];entries=[];
  }
  function path(p,q){return [...p.toArray(),...q.toArray()]}
- // The 721 samples span one turn. Use only the elapsed portion of each run.
+ // Retain one rolling period of visible history. Reproject both arcs when the scale changes.
  function orbit(row,j){
+  const scale=fromScale+(toScale-fromScale)*Math.min(1,index/64);
+  if(scale!==factor){factor=scale;cache=null}
   if(cache?.j!==j){
+   const tail=[],fixedTail=[];
+   if(past){
+    let p,q;
+    for(const [i,r] of past.rows.entries()){
+     const a=orbitalPoint(r,r.units[j],'p'),b=orbitalPoint(r,r.units[j],'base');
+     if(i)tail.push(...path(p,a));
+     if(i%7<4&&i)fixedTail.push(...path(q,b));
+     p=a;q=b;
+    }
+   }
+   pastLine.set(tail);pastBase.set(fixedTail);
    const actual=[],base=[];
    let p,q;
    for(const [i,r] of data.rows.entries()){
@@ -272,6 +292,10 @@ function cosmos(canvas){
    const count=[0];
    for(let n=1;n<data.rows.length;n++)count.push(count[n-1]+(n%7<4?2:0));
    orbitLine.set(actual);baseLine.set(base);cache={j,count};
+  }
+  if(past){
+   pastLine.geometry.setDrawRange(2*index,2*(past.rows.length-1-index));
+   pastBase.geometry.setDrawRange(cache.count[index],cache.count.at(-1)-cache.count[index]);
   }
   orbitLine.geometry.setDrawRange(0,2*index);
   baseLine.geometry.setDrawRange(0,cache.count[index]);
@@ -457,7 +481,7 @@ function cosmos(canvas){
   // The app replaces its canvas when switching worlds. Give its old WebGL
   // context back promptly without invalidating a canvas still used elsewhere.
   queueMicrotask(()=>{if(!canvas.isConnected)renderer.forceContextLoss()});
-  data=null;entries=[];positions=[];cache=null;
+  data=past=null;entries=[];positions=[];cache=null;
  }
  return {update,frame,pick,home,dispose,get factor(){return factor},get localScale(){return localScale}};
 }

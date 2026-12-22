@@ -1,5 +1,5 @@
 /* Isolated, read-only optical comparison. Arrow directions and powers come
-   from ClayPlate, not from the illustration or the predicted verdict. */
+   from the passive load model. The scalar field is a separate visualization. */
 function inspectWaves(host,options){
  'use strict';
  let {h,initialH,angle,watts,mission,t}=options;
@@ -11,10 +11,12 @@ function inspectWaves(host,options){
  const test=mission?.target?{...mission,angle:angle??mission.angle,watts:watts??mission.watts}:null;
  angle=angle??mission?.angle??0; watts=watts??mission?.watts??2;
  const duration=test?.duration||2400;
+ const initial=(angle%360+360)%360;
+ angle=initial;
+ let transparent=true,section=false,sweep=false,sectionY=8;
  function trial(shape){
   const result=test&&ArenaModel.solve(shape,test);
-  const load=result?.load||ClayPlate.simulate({h:shape,angle,watts});
-  return {shape,result,load};
+  return {shape,result};
  }
  const current=trial(h),old=initialH?.length===512&&initialH.some((x,i)=>x!==h[i])?trial(initialH):null;
  let selected=current,elapsed=clamp(Math.round(t??Math.min(duration,current.result?.time??600)),0,duration);
@@ -28,27 +30,58 @@ function inspectWaves(host,options){
  <div class="wiTools">
   <div class="wiGroup" ${old?'':'hidden'}><button data-wi="before">投入時</button><button data-wi="now">現在</button></div>
   <output class="wiVerdict"></output>
+  <button data-wi="transparent" aria-pressed="true">透過 ON</button>
+  <button data-wi="section" aria-pressed="false">断面</button>
   <button data-wi="explode" aria-pressed="false">層を開く</button>
  </div>
  <div class="wiBody">
+  <div class="wiStage">
   <div class="wiView">
    <canvas class="wiSpace" tabindex="0" aria-label="2層の位相板。ドラッグまたは矢印キーで回転、ホイール・ピンチまたはプラスとマイナスで拡大縮小"></canvas>
-   <div class="wiHeading"><b>${cfg.ghz} GHz</b>　${f(angle,1)}°<small>照射 ${f(watts,2)} W</small></div>
+   <div class="wiHeading"><b>${cfg.ghz} GHz</b>　<span id="wiHeadingAngle"></span><small>照射 ${f(watts,2)} W　<span id="wiOrder"></span></small></div>
    <div class="wiActions"><button data-wi="pause" title="波の再生と停止"></button><button data-wi="reset" aria-label="視点を戻す" title="視点を戻す">↺</button></div>
    <div class="wiHint">ドラッグで回転・ピンチで拡大</div>
    <svg class="wiAxes" viewBox="-36 -36 72 72" aria-hidden="true">${['X','Y','Z'].map((axis,i)=>`<g fill="${['#ff9b85','#79ebcc','#8ccaff'][i]}"><line stroke="${['#ff9b85','#79ebcc','#8ccaff'][i]}"/><text>${axis}</text></g>`).join('')}</svg>
   </div>
+  <div class="wiBeam">
+   <label class="wiSlice" hidden>断面 Y　<output></output><input type="range" min="0" max="15" step="1" value="8" aria-label="断面のY座標"></label>
+   <div class="wiDirection">
+    <svg id="wiDial" viewBox="-52 -52 104 104" aria-label="進行方向。円周をドラッグして入射角を変更">
+     <circle r="41" stroke="#53849c" fill="#091929"/>
+     <path d="M-37 0H37M0 -37V37" stroke="#346177" stroke-dasharray="2 3"/>
+     <path id="wiTicks" stroke="#7cb1cb" stroke-width="1.25"/>
+     <g id="wiNeedle" fill="#78d8ff"><path d="M-1 27V-21H-5L0 -32L5 -21H1V27Z"/><circle cy="-41" r="4.8" stroke="#123f5c"/></g>
+     <path id="wiNet" fill="#ffad55" d="M-1.6 0V-15H-5L0 -24L5 -15H1.6V0Z"/>
+     <circle r="2.7" fill="#fff"/>
+    </svg>
+    <div class="wiSettings">
+     <div class="wiLine"><label for="wiDegrees">入射角</label><div><input id="wiDegrees" aria-label="入射角（度）" type="number" inputmode="decimal" min="0" max="360" step=".1">°</div>
+      <button data-wi="sweep" aria-pressed="false">自動回転</button><button data-wi="initial" title="最初の入射角に戻す">初期角</button>
+     </div>
+     <input id="wiAngle" aria-label="進行方向を変える" type="range" min="0" max="360" step=".1">
+     <div class="wiStops">${[0,90,180,270,360].map((d,i)=>`<button data-angle="${d}">${d}° <span>${['+Z','+X','−Z','−X','+Z'][i]}</span></button>`).join('')}</div>
+    </div>
+   </div>
+  </div></div>
   <div class="wiSide">
    <div class="wiReadings">${names.map((n,i)=>`<button aria-pressed="true" data-ray="${i}" style="--ink:${colors[i]}"><span>${n}</span><strong></strong></button>`).join('')}</div>
+   <div class="wiXYZ">合力 XYZ　nN<b id="wiForce"></b></div>
    <div class="wiTime"><label>静止から <output></output> 秒後<input type="range" min="0" max="${duration}" step="1" value="${elapsed}" aria-label="経過秒数"></label>
     <div>速度 XYZ　mm/s</div><b></b>
    </div>
-   <div class="wiExplain"></div>
+   <output class="wiMobileResult"></output><div class="wiExplain"></div>
   </div>
  </div>
- <small class="wiLegend"><i></i> 赤と青は電場の正負（模式図）。矢印は進行方向。数値を押すと表示を切替。</small>
+ <small class="wiLegend"><i></i> 赤と青は電場の正負。内部は有限開口のスカラー波計算、外側は進行方向の模式図。角度変更はこの比較試験だけに反映します。</small>
  <details><summary>なぜ動く？　電力と運動量の内訳</summary><div class="wiMath"></div></details>`;
  host.replaceChildren(root);
+ const back=host.parentElement?.querySelector('#waveBack');
+ if(back) $('.wiTools').prepend(back);
+ $('#wiTicks').setAttribute('d',Array.from({length:36},(_,i)=>{
+  const a=TAU*i/36,x=Math.sin(a),y=-Math.cos(a),l=i%9?38:34;
+  return 'M'+x*l+' '+y*l+'L'+x*40+' '+y*40;
+ }).join(''));
+ const angleInput=$('#wiAngle'),numberInput=$('#wiDegrees');
  const buttons=[...root.querySelectorAll('[data-ray]')];
  const control=k=>$('[data-wi="'+k+'"]');
  const canvas=$('.wiSpace'),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
@@ -89,119 +122,164 @@ function inspectWaves(host,options){
  function mesh(parent,geo,mat){
   const obj=new T.Mesh(geo,mat);parent.add(obj);return obj;
  }
- // Show a thin signed section through the beam centre, following the
- // orthographic camera. The wave travels along local +Z, s/lambda - f*t = const.
- // Each displayed mode has its own arbitrary phase origin. No interference
- // between these illustrative far-field beams is inferred.
- function train(parent,origin,dir,length,radius,strength){
-  const dims=V(radius,radius,length*.5),view=V();
-  const material=new T.ShaderMaterial({
-   uniforms:{dims:{value:dims},view:{value:view},period,lambda:{value:lambda},gain:{value:strength}},
-   transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-   vertexShader:`
-    varying vec3 loc;
-    void main(){loc=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
-   `,
-   fragmentShader:`
-    varying vec3 loc;
-    uniform vec3 view,dims;
-    uniform float period,lambda,gain;
-    void main(){
-     vec3 reach=(mix(-dims,dims,step(vec3(0.),view))-loc)/
-                (view+mix(vec3(-1e-6),vec3(1e-6),step(vec3(0.),view)));
-     float span=min(reach.x,min(reach.y,reach.z));
-     float mid=clamp(-dot(loc.xy,view.xy)/max(1.e-5,dot(view.xy,view.xy)),0.,span);
-     vec3 p=loc+view*mid;
-     float q=dot(p.xy,p.xy)/(dims.x*dims.x);
-     float s=p.z+dims.z;
-     float a=cos(6.2831853*(s/lambda-period));
-     float taper=smoothstep(0.,.95,s)*smoothstep(0.,1.65,dims.z-p.z);
-     float w=exp(-3.85*q)*taper*smoothstep(0.,.8,span)*(1.-smoothstep(.95,.999,abs(view.z)));
-     float b=a*a;
-     vec3 tint=a>0.?vec3(1.,.03,.15):vec3(.042,.114,1.);
-     vec3 col=vec3(.093,.021,.152)+b*(.32+.68*b)*tint;
-     gl_FragColor=vec4(col*w*gain,1.);
-    }
-   `
-  });
-  const o=mesh(parent,new T.BoxGeometry(2*radius,2*radius,length),material);
+ // Far-field illustrations are clipped to the corresponding face. Their paths
+ // use the actual incident ray and the most powerful transmitted direction.
+ const movingBeams=new Map();
+ function train(type,origin,dir,length,radius,strength,phase=0){
+  let beam=movingBeams.get(type);
+  if(!beam){
+   const dims=V(),view=V();
+   const material=new T.ShaderMaterial({
+    uniforms:{dims:{value:dims},view:{value:view},period,lambda:{value:lambda},gain:{value:0},phase:{value:0}},
+    transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+    vertexShader:`uniform vec3 dims;varying vec3 loc;void main(){loc=position*dims;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`
+     varying vec3 loc;
+     uniform vec3 view,dims;
+     uniform float period,lambda,gain,phase;
+     void main(){
+      vec3 reach=(mix(-dims,dims,step(vec3(0.),view))-loc)/
+                 (view+mix(vec3(-1e-6),vec3(1e-6),step(vec3(0.),view)));
+      float span=min(reach.x,min(reach.y,reach.z));
+      float mid=clamp(-dot(loc.xy,view.xy)/max(1.e-5,dot(view.xy,view.xy)),0.,span);
+      vec3 p=loc+view*mid;
+      float q=dot(p.xy,p.xy)/(dims.x*dims.x);
+      float s=p.z+dims.z;
+      float a=cos(6.2831853*(s/lambda+phase-period));
+      float taper=smoothstep(0.,.65,s)*smoothstep(0.,.65,dims.z-p.z);
+      float w=exp(-3.25*q)*taper*smoothstep(0.,.8,span)*(1.-smoothstep(.95,.999,abs(view.z)));
+      vec3 tint=a>0.?vec3(1.,.04,.15):vec3(.055,.20,1.);
+      vec3 col=vec3(.053,.011,.082)+a*a*(.46+.54*a*a)*tint;
+      gl_FragColor=vec4(col*w*gain,1.);
+     }
+    `
+   });
+   const o=mesh(branches[type],new T.BoxGeometry(2,2,2),material);
+   o.renderOrder=2;beam={o,view,dims};
+   movingBeams.set(type,beam);volumes.push(beam);
+  }
+  const {o,dims}=beam;
+  dims.set(radius,radius,length*.5);
+  // Fixed box dimensions are rebuilt in the shader via per-axis scale.
+  o.scale.copy(dims);
+  o.material.uniforms.phase.value=phase;
+  o.material.uniforms.gain.value=strength;
+  o.visible=true;
   o.position.copy(origin).addScaledVector(dir,length*.5);
-  o.quaternion.setFromUnitVectors(up,dir);o.renderOrder=2;
-  volumes.push({o,view});
+  o.quaternion.setFromUnitVectors(up,dir);
  }
- function arrow(type,origin,dir,length,width,alpha=1){
+ // A fixed pool avoids shader/geometry churn when dragging through 360°.
+ function vector(type){
   const outer=group();branches[type].add(outer);
-  outer.position.copy(origin);outer.quaternion.setFromUnitVectors(axis,dir);
-  const mat=new T.MeshBasicMaterial({color:colors[type],transparent:true,opacity:alpha,depthWrite:false});
-  const cap=width*7.2,shaft=length-cap;
-  const line=mesh(outer,new T.CylinderGeometry(width,width,shaft,9),mat);
-  line.position.y=shaft/2;
-  const head=mesh(outer,new T.ConeGeometry(width*3.25,cap,18),mat);
-  head.position.y=shaft+cap/2;
-  head.renderOrder=line.renderOrder=4;
-  if(type<3){
-   const dot=mesh(outer,new T.SphereGeometry(width*1.85,10,8),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:alpha}));
-   dot.renderOrder=5;motion.push({dot,shaft});
+  const mat=new T.MeshBasicMaterial({color:colors[type],transparent:true,depthWrite:false});
+  const line=mesh(outer,new T.CylinderGeometry(1,1,1,9),mat);
+  const head=mesh(outer,new T.ConeGeometry(1,1,18),mat);
+  head.renderOrder=line.renderOrder=5;
+  const pulse=type<3?mesh(outer,new T.SphereGeometry(1,10,8),
+    new T.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false})):null;
+  if(pulse)pulse.renderOrder=6;
+  outer.visible=false;
+  function show(origin,dir,length,width,alpha=1){
+   outer.visible=true;
+   outer.position.copy(origin);outer.quaternion.setFromUnitVectors(axis,dir);
+   const cap=Math.min(width*7.2,length*.33),shaft=length-cap;
+   mat.opacity=alpha;
+   line.position.y=shaft*.5;line.scale.set(width,shaft,width);
+   head.position.y=shaft+cap*.5;head.scale.set(width*3.25,cap,width*3.25);
+   if(pulse){
+    pulse.material.opacity=alpha;pulse.scale.setScalar(width*1.7);
+    motion.push({dot:pulse,shaft});
+   }
   }
-  return outer;
+  return {outer,show};
  }
- // A direct 4x4 Fourier sum samples the scalar field between the two
- // phase screens. Same normal-incidence propagation approximation and
- // cutoff as FlightPhysics.spectrum. Each tile is independently normalized.
- let field=null;
- function sampleGap(shape){
-  const coords=[],fields=[],k=TAU/wavelength,phi=k*(cfg.n-1)*cfg.depth;
-  for(let tile=0;tile<16;tile++){
-   const modes=[];
-   for(let j=0;j<16;j++){
-    const u=[0,1,-2,-1][j%4],v=[0,1,-2,-1][j>>2];
-    const z2=1-(u*u+v*v)*(4*wavelength/cfg.side)**2;
-    if(z2<=0)continue;
-    const phase=i=>TAU/4*(u*(i%4)+v*(i>>2));
-    let a=0,b=0;
-    for(let i=0;i<16;i++){
-     const p=phi*shape[tile*16+i]-phase(i);
-     a+=Math.cos(p)/16;b+=Math.sin(p)/16;
-    }
-    modes.push({a,b,phase,kz:k*Math.sqrt(z2)});
+ const arrows=[0,1,1,1,1,2,3,4].map(vector);
+ // Data3DTexture has linear interpolation on all three axes, including on
+ // phones without float filtering. Encode signed components symmetrically
+ // around byte 128. The per-frame scale is undone before mapping to color.
+ const fieldView=V(),sheet=cfg.gap*scale*.5;
+ const volumeMaterial=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+  uniforms:{period,look:{value:fieldView},ph:{value:null},gain:{value:1},
+   halfZ:{value:sheet},planeZ:{value:sheet},overhang:{value:sheet},
+   section:{value:false},slice:{value:0},zMap:{value:new T.Vector2()}},
+  vertexShader:`varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`
+   varying vec3 p;
+   uniform highp sampler3D ph;
+   uniform vec3 look;
+   uniform vec2 zMap;
+   uniform float period,gain,halfZ,planeZ,overhang,slice;
+   uniform bool section;
+   float sampleE(vec3 r,vec2 phasor){
+    float height=abs(r.z);
+    float nz=.5+sign(r.z)*.25*(min(1.,height/planeZ)+max(0.,height-planeZ)/overhang);
+    vec3 uv=vec3(.5+r.xy*.05,nz*zMap.x+zMap.y);
+    vec2 amp=(texture(ph,uv).rg-vec2(128./255.))*gain;
+    return dot(amp,phasor);
    }
-   for(let i=0;i<16;i++)for(let r=1;r<10;r++){
-    const z=r/10;
-    let x=0,y=0;
-    for(const m of modes){
-     const p=m.phase(i)+m.kz*cfg.gap*z;
-     x+=m.a*Math.cos(p)-m.b*Math.sin(p);
-     y+=m.a*Math.sin(p)+m.b*Math.cos(p);
-    }
-    fields.push(x,y);
-    coords.push(((tile%4)*4+i%4-7.5)*1.25,((tile>>2)*4+(i>>2)-7.5)*1.25,(z-.5)*(cfg.gap*scale+5.5));
+   vec3 glow(float e){
+    float power=1.-exp(-1.75*e*e);
+    vec3 tint=e>0.?vec3(1.,.035,.136):vec3(.067,.236,1.);
+    return tint*power+vec3(.45,.4,.5)*pow(power,6.);
    }
+   void main(){
+    vec3 dims=vec3(10.,10.,halfZ);
+    vec3 origin=p*dims;
+    vec3 reach=(mix(-dims,dims,step(vec3(0.),look))-origin)/
+               (look+mix(vec3(-1e-6),vec3(1e-6),step(vec3(0.),look)));
+    float span=max(0.,min(reach.x,min(reach.y,reach.z)));
+    float phase=6.283185307*period;
+    vec2 t=vec2(cos(phase),sin(phase));
+    vec3 color=vec3(0.);
+    if(section){
+     // Show one exact Y sample through the selected row of cells.
+     if(abs(look.y)<.0001)discard;
+     float at=(slice-origin.y)/look.y;
+     if(at<0.||at>span)discard;
+     vec3 r=origin+look*at;
+     color=glow(sampleE(r,t))*1.2;
+    }else{
+     // A narrow luminous central slab keeps the signed wavefronts legible
+     // without drawing arbitrary particles or integrating opposite phases.
+     float c=clamp(-dot(origin,look),0.,span);
+     float a=max(0.,c-3.5),b=min(span,c+3.5);
+     float weight=0.;
+     for(int i=0;i<16;i++){
+      float d=mix(a,b,(float(i)+.5)/16.);
+      vec3 r=origin+look*d;
+      float w=exp(-.45*(c-d)*(c-d));
+      color+=glow(sampleE(r,t))*w;
+      weight+=w;
+     }
+     color*=1.3*smoothstep(0.,.85,span)/max(.001,weight);
+    }
+    gl_FragColor=vec4(color,1.);
+   }
+  `
+ });
+ const field=mesh(scene,new T.BoxGeometry(2,2,2),volumeMaterial);
+ field.renderOrder=3;
+ let texture=null,sampleShape=null,sampleAngle=null;
+ function updateVolume(shape,face,enabled){
+  field.visible=enabled;
+  if(!enabled)return;
+  const u=volumeMaterial.uniforms;
+  u.halfZ.value=face+sheet;u.planeZ.value=face;u.section.value=section;
+  u.slice.value=(sectionY*4+2-31.5)*20/64;
+  field.scale.set(10,10,face+sheet);
+  if(sampleShape===shape&&sampleAngle===angle)return;
+  const {amp,nx,ny,nz,peak}=WaveProbe.field({h:shape,angle,watts});
+  if(!texture){
+   texture=new T.Data3DTexture(new Uint8Array(amp.length),nx,ny,nz);
+   texture.format=T.RGFormat;texture.type=T.UnsignedByteType;
+   texture.minFilter=texture.magFilter=T.LinearFilter;texture.unpackAlignment=1;
+   u.ph.value=texture;u.zMap.value.set((nz-1)/nz,.5/nz);
   }
-  const geo=new T.BufferGeometry();
-  geo.setAttribute('position',new T.Float32BufferAttribute(coords,3));
-  geo.setAttribute('amp',new T.Float32BufferAttribute(fields,2));
-  const mat=new T.ShaderMaterial({
-   transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-   uniforms:{period,pixels:{value:1}},
-   vertexShader:`
-    attribute vec2 amp;
-    uniform float period,pixels;
-    varying float value;
-    void main(){
-     float p=period*6.2831853;
-     value=dot(amp,vec2(cos(p),sin(p)));
-     gl_PointSize=pixels;
-     gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-    }`,
-   fragmentShader:`
-    varying float value;
-    void main(){
-     vec2 q=gl_PointCoord-.5;
-     vec3 c=value>0.?vec3(1.,.1,.25):vec3(.15,.33,1.);
-     gl_FragColor=vec4(c,.43*value*value*exp(-22.*dot(q,q)));
-    }`
-  });
-  field=new T.Points(geo,mat);field.renderOrder=2;scene.add(field);
+  const bytes=texture.image.data,scalar=127/(peak||1);
+  for(let j=0;j<amp.length;j++)bytes[j]=Math.round(amp[j]*scalar)+128;
+  texture.needsUpdate=true;u.gain.value=255/scalar;
+  sampleShape=shape;sampleAngle=angle;
  }
  const timeInput=$('.wiTime input');
  function velocity(){
@@ -210,51 +288,139 @@ function inspectWaves(host,options){
   $('.wiTime output').textContent=elapsed.toLocaleString('ja-JP');
   $('.wiTime b').textContent=components(v,4);
   buttons[4].querySelector('strong').textContent=f(mag(v),4)+' mm/s';
-  const vector=branches[4].children[0];
-  if(vector){
+  const vector=arrows[7].outer;
+  if(vector.visible||mag(selected.load.force)>1e-12){
    vector.visible=elapsed>0;
    vector.scale.y=elapsed/duration;
   }
  }
- function display(){
-  const {load:L,shape,result}=selected;
+ const blank=new T.Matrix4().makeScale(0,0,0);
+ const cover=[];
+ layers.forEach((body,i)=>body.traverse(o=>{
+  if(!o.material||o.isLine)return;
+  cover.push({o,i,mat:o.material});
+ }));
+ // Outline the actual steps in the plate so that switching to glass keeps
+ // the relief legible. Only the higher side of each shared edge is drawn.
+ const ridges=layers.map((body,i)=>{
+  const cells=body.children.find(o=>o.isInstancedMesh);
+  const geo=new T.BufferGeometry();
+  const pos=new T.BufferAttribute(new Float32Array(256*4*6),3);
+  geo.setAttribute('position',pos);
+  const lines=new T.LineSegments(geo,new T.LineBasicMaterial({
+   color:i?0xfff2dd:0x97fcff,transparent:true,opacity:.24,depthWrite:false
+  }));
+  lines.renderOrder=4;lines.frustumCulled=false;body.add(lines);
+  const matrix=new T.Matrix4();
+  return function(){
+   lines.visible=transparent;
+   if(!transparent)return;
+   let count=0;
+   for(let k=0;k<256;k++){
+    const x=k%16,y=k>>4;
+    if(section&&y!==sectionY)continue;
+    cells.getMatrixAt(k,matrix);
+    const m=matrix.elements,u=m[12],v=m[13],z=m[14]+m[10];
+    const lower=j=>cells.instanceMatrix.array[j*16+10]<m[10]-.06;
+    const edge=(dx,dy)=>{
+     pos.setXYZ(count++,u+.62*(dx-dy),v+.62*(dy+dx),z);
+     pos.setXYZ(count++,u+.62*(dx+dy),v+.62*(dy-dx),z);
+    };
+    if(!x||lower(k-1))edge(-1,0);
+    if(x===15||lower(k+1))edge(1,0);
+    if(!y||section||lower(k-16))edge(0,-1);
+    if(y===15||section||lower(k+16))edge(0,1);
+   }
+   pos.needsUpdate=true;geo.setDrawRange(0,count);
+  };
+ });
+ let plateShape,plateView;
+ function drawPlate(shape,face){
+  const mode=[transparent,section,sectionY,face].join(':');
+  if(shape===plateShape&&mode===plateView)return;
+  plateShape=shape;plateView=mode;
   plate.render({h:shape},{layer:1,arrows:false});
-  const distance=expanded?2.75:0,face=cfg.gap*scale/2+distance;
-  layers.forEach((body,i)=>body.position.z=i?distance:-distance);
-  branches.forEach(b=>{dispose(b);b.clear()});
-  motion.length=volumes.length=0;
-  if(field){scene.remove(field);dispose(field);field=null}
+  layers.forEach((body,i)=>body.position.z=(i?1:-1)*(face-sheet));
+  for(const {o,mat} of cover){
+   mat.transparent=transparent;mat.depthWrite=!transparent;
+   mat.opacity=transparent?(section?.4:o.isInstancedMesh?.195:.055):1;
+   o.renderOrder=transparent?1:0;
+   if(section&&o.isInstancedMesh){
+    for(let i=0;i<256;i++)if((i>>4)!==sectionY)o.setMatrixAt(i,blank);
+    o.instanceMatrix.needsUpdate=true;
+   }
+  }
+  ridges.forEach(update=>update());
+  $('.wiSlice').hidden=!section;
+  $('.wiSlice output').textContent=f((sectionY*4+2-31.5)*cfg.side/64,1)+' mm';
+ }
+ function display(){
+  const {shape}=selected;
+  if(selected.at!==angle){
+   selected.load=WaveProbe.simulate({h:shape,angle,watts});
+   selected.at=angle;
+  }
+  const L=selected.load,result=Math.abs(initial-angle)%360===0?selected.result:null;
+  const face=expanded?4.22:transparent?2.37:sheet;
+  drawPlate(shape,face);
+  for(const {outer} of arrows)outer.visible=false;
+  motion.length=0;
+  for(const {o} of volumes)o.visible=false;
+  updateVolume(shape,face,!!L.hit&&(transparent||expanded||section));
+  const inDir=V(...L.incident),strength=Math.sqrt(watts/2*Math.abs(inDir.z));
   if(L.hit){
-   const inDir=V(...L.incident),spot=V(...L.spot).multiplyScalar(1000*scale);
-   const low=spot.clone().add(V(0,0,-face-.78)),high=spot.clone().add(V(0,0,face+.92));
-   const ds=expanded?9:11.5;
-   const start=low.clone().addScaledVector(inDir,-ds);
-   train(branches[0],start,inDir,ds,6.5,1.12);
-   arrow(0,start.clone().add(V(-3,-5,0)),inDir,ds*(.76-.28*Math.abs(inDir.x)),.102);
+   const side=L.side,spot=V(...L.spot).multiplyScalar(1000*scale);
+   const entry=spot.clone().add(V(0,0,-side*face)),exit=spot.clone().add(V(0,0,side*face));
+   const ds=expanded?8.4:10.2;
+   const first=entry.clone().addScaledVector(inDir,-ds);
+   const phase=(-side*sheet*inDir.z-ds)/lambda;
+   train(0,first,inDir,ds,7.7,Math.min(1.22,1.18*strength),phase);
+   const lateral=V(-4.1*inDir.z,-3,4.1*inDir.x);
+   arrows[0].show(first.clone().add(lateral),inDir,ds*.84,.109);
    const out=L.rays.filter(r=>r.k!==16),ref=L.rays.find(r=>r.k===16);
-   if(ref)arrow(2,low.clone().add(V(4,-3,0)),V(...ref.dir),ds*.8,.091);
+   if(ref)arrows[5].show(entry.clone().add(V(4,-3,-.45*side)),V(...ref.dir),ds*.67,.086);
    for(const [i,r] of out.slice(0,4).entries()){
     const dir=V(...r.dir),a=Math.sqrt(r.power/L.hit);
     if(i>0&&a<.13)continue;
-    if(!i)train(branches[1],high,dir,ds,6.15,.45+.75*a);
-    const base=high.clone().add(V(i?-.8:-3.7,0,0));
-    arrow(1,base,dir,ds*(i?.57+.32*a:1),i?.04+.058*a:.098,i?.34+.66*a:1);
+    if(!i)train(1,exit,dir,ds,7.35,Math.min(1.25,strength*(.36+.84*a)));
+    const base=exit.clone().add(V(i?-.85:-4,0,.25*side));
+    arrows[i+1].show(base,dir,ds*(i?.48+.32*a:.91),i?.04+.058*a:.104,i?.34+.66*a:1);
    }
    if(mag(L.force)>1e-12){
-    const d=V(...L.force).normalize();
-    arrow(3,high.clone().add(V(2.8,-2,0)),d,ds*.95,.126);
-    arrow(4,high.clone().add(V(5,-2,0)),d,ds,.092);
+    const d=V(...L.force).normalize(),gain=Math.min(1.05,Math.sqrt(mag(L.force)/1.5));
+    arrows[6].show(exit.clone().add(V(2.1,-2.5,.28*side)),d,ds*gain,.133);
+    arrows[7].show(exit.clone().add(V(4.95,-2,.28*side)),d,ds*gain,.08,.88);
    }
-   if(expanded)sampleGap(shape);
+  }else if(watts&&!L.side){
+   // A tangent wave misses an ideal zero-thickness aperture. Its
+   // direction remains visible without drawing fictitious internal flux.
+   const start=V(-11*L.incident[0],0,face+4.5);
+   train(0,start,inDir,22,2.9,.62,0);
+   arrows[0].show(start.clone().add(V(0,-2,2.5)),inDir,21,.101);
   }
+  control('transparent').textContent=transparent?'透過 ON':'透過 OFF';
+  control('transparent').setAttribute('aria-pressed',transparent);
+  control('section').setAttribute('aria-pressed',section);
+  $('#wiHeadingAngle').textContent=f(angle,1)+'°';
+  $('#wiOrder').textContent=!L.side?'平行':L.side===1?'1層 → 2層':'2層 → 1層';
+  $('#wiForce').textContent=components(L.force,4);
+  $('#wiNeedle').setAttribute('transform','rotate('+angle+')');
+  $('#wiNet').setAttribute('transform','rotate('+Math.atan2(L.fx,L.fz)*180/Math.PI+')');
+  $('#wiNet').style.display=Math.hypot(L.fx,L.fz)>1e-12?'':'none';
+  angleInput.value=angle;
+  if(document.activeElement!==numberInput)numberInput.value=+angle.toFixed(1);
+  for(const b of root.querySelectorAll('button[data-angle]'))b.setAttribute('aria-pressed',Number(b.dataset.angle)===angle);
+  Object.assign(canvas.dataset,{angle,hit:L.hit,force:L.force.join(','),transparent,section});
   control('before').setAttribute('aria-pressed',selected===old);
   control('now').setAttribute('aria-pressed',selected===current);
   control('explode').setAttribute('aria-pressed',expanded);
   control('explode').textContent=expanded?'層を戻す':'層を開く';
-  $('.wiHint').textContent=expanded?'層間を拡大表示・計算条件は同じ':'ドラッグで回転・ピンチで拡大';
+  $('.wiHint').textContent=(section?'断面 XZ':transparent?'内部電場':'外観')+(face!==sheet?'　層間 ×'+f(face/sheet,1)+' 表示':'　ドラッグで回転');
   const verdict=$('.wiVerdict');
   verdict.textContent=result?(result.passed?'通過':result.reached?'逸脱':'時間切れ')+'　'+f(result.error,2)+' mm':'無重力の比較試験';
   verdict.style.color=result&&!result.passed?'var(--gold)':'var(--sea)';
+  $('.wiMobileResult').textContent=verdict.textContent;
+  $('.wiMobileResult').style.color=verdict.style.color;
   [L.hit,L.out,L.reflect,mag(L.force)].forEach((n,i)=>{
    buttons[i].querySelector('strong').textContent=f(n)+(i===3?' nN':' W');
   });
@@ -263,7 +429,7 @@ function inspectWaves(host,options){
   const input=scaled(L.incident,L.hit*1e9/C),output=scaled(flow,1e9/C);
   const axisIndex=Math.abs(L.fx)>=Math.abs(L.fy)?0:1,axisLabel=axisIndex?'Y':'X';
   const force=L.force[axisIndex];
-  $('.wiExplain').textContent=!L.hit?'照射がないため、静止した個体は動きません。':
+  $('.wiExplain').textContent=!L.hit?!watts?'照射はオフです。':'板に平行な波は、厚みのない面の近似では受光せず、力はゼロです。':
    Math.abs(force)<.0005?'横力はほぼゼロ。入射と出射の横方向の運動量がほぼ釣り合います。':
    axisLabel+'方向の運動量流は入射 '+f(input[axisIndex])+'、出射 '+f(output[axisIndex])+' nN。差の '+f(force)+' nN が個体を'+(force>0?'＋':'−')+axisLabel+' 側に加速します。';
   const powers=[L.out,L.reflect,L.abs,L.scatter],labels=['透過','反射','吸収','未解像の散乱'];
@@ -275,10 +441,10 @@ function inspectWaves(host,options){
    <p>波の進む向きが変わると、入射と出射の運動量流の差が板に残ります。力は各方向の電力に進行方向の単位ベクトルを掛け、入射から全透過・反射を引いて光速で割った値です。未解像の散乱と吸収後の再放射は正味の運動量をゼロと仮定しています。</p>
    <div class="wiVectors">${[['入射 XYZ',input],['出射 XYZ',output],['合力 XYZ',L.force]].map(([n,v])=>`<div>${n}<b>${components(v,4)}　nN</b></div>`).join('')}</div>
    <p>静止から ${ArenaModel.MASS_G} g の個体を無重力・真空・姿勢固定で追尾照射する比較です。力を質量で割ると加速度。速度は初速に加速度を時間積分した変化を加えたものです。ここでは初速がゼロなので、照射中は合力と速度が同じ向きです。真空では力が消えても得た速度は残ります。軌道上の速度は含みません。</p>
-   <small>51.2 mm 角の位相板を 5.6 mm 間隔に配置。赤青の縞は入射と最強の透過方向を低速で示す模式図です。矢印の起点と長さは見やすく調整し、透過は強いものから最大4本。速度の矢印はこの試験内の経過時間に比例します。層を開いたときの点は各 4×4 タイルを垂直入射・同振幅とした層間の相対電場。タイル間干渉と偏光は含みません。</small>`;
+   <small>51.2 mm 角の位相板を 5.6 mm 間隔に配置。赤青の縞は入射と最強の透過方向を低速で示す模式図です。矢印の起点と長さは見やすく調整し、透過は強いものから最大4本。円内の水色が入射、橙が合力の XZ 投影です。板内では2枚の薄い位相面が変える透過電場を角スペクトル法で計算し、中央の薄い領域を強調しています。断面では選んだ Y の近くの1面を表示。反射は矢印のみです。力は従来と同じ 4×4 セルごとの回折モデルで求めます。偏光や材料内の多重反射は省略しています。</small>`;
  }
  let yaw,pitch,zoom;
- const reset=()=>{yaw=.425;pitch=.30;zoom=1};
+ const reset=()=>{yaw=section?0:.33;pitch=section?0:.235;zoom=1};
  function change(a,b,z=1){
   yaw-=a*.009;pitch=clamp(pitch+b*.009,-1.5,1.5);zoom=clamp(zoom*z,.55,3.5);
  }
@@ -304,6 +470,35 @@ function inspectWaves(host,options){
   const args={ArrowLeft:[-9,0],ArrowRight:[9,0],ArrowUp:[0,9],ArrowDown:[0,-9],'+':[0,0,1.12],'-':[0,0,.89]}[e.key];
   if(args){e.preventDefault();change(...args)}
  };
+ function setSweep(active){
+  sweep=active;control('sweep').setAttribute('aria-pressed',sweep);
+  control('sweep').textContent=sweep?'回転停止':'自動回転';
+ }
+ let pending=false,spinMs=0;
+ function aim(degrees){
+  if(!Number.isFinite(degrees))return;
+  setSweep(false);
+  angle=Math.round(clamp(degrees,0,360)*10)/10;
+  pending=true;
+ }
+ angleInput.oninput=()=>aim(angleInput.valueAsNumber);
+ numberInput.onfocus=()=>setSweep(false);
+ numberInput.oninput=()=>aim(numberInput.valueAsNumber);
+ numberInput.onblur=()=>numberInput.value=+angle.toFixed(1);
+ numberInput.onkeydown=e=>{if(e.key==='Enter')numberInput.blur()};
+ for(const b of root.querySelectorAll('button[data-angle]'))b.onclick=()=>aim(+b.dataset.angle);
+ const dial=$('#wiDial');
+ function fromCircle(e){
+  const r=dial.getBoundingClientRect(),x=e.clientX-r.x-r.width/2,y=e.clientY-r.y-r.height/2;
+  if(Math.hypot(x,y)>5)aim((Math.atan2(x,-y)*180/Math.PI+360)%360);
+ }
+ dial.onpointerdown=e=>{dial.setPointerCapture(e.pointerId);fromCircle(e)};
+ dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))fromCircle(e)};
+ control('sweep').onclick=()=>setSweep(!sweep);
+ control('initial').onclick=()=>aim(initial);
+ control('transparent').onclick=()=>{transparent=!transparent;display()};
+ control('section').onclick=()=>{section=!section;reset();display()};
+ $('.wiSlice input').oninput=e=>{sectionY=Number(e.target.value);display()};
  control('reset').onclick=reset;
  control('explode').onclick=()=>{expanded=!expanded;display()};
  control('before').onclick=()=>{if(old){selected=old;display()}};
@@ -324,14 +519,14 @@ function inspectWaves(host,options){
   if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio)){
    renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);
   }
-  const unit=Math.min(w/30,h/31)*zoom;
+  const unit=Math.min(w/30,h/(expanded?34:32))*zoom;
   camera.left=-(camera.right=w/(2*unit));camera.bottom=-(camera.top=h/(2*unit));
   camera.up.copy(up);
   camera.position.set(Math.sin(yaw)*Math.cos(pitch),-Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch)).multiplyScalar(100);
   camera.lookAt(0,0,0);camera.updateProjectionMatrix();camera.updateMatrixWorld();
   const ray=camera.getWorldDirection(V());
   for(const v of volumes)v.view.copy(ray).applyQuaternion(v.o.quaternion.clone().invert());
-  if(field)field.material.uniforms.pixels.value=unit*1.15*ratio;
+  fieldView.copy(ray);
   for(const [i,el] of axes.entries()){
    const v=V().setComponent(i,1).applyQuaternion(camera.quaternion.clone().invert());
    const line=el.firstElementChild,text=el.lastElementChild;
@@ -344,14 +539,20 @@ function inspectWaves(host,options){
  function frame(now){
   if(closed)return;
   if(!root.isConnected){cleanup();return}
-  if(!paused)period.value=(period.value+clamp(now-last,0,80)*.00135)%4096;
+  const dt=clamp(now-last,0,125);
+  if(!paused)period.value=(period.value+dt*.00105)%4096;
+  if(sweep){
+   spinMs+=dt;
+   if(spinMs>=50){angle=(angle+spinMs*.018)%360;spinMs=0;pending=true}
+  }
+  if(pending){pending=false;display()}
   last=now;
   for(const {dot,shaft} of motion)dot.position.y=(period.value*lambda)%shaft;
   view();raf=requestAnimationFrame(frame);
  }
  function cleanup(){
   if(closed)return;closed=true;
-  cancelAnimationFrame(raf);dispose(scene);renderer.dispose();renderer.forceContextLoss();root.remove();
+  cancelAnimationFrame(raf);texture?.dispose();dispose(scene);renderer.dispose();renderer.forceContextLoss();root.remove();
  }
  reset();pause();display();frame(performance.now());
  return cleanup;

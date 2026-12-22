@@ -2,21 +2,26 @@
    Only the overview inserts evenly spaced phases to avoid overlap. */
 function mountLoomFleet(root,input){
  'use strict';
- const runs=input.entries,canExpand=!!runs[0].checkpoint;
+ let runs=input.entries;
+ const canExpand=!!runs[0].checkpoint,series={limit:1};
+ // Release references to the original trajectories when the next lap is ready.
+ input={...input,entries:null};
  let dispose;
  function open(full,initial={}){
   dispose?.();
   const entries=full||!canExpand?runs:runs.map(e=>({...e,score:e.checkpoint.score,
    result:{...e.checkpoint.meta,frames:e.result.frames.slice(0,121)}}));
-  dispose=renderLoomRange(root,{...input,entries,full,canExpand,initial,switchRange:open});
+  dispose=renderLoomRange(root,{...input,entries,full,canExpand,initial,switchRange:open,series,
+   advance:(next,state)=>{runs=next;open(true,state)}});
  }
  open(canExpand);
  return ()=>dispose?.();
 }
 function renderLoomRange(root,input){
  'use strict';
- const {world,entries,back,edit,full,initial}=input;
- const horizon=full?'1周':'1/12周',playbackMs=full?60000:20000;
+ const {world,entries,back,edit,full,initial,series}=input;
+ const lap=full?entries[0].result.lap||1:1;
+ const horizon=lap>1?'第'+lap+'周':full?'1周':'1/12周',playbackMs=full?60000:20000;
  const sun=world==='sun',n=entries.length,limit=LoomSearch.limits(world);
  const sample=entries[0].result,end=sample.frames.length-1;
  const tau=Math.PI*2,mint='#65f4d7',blue='#8bbfff',gold='#ffc275',bad='#ff896e';
@@ -44,11 +49,11 @@ function renderLoomRange(root,input){
  });
  root.innerHTML='<section class="lfFleet">'+
   '<div class="lfHeader"><button id="lfBack">'+(input.direct?'‹ 設計へ':'‹ 戻る')+'</button><strong>'+(input.direct?'周回試験':'一斉周回')+'</strong><span class="lfWorld">'+(sun?'太陽　1 au':'地球　高度 550 km')+'</span>'+
-   '<span class="lfRun">配置の維持　／　'+horizon+'</span><button id="lfDiagnose" aria-haspopup="dialog">力の分析</button><button id="lfHelp" aria-expanded="false">判定条件</button></div>'+
+   '<span class="lfRun">配置の維持　／　'+horizon+'</span><button id="lfLaps" aria-haspopup="dialog" aria-expanded="false" aria-controls="lfLapPrefs">周回数</button><button id="lfDiagnose" aria-haspopup="dialog">力の分析</button><button id="lfHelp" aria-expanded="false">判定条件</button></div>'+
   '<div class="lfBody"><div class="lfLeft"><div class="lfStage">'+
    '<canvas id="lfOrbit" aria-label="周回中の設計を選択。ドラッグで視点変更"></canvas>'+
    '<button id="lfCount" aria-haspopup="dialog" aria-controls="lfCompare"></button><button id="lfHome" aria-label="全体図の視点を戻す">⟲</button>'+
-   '<div class="lfFootnote">基準円軌道　<span>機体を拡大・表示位置を分散</span></div></div>'+
+   '<div class="lfFootnote"><b id="lfHistory">基準円軌道</b>　<span>機体を拡大・表示位置を分散</span></div></div>'+
    '<div class="lfTimeline"><div class="lfLive"><div id="lfModes" role="group" aria-label="判定期間">'+
     '<button id="lfShort" aria-pressed="'+!full+'">1/12周</button><button id="lfFull" aria-pressed="'+full+'">'+(input.canExpand?'1周':'この案で1周')+'</button></div>'+
     '<span id="lfLive"></span><span class="lfPassive">自動修正なし</span></div>'+
@@ -66,23 +71,34 @@ function renderLoomRange(root,input){
      '<canvas id="lfChart" aria-label="許容値を100%とした位置ずれと各記録区間の最大伸び率の推移"></canvas></div></div></div>'+
   '<div class="lfControls"><button id="lfPlay"></button><button id="lfReset" aria-label="最初に戻す">↶</button>'+
    '<span id="lfTime"></span><input type="range" min="0" max="'+end+'" value="0" step="1" aria-label="周回時刻" id="lfScrub">'+
-   '<span id="lfEnd">'+time(sample.duration)+'</span><select id="lfSpeed" aria-label="再生倍率"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>'+
+   '<span id="lfEnd">'+time(sample.frames[end].time)+'</span><select id="lfSpeed" aria-label="再生倍率"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>'+
   '<div id="lfCompare" role="dialog" aria-label="設計の比較" hidden><div><div class="lfState"><strong>全案を比べる</strong><button id="lfDone">閉じる</button></div>'+
    '<p id="lfAt"></p><div class="lfCompareRow"><span>設計</span><span>位置ずれ</span><span>伸び率</span><span>判定</span></div><div id="lfRows"></div>'+
    '<p>表示は各案の許容値に対する最大値です。100% を超えると失敗します。行を押すとその設計を表示します。</p></div></div>'+
   '<div id="lfInfo" role="dialog" aria-label="判定条件" hidden><div><strong>何を比べる？</strong><p>設計した姿勢で投入し、全設計を同じ時刻で再生します。軌道と一緒に回る座標で、全個体が初期の位置をどの程度保つかを比べます。</p>'+
    '<p>① 最大位置ずれが初期半径の '+pct(limit.position)+' 以下<br>② 紐の最大伸び率が '+pct(limit.strain)+' 以下</p>'+
-   '<p>両方を '+time(sample.duration)+'（'+horizon+'）保てば成功です。学習で試すのは最初の1/12周です。再進入しても途中の超過は残ります。位置は '+(end+1)+' 時点、伸び率は積分の各ステップで調べます。失敗時刻は最初の超過を含む保存時点です。違反後も再生は続きます。近似範囲・高度・数値精度の検査に通らない案は「計算条件外」とし、成功や失敗に数えません。</p>'+
+   '<p>両方を '+time(sample.duration)+'（'+(full?'1周':'1/12周')+'）保てば成功です。学習で試すのは最初の1/12周です。再進入しても途中の超過は残ります。位置は '+(end+1)+' 時点、伸び率は積分の各ステップで調べます。失敗時刻は最初の超過を含む保存時点です。違反後も再生は続きます。近似範囲・高度・数値精度（投入時からのエネルギー相対誤差 0.01% 以下）の検査に通らない案は「計算条件外」とし、成功や失敗に数えません。</p>'+
    '<p>軌道の全体図では機体を拡大し、開始角を '+compact(360/n)+'° ずつずらします。形状は軌道面に投影したものです。機体同士の力や衝突は計算しません。</p>'+
    '<p>円軌道の近くでの Hill 近似。重心の初期位置と速度は基準軌道上にそろえます。姿勢誤差や光圧は加えません。軌道そのものの修正能力は判定しません。</p>'+
-   '<p>グラフの青は各時点で最もずれた個体の距離、橙は直前の記録からの最大伸び率です。上の数値は開始からの最大値です。山を越えてずれが減っても、自然な相対運動で起こります。質点同士のすり抜け、紐の絡みや破断は判定に含みません。</p>'+
+   '<p>グラフの青は各時点で最もずれた個体の距離、橙は直前の記録からの最大伸び率です。上の数値は表示区間の開始からの最大値です。山を越えてずれが減っても、自然な相対運動で起こります。質点同士のすり抜け、紐の絡みや破断は判定に含みません。</p>'+
    '<p>3D 表示の橙色はその時点で相対的に強い張力を示します。背景のドラッグで視点を回転できます。1× で全区間を '+playbackMs/1000+' 秒間再生します。</p>'+
-   '<button id="lfClose">閉じる</button></div></div></section>';
+   '<p>周回を続けると、位置・速度・紐の自然長・初期の目標位置をそのまま引き継ぎます。数値・グラフ・比較は表示中の周に限ります。経過時間は投入からの通算です。</p>'+
+   '<button id="lfClose">閉じる</button></div></div>'+
+  '<div id="lfLapPrefs" role="dialog" aria-labelledby="lfLapTitle" hidden><form>'+
+   '<div class="lfState"><strong id="lfLapTitle">周回数</strong><button type="button" id="lfCloseLaps">閉じる</button></div>'+
+   '<p id="lfLapNow"></p><label id="lfTarget">投入からの総周回数 <input type="number" min="1" step="1" inputmode="numeric" id="lfLapLimit"> 周</label>'+
+   '<label><input id="lfContinuous" type="checkbox"> 連続　停止するまで次の周へ進む</label>'+
+   '<p>許容範囲を離れても計算を続けます。グラフと成績は各周で更新。詳細な記録を再生できるのは現在の周だけです。</p>'+
+   '<small id="lfLapMessage" role="status"></small>'+
+   '<button id="lfApplyLaps" type="submit">設定して再生</button>'+
+   '<div class="lfExtra"><button id="lfNextLap" type="button">次の周へ</button><button id="lfRestart" type="button">最初から再試験</button></div>'+
+   '<small>「次の周へ」は表示中の周の終点から開始。「最初から再試験」は第1周からやり直します。学習済みの版には影響しません。</small></form></div>'+
+  '<div id="lfCalculating" hidden role="dialog" aria-label="次の周を計算中"><div><p id="lfLapProgress"></p><button id="lfLapCancel">取り消す</button></div></div></section>';
  const excluded=curves.filter(c=>!c.valid).length;
  const $=id=>root.querySelector('#lf'+id),map=$('Orbit'),chart=$('Chart'),pick=$('Pick');
  const dom=root.firstElementChild;
  const viewer=loomView($('Model'),{});
- const camera={yaw:0,tilt:.81};
+ const camera=initial.camera||{yaw:0,tilt:.81};
  let index=initial.index||0,frame=Math.min(end,initial.frame||0),playhead=frame,
   playing=initial.playing??true,disposed=false,raf=0,then=0,held=null;
  const spots=[],stage=document.createElement('canvas');
@@ -91,6 +107,12 @@ function renderLoomRange(root,input){
  for(const [i,e] of entries.entries())pick.add(new Option(label(i)+'　'+e.name,i));
  pick.value=index;
  $('Speed').value=initial.speed||'1';
+ $('Laps').hidden=!full;
+ if(lap>1){
+  $('Short').hidden=true;
+  $('Full').textContent='第'+lap+'周';
+  $('Reset').setAttribute('aria-label','この周の開始時刻へ戻す');
+ }
  $('Prev').disabled=$('Next').disabled=n<2;
  function duration(long){
   if(long===full)return;
@@ -104,11 +126,20 @@ function renderLoomRange(root,input){
  for(const [k,locate] of Object.entries(jumps))$(k).onclick=()=>seek(locate(curves[index]));
  $('Stretch').textContent='許容 '+pct(limit.strain);
  function status(i){return !curves[i].valid?'計算条件外':curves[i].failedAt<=frame?'失敗':frame===end?'成功':'判定中'}
+ function overall(i){
+  const h=entries[i].history;
+  return '通算　'+(h?.invalid||!curves[i].valid?'条件外あり':h?.failed||curves[i].failedAt<=frame?'超過あり':'超過なし');
+ }
  function paint(){
   if(disposed)return;
   const e=entries[index],c=curves[index],f=e.result.frames[frame],s=c.series[frame],state=status(index);
   const failed=curves.filter(v=>v.failedAt<=frame).length,passed=frame===end?n-failed-excluded:0;
-  Object.assign(map.dataset,{frame,selected:index,failed,passed,excluded});
+  Object.assign(map.dataset,{frame,selected:index,failed,passed,excluded,lap});
+  if(lap>1){
+   const sum=overall(index);
+   $('History').textContent=sum;
+   $('History').style.color=sum.includes('条件外')?gold:sum.includes('超過あり')?bad:mint;
+  }
   const key=[failed,passed,frame===end].join(',');
   if($('Count').dataset.key!==key){
    $('Count').dataset.key=key;
@@ -118,18 +149,18 @@ function renderLoomRange(root,input){
   $('Time').textContent=time(f.time);
   $('Scrub').value=frame;
   $('Scrub').setAttribute('aria-valuetext',time(f.time));
-  $('Status').textContent=state==='成功'?(full?'1周維持':'短期合格'):state==='失敗'&&s.inside?'再進入・失敗':state;
+  $('Status').textContent=state==='成功'?(full?lap>1?'この周は成功':'1周維持':'短期合格'):state==='失敗'&&s.inside?'再進入・失敗':state;
   $('Diagnose').textContent=state==='失敗'?'失敗の原因':'力の分析';
   $('Diagnose').classList.toggle('lfFailed',state==='失敗');
   $('Status').style.color=!c.valid?gold:state==='失敗'?bad:mint;
   const prev=c.series[Math.max(0,frame-1)].delta;
-  const trend=frame===0?'開始':frame===c.peakAt&&frame<end?'ずれ最大':Math.abs(prev-s.delta)<1e-7?'横ばい':prev<s.delta?'↗ 拡大中':'↘ 縮小中';
+  const trend=frame===0?(lap>1?'継続':'開始'):frame===c.peakAt&&frame<end?'ずれ最大':Math.abs(prev-s.delta)<1e-7?'横ばい':prev<s.delta?'↗ 拡大中':'↘ 縮小中';
   const outcome=!c.valid?'参考値':!s.inside?'許容外':state==='失敗'?'再進入':'許容内';
   $('Live').textContent='現在 '+length(s.delta)+'　'+outcome+'　'+trend;
   $('Live').style.color=!c.valid?gold:s.inside?mint:bad;
   for(const [k,locate] of Object.entries(jumps)){
    const target=locate(c),button=$(k);
-   button.hidden=!Number.isFinite(target)||k==='Checkpoint'&&!full;
+   button.hidden=!Number.isFinite(target)||k==='Checkpoint'&&(!full||lap>1);
    if(button.hidden)continue;
    if(button.dataset.jump!==String(target)||button.dataset.entry!==String(index)){
     button.dataset.jump=target;button.dataset.entry=index;
@@ -140,8 +171,9 @@ function renderLoomRange(root,input){
    button.setAttribute('aria-pressed',String(target===frame));
   }
   const first=c.series[c.failedAt];
-  $('Reason').textContent=!c.valid?'近似範囲・軌道・数値精度を確認':state==='失敗'?(first.positionRatio>1?first.strainRatio>1?'位置・伸び率超過':'位置ずれ超過':'伸び率超過')+'　'+time(e.result.frames[c.failedAt].time)+' 時点':
-    frame===end?(full?'全区間で配置を維持':'「1周」で続きを再生'):horizon+'　配置の維持';
+  const warning=e.result.energyDrift>1e-4?'エネルギー誤差 '+pct(e.result.energyDrift)+'（上限 0.01%）':'近似範囲・軌道・数値精度を確認';
+  $('Reason').textContent=!c.valid?warning:state==='失敗'?(first.positionRatio>1?first.strainRatio>1?'位置・伸び率超過':'位置ずれ超過':'伸び率超過')+'　'+time(e.result.frames[c.failedAt].time)+' 時点':
+    frame===end?(full?'この周は配置を維持':'「1周」で続きを再生'):horizon+'　配置の維持';
   $('Position').textContent=length(s.worst);
   $('Position').style.color=s.worst>c.tolerance?bad:blue;
   $('Strain').textContent=pct(s.strain);
@@ -168,13 +200,19 @@ function renderLoomRange(root,input){
   then=now;
   const f=Math.floor(playhead);
   if(f!==frame){frame=f;paint()}
-  if(frame===end){playing=false;refresh()}else raf=requestAnimationFrame(tick);
+  if(frame===end){
+   playing=false;refresh();
+   if(full&&series.limit>lap)advance();
+  }else raf=requestAnimationFrame(tick);
  }
  function seek(i){
   playing=false;playhead=frame=clamp(i,0,end);refresh();paint();
  }
  function play(){
-  if(!playing&&frame===end)seek(0);
+  if(!playing&&frame===end){
+   if(full&&series.limit>lap){advance();return}
+   seek(0);
+  }
   playing=!playing;refresh();
  }
  $('Prev').onclick=()=>choose(index-1);$('Next').onclick=()=>choose(index+1);
@@ -203,13 +241,13 @@ function renderLoomRange(root,input){
   });
  };
  function compare(){
-  $('At').textContent=time(sample.frames[frame].time)+' までの最大値　／　許容値を 100% として比較';
+  $('At').textContent=(lap>1?'第'+lap+'周　':'')+time(sample.frames[frame].time)+' までの最大値　／　許容値を 100% として比較';
   const rows=$('Rows');rows.replaceChildren();
   for(const [i,e] of entries.entries()){
    const c=curves[i],s=c.series[frame];
    const row=document.createElement('button');row.className='lfCompareRow';
    row.setAttribute('aria-pressed',String(i===index));
-   const values=[label(i)+'　'+e.name,pct(s.worst/c.tolerance),pct(s.strain/limit.strain),status(i)];
+   const values=[label(i)+'　'+e.name+(lap>1?'　'+overall(i):''),pct(s.worst/c.tolerance),pct(s.strain/limit.strain),status(i)];
    for(const [j,v] of values.entries()){
     const cell=document.createElement('span');cell.textContent=v;row.append(cell);
     if(j===1||j===2){
@@ -228,15 +266,79 @@ function renderLoomRange(root,input){
   if(show){resume=playing;playing=false;refresh()}
   $(pane).hidden=!show;
   for(const child of dom.children)if(child!==$(pane))child.inert=show;
-  const opener=pane==='Info'?$('Help'):$('Count');
+  const opener=pane==='Info'?$('Help'):pane==='LapPrefs'?$('Laps'):$('Count');
   opener.setAttribute('aria-expanded',String(show));
-  if(show)$(pane==='Info'?'Close':'Done').focus();
+  if(show)$(pane==='Info'?'Close':pane==='LapPrefs'?'CloseLaps':'Done').focus();
   else{opener.focus();if(resume){playing=true;refresh()}}
  }
  $('Help').onclick=()=>help(true);$('Close').onclick=()=>help(false);
  $('Info').onclick=e=>{if(e.target===$('Info'))help(false)};
+ let cancelLap=null;
+ function labelLaps(){
+  const target=series.limit===Infinity?'∞':String(series.limit);
+  $('Laps').textContent='周回数 '+lap+'/'+target;
+  $('Laps').title='第'+lap+'周　'+(target==='∞'?'連続再生':'合計 '+target+' 周');
+  map.dataset.limit=target;
+ }
+ labelLaps();
+ function setInput(){ $('LapLimit').disabled=$('Continuous').checked }
+ function prefs(error=''){
+  $('LapNow').textContent='第'+lap+'周　'+time(sample.frames[frame].time)+'　'+overall(index);
+  $('Continuous').checked=series.limit===Infinity;
+  $('LapLimit').value=series.limit===Infinity?lap:series.limit;
+  $('LapMessage').textContent=error;setInput();help(true,'LapPrefs');
+ }
+ $('Laps').onclick=()=>prefs();
+ $('Continuous').onchange=setInput;
+ $('CloseLaps').onclick=()=>help(false,'LapPrefs');
+ $('LapPrefs').onclick=e=>{if(e.target===$('LapPrefs'))help(false,'LapPrefs')};
+ function apply(mode){
+  const target=$('Continuous').checked?Infinity:$('LapLimit').valueAsNumber;
+  if(target!==Infinity&&(!Number.isSafeInteger(target)||target<1)){
+   $('LapMessage').textContent='1 以上の整数で指定してください。';return;
+  }
+  if(mode==='apply'&&target<lap){
+   $('LapMessage').textContent='現在は第'+lap+'周です。周回数を戻すには最初から再試験してください。';return;
+  }
+  if(mode==='apply'&&target===lap&&frame===end){
+   $('LapMessage').textContent='指定の周回数に到達しました。続きを見るには総周回数を増やしてください。';return;
+  }
+  series.limit=mode==='next'?Math.max(lap+1,target):target;
+  labelLaps();resume=false;help(false,'LapPrefs');
+  if(mode==='restart'||mode==='next'||frame===end)advance(mode==='restart');
+  else{playing=true;refresh()}
+ }
+ $('LapPrefs').querySelector('form').onsubmit=e=>{e.preventDefault();apply('apply')};
+ $('NextLap').onclick=()=>apply('next');
+ $('Restart').onclick=()=>apply('restart');
+ function advance(restart=false){
+  if(cancelLap||disposed)return;
+  playing=false;refresh();
+  const nextLap=restart?1:lap+1;
+  function busy(value){
+   $('Calculating').hidden=!value;
+   for(const child of dom.children)if(child!==$('Calculating'))child.inert=value;
+   if(value)$('LapCancel').focus();else $('Laps').focus();
+  }
+  busy(true);
+  const update=(n,total)=>{$('LapProgress').textContent='第'+nextLap+'周を計算中　'+n+' / '+total};
+  function done(error,next){
+   if(disposed)return;
+   cancelLap=null;
+   if(error){busy(false);prefs(error);return}
+   input.advance(next,{index,speed:$('Speed').value,camera,playing:true});
+  }
+  $('LapCancel').onclick=()=>{cancelLap?.();cancelLap=null;busy(false)};
+  try{cancelLap=input.stepFleet(entries,restart,update,done)}
+  catch(e){done(e.message)}
+ }
  dom.onkeydown=e=>{
-  if(e.key==='Escape')for(const key of ['Info','Compare'])if(!$(key).hidden){e.preventDefault();e.stopPropagation();help(false,key)}
+  if(e.key!=='Escape')return;
+  for(const key of ['Info','Compare','LapPrefs','Calculating'])if(!$(key).hidden){
+   e.preventDefault();e.stopPropagation();
+   if(key==='Calculating')$('LapCancel').click();else help(false,key);
+   break;
+  }
  };
  function cursor(e,canvas){
   const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];
@@ -316,7 +418,7 @@ function renderLoomRange(root,input){
   ry=Math.min(rx*camera.tilt,maxY);
   const a=Math.min(rx,maxY/camera.tilt),b=ry;
   zoom=clamp(Math.min(a*.088,b*2.34/n),4.4,29);
-  const phase=sample.frames[frame].time*sample.n,start=.21+camera.yaw;
+  const phase=(sample.frames[frame].time-sample.frames[0].time)*sample.n,start=.21+camera.yaw;
   function arc(s,lo,hi,color,w=1,dash=[]){
    c.beginPath();c.ellipse(cx,cy,a*s,b*s,0,-hi,-lo);
    c.strokeStyle=color;c.lineWidth=w;c.setLineDash(dash);c.stroke();c.setLineDash([]);
@@ -380,7 +482,7 @@ function renderLoomRange(root,input){
   ctx.fillStyle='#55d7b00d';ctx.fillRect(5,y(1),w-10,base-y(1));
   if(h>54){
    ctx.fillStyle='#9dbbd2';ctx.font='10px Segoe UI,sans-serif';
-   for(const [i,title] of [[0,'0'],[end/2,full?'1/2周':'1/24周'],[end,horizon]]){
+   for(const [i,title] of [[0,lap>1?lap-1+'周':'0'],[end/2,lap>1?lap-.5+'周':full?'1/2周':'1/24周'],[end,lap>1?lap+'周':horizon]]){
     ctx.textAlign=i===0?'left':i===end?'right':'center';
     ctx.fillText(title,x(i),h-2);
    }
@@ -454,6 +556,6 @@ function renderLoomRange(root,input){
  return ()=>{
   if(disposed)return;
   disposed=true;cancelAnimationFrame(raf);observer.disconnect();
-  disposeDetail?.();dom.remove();viewer.dispose();
+  cancelLap?.();disposeDetail?.();dom.remove();viewer.dispose();
  };
 }

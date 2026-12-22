@@ -192,7 +192,7 @@ function loomTrials(root,api){
       back:closeFleet,backLabel:'‹ 試験室へ',edit:()=>{closeFleet();back();api.edit(draft)}});
      return;
     }
-    offFleet=mountLoomFleet(fleet,{world,entries,direct,back:closeFleet,
+    offFleet=mountLoomFleet(fleet,{world,entries,direct,stepFleet:jobs.stepFleet,back:closeFleet,
      single:i=>{closeFleet();deploy(world,null,null,list[i])},
      edit:entry=>{
      closeFleet();if(!direct){back();api.edit(entry.design)}
@@ -238,7 +238,7 @@ function loomTrials(root,api){
   '<small>検証は試行数に含みません。元の版を残して新しい版に保存します。</small>'+
   '<div class="ltRow"><strong>02　周回のお題</strong></div>'+
   '<div class="ltGroup"><button id="ltEarth">地球へ投入</button><button id="ltSun">太陽へ投入</button></div>'+
-  '<small>選んだ版を最大32案、姿勢誤差なしで比較。1/12周の学習判定に続いて1周まで観察します。合計512体を超える場合は1/12周を比較後、選択案ごとに1周を計算できます。太陽では紐の硬さを 0.1 nN/m に設定します。</small>'+
+  '<small>選んだ版を最大32案、姿勢誤差なしで比較。1/12周の学習判定に続いて1周を観察し、「周回数」でさらに延長できます。合計512体を超える場合は1/12周を比較後、選択案ごとに1周を計算できます。太陽では紐の硬さを 0.1 nN/m に設定します。</small>'+
   '<div class="ltGroup"><button id="ltExport">選択案の学習記録 JSON</button></div></div></div>'+
   '<div id="ltNote" role="status"></div>';
  function methodHint(){
@@ -298,7 +298,7 @@ function loomTrials(root,api){
    if(area.hidden&&fleet.hidden)return false;
    if(e.key==='Escape'){
     if(fleet.querySelector('#ldClose')){e.preventDefault();fleet.querySelector('#ldClose').click();return true}
-    if(fleet.querySelector('#lfCompare:not([hidden]),#lfInfo:not([hidden])'))return true;
+    if(fleet.querySelector('#lfCompare:not([hidden]),#lfInfo:not([hidden]),#lfLapPrefs:not([hidden]),#lfCalculating:not([hidden])'))return true;
     e.preventDefault();if(!fleet.hidden)closeFleet();else back();
    }
    return true;

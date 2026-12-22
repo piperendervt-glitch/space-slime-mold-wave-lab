@@ -1,10 +1,16 @@
+#panel.inspector{width:min(1080px,95vw);max-height:calc(100dvh - 20px)}
+#panel.inspector #inside{padding:17px 20px}
+#panel.inspector #title{font-size:22px;line-height:1.32}
 .waveInspect{container-type:inline-size;min-width:0;font-size:13px;color:var(--text);font-variant-numeric:tabular-nums}
 .waveInspect .wiTools,.waveInspect .wiGroup,.waveInspect .wiActions{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
-.waveInspect .wiTools{margin:9px 0 11px}
+.waveInspect .wiTools{margin:8px 0 10px}
+.waveInspect #waveBack{margin-right:5px}
+.waveInspect .wiStage{min-width:0;display:flex;flex-direction:column;gap:8px}
 .waveInspect button{padding:6px 11px;font-size:12px;min-height:33px;white-space:nowrap}
+.waveInspect .wiMobileResult{display:none}
 .waveInspect .wiVerdict{margin-left:auto;font-weight:600;padding:0 5px}
-.waveInspect .wiBody{display:grid;grid-template-columns:minmax(0,1fr) 209px;gap:14px}
-.waveInspect .wiView{position:relative;background:radial-gradient(ellipse at 50% 54%,#192e45,transparent 67%),linear-gradient(165deg,#040c17,#071221 70%,#050d18);border:1px solid #80afcc36;border-radius:12px;min-height:clamp(345px,48dvh,462px);overflow:hidden}
+.waveInspect .wiBody{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,24%,258px);gap:14px}
+.waveInspect .wiView{position:relative;background:radial-gradient(ellipse at 50% 54%,#192e45,transparent 67%),linear-gradient(165deg,#040c17,#071221 70%,#050d18);border:1px solid #80afcc36;border-radius:12px;flex:1;min-height:clamp(310px,50dvh,565px);overflow:hidden}
 .waveInspect .wiSpace{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .waveInspect .wiSpace:active{cursor:grabbing}
 .waveInspect .wiSpace:focus-visible{outline:2px solid #7affde;outline-offset:-3px}
@@ -20,6 +26,25 @@
 .waveInspect .wiHint{bottom:10px;left:12px;font-size:11px;color:#b7cddd}
 .waveInspect .wiAxes{width:68px;height:68px;bottom:4px;right:4px;font:600 10px "Segoe UI",sans-serif;text-anchor:middle;dominant-baseline:middle}
 .waveInspect .wiAxes line{stroke-width:1.6}
+.waveInspect .wiBeam{background:#0b1b2c;border-radius:12px;padding:9px 12px;border:1px solid #87bde629}
+.waveInspect .wiDirection,.waveInspect .wiLine,.waveInspect .wiSlice,.waveInspect .wiStops{display:flex;align-items:center;gap:10px}
+.waveInspect .wiSlice{margin-bottom:6px;border-bottom:1px solid var(--line);padding-bottom:8px;color:#cce2f6;font-size:12px}
+.waveInspect .wiSlice input{flex:1;min-width:0}
+.waveInspect #wiDial{width:102px;height:102px;touch-action:none;cursor:crosshair;flex:none}
+.waveInspect .wiSettings{flex:1;min-width:0}
+.waveInspect .wiLine{gap:6px}
+.waveInspect .wiLine label{font-weight:600;margin-right:3px}
+.waveInspect .wiLine>div{margin-right:auto;white-space:nowrap}
+.waveInspect .wiLine input{width:71px;background:#081421;border:1px solid #679dba66;color:var(--sea);font-weight:600;border-radius:7px;text-align:right;min-height:31px;padding:3px 5px;font-size:14px;margin-right:4px}
+.waveInspect .wiLine input:focus-visible{outline:1px solid var(--sea)}
+.waveInspect .wiLine button{font-size:12px;min-height:30px;padding:5px 11px}
+.waveInspect #wiAngle{display:block;width:100%;margin:3px auto 2px;height:24px;cursor:pointer}
+.waveInspect .wiStops{justify-content:space-between;gap:4px}
+.waveInspect .wiStops button{padding:4px 7px;min-height:28px;flex:1;font-size:12px}
+.waveInspect .wiStops button span{color:#93b9d1;font-size:11px;padding-left:3px}
+.waveInspect .wiXYZ,.waveInspect .wiTime{color:#b6cee2;font-size:12px}
+.waveInspect .wiXYZ b,.waveInspect .wiTime b{display:block;letter-spacing:.01em}
+.waveInspect .wiXYZ b{color:#ffbc78;font-size:13px;font-weight:600}
 .waveInspect .wiSide{display:flex;flex-direction:column;gap:11px;min-width:0}
 .waveInspect .wiReadings{display:grid;gap:4px}
 .waveInspect .wiReadings button{font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:4px;padding:7px 10px;border-color:#9fc8ed1c;background:#7acfff08;color:#afc6da}
@@ -41,10 +66,35 @@
 .waveInspect .wiSplit,.waveInspect .wiVectors div{display:flex;gap:3px 18px;justify-content:space-between;flex-wrap:wrap}
 .waveInspect .wiVectors{max-width:480px;color:#b6ccdf;font-size:12px}
 .waveInspect .wiVectors b{font-weight:500;color:#e1f4ff}
-@container(max-width:636px){
+@container(max-width:760px){
+ .waveInspect .wiTools{gap:4px}
+ .waveInspect .wiStops button{padding:4px 3px;font-size:11px}
+ .waveInspect .wiStops button span{display:none}
+ .waveInspect [data-wi="initial"]{padding:4px 6px}
+ .waveInspect .wiLine{gap:4px;font-size:12px}
+ .waveInspect .wiLine input{width:63px;font-size:13px}
+ .waveInspect #wiDial{width:76px;height:76px}
+}
+@container(max-width:660px){
  .waveInspect .wiBody{grid-template-columns:1fr;gap:9px}
- .waveInspect .wiView{min-height:clamp(286px,41dvh,415px)}
- .waveInspect .wiSide{gap:7px}
+ .waveInspect .wiView{min-height:clamp(250px,39dvh,420px)}
+ .waveInspect .wiSide{gap:6px}
+ .waveInspect .wiLegend{font-size:11px}
+ .waveInspect .wiStage{gap:6px}
+ .waveInspect .wiXYZ b,.waveInspect .wiTime b{display:inline-block;margin-left:5px;font-size:12px}
+ .waveInspect .wiBeam{padding:6px}
+ .waveInspect .wiDirection{gap:4px}
+ .waveInspect .wiLine button{font-size:11px;padding:4px 6px;min-height:29px}
+ .waveInspect .wiLine input{width:54px;font-size:12px;padding:3px;min-height:29px;appearance:textfield;-moz-appearance:textfield}
+ .waveInspect .wiLine input::-webkit-inner-spin-button{appearance:none}
+ .waveInspect .wiLine label{margin-right:0}
+ .waveInspect .wiVerdict{display:none}
+ .waveInspect .wiMobileResult{display:block;font-weight:600;font-size:12px}
+ .waveInspect #wiDial{width:69px;height:69px}
+ .waveInspect .wiTools{margin:4px 0 7px;justify-content:flex-end}
+ .waveInspect .wiTools #waveBack{margin-right:auto}
+ .waveInspect .wiGroup{gap:3px;margin-right:auto}
+ .waveInspect .wiTools button,.waveInspect .wiTools #waveBack{font-size:11px;padding:4px 6px}
  .waveInspect .wiReadings{grid-template-columns:repeat(6,minmax(0,1fr))}
  .waveInspect .wiReadings button{grid-column:span 2;flex-direction:column;gap:0;padding:4px;font-size:12px}
  .waveInspect .wiReadings button:nth-child(n+4){grid-column:span 3}
@@ -52,7 +102,7 @@
  .waveInspect .wiTime label{display:flex;gap:4px;align-items:center;white-space:nowrap}
  .waveInspect .wiTime input{min-width:0;flex:1;margin:0 4px 0 8px}
  .waveInspect .wiTime div{display:inline-block;margin-right:8px}
- .waveInspect .wiTools button{padding:4px 8px}
+ .waveInspect .wiReadings button strong{white-space:nowrap}
  .waveInspect .wiVerdict{font-size:12px;padding:0}
  .waveInspect .wiExplain{padding-top:6px}
  .waveInspect .wiLegend{font-size:11px;margin:6px 0}
@@ -65,4 +115,35 @@
  .waveInspect .wiHeading{left:8px;top:8px}
  .waveInspect .wiActions{right:7px;top:7px}
  .waveInspect .wiActions button{padding:3px 6px}
+}
+@container(max-width:374px){
+ .waveInspect .wiTools [data-wi="explode"]{font-size:0}
+ .waveInspect [data-wi="explode"]:before{content:"層間";font-size:11px}
+ .waveInspect .wiActions button{font-size:11px}
+ .waveInspect .wiHeading{font-size:11px}
+ .waveInspect .wiHeading small{font-size:10px}
+ .waveInspect .wiLine button{padding:4px 5px}
+ .waveInspect #wiDial{width:59px;height:59px}
+}
+@container(max-width:310px){
+ .waveInspect #wiDial{display:none}
+ .waveInspect .wiActions{gap:3px}
+ .waveInspect .wiTools{gap:3px}
+ .waveInspect .wiTools button,.waveInspect .wiTools #waveBack{padding:4px}
+ .waveInspect .wiTime b,.waveInspect .wiXYZ b{font-size:11px;letter-spacing:0}
+}
+@media(max-width:760px){
+ #panel.inspector{width:calc(100vw - 14px);max-width:calc(100vw - 14px);max-height:calc(100dvh - 14px)}
+ #panel.inspector #inside{padding:11px}
+ #panel.inspector #title{font-size:18px}
+ #panel.inspector .cap{display:none}
+}
+@media(max-height:600px){
+ #panel.inspector #inside{padding:10px}
+ #panel.inspector .cap{display:none}
+ #panel.inspector #title{font-size:17px}
+ .waveInspect .wiView{min-height:242px}
+ .waveInspect .wiTime,.waveInspect .wiExplain{font-size:11px}
+ .waveInspect .wiSide{gap:5px}
+ .waveInspect .wiReadings button{padding:4px 8px}
 }

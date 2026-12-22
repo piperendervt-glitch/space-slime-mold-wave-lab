@@ -304,13 +304,57 @@ p{font-size:13px;color:#bdd0e2;margin:8px 0 14px;line-height:1.72}
 .strLead[hidden],#strFit[hidden]{display:none}
 @media(max-width:400px){.strMode button{padding:6px 4px;font-size:10px}.strMode,#strClock:not([hidden]){gap:3px}}
 
+/* The lap target is separate from the per-orbit timeline. */
+.odRange,.odPresets,.odLapControls{display:flex;align-items:center;gap:6px}
+.odRange{margin:16px 0 6px;justify-content:space-between;flex-wrap:wrap}
+.odRange label{color:var(--text);font-weight:600;font-size:14px}
+.odPresets{gap:3px}
+.odPresets button{padding:6px 10px;font-size:12px}
+#odLaps{background:#05121c;border:1px solid var(--line);border-radius:7px;text-align:center;width:85px;padding:6px 4px;font-size:13px}
+#odLaps::placeholder{color:var(--sea);opacity:1}
+#odSpan{display:block;font-size:12px}
+#odLaps:invalid{border-color:#ff917a}
+.odRange:has(:invalid) + #odSpan{color:#ff987f}
+.odLapControls{margin-top:8px;pointer-events:auto;text-shadow:none}
+#voyage #odLap,#voyage #odNext{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#voyage #odLap{color:#67f4d4;background:#0b2a31e6;border-color:#59dcc874}
+#odNext{color:#d7ebff}
+.odSave{margin-top:16px}
+.odHistory{padding:10px;border:1px solid var(--line);border-radius:11px;background:#061421}
+.odHistory svg{display:block;width:100%}
+#odTime{white-space:nowrap;font-variant-numeric:tabular-nums}
+#voyage #odRate{font-variant-numeric:tabular-nums}
+@media(max-width:460px),(max-height:560px){
+ .odRange label{font-size:12px}
+ .odRange{gap:5px}
+ .odPresets button{font-size:11px;padding:6px 7px}
+ #odLaps{width:60px}
+ #voyage #odLap,#voyage #odNext{padding:6px 9px;font-size:11px}
+ .odLapControls{margin-top:3px}
+ #voyage #odRate{padding:7px 3px}
+}
+@media(max-width:371px){
+ .odRange label{width:100%}
+ .odPresets button{padding:6px 5px}
+ #odTime{font-size:10px}
+}
+@media(max-height:460px){
+ .odTitle .cap,.odTitle small{display:none}
+}
+
+#panel.inspector{width:min(1080px,95vw);max-height:calc(100dvh - 20px)}
+#panel.inspector #inside{padding:17px 20px}
+#panel.inspector #title{font-size:22px;line-height:1.32}
 .waveInspect{container-type:inline-size;min-width:0;font-size:13px;color:var(--text);font-variant-numeric:tabular-nums}
 .waveInspect .wiTools,.waveInspect .wiGroup,.waveInspect .wiActions{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
-.waveInspect .wiTools{margin:9px 0 11px}
+.waveInspect .wiTools{margin:8px 0 10px}
+.waveInspect #waveBack{margin-right:5px}
+.waveInspect .wiStage{min-width:0;display:flex;flex-direction:column;gap:8px}
 .waveInspect button{padding:6px 11px;font-size:12px;min-height:33px;white-space:nowrap}
+.waveInspect .wiMobileResult{display:none}
 .waveInspect .wiVerdict{margin-left:auto;font-weight:600;padding:0 5px}
-.waveInspect .wiBody{display:grid;grid-template-columns:minmax(0,1fr) 209px;gap:14px}
-.waveInspect .wiView{position:relative;background:radial-gradient(ellipse at 50% 54%,#192e45,transparent 67%),linear-gradient(165deg,#040c17,#071221 70%,#050d18);border:1px solid #80afcc36;border-radius:12px;min-height:clamp(345px,48dvh,462px);overflow:hidden}
+.waveInspect .wiBody{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,24%,258px);gap:14px}
+.waveInspect .wiView{position:relative;background:radial-gradient(ellipse at 50% 54%,#192e45,transparent 67%),linear-gradient(165deg,#040c17,#071221 70%,#050d18);border:1px solid #80afcc36;border-radius:12px;flex:1;min-height:clamp(310px,50dvh,565px);overflow:hidden}
 .waveInspect .wiSpace{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .waveInspect .wiSpace:active{cursor:grabbing}
 .waveInspect .wiSpace:focus-visible{outline:2px solid #7affde;outline-offset:-3px}
@@ -326,6 +370,25 @@ p{font-size:13px;color:#bdd0e2;margin:8px 0 14px;line-height:1.72}
 .waveInspect .wiHint{bottom:10px;left:12px;font-size:11px;color:#b7cddd}
 .waveInspect .wiAxes{width:68px;height:68px;bottom:4px;right:4px;font:600 10px "Segoe UI",sans-serif;text-anchor:middle;dominant-baseline:middle}
 .waveInspect .wiAxes line{stroke-width:1.6}
+.waveInspect .wiBeam{background:#0b1b2c;border-radius:12px;padding:9px 12px;border:1px solid #87bde629}
+.waveInspect .wiDirection,.waveInspect .wiLine,.waveInspect .wiSlice,.waveInspect .wiStops{display:flex;align-items:center;gap:10px}
+.waveInspect .wiSlice{margin-bottom:6px;border-bottom:1px solid var(--line);padding-bottom:8px;color:#cce2f6;font-size:12px}
+.waveInspect .wiSlice input{flex:1;min-width:0}
+.waveInspect #wiDial{width:102px;height:102px;touch-action:none;cursor:crosshair;flex:none}
+.waveInspect .wiSettings{flex:1;min-width:0}
+.waveInspect .wiLine{gap:6px}
+.waveInspect .wiLine label{font-weight:600;margin-right:3px}
+.waveInspect .wiLine>div{margin-right:auto;white-space:nowrap}
+.waveInspect .wiLine input{width:71px;background:#081421;border:1px solid #679dba66;color:var(--sea);font-weight:600;border-radius:7px;text-align:right;min-height:31px;padding:3px 5px;font-size:14px;margin-right:4px}
+.waveInspect .wiLine input:focus-visible{outline:1px solid var(--sea)}
+.waveInspect .wiLine button{font-size:12px;min-height:30px;padding:5px 11px}
+.waveInspect #wiAngle{display:block;width:100%;margin:3px auto 2px;height:24px;cursor:pointer}
+.waveInspect .wiStops{justify-content:space-between;gap:4px}
+.waveInspect .wiStops button{padding:4px 7px;min-height:28px;flex:1;font-size:12px}
+.waveInspect .wiStops button span{color:#93b9d1;font-size:11px;padding-left:3px}
+.waveInspect .wiXYZ,.waveInspect .wiTime{color:#b6cee2;font-size:12px}
+.waveInspect .wiXYZ b,.waveInspect .wiTime b{display:block;letter-spacing:.01em}
+.waveInspect .wiXYZ b{color:#ffbc78;font-size:13px;font-weight:600}
 .waveInspect .wiSide{display:flex;flex-direction:column;gap:11px;min-width:0}
 .waveInspect .wiReadings{display:grid;gap:4px}
 .waveInspect .wiReadings button{font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:4px;padding:7px 10px;border-color:#9fc8ed1c;background:#7acfff08;color:#afc6da}
@@ -347,10 +410,35 @@ p{font-size:13px;color:#bdd0e2;margin:8px 0 14px;line-height:1.72}
 .waveInspect .wiSplit,.waveInspect .wiVectors div{display:flex;gap:3px 18px;justify-content:space-between;flex-wrap:wrap}
 .waveInspect .wiVectors{max-width:480px;color:#b6ccdf;font-size:12px}
 .waveInspect .wiVectors b{font-weight:500;color:#e1f4ff}
-@container(max-width:636px){
+@container(max-width:760px){
+ .waveInspect .wiTools{gap:4px}
+ .waveInspect .wiStops button{padding:4px 3px;font-size:11px}
+ .waveInspect .wiStops button span{display:none}
+ .waveInspect [data-wi="initial"]{padding:4px 6px}
+ .waveInspect .wiLine{gap:4px;font-size:12px}
+ .waveInspect .wiLine input{width:63px;font-size:13px}
+ .waveInspect #wiDial{width:76px;height:76px}
+}
+@container(max-width:660px){
  .waveInspect .wiBody{grid-template-columns:1fr;gap:9px}
- .waveInspect .wiView{min-height:clamp(286px,41dvh,415px)}
- .waveInspect .wiSide{gap:7px}
+ .waveInspect .wiView{min-height:clamp(250px,39dvh,420px)}
+ .waveInspect .wiSide{gap:6px}
+ .waveInspect .wiLegend{font-size:11px}
+ .waveInspect .wiStage{gap:6px}
+ .waveInspect .wiXYZ b,.waveInspect .wiTime b{display:inline-block;margin-left:5px;font-size:12px}
+ .waveInspect .wiBeam{padding:6px}
+ .waveInspect .wiDirection{gap:4px}
+ .waveInspect .wiLine button{font-size:11px;padding:4px 6px;min-height:29px}
+ .waveInspect .wiLine input{width:54px;font-size:12px;padding:3px;min-height:29px;appearance:textfield;-moz-appearance:textfield}
+ .waveInspect .wiLine input::-webkit-inner-spin-button{appearance:none}
+ .waveInspect .wiLine label{margin-right:0}
+ .waveInspect .wiVerdict{display:none}
+ .waveInspect .wiMobileResult{display:block;font-weight:600;font-size:12px}
+ .waveInspect #wiDial{width:69px;height:69px}
+ .waveInspect .wiTools{margin:4px 0 7px;justify-content:flex-end}
+ .waveInspect .wiTools #waveBack{margin-right:auto}
+ .waveInspect .wiGroup{gap:3px;margin-right:auto}
+ .waveInspect .wiTools button,.waveInspect .wiTools #waveBack{font-size:11px;padding:4px 6px}
  .waveInspect .wiReadings{grid-template-columns:repeat(6,minmax(0,1fr))}
  .waveInspect .wiReadings button{grid-column:span 2;flex-direction:column;gap:0;padding:4px;font-size:12px}
  .waveInspect .wiReadings button:nth-child(n+4){grid-column:span 3}
@@ -358,7 +446,7 @@ p{font-size:13px;color:#bdd0e2;margin:8px 0 14px;line-height:1.72}
  .waveInspect .wiTime label{display:flex;gap:4px;align-items:center;white-space:nowrap}
  .waveInspect .wiTime input{min-width:0;flex:1;margin:0 4px 0 8px}
  .waveInspect .wiTime div{display:inline-block;margin-right:8px}
- .waveInspect .wiTools button{padding:4px 8px}
+ .waveInspect .wiReadings button strong{white-space:nowrap}
  .waveInspect .wiVerdict{font-size:12px;padding:0}
  .waveInspect .wiExplain{padding-top:6px}
  .waveInspect .wiLegend{font-size:11px;margin:6px 0}
@@ -371,6 +459,37 @@ p{font-size:13px;color:#bdd0e2;margin:8px 0 14px;line-height:1.72}
  .waveInspect .wiHeading{left:8px;top:8px}
  .waveInspect .wiActions{right:7px;top:7px}
  .waveInspect .wiActions button{padding:3px 6px}
+}
+@container(max-width:374px){
+ .waveInspect .wiTools [data-wi="explode"]{font-size:0}
+ .waveInspect [data-wi="explode"]:before{content:"層間";font-size:11px}
+ .waveInspect .wiActions button{font-size:11px}
+ .waveInspect .wiHeading{font-size:11px}
+ .waveInspect .wiHeading small{font-size:10px}
+ .waveInspect .wiLine button{padding:4px 5px}
+ .waveInspect #wiDial{width:59px;height:59px}
+}
+@container(max-width:310px){
+ .waveInspect #wiDial{display:none}
+ .waveInspect .wiActions{gap:3px}
+ .waveInspect .wiTools{gap:3px}
+ .waveInspect .wiTools button,.waveInspect .wiTools #waveBack{padding:4px}
+ .waveInspect .wiTime b,.waveInspect .wiXYZ b{font-size:11px;letter-spacing:0}
+}
+@media(max-width:760px){
+ #panel.inspector{width:calc(100vw - 14px);max-width:calc(100vw - 14px);max-height:calc(100dvh - 14px)}
+ #panel.inspector #inside{padding:11px}
+ #panel.inspector #title{font-size:18px}
+ #panel.inspector .cap{display:none}
+}
+@media(max-height:600px){
+ #panel.inspector #inside{padding:10px}
+ #panel.inspector .cap{display:none}
+ #panel.inspector #title{font-size:17px}
+ .waveInspect .wiView{min-height:242px}
+ .waveInspect .wiTime,.waveInspect .wiExplain{font-size:11px}
+ .waveInspect .wiSide{gap:5px}
+ .waveInspect .wiReadings button{padding:4px 8px}
 }
 
 #loomStart{margin-top:12px;display:flex;align-items:center;width:100%;background:linear-gradient(108deg,#123836,#0e2838);border-color:#51b9aa72;gap:12px;padding:10px 13px;text-align:left}
@@ -791,6 +910,40 @@ p{font-size:13px;color:#bdd0e2;margin:8px 0 14px;line-height:1.72}
  #lfMoments button span{display:none}
  .lfFootnote{font-size:9px}
  .lfLeft{min-width:260px}
+}
+
+/* Recalculate in one-lap chunks, outside the 3D rendering thread. */
+#lfLaps{color:var(--lf-mint);border-color:#39887e;background:#123033;max-width:170px;text-overflow:ellipsis;overflow:hidden}
+#lfHistory{font-weight:500}
+#lfLapPrefs,#lfCalculating{position:absolute;inset:0;background:#020813c9;display:grid;place-items:center;padding:14px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#lfLapPrefs form,#lfCalculating>div{padding:17px;width:min(400px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;border:1px solid var(--lf-line);border-radius:14px;background:#0d1f2e}
+#lfLapPrefs label{display:flex;align-items:center;gap:8px;padding:7px 0;color:#d9e8f8;font-size:13px}
+#lfLapPrefs p,#lfLapPrefs small,#lfLapProgress{color:#abc6d8;font-size:12px;line-height:1.55;margin:9px 0}
+#lfLapPrefs #lfLapNow{color:var(--lf-mint)}
+#lfLapPrefs #lfLapMessage{color:#ffbb93;display:block}
+#lfLapPrefs #lfLapMessage:empty{display:none}
+#lfLapPrefs .lfExtra{display:flex;gap:8px;margin:8px 0 12px}
+#lfLapPrefs .lfExtra button{flex:1;min-width:0}
+#lfLapPrefs #lfApplyLaps{background:var(--lf-mint);color:#071a21;width:100%}
+#lfLapPrefs .lfState{display:flex}
+#lfLapLimit{background:#081724;border:1px solid #44777d;color:var(--lf-mint);font-size:16px;border-radius:7px;padding:6px 9px;min-width:0;flex:1;text-align:right}
+#lfLapLimit:disabled{opacity:.36}
+#lfContinuous{width:18px;height:18px;margin:0;accent-color:var(--lf-mint)}
+#lfCalculating>div{text-align:center}
+@media(max-width:790px){
+ .lfHeader strong,.lfRun{display:none}
+ .lfHeader .lfWorld{margin-right:auto;padding:0;border:0}
+ #lfLaps{max-width:117px;font-size:11px;min-width:78px;padding:6px}
+}
+@media(max-width:460px){
+ .lfHeader{gap:4px;padding-left:6px;padding-right:6px}
+ .lfHeader .lfWorld{font-size:10px}
+ #lfLaps,#lfDiagnose,#lfHelp,#lfBack{font-size:11px;line-height:1.4;padding:7px 5px}
+ #lfLaps{max-width:92px;min-width:68px}
+}
+@media(max-width:360px){
+ .lfHeader .lfWorld{max-width:41px;white-space:normal;text-align:center;line-height:1.3}
+ #lfLaps{max-width:76px}
 }
 
 #lfDiagnose,#ldLearn,#ldJump{background:#113b3e;color:var(--lf-mint);border-color:#4de2c966}
@@ -6404,6 +6557,13 @@ function drift(f,p,v){
  const d=-Math.expm1(-1.5*Math.log1p(2*z/R+dot(p,p)/(R*R)));
  return [w*d*x-2*n*v[2],-w*(1-d)*y,w*d*(R+z)+2*n*v[0]];
 }
+// An exit from the assigned window is a measurement, never a stop condition.
+// Propagation through the central body or a non-finite state is not modelled.
+function checkState(f,p,v){
+ const r2=p[0]**2+p[1]**2+(f.radius+p[2])**2,speed2=dot(v,v);
+ if(!Number.isFinite(r2+speed2))throw Error('位置または速度が数値計算の範囲を超えました。');
+ if(r2<=P.planets[f.world].R**2)throw Error('個体または比較機が中心天体に到達しました。衝突後は計算できません。');
+}
 function propagate(f,state,phase,opt,substeps){
  const dt=f.step/substeps;
  let {p,v}=state;
@@ -6420,6 +6580,7 @@ function propagate(f,state,phase,opt,substeps){
   const k4=accel(add(p,v3,dt),v4,q+f.n*dt);
   const rk=(u,a,b,c,d)=>u.map((x,i)=>x+dt*(a[i]+2*b[i]+2*c[i]+d[i])/6);
   p=rk(p,v,v2,v3,v4);v=rk(v,k1,k2,k3,k4);
+  checkState(f,p,v);
  }
  return {p,v};
 }
@@ -6486,7 +6647,34 @@ function choose(f,estimate,env,options){
  const decision=opt.angle===0?'正面を保つ':opt.angle>0?'＋X 側に傾ける':'−X 側に傾ける';
  return {opt,decision,scores:pd?null:scores};
 }
-function run({world='earth',units,beam=false,radio=true,sensors=true,sign=1,substeps=2,policy='forecast',limit60=false}){
+// At a lap boundary, the controller and radio are memoryless. Retain the SI
+// live/control states and exact integer occupancy counts, never rounded UI data.
+function snapshot({p,v}){
+ return Object.freeze({p:Object.freeze(p.slice()),v:Object.freeze(v.slice())});
+}
+function restore(f,agents,setup,resume){
+ if(resume==null)return 0;
+ const corrupt=()=>{throw Error('周回の継続データと投入条件を確認してください。')};
+ const {version,lap,bodies}=resume;
+ if(version!==1||resume.setup!==setup||!Number.isSafeInteger(lap)||lap<1||
+    !Number.isSafeInteger((lap+1)*N)||!Array.isArray(bodies)||bodies.length!==agents.length)corrupt();
+ const vector=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite);
+ for(const [i,a] of agents.entries()){
+  const b=bodies[i];
+  for(const key of ['live','base']){
+   const state=b?.[key];
+   if(!vector(state?.p)||!vector(state.v))corrupt();
+   checkState(f,state.p,state.v);
+   a[key]=snapshot(state);
+  }
+  for(const [max,inside,exit,state] of [[b.max,b.inside,b.firstExit,b.live],[b.baseMax,b.baseInside,b.baseFirstExit,b.base]]){
+   if(!Number.isFinite(max)||max<norm(state.p)*1000||!Number.isSafeInteger(inside)||inside<0||inside>lap*N||
+      (exit===null)!==(max<=f.tol*1000)||exit!==null&&(!Number.isFinite(exit)||exit<0||exit>lap*N*f.step))corrupt();
+  }
+ }
+ return lap;
+}
+function run({world='earth',units,beam=false,radio=true,sensors=true,sign=1,substeps=2,policy='forecast',limit60=false,resume=null}){
  if(!Object.hasOwn(worlds,world)||![1,-1].includes(sign)||!['forecast','instant'].includes(policy)||
     !Number.isInteger(substeps)||substeps<1||substeps>16||
     !Array.isArray(units)||!units.length||units.length>12||
@@ -6497,13 +6685,20 @@ function run({world='earth',units,beam=false,radio=true,sensors=true,sign=1,subs
   id:u.id,slot:(i-(units.length-1)/2)*f.pitch,scout:i%2===0,
   options:optics(u.h,beam,limit60||policy==='instant'),live:init(),base:init()
  }));
+ // Match observable optical responses rather than duplicating the 512
+ // heights per body. Sunlight-only flight intentionally ignores those heights.
+ const setup=JSON.stringify([world,sign,policy,substeps,beam,radio,sensors,limit60,
+  agents.map(a=>[a.id,...(beam?a.options.map(o=>[o.hit,...o.beamForce]):[])])]);
+ const lap=restore(f,agents,setup,resume)+1,start=(lap-1)*N;
  const rows=[];
- const summary=agents.map(a=>({id:a.id,max:0,baseMax:0,inside:0,baseInside:0}));
+ const summary=agents.map(a=>({id:a.id,max:0,baseMax:0,inside:0,baseInside:0,firstExit:null,baseFirstExit:null}));
  for(let k=0;k<=N;k++){
-  const phase=(world==='earth'?PI:0)+TAU*k/N;
-  for(const a of agents)a.broadcast=radio&&sensors&&a.scout?telemetry(f,a,k*f.step):null;
+  const phase=(world==='earth'?PI:0)+TAU*k/N,t=(start+k)*f.step;
+  // Use identical lighting and steering on both sides of a shared endpoint.
+  const localPhase=k===N?(world==='earth'?PI:0):phase;
+  for(const a of agents)a.broadcast=radio&&sensors&&a.scout?telemetry(f,a,t):null;
   const next=[],frame=agents.map((a,i)=>{
-   const ph=phase+a.slot/f.radius;
+   const ph=localPhase+a.slot/f.radius;
    const env=illumination(f,ph,a.live.p),baseEnv=illumination(f,ph,a.base.p);
    const estimate=sense(f,a,agents,radio,sensors);
    const {opt,decision,scores}=choose(f,estimate,env,a.options);
@@ -6511,12 +6706,13 @@ function run({world='earth',units,beam=false,radio=true,sensors=true,sign=1,subs
    const error=norm(a.live.p)*1000,baseError=norm(a.base.p)*1000;
    const s=summary[i];
    s.max=Math.max(s.max,error);s.baseMax=Math.max(s.baseMax,baseError);
+   if(error>f.tol*1000)s.firstExit??=t;
+   if(baseError>f.tol*1000)s.baseFirstExit??=t;
    if(k<N){
     s.inside+=+(error<=f.tol*1000);s.baseInside+=+(baseError<=f.tol*1000);
     next.push({live:propagate(f,a.live,ph,opt,substeps),
                base:propagate(f,a.base,ph,a.options[0],substeps)});
    }else{
-    s.inside/=N;s.baseInside/=N;
     s.final=error;s.baseFinal=baseError;
     s.passed=s.max<=f.tol*1000;s.basePassed=s.baseMax<=f.tol*1000;
    }
@@ -6527,10 +6723,25 @@ function run({world='earth',units,beam=false,radio=true,sensors=true,sign=1,subs
     v:mm(a.live.v),baseV:mm(a.base.v),...light,beamForce:opt.beamForce,sunDir:env.sunDir,
     beamDir:[0,0,1],hit:opt.hit,shade:env.shade,baseForce};
   });
-  rows.push({t:k*f.step,phase,shade:illumination(f,phase,zero).shade,units:frame});
+  rows.push({t,phase,shade:illumination(f,localPhase,zero).shade,units:frame});
   for(let i=0;i<next.length;i++)Object.assign(agents[i],next[i]);
  }
- return {world,policy,angles:agents[0].options.map(o=>o.angle),horizon:f.horizon,radius:f.radius,period:f.period,duration:f.period,tolerance:f.tol*1000,
+ const bodies=agents.map((a,i)=>{
+  const s=summary[i],b=resume?.bodies[i];
+  return Object.freeze({live:snapshot(a.live),base:snapshot(a.base),
+   max:Math.max(b?.max??0,s.max),baseMax:Math.max(b?.baseMax??0,s.baseMax),
+   inside:(b?.inside??0)+s.inside,baseInside:(b?.baseInside??0)+s.baseInside,
+   firstExit:b?.firstExit??s.firstExit,baseFirstExit:b?.baseFirstExit??s.baseFirstExit});
+ });
+ const cumulative=summary.map((s,i)=>{
+  const b=bodies[i];
+  s.inside/=N;s.baseInside/=N;
+  return {...s,max:b.max,baseMax:b.baseMax,firstExit:b.firstExit,baseFirstExit:b.baseFirstExit,
+   inside:b.inside/(lap*N),baseInside:b.baseInside/(lap*N),
+   passed:b.firstExit===null,basePassed:b.baseFirstExit===null};
+ });
+ const nextLap=Object.freeze({version:1,lap,setup,bodies:Object.freeze(bodies)});
+ return {lap,cumulative,resume:nextLap,world,policy,angles:agents[0].options.map(o=>o.angle),horizon:f.horizon,radius:f.radius,period:f.period,duration:f.period,tolerance:f.tol*1000,
   pitch:f.pitch*1000,range:1.5*f.pitch*1000,step:f.step,deltaV:f.dv*1000,rows,summary};
 }
 return {run};
@@ -6737,6 +6948,8 @@ function cosmos(canvas){
  }
  reference.set(refPts);ticks.set(tickPts);
  const mark=segments(system,REF,.96),orbitLine=segments(system,ACTUAL,1,true),baseLine=segments(system,BASE,.93);
+ const pastLine=segments(system,ACTUAL,.36),pastBase=segments(system,BASE,.32);
+ let past=null,fromScale=1,toScale=1;
  const trace=segments(local,ACTUAL,.94,true),baseTrace=segments(local,BASE,.93);
  const contacts=segments(local,LINK,.92,true),arrows=segments(local,0xffac49,.99),axes=segments(local,REF,.46);
  const plane=segments(local,REF,.13),ground=[];
@@ -6785,21 +6998,39 @@ function cosmos(canvas){
   const d=u.origin[0]/radiusMM,c=Math.cos(d),s=Math.sin(d),[x,y,z]=u[key];
   return V(radiusMM*s+x*c+z*s,y,-2*radiusMM*Math.sin(d/2)**2+z*c-x*s);
  }
- function update(input){
+ function update(input,prior=null){
+  past=prior;
   data=input;radiusMM=input.radius*1000;cache=null;
   solar.value=data.world==='sun';
   const radius=solar.value?22:37;
   planet.scale.setScalar(radius);corona.scale.setScalar(radius);localScale=1;
   ids=new Map(data.rows[0].units.map((u,i)=>[u.id,i]));
-  let max=0;
-  for(const row of data.rows)for(const u of row.units)max=Math.max(max,u.error,u.baseError);
-  factor=max>0?.26*radiusMM/max:1;
+  // The same magnification is used for both tracks, including the prior arc.
+  function fit(run){
+   let max=0;
+   for(const s of run.cumulative||run.summary)max=Math.max(max,s.max,s.baseMax);
+   return max>0?.26*radiusMM/max:1;
+  }
+  toScale=fit(input);fromScale=prior?fit(prior):toScale;factor=fromScale;
   positions=[];entries=[];
  }
  function path(p,q){return [...p.toArray(),...q.toArray()]}
- // The 721 samples span one turn. Use only the elapsed portion of each run.
+ // Retain one rolling period of visible history. Reproject both arcs when the scale changes.
  function orbit(row,j){
+  const scale=fromScale+(toScale-fromScale)*Math.min(1,index/64);
+  if(scale!==factor){factor=scale;cache=null}
   if(cache?.j!==j){
+   const tail=[],fixedTail=[];
+   if(past){
+    let p,q;
+    for(const [i,r] of past.rows.entries()){
+     const a=orbitalPoint(r,r.units[j],'p'),b=orbitalPoint(r,r.units[j],'base');
+     if(i)tail.push(...path(p,a));
+     if(i%7<4&&i)fixedTail.push(...path(q,b));
+     p=a;q=b;
+    }
+   }
+   pastLine.set(tail);pastBase.set(fixedTail);
    const actual=[],base=[];
    let p,q;
    for(const [i,r] of data.rows.entries()){
@@ -6812,6 +7043,10 @@ function cosmos(canvas){
    const count=[0];
    for(let n=1;n<data.rows.length;n++)count.push(count[n-1]+(n%7<4?2:0));
    orbitLine.set(actual);baseLine.set(base);cache={j,count};
+  }
+  if(past){
+   pastLine.geometry.setDrawRange(2*index,2*(past.rows.length-1-index));
+   pastBase.geometry.setDrawRange(cache.count[index],cache.count.at(-1)-cache.count[index]);
   }
   orbitLine.geometry.setDrawRange(0,2*index);
   baseLine.geometry.setDrawRange(0,cache.count[index]);
@@ -6997,13 +7232,195 @@ function cosmos(canvas){
   // The app replaces its canvas when switching worlds. Give its old WebGL
   // context back promptly without invalidating a canvas still used elsewhere.
   queueMicrotask(()=>{if(!canvas.isConnected)renderer.forceContextLoss()});
-  data=null;entries=[];positions=[];cache=null;
+  data=past=null;entries=[];positions=[];cache=null;
  }
  return {update,frame,pick,home,dispose,get factor(){return factor},get localScale(){return localScale}};
 }
 </script>
+<script id="waveProbe">/* Read-only 60 GHz inspector. Forces follow the same incoherent 4x4 tiles
+   as ClayPlate. The section viewer also resolves a coherent scalar field
+   through the finite two-screen aperture. See waveProbe.md. */
+const WaveProbe=(()=>{
+ 'use strict';
+ const P=typeof FlightPhysics==='undefined'?require('../../WaveLab-Studio/physics.js'):FlightPhysics;
+ const Q=[0,0,0,1],ZERO=[0,0,0],D=P.defaults;
+ const TAU=Math.PI*2,wave=299.792458/D.ghz,k=TAU/wave;
+ const valid=x=>Number.isFinite(x)&&x>=0&&x<=1;
+ function source(h,angle,watts){
+  if(h?.length!==512||!Array.from(h).every(valid)||!Number.isFinite(angle)||
+     !Number.isFinite(watts)||watts<0||watts>5)throw Error('形状・入射角・電力を確認してください。');
+  let a=angle%360;
+  if(a>180)a-=360;
+  if(a<=-180)a+=360;
+  // Avoid a spurious field from sin(pi) at exact grazing.
+  const side=Math.abs(a)===90?0:Math.abs(a)<90?1:-1;
+  const incident=[a===0||a===180?0:Math.sin(a*Math.PI/180),0,side?Math.cos(a*Math.PI/180):0];
+  return {a,side,incident};
+ }
+ function simulate({h,angle=0,watts=2,target=1}){
+  const {a,side,incident}=source(h,angle,watts);
+  if(![-1,1].includes(target))throw Error('目標方向を確認してください。');
+  const c={...D,solar:false,gravity:false,gg:false,free:false,beam:true,beamAz:0,
+    roll:0,pitch:0,yaw:0,tilt:a,watts,comX:0,comY:0,comZ:0};
+  const e=P.env(c,h),o=e.opt,force=[0,0,0],torque=[0,0,0],modes=new Map();
+  // Keep exactly the old incidence convention at game angles. Outside
+  // that range use the same transfer, with an exact zero for 90 / 270.
+  if(!side||a===180)e.beam=incident;
+  let scatter=0,hit,abs,spot;
+  for(const sx of [-1,1])for(const sy of [-1,1]){
+   const dx=o.dx.map((x,i)=>(i&3)===2?Math.abs(x)*sx:x);
+   const dy=o.dy.map((y,i)=>(i>>2)===2?Math.abs(y)*sy:y);
+   // P.loads uses o.coeff[2*tile+1] for light from +Z: upper screen first.
+   const r=P.loads({...e,opt:{...o,dx,dy}},0,ZERO,ZERO,Q,ZERO,true);
+   for(let i=0;i<3;i++){force[i]+=r.force[i]*.25e9;torque[i]+=r.tor[i]*.25e12}
+   hit=r.B;abs=r.abs;spot=r.spot;scatter+=r.scattered*.25;
+   for(const beam of r.rays){
+    if(beam.power<=0)continue;
+    const key=beam.dir.join(',');
+    if(!modes.has(key))modes.set(key,{...beam,power:0});
+    modes.get(key).power+=beam.power*.25;
+   }
+  }
+  const [fx,fy,fz]=force,rays=[...modes.values()].sort((a,b)=>b.power-a.power);
+  const reflect=rays.find(r=>r.k===16)?.power||0;
+  const out=rays.reduce((s,r)=>s+(r.k!==16?r.power:0),0);
+  const goal=.15,passed=target*fx>=goal;
+  const reason=passed?'横推力が目標に到達':!hit?'照射なし':target*fx<-1e-9?'目標と逆向き':'横推力が不足';
+  return {passed,reason,hint:'入射角を変えて比較できます。',goal,fx,fy,fz,force,torque,hit,out,
+    reflect,abs,scatter,incident:e.beam,spot,rays,side};
+ }
+
+ // A 51.2 mm square, 0.8 mm pixels, zero-padded to twice the side.
+ // Reuse an FFT plan and the propagation kernel for the constant slice step.
+ const N=64,W=N*2,start=(W-N)/2,NZ=33,face=8,last=24,step=D.gap/(last-face);
+ const pitch=D.side/N,rad=k*(D.n-1)*D.depth;
+ let plan;
+ function makePlan(){
+  const bit=new Int16Array(W),s=new Float64Array(W),c=new Float64Array(W);
+  const mult=new Float64Array(2*W*W);
+  for(let i=0;i<W;i++){
+   bit[i]=(bit[i>>1]>>1)|((i&1)*(W>>1));
+   c[i]=Math.cos(TAU*i/W);s[i]=Math.sin(TAU*i/W);
+  }
+  const spacing=TAU/(W*pitch);
+  for(let v=0;v<W;v++)for(let u=0;u<W;u++){
+   const j=2*(v*W+u);
+   const kz2=k*k-spacing**2*(Math.min(u,W-u)**2+Math.min(v,W-v)**2);
+   if(kz2>=0){
+    const phase=step*Math.sqrt(kz2);
+    mult[j]=Math.cos(phase);mult[j+1]=Math.sin(phase);
+   }else mult[j]=Math.exp(-step*Math.sqrt(-kz2));
+  }
+  return {bit,s,c,mult};
+ }
+ function fft(values,inverse){
+  const {bit,c,s}=plan,sign=inverse?1:-1;
+  for(let pass=0;pass<2;pass++){
+   const stride=pass?2*W:2;
+   for(let line=0;line<W;line++){
+    const offset=pass?2*line:2*line*W;
+    for(let i=0;i<W;i++){
+     if(bit[i]<=i)continue;
+     const u=offset+i*stride,v=offset+bit[i]*stride;
+     const x=values[u],y=values[u+1];
+     values[u]=values[v];values[u+1]=values[v+1];
+     values[v]=x;values[v+1]=y;
+    }
+    for(let n=1;n<W;n*=2){
+     const gap=stride*n,indexStep=W/(2*n);
+     for(let j=offset;j<offset+W*stride;j+=2*gap){
+      for(let u=j,i=0;u<j+gap;u+=stride,i+=indexStep){
+       const v=u+gap,x=values[v],y=values[v+1];
+       const a=c[i]*x-sign*s[i]*y,b=sign*s[i]*x+c[i]*y;
+       values[v]=values[u]-a;values[v+1]=values[u+1]-b;
+       values[u]+=a;values[u+1]+=b;
+      }
+     }
+    }
+   }
+  }
+  if(inverse)for(let j=0;j<values.length;j++)values[j]/=W*W;
+ }
+ function multiply(values,weights){
+  for(let i=0;i<values.length;i+=2){
+   const x=values[i],y=values[i+1];
+   values[i]=x*weights[i]-y*weights[i+1];
+   values[i+1]=y*weights[i]+x*weights[i+1];
+  }
+ }
+
+ // Re(E exp(-i ωt)), interleaved real and imaginary components. Output
+ // always follows world +Z. Back incidence reverses the traversal, never X or Y.
+ function field({h,angle=0,watts=2}){
+  const {side,incident}=source(h,angle,watts);
+  const amp=new Float32Array(2*N*N*NZ);
+  const out={nx:N,ny:N,nz:NZ,sideMM:D.side,zMin:-D.gap,zMax:D.gap,side,amp,peak:0};
+  if(!side||!watts)return out;
+  plan??=makePlan();
+  const state=new Float64Array(2*W*W),spectrum=state.slice();
+  const [sx,,sz]=incident,incidentGain=Math.sqrt(watts*.5*Math.abs(sz));
+  const inverseWidth=1/(4*D.sigma**2),transmit=Math.sqrt(1-D.refl-D.absorb);
+  let peak2=0;
+  const index=(x,y)=>2*((start+y)*W+start+x);
+  // Pixel samples use the center of each subcell, as in the design lattice.
+  function illuminate(z){
+   const alongY=Float64Array.from({length:N},(_,y)=>Math.exp(-inverseWidth*((y+.5-N*.5)*pitch)**2));
+   for(let x=0;x<N;x++){
+    const dx=(x+.5-N*.5)*pitch;
+    const phase=k*(dx*sx+z*sz),t=dx*sz-z*sx,gain=incidentGain*Math.exp(-t*t*inverseWidth);
+    const re=gain*Math.cos(phase),im=gain*Math.sin(phase);
+    for(let y=0;y<N;y++){
+     const i=index(x,y);
+     state[i]=re*alongY[y];state[i+1]=im*alongY[y];
+    }
+   }
+  }
+  function snapshot(layer){
+   let o=(side<0?NZ-1-layer:layer)*2*N*N;
+   for(let y=0;y<N;y++){
+    let i=index(0,y);
+    for(let x=0;x<N;x++){
+     const re=state[i++],im=state[i++];
+     amp[o++]=re;amp[o++]=im;
+     peak2=Math.max(peak2,re*re+im*im);
+    }
+   }
+  }
+  // Mask the padded part on the second plane. The boundary condition is a
+  // finite transmitted aperture, not a periodically repeated array of plates.
+  function screen(screenIndex){
+   const offset=(side<0?1-screenIndex:screenIndex)*256;
+   const gain=screenIndex?1:transmit;
+   spectrum.fill(0);
+   for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    const col=x>>2,row=y>>2,i=index(x,y);
+    const tile=(col>>2)+4*(row>>2),cell=(col&3)+4*(row&3);
+    const phase=rad*h[offset+tile*16+cell],c=gain*Math.cos(phase),s=gain*Math.sin(phase);
+    spectrum[i]=c*state[i]-s*state[i+1];
+    spectrum[i+1]=s*state[i]+c*state[i+1];
+   }
+   state.set(spectrum);
+   fft(spectrum,false);
+  }
+  for(let iz=0;iz<NZ;iz++){
+   if(iz<=face)illuminate(side*(iz-16)*step);
+   else{
+    multiply(spectrum,plan.mult);
+    state.set(spectrum);fft(state,true);
+   }
+   if(iz===face)screen(0);
+   if(iz===last)screen(1);
+   snapshot(iz);
+  }
+  out.peak=Math.sqrt(peak2);
+  return out;
+ }
+ return {simulate,field};
+})();
+if(typeof module!=='undefined')module.exports=WaveProbe;
+</script>
 <script>/* Isolated, read-only optical comparison. Arrow directions and powers come
-   from ClayPlate, not from the illustration or the predicted verdict. */
+   from the passive load model. The scalar field is a separate visualization. */
 function inspectWaves(host,options){
  'use strict';
  let {h,initialH,angle,watts,mission,t}=options;
@@ -7015,10 +7432,12 @@ function inspectWaves(host,options){
  const test=mission?.target?{...mission,angle:angle??mission.angle,watts:watts??mission.watts}:null;
  angle=angle??mission?.angle??0; watts=watts??mission?.watts??2;
  const duration=test?.duration||2400;
+ const initial=(angle%360+360)%360;
+ angle=initial;
+ let transparent=true,section=false,sweep=false,sectionY=8;
  function trial(shape){
   const result=test&&ArenaModel.solve(shape,test);
-  const load=result?.load||ClayPlate.simulate({h:shape,angle,watts});
-  return {shape,result,load};
+  return {shape,result};
  }
  const current=trial(h),old=initialH?.length===512&&initialH.some((x,i)=>x!==h[i])?trial(initialH):null;
  let selected=current,elapsed=clamp(Math.round(t??Math.min(duration,current.result?.time??600)),0,duration);
@@ -7032,27 +7451,58 @@ function inspectWaves(host,options){
  <div class="wiTools">
   <div class="wiGroup" ${old?'':'hidden'}><button data-wi="before">投入時</button><button data-wi="now">現在</button></div>
   <output class="wiVerdict"></output>
+  <button data-wi="transparent" aria-pressed="true">透過 ON</button>
+  <button data-wi="section" aria-pressed="false">断面</button>
   <button data-wi="explode" aria-pressed="false">層を開く</button>
  </div>
  <div class="wiBody">
+  <div class="wiStage">
   <div class="wiView">
    <canvas class="wiSpace" tabindex="0" aria-label="2層の位相板。ドラッグまたは矢印キーで回転、ホイール・ピンチまたはプラスとマイナスで拡大縮小"></canvas>
-   <div class="wiHeading"><b>${cfg.ghz} GHz</b>　${f(angle,1)}°<small>照射 ${f(watts,2)} W</small></div>
+   <div class="wiHeading"><b>${cfg.ghz} GHz</b>　<span id="wiHeadingAngle"></span><small>照射 ${f(watts,2)} W　<span id="wiOrder"></span></small></div>
    <div class="wiActions"><button data-wi="pause" title="波の再生と停止"></button><button data-wi="reset" aria-label="視点を戻す" title="視点を戻す">↺</button></div>
    <div class="wiHint">ドラッグで回転・ピンチで拡大</div>
    <svg class="wiAxes" viewBox="-36 -36 72 72" aria-hidden="true">${['X','Y','Z'].map((axis,i)=>`<g fill="${['#ff9b85','#79ebcc','#8ccaff'][i]}"><line stroke="${['#ff9b85','#79ebcc','#8ccaff'][i]}"/><text>${axis}</text></g>`).join('')}</svg>
   </div>
+  <div class="wiBeam">
+   <label class="wiSlice" hidden>断面 Y　<output></output><input type="range" min="0" max="15" step="1" value="8" aria-label="断面のY座標"></label>
+   <div class="wiDirection">
+    <svg id="wiDial" viewBox="-52 -52 104 104" aria-label="進行方向。円周をドラッグして入射角を変更">
+     <circle r="41" stroke="#53849c" fill="#091929"/>
+     <path d="M-37 0H37M0 -37V37" stroke="#346177" stroke-dasharray="2 3"/>
+     <path id="wiTicks" stroke="#7cb1cb" stroke-width="1.25"/>
+     <g id="wiNeedle" fill="#78d8ff"><path d="M-1 27V-21H-5L0 -32L5 -21H1V27Z"/><circle cy="-41" r="4.8" stroke="#123f5c"/></g>
+     <path id="wiNet" fill="#ffad55" d="M-1.6 0V-15H-5L0 -24L5 -15H1.6V0Z"/>
+     <circle r="2.7" fill="#fff"/>
+    </svg>
+    <div class="wiSettings">
+     <div class="wiLine"><label for="wiDegrees">入射角</label><div><input id="wiDegrees" aria-label="入射角（度）" type="number" inputmode="decimal" min="0" max="360" step=".1">°</div>
+      <button data-wi="sweep" aria-pressed="false">自動回転</button><button data-wi="initial" title="最初の入射角に戻す">初期角</button>
+     </div>
+     <input id="wiAngle" aria-label="進行方向を変える" type="range" min="0" max="360" step=".1">
+     <div class="wiStops">${[0,90,180,270,360].map((d,i)=>`<button data-angle="${d}">${d}° <span>${['+Z','+X','−Z','−X','+Z'][i]}</span></button>`).join('')}</div>
+    </div>
+   </div>
+  </div></div>
   <div class="wiSide">
    <div class="wiReadings">${names.map((n,i)=>`<button aria-pressed="true" data-ray="${i}" style="--ink:${colors[i]}"><span>${n}</span><strong></strong></button>`).join('')}</div>
+   <div class="wiXYZ">合力 XYZ　nN<b id="wiForce"></b></div>
    <div class="wiTime"><label>静止から <output></output> 秒後<input type="range" min="0" max="${duration}" step="1" value="${elapsed}" aria-label="経過秒数"></label>
     <div>速度 XYZ　mm/s</div><b></b>
    </div>
-   <div class="wiExplain"></div>
+   <output class="wiMobileResult"></output><div class="wiExplain"></div>
   </div>
  </div>
- <small class="wiLegend"><i></i> 赤と青は電場の正負（模式図）。矢印は進行方向。数値を押すと表示を切替。</small>
+ <small class="wiLegend"><i></i> 赤と青は電場の正負。内部は有限開口のスカラー波計算、外側は進行方向の模式図。角度変更はこの比較試験だけに反映します。</small>
  <details><summary>なぜ動く？　電力と運動量の内訳</summary><div class="wiMath"></div></details>`;
  host.replaceChildren(root);
+ const back=host.parentElement?.querySelector('#waveBack');
+ if(back) $('.wiTools').prepend(back);
+ $('#wiTicks').setAttribute('d',Array.from({length:36},(_,i)=>{
+  const a=TAU*i/36,x=Math.sin(a),y=-Math.cos(a),l=i%9?38:34;
+  return 'M'+x*l+' '+y*l+'L'+x*40+' '+y*40;
+ }).join(''));
+ const angleInput=$('#wiAngle'),numberInput=$('#wiDegrees');
  const buttons=[...root.querySelectorAll('[data-ray]')];
  const control=k=>$('[data-wi="'+k+'"]');
  const canvas=$('.wiSpace'),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
@@ -7093,119 +7543,164 @@ function inspectWaves(host,options){
  function mesh(parent,geo,mat){
   const obj=new T.Mesh(geo,mat);parent.add(obj);return obj;
  }
- // Show a thin signed section through the beam centre, following the
- // orthographic camera. The wave travels along local +Z, s/lambda - f*t = const.
- // Each displayed mode has its own arbitrary phase origin. No interference
- // between these illustrative far-field beams is inferred.
- function train(parent,origin,dir,length,radius,strength){
-  const dims=V(radius,radius,length*.5),view=V();
-  const material=new T.ShaderMaterial({
-   uniforms:{dims:{value:dims},view:{value:view},period,lambda:{value:lambda},gain:{value:strength}},
-   transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-   vertexShader:`
-    varying vec3 loc;
-    void main(){loc=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
-   `,
-   fragmentShader:`
-    varying vec3 loc;
-    uniform vec3 view,dims;
-    uniform float period,lambda,gain;
-    void main(){
-     vec3 reach=(mix(-dims,dims,step(vec3(0.),view))-loc)/
-                (view+mix(vec3(-1e-6),vec3(1e-6),step(vec3(0.),view)));
-     float span=min(reach.x,min(reach.y,reach.z));
-     float mid=clamp(-dot(loc.xy,view.xy)/max(1.e-5,dot(view.xy,view.xy)),0.,span);
-     vec3 p=loc+view*mid;
-     float q=dot(p.xy,p.xy)/(dims.x*dims.x);
-     float s=p.z+dims.z;
-     float a=cos(6.2831853*(s/lambda-period));
-     float taper=smoothstep(0.,.95,s)*smoothstep(0.,1.65,dims.z-p.z);
-     float w=exp(-3.85*q)*taper*smoothstep(0.,.8,span)*(1.-smoothstep(.95,.999,abs(view.z)));
-     float b=a*a;
-     vec3 tint=a>0.?vec3(1.,.03,.15):vec3(.042,.114,1.);
-     vec3 col=vec3(.093,.021,.152)+b*(.32+.68*b)*tint;
-     gl_FragColor=vec4(col*w*gain,1.);
-    }
-   `
-  });
-  const o=mesh(parent,new T.BoxGeometry(2*radius,2*radius,length),material);
+ // Far-field illustrations are clipped to the corresponding face. Their paths
+ // use the actual incident ray and the most powerful transmitted direction.
+ const movingBeams=new Map();
+ function train(type,origin,dir,length,radius,strength,phase=0){
+  let beam=movingBeams.get(type);
+  if(!beam){
+   const dims=V(),view=V();
+   const material=new T.ShaderMaterial({
+    uniforms:{dims:{value:dims},view:{value:view},period,lambda:{value:lambda},gain:{value:0},phase:{value:0}},
+    transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+    vertexShader:`uniform vec3 dims;varying vec3 loc;void main(){loc=position*dims;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`
+     varying vec3 loc;
+     uniform vec3 view,dims;
+     uniform float period,lambda,gain,phase;
+     void main(){
+      vec3 reach=(mix(-dims,dims,step(vec3(0.),view))-loc)/
+                 (view+mix(vec3(-1e-6),vec3(1e-6),step(vec3(0.),view)));
+      float span=min(reach.x,min(reach.y,reach.z));
+      float mid=clamp(-dot(loc.xy,view.xy)/max(1.e-5,dot(view.xy,view.xy)),0.,span);
+      vec3 p=loc+view*mid;
+      float q=dot(p.xy,p.xy)/(dims.x*dims.x);
+      float s=p.z+dims.z;
+      float a=cos(6.2831853*(s/lambda+phase-period));
+      float taper=smoothstep(0.,.65,s)*smoothstep(0.,.65,dims.z-p.z);
+      float w=exp(-3.25*q)*taper*smoothstep(0.,.8,span)*(1.-smoothstep(.95,.999,abs(view.z)));
+      vec3 tint=a>0.?vec3(1.,.04,.15):vec3(.055,.20,1.);
+      vec3 col=vec3(.053,.011,.082)+a*a*(.46+.54*a*a)*tint;
+      gl_FragColor=vec4(col*w*gain,1.);
+     }
+    `
+   });
+   const o=mesh(branches[type],new T.BoxGeometry(2,2,2),material);
+   o.renderOrder=2;beam={o,view,dims};
+   movingBeams.set(type,beam);volumes.push(beam);
+  }
+  const {o,dims}=beam;
+  dims.set(radius,radius,length*.5);
+  // Fixed box dimensions are rebuilt in the shader via per-axis scale.
+  o.scale.copy(dims);
+  o.material.uniforms.phase.value=phase;
+  o.material.uniforms.gain.value=strength;
+  o.visible=true;
   o.position.copy(origin).addScaledVector(dir,length*.5);
-  o.quaternion.setFromUnitVectors(up,dir);o.renderOrder=2;
-  volumes.push({o,view});
+  o.quaternion.setFromUnitVectors(up,dir);
  }
- function arrow(type,origin,dir,length,width,alpha=1){
+ // A fixed pool avoids shader/geometry churn when dragging through 360°.
+ function vector(type){
   const outer=group();branches[type].add(outer);
-  outer.position.copy(origin);outer.quaternion.setFromUnitVectors(axis,dir);
-  const mat=new T.MeshBasicMaterial({color:colors[type],transparent:true,opacity:alpha,depthWrite:false});
-  const cap=width*7.2,shaft=length-cap;
-  const line=mesh(outer,new T.CylinderGeometry(width,width,shaft,9),mat);
-  line.position.y=shaft/2;
-  const head=mesh(outer,new T.ConeGeometry(width*3.25,cap,18),mat);
-  head.position.y=shaft+cap/2;
-  head.renderOrder=line.renderOrder=4;
-  if(type<3){
-   const dot=mesh(outer,new T.SphereGeometry(width*1.85,10,8),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:alpha}));
-   dot.renderOrder=5;motion.push({dot,shaft});
+  const mat=new T.MeshBasicMaterial({color:colors[type],transparent:true,depthWrite:false});
+  const line=mesh(outer,new T.CylinderGeometry(1,1,1,9),mat);
+  const head=mesh(outer,new T.ConeGeometry(1,1,18),mat);
+  head.renderOrder=line.renderOrder=5;
+  const pulse=type<3?mesh(outer,new T.SphereGeometry(1,10,8),
+    new T.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false})):null;
+  if(pulse)pulse.renderOrder=6;
+  outer.visible=false;
+  function show(origin,dir,length,width,alpha=1){
+   outer.visible=true;
+   outer.position.copy(origin);outer.quaternion.setFromUnitVectors(axis,dir);
+   const cap=Math.min(width*7.2,length*.33),shaft=length-cap;
+   mat.opacity=alpha;
+   line.position.y=shaft*.5;line.scale.set(width,shaft,width);
+   head.position.y=shaft+cap*.5;head.scale.set(width*3.25,cap,width*3.25);
+   if(pulse){
+    pulse.material.opacity=alpha;pulse.scale.setScalar(width*1.7);
+    motion.push({dot:pulse,shaft});
+   }
   }
-  return outer;
+  return {outer,show};
  }
- // A direct 4x4 Fourier sum samples the scalar field between the two
- // phase screens. Same normal-incidence propagation approximation and
- // cutoff as FlightPhysics.spectrum. Each tile is independently normalized.
- let field=null;
- function sampleGap(shape){
-  const coords=[],fields=[],k=TAU/wavelength,phi=k*(cfg.n-1)*cfg.depth;
-  for(let tile=0;tile<16;tile++){
-   const modes=[];
-   for(let j=0;j<16;j++){
-    const u=[0,1,-2,-1][j%4],v=[0,1,-2,-1][j>>2];
-    const z2=1-(u*u+v*v)*(4*wavelength/cfg.side)**2;
-    if(z2<=0)continue;
-    const phase=i=>TAU/4*(u*(i%4)+v*(i>>2));
-    let a=0,b=0;
-    for(let i=0;i<16;i++){
-     const p=phi*shape[tile*16+i]-phase(i);
-     a+=Math.cos(p)/16;b+=Math.sin(p)/16;
-    }
-    modes.push({a,b,phase,kz:k*Math.sqrt(z2)});
+ const arrows=[0,1,1,1,1,2,3,4].map(vector);
+ // Data3DTexture has linear interpolation on all three axes, including on
+ // phones without float filtering. Encode signed components symmetrically
+ // around byte 128. The per-frame scale is undone before mapping to color.
+ const fieldView=V(),sheet=cfg.gap*scale*.5;
+ const volumeMaterial=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+  uniforms:{period,look:{value:fieldView},ph:{value:null},gain:{value:1},
+   halfZ:{value:sheet},planeZ:{value:sheet},overhang:{value:sheet},
+   section:{value:false},slice:{value:0},zMap:{value:new T.Vector2()}},
+  vertexShader:`varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`
+   varying vec3 p;
+   uniform highp sampler3D ph;
+   uniform vec3 look;
+   uniform vec2 zMap;
+   uniform float period,gain,halfZ,planeZ,overhang,slice;
+   uniform bool section;
+   float sampleE(vec3 r,vec2 phasor){
+    float height=abs(r.z);
+    float nz=.5+sign(r.z)*.25*(min(1.,height/planeZ)+max(0.,height-planeZ)/overhang);
+    vec3 uv=vec3(.5+r.xy*.05,nz*zMap.x+zMap.y);
+    vec2 amp=(texture(ph,uv).rg-vec2(128./255.))*gain;
+    return dot(amp,phasor);
    }
-   for(let i=0;i<16;i++)for(let r=1;r<10;r++){
-    const z=r/10;
-    let x=0,y=0;
-    for(const m of modes){
-     const p=m.phase(i)+m.kz*cfg.gap*z;
-     x+=m.a*Math.cos(p)-m.b*Math.sin(p);
-     y+=m.a*Math.sin(p)+m.b*Math.cos(p);
-    }
-    fields.push(x,y);
-    coords.push(((tile%4)*4+i%4-7.5)*1.25,((tile>>2)*4+(i>>2)-7.5)*1.25,(z-.5)*(cfg.gap*scale+5.5));
+   vec3 glow(float e){
+    float power=1.-exp(-1.75*e*e);
+    vec3 tint=e>0.?vec3(1.,.035,.136):vec3(.067,.236,1.);
+    return tint*power+vec3(.45,.4,.5)*pow(power,6.);
    }
+   void main(){
+    vec3 dims=vec3(10.,10.,halfZ);
+    vec3 origin=p*dims;
+    vec3 reach=(mix(-dims,dims,step(vec3(0.),look))-origin)/
+               (look+mix(vec3(-1e-6),vec3(1e-6),step(vec3(0.),look)));
+    float span=max(0.,min(reach.x,min(reach.y,reach.z)));
+    float phase=6.283185307*period;
+    vec2 t=vec2(cos(phase),sin(phase));
+    vec3 color=vec3(0.);
+    if(section){
+     // Show one exact Y sample through the selected row of cells.
+     if(abs(look.y)<.0001)discard;
+     float at=(slice-origin.y)/look.y;
+     if(at<0.||at>span)discard;
+     vec3 r=origin+look*at;
+     color=glow(sampleE(r,t))*1.2;
+    }else{
+     // A narrow luminous central slab keeps the signed wavefronts legible
+     // without drawing arbitrary particles or integrating opposite phases.
+     float c=clamp(-dot(origin,look),0.,span);
+     float a=max(0.,c-3.5),b=min(span,c+3.5);
+     float weight=0.;
+     for(int i=0;i<16;i++){
+      float d=mix(a,b,(float(i)+.5)/16.);
+      vec3 r=origin+look*d;
+      float w=exp(-.45*(c-d)*(c-d));
+      color+=glow(sampleE(r,t))*w;
+      weight+=w;
+     }
+     color*=1.3*smoothstep(0.,.85,span)/max(.001,weight);
+    }
+    gl_FragColor=vec4(color,1.);
+   }
+  `
+ });
+ const field=mesh(scene,new T.BoxGeometry(2,2,2),volumeMaterial);
+ field.renderOrder=3;
+ let texture=null,sampleShape=null,sampleAngle=null;
+ function updateVolume(shape,face,enabled){
+  field.visible=enabled;
+  if(!enabled)return;
+  const u=volumeMaterial.uniforms;
+  u.halfZ.value=face+sheet;u.planeZ.value=face;u.section.value=section;
+  u.slice.value=(sectionY*4+2-31.5)*20/64;
+  field.scale.set(10,10,face+sheet);
+  if(sampleShape===shape&&sampleAngle===angle)return;
+  const {amp,nx,ny,nz,peak}=WaveProbe.field({h:shape,angle,watts});
+  if(!texture){
+   texture=new T.Data3DTexture(new Uint8Array(amp.length),nx,ny,nz);
+   texture.format=T.RGFormat;texture.type=T.UnsignedByteType;
+   texture.minFilter=texture.magFilter=T.LinearFilter;texture.unpackAlignment=1;
+   u.ph.value=texture;u.zMap.value.set((nz-1)/nz,.5/nz);
   }
-  const geo=new T.BufferGeometry();
-  geo.setAttribute('position',new T.Float32BufferAttribute(coords,3));
-  geo.setAttribute('amp',new T.Float32BufferAttribute(fields,2));
-  const mat=new T.ShaderMaterial({
-   transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-   uniforms:{period,pixels:{value:1}},
-   vertexShader:`
-    attribute vec2 amp;
-    uniform float period,pixels;
-    varying float value;
-    void main(){
-     float p=period*6.2831853;
-     value=dot(amp,vec2(cos(p),sin(p)));
-     gl_PointSize=pixels;
-     gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-    }`,
-   fragmentShader:`
-    varying float value;
-    void main(){
-     vec2 q=gl_PointCoord-.5;
-     vec3 c=value>0.?vec3(1.,.1,.25):vec3(.15,.33,1.);
-     gl_FragColor=vec4(c,.43*value*value*exp(-22.*dot(q,q)));
-    }`
-  });
-  field=new T.Points(geo,mat);field.renderOrder=2;scene.add(field);
+  const bytes=texture.image.data,scalar=127/(peak||1);
+  for(let j=0;j<amp.length;j++)bytes[j]=Math.round(amp[j]*scalar)+128;
+  texture.needsUpdate=true;u.gain.value=255/scalar;
+  sampleShape=shape;sampleAngle=angle;
  }
  const timeInput=$('.wiTime input');
  function velocity(){
@@ -7214,51 +7709,139 @@ function inspectWaves(host,options){
   $('.wiTime output').textContent=elapsed.toLocaleString('ja-JP');
   $('.wiTime b').textContent=components(v,4);
   buttons[4].querySelector('strong').textContent=f(mag(v),4)+' mm/s';
-  const vector=branches[4].children[0];
-  if(vector){
+  const vector=arrows[7].outer;
+  if(vector.visible||mag(selected.load.force)>1e-12){
    vector.visible=elapsed>0;
    vector.scale.y=elapsed/duration;
   }
  }
- function display(){
-  const {load:L,shape,result}=selected;
+ const blank=new T.Matrix4().makeScale(0,0,0);
+ const cover=[];
+ layers.forEach((body,i)=>body.traverse(o=>{
+  if(!o.material||o.isLine)return;
+  cover.push({o,i,mat:o.material});
+ }));
+ // Outline the actual steps in the plate so that switching to glass keeps
+ // the relief legible. Only the higher side of each shared edge is drawn.
+ const ridges=layers.map((body,i)=>{
+  const cells=body.children.find(o=>o.isInstancedMesh);
+  const geo=new T.BufferGeometry();
+  const pos=new T.BufferAttribute(new Float32Array(256*4*6),3);
+  geo.setAttribute('position',pos);
+  const lines=new T.LineSegments(geo,new T.LineBasicMaterial({
+   color:i?0xfff2dd:0x97fcff,transparent:true,opacity:.24,depthWrite:false
+  }));
+  lines.renderOrder=4;lines.frustumCulled=false;body.add(lines);
+  const matrix=new T.Matrix4();
+  return function(){
+   lines.visible=transparent;
+   if(!transparent)return;
+   let count=0;
+   for(let k=0;k<256;k++){
+    const x=k%16,y=k>>4;
+    if(section&&y!==sectionY)continue;
+    cells.getMatrixAt(k,matrix);
+    const m=matrix.elements,u=m[12],v=m[13],z=m[14]+m[10];
+    const lower=j=>cells.instanceMatrix.array[j*16+10]<m[10]-.06;
+    const edge=(dx,dy)=>{
+     pos.setXYZ(count++,u+.62*(dx-dy),v+.62*(dy+dx),z);
+     pos.setXYZ(count++,u+.62*(dx+dy),v+.62*(dy-dx),z);
+    };
+    if(!x||lower(k-1))edge(-1,0);
+    if(x===15||lower(k+1))edge(1,0);
+    if(!y||section||lower(k-16))edge(0,-1);
+    if(y===15||section||lower(k+16))edge(0,1);
+   }
+   pos.needsUpdate=true;geo.setDrawRange(0,count);
+  };
+ });
+ let plateShape,plateView;
+ function drawPlate(shape,face){
+  const mode=[transparent,section,sectionY,face].join(':');
+  if(shape===plateShape&&mode===plateView)return;
+  plateShape=shape;plateView=mode;
   plate.render({h:shape},{layer:1,arrows:false});
-  const distance=expanded?2.75:0,face=cfg.gap*scale/2+distance;
-  layers.forEach((body,i)=>body.position.z=i?distance:-distance);
-  branches.forEach(b=>{dispose(b);b.clear()});
-  motion.length=volumes.length=0;
-  if(field){scene.remove(field);dispose(field);field=null}
+  layers.forEach((body,i)=>body.position.z=(i?1:-1)*(face-sheet));
+  for(const {o,mat} of cover){
+   mat.transparent=transparent;mat.depthWrite=!transparent;
+   mat.opacity=transparent?(section?.4:o.isInstancedMesh?.195:.055):1;
+   o.renderOrder=transparent?1:0;
+   if(section&&o.isInstancedMesh){
+    for(let i=0;i<256;i++)if((i>>4)!==sectionY)o.setMatrixAt(i,blank);
+    o.instanceMatrix.needsUpdate=true;
+   }
+  }
+  ridges.forEach(update=>update());
+  $('.wiSlice').hidden=!section;
+  $('.wiSlice output').textContent=f((sectionY*4+2-31.5)*cfg.side/64,1)+' mm';
+ }
+ function display(){
+  const {shape}=selected;
+  if(selected.at!==angle){
+   selected.load=WaveProbe.simulate({h:shape,angle,watts});
+   selected.at=angle;
+  }
+  const L=selected.load,result=Math.abs(initial-angle)%360===0?selected.result:null;
+  const face=expanded?4.22:transparent?2.37:sheet;
+  drawPlate(shape,face);
+  for(const {outer} of arrows)outer.visible=false;
+  motion.length=0;
+  for(const {o} of volumes)o.visible=false;
+  updateVolume(shape,face,!!L.hit&&(transparent||expanded||section));
+  const inDir=V(...L.incident),strength=Math.sqrt(watts/2*Math.abs(inDir.z));
   if(L.hit){
-   const inDir=V(...L.incident),spot=V(...L.spot).multiplyScalar(1000*scale);
-   const low=spot.clone().add(V(0,0,-face-.78)),high=spot.clone().add(V(0,0,face+.92));
-   const ds=expanded?9:11.5;
-   const start=low.clone().addScaledVector(inDir,-ds);
-   train(branches[0],start,inDir,ds,6.5,1.12);
-   arrow(0,start.clone().add(V(-3,-5,0)),inDir,ds*(.76-.28*Math.abs(inDir.x)),.102);
+   const side=L.side,spot=V(...L.spot).multiplyScalar(1000*scale);
+   const entry=spot.clone().add(V(0,0,-side*face)),exit=spot.clone().add(V(0,0,side*face));
+   const ds=expanded?8.4:10.2;
+   const first=entry.clone().addScaledVector(inDir,-ds);
+   const phase=(-side*sheet*inDir.z-ds)/lambda;
+   train(0,first,inDir,ds,7.7,Math.min(1.22,1.18*strength),phase);
+   const lateral=V(-4.1*inDir.z,-3,4.1*inDir.x);
+   arrows[0].show(first.clone().add(lateral),inDir,ds*.84,.109);
    const out=L.rays.filter(r=>r.k!==16),ref=L.rays.find(r=>r.k===16);
-   if(ref)arrow(2,low.clone().add(V(4,-3,0)),V(...ref.dir),ds*.8,.091);
+   if(ref)arrows[5].show(entry.clone().add(V(4,-3,-.45*side)),V(...ref.dir),ds*.67,.086);
    for(const [i,r] of out.slice(0,4).entries()){
     const dir=V(...r.dir),a=Math.sqrt(r.power/L.hit);
     if(i>0&&a<.13)continue;
-    if(!i)train(branches[1],high,dir,ds,6.15,.45+.75*a);
-    const base=high.clone().add(V(i?-.8:-3.7,0,0));
-    arrow(1,base,dir,ds*(i?.57+.32*a:1),i?.04+.058*a:.098,i?.34+.66*a:1);
+    if(!i)train(1,exit,dir,ds,7.35,Math.min(1.25,strength*(.36+.84*a)));
+    const base=exit.clone().add(V(i?-.85:-4,0,.25*side));
+    arrows[i+1].show(base,dir,ds*(i?.48+.32*a:.91),i?.04+.058*a:.104,i?.34+.66*a:1);
    }
    if(mag(L.force)>1e-12){
-    const d=V(...L.force).normalize();
-    arrow(3,high.clone().add(V(2.8,-2,0)),d,ds*.95,.126);
-    arrow(4,high.clone().add(V(5,-2,0)),d,ds,.092);
+    const d=V(...L.force).normalize(),gain=Math.min(1.05,Math.sqrt(mag(L.force)/1.5));
+    arrows[6].show(exit.clone().add(V(2.1,-2.5,.28*side)),d,ds*gain,.133);
+    arrows[7].show(exit.clone().add(V(4.95,-2,.28*side)),d,ds*gain,.08,.88);
    }
-   if(expanded)sampleGap(shape);
+  }else if(watts&&!L.side){
+   // A tangent wave misses an ideal zero-thickness aperture. Its
+   // direction remains visible without drawing fictitious internal flux.
+   const start=V(-11*L.incident[0],0,face+4.5);
+   train(0,start,inDir,22,2.9,.62,0);
+   arrows[0].show(start.clone().add(V(0,-2,2.5)),inDir,21,.101);
   }
+  control('transparent').textContent=transparent?'透過 ON':'透過 OFF';
+  control('transparent').setAttribute('aria-pressed',transparent);
+  control('section').setAttribute('aria-pressed',section);
+  $('#wiHeadingAngle').textContent=f(angle,1)+'°';
+  $('#wiOrder').textContent=!L.side?'平行':L.side===1?'1層 → 2層':'2層 → 1層';
+  $('#wiForce').textContent=components(L.force,4);
+  $('#wiNeedle').setAttribute('transform','rotate('+angle+')');
+  $('#wiNet').setAttribute('transform','rotate('+Math.atan2(L.fx,L.fz)*180/Math.PI+')');
+  $('#wiNet').style.display=Math.hypot(L.fx,L.fz)>1e-12?'':'none';
+  angleInput.value=angle;
+  if(document.activeElement!==numberInput)numberInput.value=+angle.toFixed(1);
+  for(const b of root.querySelectorAll('button[data-angle]'))b.setAttribute('aria-pressed',Number(b.dataset.angle)===angle);
+  Object.assign(canvas.dataset,{angle,hit:L.hit,force:L.force.join(','),transparent,section});
   control('before').setAttribute('aria-pressed',selected===old);
   control('now').setAttribute('aria-pressed',selected===current);
   control('explode').setAttribute('aria-pressed',expanded);
   control('explode').textContent=expanded?'層を戻す':'層を開く';
-  $('.wiHint').textContent=expanded?'層間を拡大表示・計算条件は同じ':'ドラッグで回転・ピンチで拡大';
+  $('.wiHint').textContent=(section?'断面 XZ':transparent?'内部電場':'外観')+(face!==sheet?'　層間 ×'+f(face/sheet,1)+' 表示':'　ドラッグで回転');
   const verdict=$('.wiVerdict');
   verdict.textContent=result?(result.passed?'通過':result.reached?'逸脱':'時間切れ')+'　'+f(result.error,2)+' mm':'無重力の比較試験';
   verdict.style.color=result&&!result.passed?'var(--gold)':'var(--sea)';
+  $('.wiMobileResult').textContent=verdict.textContent;
+  $('.wiMobileResult').style.color=verdict.style.color;
   [L.hit,L.out,L.reflect,mag(L.force)].forEach((n,i)=>{
    buttons[i].querySelector('strong').textContent=f(n)+(i===3?' nN':' W');
   });
@@ -7267,7 +7850,7 @@ function inspectWaves(host,options){
   const input=scaled(L.incident,L.hit*1e9/C),output=scaled(flow,1e9/C);
   const axisIndex=Math.abs(L.fx)>=Math.abs(L.fy)?0:1,axisLabel=axisIndex?'Y':'X';
   const force=L.force[axisIndex];
-  $('.wiExplain').textContent=!L.hit?'照射がないため、静止した個体は動きません。':
+  $('.wiExplain').textContent=!L.hit?!watts?'照射はオフです。':'板に平行な波は、厚みのない面の近似では受光せず、力はゼロです。':
    Math.abs(force)<.0005?'横力はほぼゼロ。入射と出射の横方向の運動量がほぼ釣り合います。':
    axisLabel+'方向の運動量流は入射 '+f(input[axisIndex])+'、出射 '+f(output[axisIndex])+' nN。差の '+f(force)+' nN が個体を'+(force>0?'＋':'−')+axisLabel+' 側に加速します。';
   const powers=[L.out,L.reflect,L.abs,L.scatter],labels=['透過','反射','吸収','未解像の散乱'];
@@ -7279,10 +7862,10 @@ function inspectWaves(host,options){
    <p>波の進む向きが変わると、入射と出射の運動量流の差が板に残ります。力は各方向の電力に進行方向の単位ベクトルを掛け、入射から全透過・反射を引いて光速で割った値です。未解像の散乱と吸収後の再放射は正味の運動量をゼロと仮定しています。</p>
    <div class="wiVectors">${[['入射 XYZ',input],['出射 XYZ',output],['合力 XYZ',L.force]].map(([n,v])=>`<div>${n}<b>${components(v,4)}　nN</b></div>`).join('')}</div>
    <p>静止から ${ArenaModel.MASS_G} g の個体を無重力・真空・姿勢固定で追尾照射する比較です。力を質量で割ると加速度。速度は初速に加速度を時間積分した変化を加えたものです。ここでは初速がゼロなので、照射中は合力と速度が同じ向きです。真空では力が消えても得た速度は残ります。軌道上の速度は含みません。</p>
-   <small>51.2 mm 角の位相板を 5.6 mm 間隔に配置。赤青の縞は入射と最強の透過方向を低速で示す模式図です。矢印の起点と長さは見やすく調整し、透過は強いものから最大4本。速度の矢印はこの試験内の経過時間に比例します。層を開いたときの点は各 4×4 タイルを垂直入射・同振幅とした層間の相対電場。タイル間干渉と偏光は含みません。</small>`;
+   <small>51.2 mm 角の位相板を 5.6 mm 間隔に配置。赤青の縞は入射と最強の透過方向を低速で示す模式図です。矢印の起点と長さは見やすく調整し、透過は強いものから最大4本。円内の水色が入射、橙が合力の XZ 投影です。板内では2枚の薄い位相面が変える透過電場を角スペクトル法で計算し、中央の薄い領域を強調しています。断面では選んだ Y の近くの1面を表示。反射は矢印のみです。力は従来と同じ 4×4 セルごとの回折モデルで求めます。偏光や材料内の多重反射は省略しています。</small>`;
  }
  let yaw,pitch,zoom;
- const reset=()=>{yaw=.425;pitch=.30;zoom=1};
+ const reset=()=>{yaw=section?0:.33;pitch=section?0:.235;zoom=1};
  function change(a,b,z=1){
   yaw-=a*.009;pitch=clamp(pitch+b*.009,-1.5,1.5);zoom=clamp(zoom*z,.55,3.5);
  }
@@ -7308,6 +7891,35 @@ function inspectWaves(host,options){
   const args={ArrowLeft:[-9,0],ArrowRight:[9,0],ArrowUp:[0,9],ArrowDown:[0,-9],'+':[0,0,1.12],'-':[0,0,.89]}[e.key];
   if(args){e.preventDefault();change(...args)}
  };
+ function setSweep(active){
+  sweep=active;control('sweep').setAttribute('aria-pressed',sweep);
+  control('sweep').textContent=sweep?'回転停止':'自動回転';
+ }
+ let pending=false,spinMs=0;
+ function aim(degrees){
+  if(!Number.isFinite(degrees))return;
+  setSweep(false);
+  angle=Math.round(clamp(degrees,0,360)*10)/10;
+  pending=true;
+ }
+ angleInput.oninput=()=>aim(angleInput.valueAsNumber);
+ numberInput.onfocus=()=>setSweep(false);
+ numberInput.oninput=()=>aim(numberInput.valueAsNumber);
+ numberInput.onblur=()=>numberInput.value=+angle.toFixed(1);
+ numberInput.onkeydown=e=>{if(e.key==='Enter')numberInput.blur()};
+ for(const b of root.querySelectorAll('button[data-angle]'))b.onclick=()=>aim(+b.dataset.angle);
+ const dial=$('#wiDial');
+ function fromCircle(e){
+  const r=dial.getBoundingClientRect(),x=e.clientX-r.x-r.width/2,y=e.clientY-r.y-r.height/2;
+  if(Math.hypot(x,y)>5)aim((Math.atan2(x,-y)*180/Math.PI+360)%360);
+ }
+ dial.onpointerdown=e=>{dial.setPointerCapture(e.pointerId);fromCircle(e)};
+ dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))fromCircle(e)};
+ control('sweep').onclick=()=>setSweep(!sweep);
+ control('initial').onclick=()=>aim(initial);
+ control('transparent').onclick=()=>{transparent=!transparent;display()};
+ control('section').onclick=()=>{section=!section;reset();display()};
+ $('.wiSlice input').oninput=e=>{sectionY=Number(e.target.value);display()};
  control('reset').onclick=reset;
  control('explode').onclick=()=>{expanded=!expanded;display()};
  control('before').onclick=()=>{if(old){selected=old;display()}};
@@ -7328,14 +7940,14 @@ function inspectWaves(host,options){
   if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio)){
    renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);
   }
-  const unit=Math.min(w/30,h/31)*zoom;
+  const unit=Math.min(w/30,h/(expanded?34:32))*zoom;
   camera.left=-(camera.right=w/(2*unit));camera.bottom=-(camera.top=h/(2*unit));
   camera.up.copy(up);
   camera.position.set(Math.sin(yaw)*Math.cos(pitch),-Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch)).multiplyScalar(100);
   camera.lookAt(0,0,0);camera.updateProjectionMatrix();camera.updateMatrixWorld();
   const ray=camera.getWorldDirection(V());
   for(const v of volumes)v.view.copy(ray).applyQuaternion(v.o.quaternion.clone().invert());
-  if(field)field.material.uniforms.pixels.value=unit*1.15*ratio;
+  fieldView.copy(ray);
   for(const [i,el] of axes.entries()){
    const v=V().setComponent(i,1).applyQuaternion(camera.quaternion.clone().invert());
    const line=el.firstElementChild,text=el.lastElementChild;
@@ -7348,14 +7960,20 @@ function inspectWaves(host,options){
  function frame(now){
   if(closed)return;
   if(!root.isConnected){cleanup();return}
-  if(!paused)period.value=(period.value+clamp(now-last,0,80)*.00135)%4096;
+  const dt=clamp(now-last,0,125);
+  if(!paused)period.value=(period.value+dt*.00105)%4096;
+  if(sweep){
+   spinMs+=dt;
+   if(spinMs>=50){angle=(angle+spinMs*.018)%360;spinMs=0;pending=true}
+  }
+  if(pending){pending=false;display()}
   last=now;
   for(const {dot,shaft} of motion)dot.position.y=(period.value*lambda)%shaft;
   view();raf=requestAnimationFrame(frame);
  }
  function cleanup(){
   if(closed)return;closed=true;
-  cancelAnimationFrame(raf);dispose(scene);renderer.dispose();renderer.forceContextLoss();root.remove();
+  cancelAnimationFrame(raf);texture?.dispose();dispose(scene);renderer.dispose();renderer.forceContextLoss();root.remove();
  }
  reset();pause();display();frame(performance.now());
  return cleanup;
@@ -7480,6 +8098,59 @@ const Chronicle=(()=>{
  return {validate,begin,log,trail,original,render};
 })();
 </script>
+<script>/* Keep the interactive timeline bounded. A single worker prepares only the
+   next orbit. Neither the controller nor the fixed reference is re-launched. */
+function voyageStream(q,before,ready,fail){
+ 'use strict';
+ function compute({q,before,resume,priorResume}){
+  const now=Orbital.run({...q,resume});
+  const prior=before?Orbital.run({...q,units:before,resume:priorResume}):null;
+  return {now,prior:prior?.summary,priorResume:prior?.resume};
+ }
+ let worker=null,dead=false,busy=false,queued=null,error=null;
+ function stop(){
+  dead=true;worker?.terminate();worker=null;queued=null;
+ }
+ function receive(packet){
+  if(dead)return;
+  busy=false;
+  if(packet.error){error=packet.error;fail(error);return}
+  if(packet.now.lap===1)ready(packet);
+  else queued=packet;
+ }
+ function local(input){
+  setTimeout(()=>{
+   if(dead)return;
+   try{receive(compute(input))}catch(e){receive({error:e.message})}
+  },0);
+ }
+ let inflight;
+ function fallback(){
+  worker?.terminate();worker=null;
+  if(!dead&&busy)local(inflight);
+ }
+ try{
+  const src=['physics','plate','orbital'].map(k=>document.getElementById(k).textContent).join('\n')+
+   '\nonmessage=e=>{try{postMessage(('+compute.toString()+')(e.data))}catch(x){postMessage({error:x.message})}}';
+  const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+  try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+  worker.onmessage=e=>receive(e.data);
+  worker.onerror=e=>{e.preventDefault();fallback()};
+  worker.onmessageerror=fallback;
+ }catch{worker=null}
+ function request(packet){
+  if(dead||busy||error||queued)return;
+  busy=true;
+  inflight={q,before,resume:packet?.now.resume,priorResume:packet?.priorResume};
+  if(worker){
+   try{worker.postMessage(inflight)}catch{fallback()}
+  }else local(inflight);
+ }
+ request(null);
+ return {request,stop,get error(){return error},get busy(){return busy},
+  take(){const one=queued;queued=null;return one}};
+}
+</script>
 <script>/* Orbit game. The laboratory and each launch keep separate states. All
    numerical readouts and plots are taken from the returned trajectory. */
 function createVoyage(api){
@@ -7499,7 +8170,8 @@ function createVoyage(api){
  const txt=(id,v)=>{if($(id).textContent!==String(v))$(id).textContent=v};
  const time=(t,w)=>w==='earth'?(t/60).toFixed(1)+' 分':(t/86400).toFixed(1)+' 日';
  const mag=x=>Math.hypot(...x);
- let renderer=null,data=null,opts=null,passengers=[],groups=[],worker=null,pending=false;
+ let renderer=null,data=null,opts=null,passengers=[],groups=[],stream=null,pending=false;
+ let recent=[],history=[],waiting=false,flightError='';
  let playing=false,pos=0,rate=1,mode='orbit',focus=0,last='',from=null,earlier=null;
  const live=()=>!stage.hidden;
  const host=()=>api.board();
@@ -7510,6 +8182,28 @@ function createVoyage(api){
  const card=()=>passengers[focus];
  const unitName=u=>u.name||('#'+num(u.id)+'　'+['平面型','集光型','通信型'][u.kind]+'　G'+u.generation);
  const input=u=>({id:u.id,h:u.h.slice(),kind:u.kind});
+ function rangePicker(laps,minimum=1){
+  return '<div class="odRange"><label for="odLaps">総周回数</label>'+
+   '<div class="odPresets">'+[1,10,100,0].map(n=>'<button data-laps="'+n+'" aria-pressed="'+(n===laps)+'" '+(n&&n<minimum?'disabled':'')+'>'+(n?n+'周':'連続')+'</button>').join('')+'</div>'+
+   '<input type="number" id="odLaps" min="'+minimum+'" step="1" inputmode="numeric" placeholder="∞" aria-label="総周回数を入力" value="'+(laps||'')+'"></div>'+
+   '<small id="odSpan" aria-live="polite"></small>';
+ }
+ function bindRange(cfg,minimum=1){
+  const el=$('odLaps'),buttons=[...panel.querySelectorAll('[data-laps]')];
+  function sync(){
+   const count=el.value===''?0:Number(el.value);
+   const ok=!el.validity.badInput&&(el.value===''||Number.isSafeInteger(count)&&count>=minimum);
+   el.setCustomValidity(ok?'':'総周回数は '+minimum+' 以上の整数を入力してください。');
+   if(ok)cfg.laps=count;
+   for(const b of buttons)b.setAttribute('aria-pressed',ok&&Number(b.dataset.laps)===count);
+   txt('odSpan',!ok?el.validationMessage:count?'第'+count+'周の終点まで。途中で離脱しても続けます。':'空欄で連続。離脱しても止まらず、次の周へ進みます。');
+   const save=$('odApply')||$('launch');
+   if(save)save.disabled=!ok;
+  }
+  el.oninput=sync;
+  for(const b of buttons)b.onclick=()=>{el.value=Number(b.dataset.laps)||'';sync()};
+  sync();
+ }
  function options(initial){
   groups=[];
   function add(title,units,duplicate=false){
@@ -7533,7 +8227,7 @@ function createVoyage(api){
  function setup(w='earth',initial=null){
   if(pending)return;
   if(!live())options(initial);
-  let cfg=live()?{...opts}:{world:w,beam:false,radio:true,sensors:true,sign:1,group:0,copies:4};
+  let cfg=live()?{...opts}:{world:w,beam:false,radio:true,sensors:true,sign:1,group:0,copies:4,laps:0};
   function render(){
    const source=groups[cfg.group],m=cfg.world,dup=source.duplicate,earth=m==='earth';
    const planet=(key,text,detail)=>'<button data-planet="'+key+'" aria-pressed="'+(m===key)+'"><i class="'+(key==='earth'?'orbEarth':'orbSun')+'"></i><span>'+text+'<small>'+detail+'</small></span></button>';
@@ -7547,7 +8241,8 @@ function createVoyage(api){
     '<small>'+(cfg.beam?'1体ごとに2 Wの追尾照射。保存した512セルから電波の回折を再計算します。':'自然光は共通の平板特性で計算します。60 GHz用の重みの効果を見るには追尾照射を選んでください。')+'</small>'+
     '<div class="orbitOptions"><div><h2>絶対測位</h2>'+toggle('sensors','あり','なし')+'</div><div><h2>近隣通信</h2>'+toggle('radio','ON','OFF')+'</div></div>'+
     '<div class="launchDirection">進行方向の初速ずれ <select id="sign">'+[1,-1].map(s=>'<option value="'+s+'" '+(cfg.sign===s?'selected':'')+'>'+signed(s*(earth?1:400))+' mm/s</option>').join('')+'</select></div>'+
-    '<p class="minor">目標は基準軌道上の各自の位置から '+(earth?'20 m':'10,000 km')+' 以内を1周維持すること。姿勢を固定した場合と同時に計算します。</p>'+
+    rangePicker(cfg.laps)+
+    '<p class="minor">基準軌道上の目標から '+(earth?'20 m':'10,000 km')+' 以内を保てるか、姿勢固定と比較します。周回数は基準軌道の周期で数えます。</p>'+
     '<div class="row equal">'+action('goBack',live()?'再生に戻る':'環境選択へ')+action('launch','軌道に投入　→','ok')+'</div>','setup');
    for(const b of panel.querySelectorAll('[data-planet]'))b.onclick=()=>{cfg.world=b.dataset.planet;render()};
    for(const b of panel.querySelectorAll('[data-check]'))b.onclick=()=>{cfg[b.dataset.check]=b.value==='true';render()};
@@ -7555,15 +8250,16 @@ function createVoyage(api){
    $('manifest').onchange=e=>{cfg.group=+e.target.value;render()};
    $('sign').onchange=e=>cfg.sign=+e.target.value;
    on('goBack',()=>live()?close():api.environments());
-   on('launch',()=>launch(cfg));
+   bindRange(cfg);
+   on('launch',()=>{if($('odLaps').reportValidity())launch(cfg)});
   }
   render();
  }
- function stopWorker(){if(worker){worker.terminate();worker=null}}
+ function stopWorker(){stream?.stop();stream=null;waiting=false;recent=[];history=[];flightError=''}
  function leave(){
   stopWorker();close();pending=false;playing=false;stage.hidden=true;
   if(renderer){renderer.dispose();renderer=null}
-  data=null;passengers=[];stage.replaceChildren();api.end();
+  data=earlier=null;passengers=[];stage.replaceChildren();api.end();
  }
  function launch(cfg){
   stopWorker();api.begin();opts={...cfg};
@@ -7580,47 +8276,105 @@ function createVoyage(api){
   stage.hidden=false;pending=true;data=null;earlier=null;playing=false;pos=0;mode='orbit';focus=0;last='';
   stage.innerHTML='<div class="preflight"><i class="'+(cfg.world==='sun'?'orbSun':'orbEarth')+'"></i><b>'+name(cfg.world)+'を計算中</b><small>'+units.length+'体　／　姿勢選択と固定の比較</small>'+action('abort','戻る')+'</div>';
   on('abort',leave);
-  function compute(pair){
-   const now=Orbital.run(pair.q);
-   const prior=pair.before?Orbital.run({...pair.q,units:pair.before}):null;
-   return {now,prior:prior?.summary};
+  stream=voyageStream(q,before,packet=>{
+   pending=false;playing=true;
+   remember(packet);build();prime();
+  },error=>{
+   if(pending){
+    pending=false;
+    stage.querySelector('.preflight b').textContent='計算を完了できませんでした';
+    stage.querySelector('.preflight small').textContent=error;
+   }else flightError=error;
+  });
+ }
+ function remember(packet){
+  data=packet.now;earlier=packet.prior;
+  recent.push(packet);
+  if(recent.length>3)recent.shift();
+  history.push({lap:data.lap,summary:data.summary});
+  if(history.length>128)history.shift();
+ }
+ function runningOn(){return opts.laps===0||data.lap<opts.laps}
+ function prime(){
+  if(runningOn()&&recent.at(-1).now===data)stream.request(recent.at(-1));
+ }
+ function switchLap(next,play){
+  if(next.now.lap>recent.at(-1).now.lap)remember(next);
+  else{data=next.now;earlier=next.prior}
+  waiting=false;pos=0;playing=play;last='';
+  renderer.update(data,recent.find(p=>p.now.lap===data.lap-1)?.now);
+  select(focus);prime();
+ }
+ function advance(){
+  const next=recent.find(p=>p.now.lap===data.lap+1)||stream.take();
+  if(next){switchLap(next,true);return}
+  if(flightError){
+   waiting=false;playing=false;
+   if(!panel.open)modal('ORBIT','次の周を計算できませんでした','<p>'+esc(flightError)+'</p><small>最後に計算できた周までの記録を残しています。</small>');
+  }else{
+   waiting=true;prime();
   }
-  function receive({now,prior}){
-   if(!pending)return;
-   stopWorker();data=now;earlier=prior;pending=false;playing=true;pos=0;build();
-  }
-  function failed(e){
-   stopWorker();pending=false;
-   stage.querySelector('.preflight b').textContent='計算を完了できませんでした';
-   stage.querySelector('.preflight small').textContent=e.message;
-  }
-  const fallback=()=>{stopWorker();setTimeout(()=>{
-   if(pending)try{receive(compute({q,before}))}catch(e){failed(e)}
-  },0)};
-  try{
-   const js=['physics','plate','orbital'].map(k=>$(k).textContent).join('\n')+
-    '\n onmessage=e=>postMessage(('+compute.toString()+')(e.data));';
-   const url=URL.createObjectURL(new Blob([js],{type:'text/javascript'}));
-   try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
-   worker.onmessage=e=>receive(e.data);worker.onerror=e=>{e.preventDefault();fallback()};
-   worker.postMessage({q,before});
-  }catch{fallback()}
+  last='';
+ }
+ function continueFlight(){
+  if(!runningOn())opts.laps=data.lap+1;
+  pos=data.rows.length-1;playing=true;advance();
+ }
+ function lapDialog(){
+  const cfg={laps:opts.laps},u=data.cumulative[focus];
+  const rows=history.map(h=>h.summary[focus]),m=Math.max(data.tolerance,...rows.map(s=>Math.max(s.max,s.baseMax)))*1.08;
+  const x=i=>8+i*360/Math.max(1,rows.length-1),y=v=>98-90*v/m;
+  const lines=[['max','#71f5d8'],['baseMax','#ffc674']].map(([k,color])=>{
+   const xy=rows.map((s,i)=>x(i)+','+y(s[k])).join(' ');
+   return '<polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+xy+'"/>'+
+    rows.map((s,i)=>'<circle fill="'+color+'" cx="'+x(i)+'" cy="'+y(s[k])+'" r="'+(history[i].lap===data.lap?4:1.7)+'"/>').join('');
+  }).join('');
+  modal('ORBIT　/　FLIGHT TIME','周回数と記録',
+   rangePicker(cfg.laps,data.lap)+
+   '<div class="row equal odSave">'+action('odApply','この飛行に適用','ok')+action('odKeep','戻る')+'</div>'+
+   '<h2>#'+num(card().id)+'　周ごとの最大偏差</h2>'+
+   '<div class="odHistory"><small><span class="pass">━ 姿勢選択</span>　<span class="miss">━ 固定</span>　┈ 許容 '+metric(data.tolerance)+'</small>'+
+   '<svg viewBox="0 0 376 108" role="img" aria-label="各周の最大偏差の推移">'+
+   '<path d="M8 98H368 M8 53H368 M8 8H368" stroke="#7ca8c936"/>'+
+   '<path d="M8 '+y(data.tolerance)+'H368" stroke="#b9d1ee" stroke-dasharray="3 4"/>'+lines+'</svg>'+
+   '<small>第'+history[0].lap+'〜'+history.at(-1).lap+'周　／　縦軸 0 〜 '+metric(m)+'</small></div>'+
+   div('第'+data.lap+'周末までの最大偏差',metric(u.max))+
+   div('初めて離脱を記録',u.firstExit==null?'なし':time(u.firstExit,data.world))+
+   '<h2>記録した周を開く</h2><div class="pills">'+recent.map(p=>'<button data-review-lap="'+p.now.lap+'" aria-pressed="'+(p.now===data)+'">第'+p.now.lap+'周</button>').join('')+'</div>'+
+   '<small>基準軌道の周期で数えます。再生バーは表示中の1周分、時刻は投入からの通算です。詳細は直近3周、グラフは直近128周を保持します。投入し直すと記録が切り替わります。</small>','setup');
+  bindRange(cfg,data.lap);
+  on('odKeep',close);
+  on('odApply',()=>{
+   if(!$('odLaps').reportValidity())return;
+   opts.laps=cfg.laps;close();last='';
+   if(pos===data.rows.length-1&&runningOn())continueFlight();
+   else{prime();draw()}
+  });
+  for(const el of panel.querySelectorAll('[data-review-lap]'))el.onclick=()=>{
+   const packet=recent.find(p=>p.now.lap===+el.dataset.reviewLap);
+   close();switchLap(packet,false);
+  };
  }
  function build(){
   const isEarth=data.world==='earth',N=data.rows.length-1;
   stage.innerHTML='<canvas id="odSky" aria-label="周回環境の3Dビュー"></canvas><div class="odShade"></div>'+
    '<div class="odTop">'+action('odExit','‹　戻る')+'<div class="odSwitch">'+action('odGlobe','全軌道')+action('odLocal','群れ')+'</div>'+action('odSetup','投入条件')+'</div>'+
-   '<div class="odTitle"><div class="cap">'+(isEarth?'EARTH　/　550 KM':'SUN　/　1 AU')+'</div><b>'+name(data.world)+'</b><small>'+(opts.beam?'日光 ＋ 60 GHz':'太陽光のみ')+'　'+(opts.sensors?'測位あり':'測位なし')+'　通信 '+(opts.radio?'ON':'OFF')+'</small><span id="odLive"></span></div>'+
+   '<div class="odTitle"><div class="cap">'+(isEarth?'EARTH　/　550 KM':'SUN　/　1 AU')+'</div><b>'+name(data.world)+'</b><small>'+(opts.beam?'日光 ＋ 60 GHz':'太陽光のみ')+'　'+(opts.sensors?'測位あり':'測位なし')+'　通信 '+(opts.radio?'ON':'OFF')+'</small><span id="odLive"></span><div class="odLapControls"><button id="odLap" title="周回数・履歴" aria-haspopup="dialog"></button><button id="odNext" title="次の周へ">次周 ›</button></div></div>'+
    '<div class="odCard"><div class="odSelect"><select id="odSelect" aria-label="注目個体">'+passengers.map((u,i)=>'<option value="'+i+'">#'+num(u.id)+' '+(i%2?'受信役':'測位役')+'</option>').join('')+'</select><span id="odVerdict"></span></div>'+
    '<div id="odValue"></div><small id="odFixed"></small><div id="odPlot"></div><small id="odSignal"></small><b id="odAct"></b>'+
    '<div class="odBtns">'+action('odWhy','個体の詳細　›','ok')+action('odReport','成績')+'</div></div>'+
-   '<div class="odFoot"><div class="odLegend" id="odLegend"></div><div class="odPlayer">'+action('odPlay','Ⅱ')+'<span id="odTime"></span><input type="range" id="odSeek" aria-label="周回時刻" min="0" max="'+N+'" value="0" step="1"><select id="odRate" aria-label="再生速度">'+[.25,.5,1,2,4,8].map(k=>'<option '+(k===rate?'selected':'')+' value="'+k+'">×'+k+'</option>').join('')+'</select>'+action('odHome','⟲')+'</div></div>';
+   '<div class="odFoot"><div class="odLegend" id="odLegend"></div><div class="odPlayer">'+action('odPlay','Ⅱ')+'<span id="odTime"></span><input type="range" id="odSeek" aria-label="周回時刻" min="0" max="'+N+'" value="0" step="1"><select id="odRate" aria-label="再生速度">'+[.25,.5,1,2,4,8,32,128].map(k=>'<option '+(k===rate?'selected':'')+' value="'+k+'">×'+k+'</option>').join('')+'</select>'+action('odHome','⟲')+'</div></div>';
   renderer=cosmos($('odSky'));renderer.update(data);
   on('odExit',leave);on('odSetup',()=>setup());on('odWhy',diagnose);on('odReport',reports);
   on('odGlobe',()=>setView('orbit'));on('odLocal',()=>setView('swarm'));
+  on('odLap',lapDialog);on('odNext',continueFlight);
   on('odPlay',toggle);on('odHome',()=>renderer.home());
   $('odSelect').onchange=e=>select(+e.target.value);
-  $('odSeek').oninput=e=>{playing=false;pos=+e.target.value;last='';draw()};
+  const seek=$('odSeek');
+  const pauseSeek=()=>{playing=waiting=false;last='';draw()};
+  seek.onpointerdown=pauseSeek;
+  seek.onkeydown=e=>{if(/^(Home|End|Arrow(Left|Up|Right|Down)|Page(Up|Down))$/.test(e.key))pauseSeek()};
+  seek.oninput=e=>{pos=+e.target.value;pauseSeek()};
   $('odRate').onchange=e=>rate=+e.target.value;
   let press;
   const sky=$('odSky');
@@ -7636,7 +8390,7 @@ function createVoyage(api){
  function select(k){
   focus=k;last='';$('odSelect').value=k;
   $('odPlot').innerHTML=plot(k,'cursorNow');
-  $('odPlot').onclick=e=>{if(!e.currentTarget.contains(e.target))return;playing=false;pos=pickStep(e);draw()};
+  $('odPlot').onclick=e=>{if(!e.currentTarget.contains(e.target))return;playing=waiting=false;pos=pickStep(e);draw()};
   draw();
  }
  function setView(m){
@@ -7644,7 +8398,9 @@ function createVoyage(api){
   $('odGlobe').setAttribute('aria-pressed',mode==='orbit');$('odLocal').setAttribute('aria-pressed',mode==='swarm');renderer.home();
  }
  function toggle(){
-  if(idx()===data.rows.length-1){pos=0;playing=true}else playing=!playing;
+  if(waiting){waiting=playing=false}
+  else if(idx()===data.rows.length-1){continueFlight();return}
+  else playing=!playing;
   last='';draw();
  }
  function pickStep(e){
@@ -7680,28 +8436,39 @@ function createVoyage(api){
   const inZone=u.error<=data.tolerance;
   const active=frameNow().units.filter(v=>v.error<=data.tolerance).length;
   txt('odTime',time(frameNow().t,data.world));$('odSeek').value=i;
-  txt('odPlay',!playing&&i===data.rows.length-1?'↺':playing?'Ⅱ':'▶');
+  const end=i===data.rows.length-1;
+  txt('odPlay',waiting?'…':!playing&&end?'▶|':playing?'Ⅱ':'▶');
+  $('odPlay').setAttribute('aria-label',playing?'一時停止':end?'次の周を再生':'再生');
+  txt('odLap',data.lap+' / '+(opts.laps||'∞')+' 周　⌄');
+  txt('odNext',waiting?'計算中…':runningOn()?'次周 ›':'＋1周');
+  $('odNext').disabled=waiting;
+  $('odTime').title='通算 '+time(frameNow().t,data.world);
+  $('odSeek').setAttribute('aria-valuetext','第'+data.lap+'周　通算 '+time(frameNow().t,data.world));
   txt('odLive','圏内 '+active+' / '+passengers.length+'　'+(u.shade?'日陰':'日照'));
-  txt('odVerdict',!inZone?'離脱':data.rows.slice(0,i).some(r=>r.units[focus].error>data.tolerance)?'再進入':'圏内');
+  const exited=data.cumulative[focus].firstExit;
+  txt('odVerdict',!inZone?'離脱':exited!=null&&exited<=frameNow().t?'再進入':'圏内');
   $('odVerdict').className=inZone?'pass':'miss';
   txt('odValue',metric(u.error));txt('odFixed','固定 '+metric(u.baseError)+'　許容 '+metric(data.tolerance));
   moveMarker('cursorNow',focus,i);
   txt('odSignal',u.observed?u.received?'#'+num(u.source)+' から受信 ・ '+metric(u.received.distance):'自機で位置と速度を測定':'測位情報なし');
   txt('odAct',u.decision+'　'+angle(u.angle));
-  $('odLegend').innerHTML=mode==='orbit'?'<span class="pass">━ 姿勢選択</span>　<span class="miss">┄ 姿勢固定</span>　┈ 基準軌道<br>偏差 ×'+(Number.isFinite(scale)?pad(scale,0):'自動')+'　天体と個体は模式寸法':
+  $('odLegend').innerHTML=mode==='orbit'?'<span class="pass">━ 姿勢選択</span>　<span class="miss">┄ 姿勢固定</span>　┈ 基準軌道<br>偏差 ×'+(Number.isFinite(scale)?pad(scale,0):'自動')+(data.lap>1?'　薄線は前周':'')+'　天体と個体は模式寸法':
    '金 測位役　青 受信役　紫 通信　橙 光と電波の力<br>個体は拡大表示'+(renderer.localScale?'　1目盛 '+metric(renderer.localScale):'');
  }
  function frame(dt){
   if(!data||pending||panel.open)return;
   if(playing){
-   pos=Math.min(data.rows.length-1,pos+dt*rate*(data.rows.length-1)/36);
-   if(pos>=data.rows.length-1)playing=false;
+   if(!waiting)pos=Math.min(data.rows.length-1,pos+dt*rate*(data.rows.length-1)/36);
+   if(pos>=data.rows.length-1){
+    if(runningOn())advance();
+    else{waiting=playing=false;last=''}
+   }
   }
   draw();
  }
  function key(e){
   if(e.key==='Escape')leave();
-  if(!data||e.target.closest('select,input'))return;
+  if(!data||e.target.closest('select,input,button'))return;
   if(e.code==='Space'){e.preventDefault();toggle()}
  }
 
@@ -7767,13 +8534,13 @@ function createVoyage(api){
  }
  function diagnose(){
   const a=card(),s=report(),shape=a.sourceUnit;
-  modal('ORBIT　/　#'+num(a.id),'個体の詳細',
+  modal('ORBIT　/　第'+data.lap+'周　/　#'+num(a.id),'個体の詳細',
    '<div class="detailLead">'+esc(a.description)+'　・　'+(current().scout?'測位役':'受信役')+'</div>'+
-   '<div class="row equal minor">'+action('beamDetail',opts.beam?'電波を3Dで見る':'60 GHzで別試験')+action('timelineDetail','学習の経緯')+action('radioDetail','送受信')+'</div>'+
+   '<div class="row equal minor">'+action('beamDetail',opts.beam?'電磁波・入射角':'60 GHzで別試験')+action('timelineDetail','学習の経緯')+action('radioDetail','送受信')+'</div>'+
    '<div class="scrub"><span id="decisionTime"></span><input id="odDetailSeek" aria-label="判断の時刻" type="range" min="0" max="'+(data.rows.length-1)+'" value="'+idx()+'"></div>'+
    '<div id="moment"></div><div id="historyPanel">'+compare(s)+
    '<div id="odTrace">'+plot(focus,'cursorPast')+'</div>'+
-   '<small>緑は選択した姿勢、橙は0°固定、点線は許容。横軸は1周。網掛けは日陰です。</small>'+
+   '<small>緑は選択した姿勢、橙は0°固定、点線は許容。横軸は第'+data.lap+'周。網掛けは日陰です。</small>'+
    (earlier&&a.original?div('学習前の重みでの最大偏差',metric(earlier[focus].max))+
    '<small>学習前の記録がある全員を同時に戻し、同じ条件で再計算した群れと比較しています。</small>':
    '<small>'+(opts.beam?'この群れには比較できる異なる学習前形状がありません。':'自然光は共通の光学特性で計算。60 GHzの重みは力に使っていません。')+'</small>')+'</div>'+
@@ -7794,7 +8561,7 @@ function createVoyage(api){
     '<p>'+(lit?'光と電波が出ていく向きが変わると反作用が生じます。進行方向の力は '+signed(+u.force[0].toFixed(4))+' nN。速度が少しずつ変わり、重力のもとで通る位置や到着時刻が変化します。':'この時刻は入射がなく、重力だけで自由落下中です。')+'</p></div>'+
     '<div><h2>なぜこの姿勢？</h2><b class="pass">'+u.decision+'　'+angle(u.angle)+'</b>'+scores(u)+
     div('現在の目標点との差',metric(u.error))+div('理想円軌道との差',metric(u.trackError))+
-    (idx()===toNext?'<small>1周終了時の値。最終姿勢は次の判断候補です。</small>':div('次の時刻までの変化',metric(Math.abs(dx))+(dx>0?' 拡大':' 縮小')))+'</div></div>'+
+    (idx()===toNext?'<small>この周の終点です。位置と速度を保って次の周に進みます。</small>':div('次の時刻までの変化',metric(Math.abs(dx))+(dx>0?' 拡大':' 縮小')))+'</div></div>'+
     '<details id="signals"><summary>群れの送受信　'+observation+'</summary>'+sensors(u)+
     '<div class="row equal minor">'+action('useTether','紐・枠で測れるか')+action('useTrace','環境に記録')+'</div></details>';
    on('useTether',()=>api.sense(diagnose,'chain',data.world,a));on('useTrace',()=>api.sense(diagnose,'trace',data.world,a));
@@ -7802,7 +8569,7 @@ function createVoyage(api){
   }
   function scrub(i){
    const open=$('signals')?.open;
-   playing=false;pos=i;last='';$('odDetailSeek').value=i;draw();refresh();if(open)$('signals').open=true;
+   playing=waiting=false;pos=i;last='';$('odDetailSeek').value=i;draw();refresh();if(open)$('signals').open=true;
   }
   $('odDetailSeek').oninput=e=>scrub(+e.target.value);
   on('odTrace',e=>scrub(pickStep(e)));
@@ -7814,26 +8581,28 @@ function createVoyage(api){
  function reports(){
   const rows=data.summary;
   const n=rows.filter(s=>s.passed).length,b=rows.filter(s=>s.basePassed).length;
-  modal('ORBIT　/　RESULTS','1周の成績',
+  modal('ORBIT　/　RESULTS','第'+data.lap+'周の成績',
    '<p>全721時点で各自の目標点から '+metric(data.tolerance)+' 以内なら達成。途中で離脱した後も飛行を追えます。</p>'+
-   div('姿勢選択 / 姿勢固定',n+'体 / '+b+'体 達成')+
+   div('この周の達成　選択 / 固定',n+'体 / '+b+'体')+
+   div('通算で維持　選択 / 固定',data.cumulative.filter(s=>s.passed).length+'体 / '+data.cumulative.filter(s=>s.basePassed).length+'体')+
+   '<small>表示中の周の終点までの計算結果です。再進入しても過去の離脱は残ります。</small>'+
    '<div class="results list">'+rows.map((s,i)=>'<button data-od="'+i+'"><span>#'+num(s.id)+'　'+(i%2?'受信役':'測位役')+'<small>圏内 '+pad(s.inside*100,1)+'%　最大 '+metric(s.max)+'</small></span><em class="'+(s.passed?'pass':'miss')+'">'+(s.passed?'達成':'離脱')+'<br>固定 '+metric(s.baseMax)+'</em></button>').join('')+'</div>'+
    '<small>選択すると姿勢の決め方と送受信の内容を確認できます。通信は各機に追加した理想モデルです。</small>'+
-   '<div class="row equal minor">'+action('odCSV','記録 CSV')+action('relaunch','条件を変更')+'</div>');
+   '<div class="row equal minor">'+action('odCSV','この周の CSV')+action('relaunch','条件を変更')+'</div>');
   for(const b of panel.querySelectorAll('[data-od]'))b.onclick=()=>{select(+b.dataset.od);diagnose()};
   on('relaunch',()=>setup());on('odCSV',csv);
  }
  function csv(){
-  const lines=['world,beam,radio,sensors,delta_v_mmps,time_s,id,scout,source,angle_deg,solar_W,beam_hit_W,error_mm,track_error_mm,baseline_error_mm,tol_mm,dx_mm,dy_mm,dz_mm,vx_mmps,vy_mmps,vz_mmps,fx_nN,fy_nN,fz_nN,sender_error_mm,sender_track_mm'];
+  const lines=['world,beam,radio,sensors,delta_v_mmps,time_s,id,scout,source,angle_deg,solar_W,beam_hit_W,error_mm,track_error_mm,baseline_error_mm,tol_mm,dx_mm,dy_mm,dz_mm,vx_mmps,vy_mmps,vz_mmps,fx_nN,fy_nN,fz_nN,sender_error_mm,sender_track_mm,lap'];
   for(const r of data.rows)for(const u of r.units){
    const packet=u.broadcast||u.received;
-   lines.push([data.world,+opts.beam,+opts.radio,+opts.sensors,data.deltaV,r.t,u.id,+u.scout,u.source??'',u.angle,u.light,u.hit,u.error,u.trackError,u.baseError,data.tolerance,...u.p,...u.v,...u.force,packet?.error??'',packet?.trackError??''].join(','));
+   lines.push([data.world,+opts.beam,+opts.radio,+opts.sensors,data.deltaV,r.t,u.id,+u.scout,u.source??'',u.angle,u.light,u.hit,u.error,u.trackError,u.baseError,data.tolerance,...u.p,...u.v,...u.force,packet?.error??'',packet?.trackError??'',data.lap].join(','));
   }
-  const a=document.createElement('a');a.download='LUNA60-'+data.world+'.csv';
+  const a=document.createElement('a');a.download='LUNA60-'+data.world+(data.lap>1?'-lap'+data.lap:'')+'.csv';
   a.href=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv'}));
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
  }
- return {setup,frame,key,get live(){return live()},state:()=>({data,opts,earlier,passengers,mode,focus,pos,playing})};
+ return {setup,frame,key,get live(){return live()},state:()=>({data,opts,earlier,passengers,mode,focus,pos,playing,waiting,cached:recent.length,history:history.length})};
 }
 </script>
 <script>const PassiveStudy={"name":"60 GHz\u30fb\u4e8c\u65b9\u5411\u306e\u53d7\u52d5\u56de\u6298","h":[0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.08689723869556593,0.10917049634777842,0.1379886858201263,0.0885030129418583,0.8400750465437827,0.8107247568350809,0.8606335801924625,0.8358666937581862,0.9552888886245819,0.9751500785367967,0.9629937445527219,0.8501665074142711,0.11059956901393997,0.12881356714097714,0.15868292751063906,0.08844520607123174,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697,0.5952372546399401,0.5307914120219022,0.5341581683653838,0.4850271407236246,0.48222876812745386,0.41636083852308003,0.4203658953112042,0.4419887827536471,0.9828267804741073,0.8885266646265076,0.9324874628136467,0.9614067468204486,0.053702987231361354,0.08854526586259931,0.05167410879512413,0.1346717229099697],"initial":[0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.49315466803032904,0.4443736394261941,0.4827363417530432,0.4398269402561709,0.5483003588812425,0.46543725626077503,0.5195479225227609,0.5563076545996591,0.529342953604646,0.4704192293947562,0.5383787626260892,0.4804306470183656,0.5132987009035423,0.5306919247796759,0.546664345995523,0.4410886539472267,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172,0.4549262828798964,0.4885006349300965,0.5168469942593946,0.4606095942435785,0.5423482679622247,0.4882197974761947,0.4558840384194627,0.4965401314897462,0.5398579451860859,0.4437008450692519,0.546628871881403,0.5404583676485344,0.5019001521216705,0.5482002989342435,0.4600734971323981,0.5153042803658172],"settings":{"angles":[-11.255085909967004,11.255085909967004],"watts":2,"frequencyGHz":60,"seed":604,"steps":240,"halfAngleDeg":4,"receivers":[[-0.19517738151041666,0.39035476302083333,0.8997382667941196],[0.19517738151041666,0.39035476302083333,0.8997382667941196]],"depthMm":3.2,"gapMm":5.6,"seeds":[603,604,605,606,607,608,609,610,611,612,613,614]},"results":[{"angle":-11.255085909967004,"target":"A","aW":0.7982535448621838,"bW":0.00034739870841773074,"desiredW":0.7982535448621838,"leakW":0.00034739870841773074,"hitW":1.2162421603603004,"outW":1.0209498415808356,"scatterW":0.0006935731218165995,"reflectW":0.09729937282882403,"absW":0.09729937282882403,"contrastDb":33.613126563537804,"force":[-0.06320538885856439,-1.0305510501864432,1.2033706913985236]},{"angle":11.255085909967004,"target":"B","aW":0.0007254346661292406,"bW":0.7982535448621838,"desiredW":0.7982535448621838,"leakW":0.0007254346661292406,"hitW":1.2162421603603004,"outW":1.0209498415808356,"scatterW":0.0006935731218165996,"reflectW":0.09729937282882403,"absW":0.09729937282882403,"contrastDb":30.415425505779364,"force":[0.06748873282158274,-1.0305510501864432,1.203079301513292]}],"history":[{"step":0,"accepted":false,"score":-0.000921086344,"errorW":0.859101554694,"desiredW":0.00273420647,"leakW":0.003655292814},{"step":1,"accepted":false,"score":-0.000921086344,"errorW":0.859101554694,"desiredW":0.00273420647,"leakW":0.003655292814},{"step":2,"accepted":true,"score":0.005079798004,"errorW":0.853100670346,"desiredW":0.00855988592,"leakW":0.003480087915},{"step":3,"accepted":false,"score":0.005079798004,"errorW":0.853100670346,"desiredW":0.00855988592,"leakW":0.003480087915},{"step":4,"accepted":true,"score":0.059772380006,"errorW":0.798408088344,"desiredW":0.063834862904,"leakW":0.004062482898},{"step":5,"accepted":false,"score":0.059772380006,"errorW":0.798408088344,"desiredW":0.063834862904,"leakW":0.004062482898},{"step":6,"accepted":true,"score":0.068760817087,"errorW":0.789419651263,"desiredW":0.070368356382,"leakW":0.001607539294},{"step":7,"accepted":true,"score":0.247852628018,"errorW":0.610327840333,"desiredW":0.24953467459,"leakW":0.001682046572},{"step":8,"accepted":false,"score":0.247852628018,"errorW":0.610327840333,"desiredW":0.24953467459,"leakW":0.001682046572},{"step":9,"accepted":false,"score":0.247852628018,"errorW":0.610327840333,"desiredW":0.24953467459,"leakW":0.001682046572},{"step":10,"accepted":false,"score":0.247852628018,"errorW":0.610327840333,"desiredW":0.24953467459,"leakW":0.001682046572},{"step":11,"accepted":false,"score":0.247852628018,"errorW":0.610327840333,"desiredW":0.24953467459,"leakW":0.001682046572},{"step":12,"accepted":false,"score":0.247852628018,"errorW":0.610327840333,"desiredW":0.24953467459,"leakW":0.001682046572},{"step":13,"accepted":false,"score":0.247852628018,"errorW":0.610327840333,"desiredW":0.24953467459,"leakW":0.001682046572},{"step":14,"accepted":false,"score":0.247852628018,"errorW":0.610327840333,"desiredW":0.24953467459,"leakW":0.001682046572},{"step":15,"accepted":false,"score":0.247852628018,"errorW":0.610327840333,"desiredW":0.24953467459,"leakW":0.001682046572},{"step":16,"accepted":false,"score":0.247852628018,"errorW":0.610327840333,"desiredW":0.24953467459,"leakW":0.001682046572},{"step":17,"accepted":false,"score":0.247852628018,"errorW":0.610327840333,"desiredW":0.24953467459,"leakW":0.001682046572},{"step":18,"accepted":false,"score":0.247852628018,"errorW":0.610327840333,"desiredW":0.24953467459,"leakW":0.001682046572},{"step":19,"accepted":false,"score":0.247852628018,"errorW":0.610327840333,"desiredW":0.24953467459,"leakW":0.001682046572},{"step":20,"accepted":false,"score":0.247852628018,"errorW":0.610327840333,"desiredW":0.24953467459,"leakW":0.001682046572},{"step":21,"accepted":true,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":22,"accepted":false,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":23,"accepted":false,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":24,"accepted":false,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":25,"accepted":false,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":26,"accepted":false,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":27,"accepted":false,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":28,"accepted":false,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":29,"accepted":false,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":30,"accepted":false,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":31,"accepted":false,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":32,"accepted":false,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":33,"accepted":false,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":34,"accepted":false,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":35,"accepted":false,"score":0.384599953784,"errorW":0.473580514566,"desiredW":0.385706444991,"leakW":0.001106491206},{"step":36,"accepted":true,"score":0.695287914883,"errorW":0.162892553467,"desiredW":0.695407388562,"leakW":0.000119473679},{"step":37,"accepted":false,"score":0.695287914883,"errorW":0.162892553467,"desiredW":0.695407388562,"leakW":0.000119473679},{"step":38,"accepted":false,"score":0.695287914883,"errorW":0.162892553467,"desiredW":0.695407388562,"leakW":0.000119473679},{"step":39,"accepted":false,"score":0.695287914883,"errorW":0.162892553467,"desiredW":0.695407388562,"leakW":0.000119473679},{"step":40,"accepted":true,"score":0.696048037001,"errorW":0.16213243135,"desiredW":0.697242455393,"leakW":0.001194418392},{"step":41,"accepted":true,"score":0.700388622633,"errorW":0.157791845718,"desiredW":0.701566502657,"leakW":0.001177880025},{"step":42,"accepted":false,"score":0.700388622633,"errorW":0.157791845718,"desiredW":0.701566502657,"leakW":0.001177880025},{"step":43,"accepted":false,"score":0.700388622633,"errorW":0.157791845718,"desiredW":0.701566502657,"leakW":0.001177880025},{"step":44,"accepted":false,"score":0.700388622633,"errorW":0.157791845718,"desiredW":0.701566502657,"leakW":0.001177880025},{"step":45,"accepted":false,"score":0.700388622633,"errorW":0.157791845718,"desiredW":0.701566502657,"leakW":0.001177880025},{"step":46,"accepted":false,"score":0.700388622633,"errorW":0.157791845718,"desiredW":0.701566502657,"leakW":0.001177880025},{"step":47,"accepted":true,"score":0.710832261436,"errorW":0.147348206915,"desiredW":0.711991695667,"leakW":0.001159434232},{"step":48,"accepted":true,"score":0.719060609549,"errorW":0.139119858801,"desiredW":0.71964905715,"leakW":0.000588447601},{"step":49,"accepted":false,"score":0.719060609549,"errorW":0.139119858801,"desiredW":0.71964905715,"leakW":0.000588447601},{"step":50,"accepted":false,"score":0.719060609549,"errorW":0.139119858801,"desiredW":0.71964905715,"leakW":0.000588447601},{"step":51,"accepted":false,"score":0.719060609549,"errorW":0.139119858801,"desiredW":0.71964905715,"leakW":0.000588447601},{"step":52,"accepted":true,"score":0.733756647484,"errorW":0.124423820867,"desiredW":0.73453372491,"leakW":0.000777077427},{"step":53,"accepted":false,"score":0.733756647484,"errorW":0.124423820867,"desiredW":0.73453372491,"leakW":0.000777077427},{"step":54,"accepted":false,"score":0.733756647484,"errorW":0.124423820867,"desiredW":0.73453372491,"leakW":0.000777077427},{"step":55,"accepted":false,"score":0.733756647484,"errorW":0.124423820867,"desiredW":0.73453372491,"leakW":0.000777077427},{"step":56,"accepted":false,"score":0.733756647484,"errorW":0.124423820867,"desiredW":0.73453372491,"leakW":0.000777077427},{"step":57,"accepted":false,"score":0.733756647484,"errorW":0.124423820867,"desiredW":0.73453372491,"leakW":0.000777077427},{"step":58,"accepted":true,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":59,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":60,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":61,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":62,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":63,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":64,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":65,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":66,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":67,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":68,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":69,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":70,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":71,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":72,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":73,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":74,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":75,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":76,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":77,"accepted":false,"score":0.746504938693,"errorW":0.111675529657,"desiredW":0.747162994562,"leakW":0.000658055868},{"step":78,"accepted":true,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":79,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":80,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":81,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":82,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":83,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":84,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":85,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":86,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":87,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":88,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":89,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":90,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":91,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":92,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":93,"accepted":false,"score":0.756714139393,"errorW":0.101466328957,"desiredW":0.757326221234,"leakW":0.000612081841},{"step":94,"accepted":true,"score":0.761534121969,"errorW":0.096646346381,"desiredW":0.762023365546,"leakW":0.000489243577},{"step":95,"accepted":false,"score":0.761534121969,"errorW":0.096646346381,"desiredW":0.762023365546,"leakW":0.000489243577},{"step":96,"accepted":false,"score":0.761534121969,"errorW":0.096646346381,"desiredW":0.762023365546,"leakW":0.000489243577},{"step":97,"accepted":false,"score":0.761534121969,"errorW":0.096646346381,"desiredW":0.762023365546,"leakW":0.000489243577},{"step":98,"accepted":false,"score":0.761534121969,"errorW":0.096646346381,"desiredW":0.762023365546,"leakW":0.000489243577},{"step":99,"accepted":false,"score":0.761534121969,"errorW":0.096646346381,"desiredW":0.762023365546,"leakW":0.000489243577},{"step":100,"accepted":false,"score":0.761534121969,"errorW":0.096646346381,"desiredW":0.762023365546,"leakW":0.000489243577},{"step":101,"accepted":false,"score":0.761534121969,"errorW":0.096646346381,"desiredW":0.762023365546,"leakW":0.000489243577},{"step":102,"accepted":false,"score":0.761534121969,"errorW":0.096646346381,"desiredW":0.762023365546,"leakW":0.000489243577},{"step":103,"accepted":false,"score":0.761534121969,"errorW":0.096646346381,"desiredW":0.762023365546,"leakW":0.000489243577},{"step":104,"accepted":false,"score":0.761534121969,"errorW":0.096646346381,"desiredW":0.762023365546,"leakW":0.000489243577},{"step":105,"accepted":false,"score":0.761534121969,"errorW":0.096646346381,"desiredW":0.762023365546,"leakW":0.000489243577},{"step":106,"accepted":false,"score":0.761534121969,"errorW":0.096646346381,"desiredW":0.762023365546,"leakW":0.000489243577},{"step":107,"accepted":true,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":108,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":109,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":110,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":111,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":112,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":113,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":114,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":115,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":116,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":117,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":118,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":119,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":120,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":121,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":122,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":123,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":124,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":125,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":126,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":127,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":128,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":129,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":130,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":131,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":132,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":133,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":134,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":135,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":136,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":137,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":138,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":139,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":140,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":141,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":142,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":143,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":144,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":145,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":146,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":147,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":148,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":149,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":150,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":151,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":152,"accepted":false,"score":0.761547955792,"errorW":0.096632512558,"desiredW":0.762043204311,"leakW":0.000495248519},{"step":153,"accepted":true,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":154,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":155,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":156,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":157,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":158,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":159,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":160,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":161,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":162,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":163,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":164,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":165,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":166,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":167,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":168,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":169,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":170,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":171,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":172,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":173,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":174,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":175,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":176,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":177,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":178,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":179,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":180,"accepted":false,"score":0.768772180044,"errorW":0.089408288306,"desiredW":0.76946369482,"leakW":0.000691514776},{"step":181,"accepted":true,"score":0.768976631009,"errorW":0.089203837341,"desiredW":0.769438870845,"leakW":0.000462239835},{"step":182,"accepted":false,"score":0.768976631009,"errorW":0.089203837341,"desiredW":0.769438870845,"leakW":0.000462239835},{"step":183,"accepted":false,"score":0.768976631009,"errorW":0.089203837341,"desiredW":0.769438870845,"leakW":0.000462239835},{"step":184,"accepted":false,"score":0.768976631009,"errorW":0.089203837341,"desiredW":0.769438870845,"leakW":0.000462239835},{"step":185,"accepted":false,"score":0.768976631009,"errorW":0.089203837341,"desiredW":0.769438870845,"leakW":0.000462239835},{"step":186,"accepted":false,"score":0.768976631009,"errorW":0.089203837341,"desiredW":0.769438870845,"leakW":0.000462239835},{"step":187,"accepted":false,"score":0.768976631009,"errorW":0.089203837341,"desiredW":0.769438870845,"leakW":0.000462239835},{"step":188,"accepted":false,"score":0.768976631009,"errorW":0.089203837341,"desiredW":0.769438870845,"leakW":0.000462239835},{"step":189,"accepted":false,"score":0.768976631009,"errorW":0.089203837341,"desiredW":0.769438870845,"leakW":0.000462239835},{"step":190,"accepted":false,"score":0.768976631009,"errorW":0.089203837341,"desiredW":0.769438870845,"leakW":0.000462239835},{"step":191,"accepted":false,"score":0.768976631009,"errorW":0.089203837341,"desiredW":0.769438870845,"leakW":0.000462239835},{"step":192,"accepted":false,"score":0.768976631009,"errorW":0.089203837341,"desiredW":0.769438870845,"leakW":0.000462239835},{"step":193,"accepted":false,"score":0.768976631009,"errorW":0.089203837341,"desiredW":0.769438870845,"leakW":0.000462239835},{"step":194,"accepted":true,"score":0.778206336407,"errorW":0.079974131943,"desiredW":0.778647436859,"leakW":0.000441100452},{"step":195,"accepted":false,"score":0.778206336407,"errorW":0.079974131943,"desiredW":0.778647436859,"leakW":0.000441100452},{"step":196,"accepted":true,"score":0.778342544482,"errorW":0.079837923868,"desiredW":0.778776080891,"leakW":0.000433536409},{"step":197,"accepted":false,"score":0.778342544482,"errorW":0.079837923868,"desiredW":0.778776080891,"leakW":0.000433536409},{"step":198,"accepted":false,"score":0.778342544482,"errorW":0.079837923868,"desiredW":0.778776080891,"leakW":0.000433536409},{"step":199,"accepted":false,"score":0.778342544482,"errorW":0.079837923868,"desiredW":0.778776080891,"leakW":0.000433536409},{"step":200,"accepted":false,"score":0.778342544482,"errorW":0.079837923868,"desiredW":0.778776080891,"leakW":0.000433536409},{"step":201,"accepted":false,"score":0.778342544482,"errorW":0.079837923868,"desiredW":0.778776080891,"leakW":0.000433536409},{"step":202,"accepted":false,"score":0.778342544482,"errorW":0.079837923868,"desiredW":0.778776080891,"leakW":0.000433536409},{"step":203,"accepted":true,"score":0.778765594806,"errorW":0.079414873544,"desiredW":0.779088016294,"leakW":0.000322421488},{"step":204,"accepted":false,"score":0.778765594806,"errorW":0.079414873544,"desiredW":0.779088016294,"leakW":0.000322421488},{"step":205,"accepted":false,"score":0.778765594806,"errorW":0.079414873544,"desiredW":0.779088016294,"leakW":0.000322421488},{"step":206,"accepted":true,"score":0.78042370543,"errorW":0.07775676292,"desiredW":0.781036759754,"leakW":0.000613054324},{"step":207,"accepted":false,"score":0.78042370543,"errorW":0.07775676292,"desiredW":0.781036759754,"leakW":0.000613054324},{"step":208,"accepted":false,"score":0.78042370543,"errorW":0.07775676292,"desiredW":0.781036759754,"leakW":0.000613054324},{"step":209,"accepted":false,"score":0.78042370543,"errorW":0.07775676292,"desiredW":0.781036759754,"leakW":0.000613054324},{"step":210,"accepted":false,"score":0.78042370543,"errorW":0.07775676292,"desiredW":0.781036759754,"leakW":0.000613054324},{"step":211,"accepted":false,"score":0.78042370543,"errorW":0.07775676292,"desiredW":0.781036759754,"leakW":0.000613054324},{"step":212,"accepted":true,"score":0.787779074474,"errorW":0.070401393877,"desiredW":0.788353939622,"leakW":0.000574865148},{"step":213,"accepted":false,"score":0.787779074474,"errorW":0.070401393877,"desiredW":0.788353939622,"leakW":0.000574865148},{"step":214,"accepted":false,"score":0.787779074474,"errorW":0.070401393877,"desiredW":0.788353939622,"leakW":0.000574865148},{"step":215,"accepted":true,"score":0.788107149688,"errorW":0.070073318662,"desiredW":0.788626116972,"leakW":0.000518967284},{"step":216,"accepted":false,"score":0.788107149688,"errorW":0.070073318662,"desiredW":0.788626116972,"leakW":0.000518967284},{"step":217,"accepted":false,"score":0.788107149688,"errorW":0.070073318662,"desiredW":0.788626116972,"leakW":0.000518967284},{"step":218,"accepted":true,"score":0.789894656631,"errorW":0.068285811719,"desiredW":0.790376026709,"leakW":0.000481370078},{"step":219,"accepted":false,"score":0.789894656631,"errorW":0.068285811719,"desiredW":0.790376026709,"leakW":0.000481370078},{"step":220,"accepted":false,"score":0.789894656631,"errorW":0.068285811719,"desiredW":0.790376026709,"leakW":0.000481370078},{"step":221,"accepted":false,"score":0.789894656631,"errorW":0.068285811719,"desiredW":0.790376026709,"leakW":0.000481370078},{"step":222,"accepted":true,"score":0.793311758026,"errorW":0.064868710324,"desiredW":0.7938843121,"leakW":0.000572554074},{"step":223,"accepted":false,"score":0.793311758026,"errorW":0.064868710324,"desiredW":0.7938843121,"leakW":0.000572554074},{"step":224,"accepted":false,"score":0.793311758026,"errorW":0.064868710324,"desiredW":0.7938843121,"leakW":0.000572554074},{"step":225,"accepted":false,"score":0.793311758026,"errorW":0.064868710324,"desiredW":0.7938843121,"leakW":0.000572554074},{"step":226,"accepted":false,"score":0.793311758026,"errorW":0.064868710324,"desiredW":0.7938843121,"leakW":0.000572554074},{"step":227,"accepted":false,"score":0.793311758026,"errorW":0.064868710324,"desiredW":0.7938843121,"leakW":0.000572554074},{"step":228,"accepted":false,"score":0.793311758026,"errorW":0.064868710324,"desiredW":0.7938843121,"leakW":0.000572554074},{"step":229,"accepted":false,"score":0.793311758026,"errorW":0.064868710324,"desiredW":0.7938843121,"leakW":0.000572554074},{"step":230,"accepted":false,"score":0.793311758026,"errorW":0.064868710324,"desiredW":0.7938843121,"leakW":0.000572554074},{"step":231,"accepted":true,"score":0.793317408531,"errorW":0.064863059819,"desiredW":0.79388990005,"leakW":0.000572491519},{"step":232,"accepted":false,"score":0.793317408531,"errorW":0.064863059819,"desiredW":0.79388990005,"leakW":0.000572491519},{"step":233,"accepted":false,"score":0.793317408531,"errorW":0.064863059819,"desiredW":0.79388990005,"leakW":0.000572491519},{"step":234,"accepted":false,"score":0.793317408531,"errorW":0.064863059819,"desiredW":0.79388990005,"leakW":0.000572491519},{"step":235,"accepted":true,"score":0.794042108443,"errorW":0.064138359908,"desiredW":0.794906639862,"leakW":0.00086453142},{"step":236,"accepted":false,"score":0.794042108443,"errorW":0.064138359908,"desiredW":0.794906639862,"leakW":0.00086453142},{"step":237,"accepted":false,"score":0.794042108443,"errorW":0.064138359908,"desiredW":0.794906639862,"leakW":0.00086453142},{"step":238,"accepted":true,"score":0.796308157293,"errorW":0.061872311057,"desiredW":0.796940359621,"leakW":0.000632202329},{"step":239,"accepted":true,"score":0.797528110196,"errorW":0.060652358154,"desiredW":0.798253544862,"leakW":0.000725434666},{"step":240,"accepted":false,"score":0.797528110196,"errorW":0.060652358154,"desiredW":0.798253544862,"leakW":0.000725434666}],"layers":[{"budget":"perLayer","count":1,"depthMm":3.2,"gapMm":0,"seeds":12,"steps":240,"medianW":0.5184010863796422,"minW":0.49326828503739084,"maxW":0.5315627637074655,"medianLeakW":6.239863509536415e-05},{"budget":"perLayer","count":2,"depthMm":3.2,"gapMm":5.6,"seeds":12,"steps":240,"medianW":0.7362104779015182,"minW":0.6555448021435364,"maxW":0.7982535448621838,"medianLeakW":0.0007620930797595329},{"budget":"perLayer","count":4,"depthMm":3.2,"gapMm":5.6,"seeds":12,"steps":240,"medianW":0.7362508631847753,"minW":0.6524212803774345,"maxW":0.8402117136537252,"medianLeakW":0.003180611547262496},{"budget":"perLayer","count":8,"depthMm":3.2,"gapMm":5.6,"seeds":12,"steps":240,"medianW":0.7501039518373184,"minW":0.5777221335818655,"maxW":0.8209030818519064,"medianLeakW":0.00174791192513308},{"budget":"fixedTotal","count":1,"depthMm":6.4,"gapMm":0,"seeds":12,"steps":240,"medianW":0.8440600758065048,"minW":0.4727374081037105,"maxW":0.8552634882930157,"medianLeakW":0.00035861728144403516},{"budget":"fixedTotal","count":2,"depthMm":3.2,"gapMm":5.6,"seeds":12,"steps":240,"medianW":0.7362104779015182,"minW":0.6555448021435364,"maxW":0.7982535448621838,"medianLeakW":0.0007620930797595329},{"budget":"fixedTotal","count":4,"depthMm":1.6,"gapMm":1.8666666666666665,"seeds":12,"steps":240,"medianW":0.7351557487591767,"minW":0.5717476994589251,"maxW":0.8154287527098003,"medianLeakW":0.0006024821429176769},{"budget":"fixedTotal","count":8,"depthMm":0.8,"gapMm":0.7999999999999999,"seeds":12,"steps":240,"medianW":0.5396076484631032,"minW":0.32339058066453824,"maxW":0.7236828620353611,"medianLeakW":0.0004901210059011339}]};</script>
@@ -8552,7 +9321,7 @@ function acceleration(world,point){
  const {n}=orbit(world);
  return [0,-n*n*point[1]||0,3*n*n*point[2]||0];
 }
-function run({world='earth',points,edges=[],refine=1,sectors=1,stiffness=world==='earth'?1e-6:1e-10}){
+function run({world='earth',points,edges=[],refine=1,sectors=1,resume=null,stiffness=world==='earth'?1e-6:1e-10}){
  if(!Number.isInteger(sectors)||sectors<1||sectors>12)throw Error('観測区間は1〜12を指定してください。');
  // Use the original 1/12-orbit cadence even on extended runs. All snapshots
  // on a shorter run remain bit-identical, without resetting the springs.
@@ -8577,6 +9346,21 @@ function run({world='earth',points,edges=[],refine=1,sectors=1,stiffness=world==
   const L=length(s,3*i,3*j);
   if(!Number.isFinite(L)||L<=0||used.has(key))throw Error('長さゼロまたは重複した接続があります。');
   used.add(key);a[k]=3*i;b[k]=3*j;degree[i]++;degree[j]++;restLengths.push(L);
+ }
+ // The input geometry always specifies the original unstretched lengths.
+ // Only after computing these lengths do we restore the actual SI states.
+ // The short training path allocates no checkpoint or configuration string.
+ const full=sectors===12,lapFrames=12*framesPerSector;
+ const setup=full?JSON.stringify([world,stiffness,refine,points,edges]):null;
+ let lap=1;
+ if(resume!=null){
+  const {version,state,initialEnergy,energyError,energyScale}=resume;
+  if(!full||version!==1||resume.setup!==setup||!Number.isSafeInteger(resume.lap)||resume.lap<1||
+     !Number.isSafeInteger((resume.lap+1)*lapFrames)||!Array.isArray(state)||state.length!==s.length||
+     !state.every(Number.isFinite)||![initialEnergy,energyError,energyScale].every(Number.isFinite)||
+     energyError<0||energyScale<0)
+   throw Error('紐の継続データ・周回期間・投入条件を確認してください。');
+  s.set(state);lap=resume.lap+1;
  }
  // The Hessian of a taut spring is at most k*I in the edge direction
  // basis. A graph Laplacian bound controls the fastest resolved mode.
@@ -8622,7 +9406,8 @@ function run({world='earth',points,edges=[],refine=1,sectors=1,stiffness=world==
   for(let i=0;i<2*N;i++)s[i]+=step/6*(sum[i]+d[i]);
   derivative(s,true);
  }
- let initialEnergy=0,energyError=0,energyScale=0;
+ // Compare to the invariant at launch, not to the last lap boundary.
+ let initialEnergy=resume?.initialEnergy??0,energyError=resume?.energyError??0,energyScale=resume?.energyScale??0;
  function save(frame){
   const pos=[],vel=[];
   let speed2=0,y2=0,z2=0,springEnergy=0;
@@ -8637,10 +9422,11 @@ function run({world='earth',points,edges=[],refine=1,sectors=1,stiffness=world==
   const kinetic=.5*mass*speed2,c=.5*mass*n2;
   const energy=kinetic+springEnergy+c*(y2-3*z2);
   if(!Number.isFinite(energy))throw Error('計算できる範囲を超えました。');
-  if(!frame)initialEnergy=energy;
+  if(!frame&&!resume)initialEnergy=energy;
   energyError=Math.max(energyError,Math.abs(energy-initialEnergy));
   energyScale=Math.max(energyScale,kinetic+springEnergy+c*(y2+3*z2));
-  frames.push({time:sectorTime*frame/framesPerSector,points:pos,velocities:vel,
+  const time=frame===lapFrames?lap*period:(lap-1)*period+sectorTime*frame/framesPerSector;
+  frames.push({time,points:pos,velocities:vel,
     tensions:Array.from(tensions),peakTensions:Array.from(peaks),energy,kinetic,springEnergy});
   peaks.set(tensions);
  }
@@ -8649,7 +9435,9 @@ function run({world='earth',points,edges=[],refine=1,sectors=1,stiffness=world==
   for(let j=0;j<subdivisions;j++)advance();
   save(frame);
  }
- return {world,frames,period,duration,sectors,radius,n,step,subdivisions,restLengths,
+ const nextLap=full?Object.freeze({version:1,setup,lap,state:Object.freeze(Array.from(s)),
+   initialEnergy,energyError,energyScale}):null;
+ return {world,frames,period,duration,sectors,radius,n,step,subdivisions,restLengths,lap,resume:nextLap,
    stiffness,mass,maxTension,maxStrain,maxRadius,minAltitude,extentRatio:maxRadius/radius,
    fastSpring:world==='sun'&&E>0&&stiffness>1e-10,
    energyError,energyScale,energyDrift:energyScale?energyError/energyScale:0};
@@ -9687,14 +10475,14 @@ const LoomJobs=(()=>{
    try{
     const data=e.data;
     if(data.launch){
-     const {world,design,replay,sectors}=data.launch;
+     const {world,design,replay,sectors,resume}=data.launch;
      const props=LoomModel.physical(design),targets=props.points;
      if(replay)props.points=LoomSearch.perturb(targets,replay.sample);
-     const result=LoomPhysics.run({...props,sectors});
+     const result=LoomPhysics.run({...props,sectors,resume});
      // Recheck the training horizon separately. A later violation of the
      // local approximation must not make the first checkpoint invalid.
      let checkpoint;
-     if(sectors===12){
+     if(sectors===12&&!resume){
       const short=LoomPhysics.run(props);
       const {frames,...meta}=short;
       checkpoint={meta,score:LoomSearch.score(short,targets,world)};
@@ -9710,7 +10498,7 @@ const LoomJobs=(()=>{
        if(ratio>f.peakStrain){f.peakStrain=ratio;f.peakEdge=k}
       }
      }
-     postMessage({result,score,checkpoint,targets:replay?targets:undefined});return;
+     postMessage({result,score,checkpoint,targets:replay||resume?targets:undefined});return;
     }
     if(data.start){session=(data.start.fit?LoomFit:LoomSearch).create(data.start);step();return}
     if(data.pause!==undefined){paused=data.pause;clearTimeout(timer);if(!paused)step()}
@@ -9781,7 +10569,7 @@ const LoomJobs=(()=>{
   if(item.job)return;
   designs=designs.filter(i=>i!==item);notify();
  }
- function launch(items,world,update,finish,replay=null,sectors=1){
+ function launch(items,world,update,finish,replay=null,sectors=1,series=null){
   if(!items.length||items.length>32)throw Error('投入は1〜32案を選択してください');
   const todo=items.map(item=>{
    const design=copy(current(item));
@@ -9791,7 +10579,7 @@ const LoomJobs=(()=>{
   });
   const out=[],w=worker();let ended=false;
   function stop(){ended=true;w.terminate()}
-  function send(){update(out.length,todo.length);w.postMessage({launch:{world,design:todo[out.length].design,replay,sectors}})}
+  function send(){update(out.length,todo.length);w.postMessage({launch:{world,design:todo[out.length].design,replay,sectors,resume:series?.states[out.length]}})}
   function fail(msg){stop();finish(msg)}
   w.onmessage=({data})=>{
    if(ended)return;
@@ -9800,6 +10588,7 @@ const LoomJobs=(()=>{
    out.push(entry);
    if(out.length<todo.length){send();return}
    stop();
+   if(series){finish(null,out);return}
    for(const test of out){
     const row=designs.find(a=>a.id===test.id);
     if(row&&row.version===test.version){
@@ -9816,8 +10605,27 @@ const LoomJobs=(()=>{
   w.onerror=e=>{e.preventDefault();fail(e.message||'軌道計算を開始できません')};
   send();return stop;
  }
+ // Advance from a compact solver state. Never feed deformed positions back
+ // as targets, or overwrite a training record with a later lap's result.
+ function stepFleet(entries,restart,update,finish){
+  const items=entries.map(e=>({id:e.id,name:e.name,version:0,original:e.design}));
+  const states=entries.map(e=>restart?undefined:e.result.resume);
+  if(!restart&&states.some(s=>!s))throw Error('終点の状態を取得できません。最初から再試験してください。');
+  return launch(items,entries[0].result.world,update,(error,next)=>{
+   if(error){finish(error);return}
+   for(const [i,e] of next.entries()){
+    const prev=entries[i];
+    e.version=prev.version;
+    if(!restart){
+     e.history={invalid:prev.history?.invalid||!prev.score.valid,
+                failed:prev.history?.failed||prev.score.valid&&!prev.score.passed};
+    }
+   }
+   finish(null,next);
+  },null,12,{states});
+ }
  load();
- return {mark,add,enqueue,remove,cancel,launch,current,notify,pause,rows:run=>datasets.get(run),
+ return {mark,add,enqueue,remove,cancel,launch,stepFleet,current,notify,pause,rows:run=>datasets.get(run),
   subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)},
   get state(){return {designs,progress,paused,capacity,volatile}}};
 })();
@@ -10024,7 +10832,7 @@ function mountLoomDiagnosis(root,input){
   '<div class="ldBody"><section class="ldView"><canvas id="ldCanvas" aria-label="個体を押して力を確認。ドラッグで回転"></canvas><canvas id="ldOverlay" aria-hidden="true"></canvas>'+
    '<div class="ldTools"><select id="ldLayer" aria-label="表示するベクトル"></select><div>'+
    ['iso','xy','xz','yz'].map((cam,i)=>'<button data-ld-camera="'+cam+'">'+['斜め','XY','XZ','YZ'][i]+'</button>').join('')+'</div></div>'+
-   '<div class="ldKey"><b id="ldSpan">'+(full?'1周':'1/12周')+'・自動修正なし</b><b id="ldVector"></b><span>破線は目標位置</span><span id="ldScale"></span></div></section>'+
+   '<div class="ldKey"><b id="ldSpan">'+(full?'第'+(r.lap||1)+'周':'1/12周')+'・自動修正なし</b><b id="ldVector"></b><span>破線は目標位置</span><span id="ldScale"></span></div></section>'+
    '<section class="ldPanel"><div class="ldEvent"><div class="ldRow"><strong id="ldVerdict"></strong><button id="ldJump"></button></div>'+
     '<p id="ldCause"></p><small id="ldWhy"></small>'+
     '<div id="ldEvents" hidden><button id="ldShort">1/12周</button><button id="ldPeak">最大ずれ</button><button id="ldReturn">再進入</button></div>'+
@@ -10036,7 +10844,7 @@ function mountLoomDiagnosis(root,input){
      '<p id="ldState"></p><small>重心を基準円軌道に置いた相対運動の計算です。自律的な推力や軌道修正は含みません。</small></div></section></div>'+
    '<div class="ldPlayback"><button id="ldPlay"></button><button id="ldStart" aria-label="最初へ">↶</button>'+
     '<span id="ldTime"></span><div class="ldSeek"><input id="ldScrub" aria-label="分析時刻" type="range" min="0" max="'+end+'" step="1"><i id="ldMark"></i></div>'+
-    '<span id="ldEnd">'+time(r.duration)+'</span><select id="ldSpeed" aria-label="再生倍率"></select></div>';
+    '<span id="ldEnd">'+time(r.frames[end].time)+'</span><select id="ldSpeed" aria-label="再生倍率"></select></div>';
  $('Close').textContent=input.backLabel||'‹ 周回へ';
  $('Name').textContent=(sun?'太陽':'地球')+'　/　'+entry.name;
  const listing=[...root.querySelectorAll('[data-ld-force]')];
@@ -10057,7 +10865,7 @@ function mountLoomDiagnosis(root,input){
   const edge=probe.edges[wire],section=edge?unit(edge.a)+'–'+unit(edge.b):'';
   const pos=alert.kind!=='strain'?'個体 '+unit(alert.unit)+' のずれ '+length(alert.distance)+'（許容 '+length(limit)+'）':'';
   const stretch=edge?'区間 '+section+' の伸び '+percent(alert.strain)+'（許容 '+percent(strainLimit)+'）':'';
-  $('Verdict').textContent=!valid?'計算条件外':first?'最初の超過　'+time(alert.time):'全区間で基準内';
+  $('Verdict').textContent=!valid?'計算条件外':first?'最初の超過　'+time(alert.time):(r.lap>1?'この周は基準内':'全区間で基準内');
   $('Verdict').style.color=!valid?'#ffbe6f':first?'#ff947c':'#64f4d7';
   $('Cause').textContent=[pos,stretch].filter(Boolean).join('　');
   let why='';
@@ -10085,6 +10893,7 @@ function mountLoomDiagnosis(root,input){
   $('Mark').style.left=(100*alert.frame/end)+'%';
   $('Mark').style.color=!valid?'#ffbe6f':first?'#ff947c':'#64f4d7';
   $('Events').hidden=$('Now').hidden=!full;
+  $('Short').hidden=r.lap>1;
   $('Return').hidden=!reentry;
   $('Peak').title='全個体の位置ずれが最大になる記録　'+time(peakPosition.time);
   if(reentry)$('Return').title='最初の超過後に全体が許容内に戻った記録　'+time(reentry.time);
@@ -10207,21 +11016,26 @@ function mountLoomDiagnosis(root,input){
    Only the overview inserts evenly spaced phases to avoid overlap. */
 function mountLoomFleet(root,input){
  'use strict';
- const runs=input.entries,canExpand=!!runs[0].checkpoint;
+ let runs=input.entries;
+ const canExpand=!!runs[0].checkpoint,series={limit:1};
+ // Release references to the original trajectories when the next lap is ready.
+ input={...input,entries:null};
  let dispose;
  function open(full,initial={}){
   dispose?.();
   const entries=full||!canExpand?runs:runs.map(e=>({...e,score:e.checkpoint.score,
    result:{...e.checkpoint.meta,frames:e.result.frames.slice(0,121)}}));
-  dispose=renderLoomRange(root,{...input,entries,full,canExpand,initial,switchRange:open});
+  dispose=renderLoomRange(root,{...input,entries,full,canExpand,initial,switchRange:open,series,
+   advance:(next,state)=>{runs=next;open(true,state)}});
  }
  open(canExpand);
  return ()=>dispose?.();
 }
 function renderLoomRange(root,input){
  'use strict';
- const {world,entries,back,edit,full,initial}=input;
- const horizon=full?'1周':'1/12周',playbackMs=full?60000:20000;
+ const {world,entries,back,edit,full,initial,series}=input;
+ const lap=full?entries[0].result.lap||1:1;
+ const horizon=lap>1?'第'+lap+'周':full?'1周':'1/12周',playbackMs=full?60000:20000;
  const sun=world==='sun',n=entries.length,limit=LoomSearch.limits(world);
  const sample=entries[0].result,end=sample.frames.length-1;
  const tau=Math.PI*2,mint='#65f4d7',blue='#8bbfff',gold='#ffc275',bad='#ff896e';
@@ -10249,11 +11063,11 @@ function renderLoomRange(root,input){
  });
  root.innerHTML='<section class="lfFleet">'+
   '<div class="lfHeader"><button id="lfBack">'+(input.direct?'‹ 設計へ':'‹ 戻る')+'</button><strong>'+(input.direct?'周回試験':'一斉周回')+'</strong><span class="lfWorld">'+(sun?'太陽　1 au':'地球　高度 550 km')+'</span>'+
-   '<span class="lfRun">配置の維持　／　'+horizon+'</span><button id="lfDiagnose" aria-haspopup="dialog">力の分析</button><button id="lfHelp" aria-expanded="false">判定条件</button></div>'+
+   '<span class="lfRun">配置の維持　／　'+horizon+'</span><button id="lfLaps" aria-haspopup="dialog" aria-expanded="false" aria-controls="lfLapPrefs">周回数</button><button id="lfDiagnose" aria-haspopup="dialog">力の分析</button><button id="lfHelp" aria-expanded="false">判定条件</button></div>'+
   '<div class="lfBody"><div class="lfLeft"><div class="lfStage">'+
    '<canvas id="lfOrbit" aria-label="周回中の設計を選択。ドラッグで視点変更"></canvas>'+
    '<button id="lfCount" aria-haspopup="dialog" aria-controls="lfCompare"></button><button id="lfHome" aria-label="全体図の視点を戻す">⟲</button>'+
-   '<div class="lfFootnote">基準円軌道　<span>機体を拡大・表示位置を分散</span></div></div>'+
+   '<div class="lfFootnote"><b id="lfHistory">基準円軌道</b>　<span>機体を拡大・表示位置を分散</span></div></div>'+
    '<div class="lfTimeline"><div class="lfLive"><div id="lfModes" role="group" aria-label="判定期間">'+
     '<button id="lfShort" aria-pressed="'+!full+'">1/12周</button><button id="lfFull" aria-pressed="'+full+'">'+(input.canExpand?'1周':'この案で1周')+'</button></div>'+
     '<span id="lfLive"></span><span class="lfPassive">自動修正なし</span></div>'+
@@ -10271,23 +11085,34 @@ function renderLoomRange(root,input){
      '<canvas id="lfChart" aria-label="許容値を100%とした位置ずれと各記録区間の最大伸び率の推移"></canvas></div></div></div>'+
   '<div class="lfControls"><button id="lfPlay"></button><button id="lfReset" aria-label="最初に戻す">↶</button>'+
    '<span id="lfTime"></span><input type="range" min="0" max="'+end+'" value="0" step="1" aria-label="周回時刻" id="lfScrub">'+
-   '<span id="lfEnd">'+time(sample.duration)+'</span><select id="lfSpeed" aria-label="再生倍率"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>'+
+   '<span id="lfEnd">'+time(sample.frames[end].time)+'</span><select id="lfSpeed" aria-label="再生倍率"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>'+
   '<div id="lfCompare" role="dialog" aria-label="設計の比較" hidden><div><div class="lfState"><strong>全案を比べる</strong><button id="lfDone">閉じる</button></div>'+
    '<p id="lfAt"></p><div class="lfCompareRow"><span>設計</span><span>位置ずれ</span><span>伸び率</span><span>判定</span></div><div id="lfRows"></div>'+
    '<p>表示は各案の許容値に対する最大値です。100% を超えると失敗します。行を押すとその設計を表示します。</p></div></div>'+
   '<div id="lfInfo" role="dialog" aria-label="判定条件" hidden><div><strong>何を比べる？</strong><p>設計した姿勢で投入し、全設計を同じ時刻で再生します。軌道と一緒に回る座標で、全個体が初期の位置をどの程度保つかを比べます。</p>'+
    '<p>① 最大位置ずれが初期半径の '+pct(limit.position)+' 以下<br>② 紐の最大伸び率が '+pct(limit.strain)+' 以下</p>'+
-   '<p>両方を '+time(sample.duration)+'（'+horizon+'）保てば成功です。学習で試すのは最初の1/12周です。再進入しても途中の超過は残ります。位置は '+(end+1)+' 時点、伸び率は積分の各ステップで調べます。失敗時刻は最初の超過を含む保存時点です。違反後も再生は続きます。近似範囲・高度・数値精度の検査に通らない案は「計算条件外」とし、成功や失敗に数えません。</p>'+
+   '<p>両方を '+time(sample.duration)+'（'+(full?'1周':'1/12周')+'）保てば成功です。学習で試すのは最初の1/12周です。再進入しても途中の超過は残ります。位置は '+(end+1)+' 時点、伸び率は積分の各ステップで調べます。失敗時刻は最初の超過を含む保存時点です。違反後も再生は続きます。近似範囲・高度・数値精度（投入時からのエネルギー相対誤差 0.01% 以下）の検査に通らない案は「計算条件外」とし、成功や失敗に数えません。</p>'+
    '<p>軌道の全体図では機体を拡大し、開始角を '+compact(360/n)+'° ずつずらします。形状は軌道面に投影したものです。機体同士の力や衝突は計算しません。</p>'+
    '<p>円軌道の近くでの Hill 近似。重心の初期位置と速度は基準軌道上にそろえます。姿勢誤差や光圧は加えません。軌道そのものの修正能力は判定しません。</p>'+
-   '<p>グラフの青は各時点で最もずれた個体の距離、橙は直前の記録からの最大伸び率です。上の数値は開始からの最大値です。山を越えてずれが減っても、自然な相対運動で起こります。質点同士のすり抜け、紐の絡みや破断は判定に含みません。</p>'+
+   '<p>グラフの青は各時点で最もずれた個体の距離、橙は直前の記録からの最大伸び率です。上の数値は表示区間の開始からの最大値です。山を越えてずれが減っても、自然な相対運動で起こります。質点同士のすり抜け、紐の絡みや破断は判定に含みません。</p>'+
    '<p>3D 表示の橙色はその時点で相対的に強い張力を示します。背景のドラッグで視点を回転できます。1× で全区間を '+playbackMs/1000+' 秒間再生します。</p>'+
-   '<button id="lfClose">閉じる</button></div></div></section>';
+   '<p>周回を続けると、位置・速度・紐の自然長・初期の目標位置をそのまま引き継ぎます。数値・グラフ・比較は表示中の周に限ります。経過時間は投入からの通算です。</p>'+
+   '<button id="lfClose">閉じる</button></div></div>'+
+  '<div id="lfLapPrefs" role="dialog" aria-labelledby="lfLapTitle" hidden><form>'+
+   '<div class="lfState"><strong id="lfLapTitle">周回数</strong><button type="button" id="lfCloseLaps">閉じる</button></div>'+
+   '<p id="lfLapNow"></p><label id="lfTarget">投入からの総周回数 <input type="number" min="1" step="1" inputmode="numeric" id="lfLapLimit"> 周</label>'+
+   '<label><input id="lfContinuous" type="checkbox"> 連続　停止するまで次の周へ進む</label>'+
+   '<p>許容範囲を離れても計算を続けます。グラフと成績は各周で更新。詳細な記録を再生できるのは現在の周だけです。</p>'+
+   '<small id="lfLapMessage" role="status"></small>'+
+   '<button id="lfApplyLaps" type="submit">設定して再生</button>'+
+   '<div class="lfExtra"><button id="lfNextLap" type="button">次の周へ</button><button id="lfRestart" type="button">最初から再試験</button></div>'+
+   '<small>「次の周へ」は表示中の周の終点から開始。「最初から再試験」は第1周からやり直します。学習済みの版には影響しません。</small></form></div>'+
+  '<div id="lfCalculating" hidden role="dialog" aria-label="次の周を計算中"><div><p id="lfLapProgress"></p><button id="lfLapCancel">取り消す</button></div></div></section>';
  const excluded=curves.filter(c=>!c.valid).length;
  const $=id=>root.querySelector('#lf'+id),map=$('Orbit'),chart=$('Chart'),pick=$('Pick');
  const dom=root.firstElementChild;
  const viewer=loomView($('Model'),{});
- const camera={yaw:0,tilt:.81};
+ const camera=initial.camera||{yaw:0,tilt:.81};
  let index=initial.index||0,frame=Math.min(end,initial.frame||0),playhead=frame,
   playing=initial.playing??true,disposed=false,raf=0,then=0,held=null;
  const spots=[],stage=document.createElement('canvas');
@@ -10296,6 +11121,12 @@ function renderLoomRange(root,input){
  for(const [i,e] of entries.entries())pick.add(new Option(label(i)+'　'+e.name,i));
  pick.value=index;
  $('Speed').value=initial.speed||'1';
+ $('Laps').hidden=!full;
+ if(lap>1){
+  $('Short').hidden=true;
+  $('Full').textContent='第'+lap+'周';
+  $('Reset').setAttribute('aria-label','この周の開始時刻へ戻す');
+ }
  $('Prev').disabled=$('Next').disabled=n<2;
  function duration(long){
   if(long===full)return;
@@ -10309,11 +11140,20 @@ function renderLoomRange(root,input){
  for(const [k,locate] of Object.entries(jumps))$(k).onclick=()=>seek(locate(curves[index]));
  $('Stretch').textContent='許容 '+pct(limit.strain);
  function status(i){return !curves[i].valid?'計算条件外':curves[i].failedAt<=frame?'失敗':frame===end?'成功':'判定中'}
+ function overall(i){
+  const h=entries[i].history;
+  return '通算　'+(h?.invalid||!curves[i].valid?'条件外あり':h?.failed||curves[i].failedAt<=frame?'超過あり':'超過なし');
+ }
  function paint(){
   if(disposed)return;
   const e=entries[index],c=curves[index],f=e.result.frames[frame],s=c.series[frame],state=status(index);
   const failed=curves.filter(v=>v.failedAt<=frame).length,passed=frame===end?n-failed-excluded:0;
-  Object.assign(map.dataset,{frame,selected:index,failed,passed,excluded});
+  Object.assign(map.dataset,{frame,selected:index,failed,passed,excluded,lap});
+  if(lap>1){
+   const sum=overall(index);
+   $('History').textContent=sum;
+   $('History').style.color=sum.includes('条件外')?gold:sum.includes('超過あり')?bad:mint;
+  }
   const key=[failed,passed,frame===end].join(',');
   if($('Count').dataset.key!==key){
    $('Count').dataset.key=key;
@@ -10323,18 +11163,18 @@ function renderLoomRange(root,input){
   $('Time').textContent=time(f.time);
   $('Scrub').value=frame;
   $('Scrub').setAttribute('aria-valuetext',time(f.time));
-  $('Status').textContent=state==='成功'?(full?'1周維持':'短期合格'):state==='失敗'&&s.inside?'再進入・失敗':state;
+  $('Status').textContent=state==='成功'?(full?lap>1?'この周は成功':'1周維持':'短期合格'):state==='失敗'&&s.inside?'再進入・失敗':state;
   $('Diagnose').textContent=state==='失敗'?'失敗の原因':'力の分析';
   $('Diagnose').classList.toggle('lfFailed',state==='失敗');
   $('Status').style.color=!c.valid?gold:state==='失敗'?bad:mint;
   const prev=c.series[Math.max(0,frame-1)].delta;
-  const trend=frame===0?'開始':frame===c.peakAt&&frame<end?'ずれ最大':Math.abs(prev-s.delta)<1e-7?'横ばい':prev<s.delta?'↗ 拡大中':'↘ 縮小中';
+  const trend=frame===0?(lap>1?'継続':'開始'):frame===c.peakAt&&frame<end?'ずれ最大':Math.abs(prev-s.delta)<1e-7?'横ばい':prev<s.delta?'↗ 拡大中':'↘ 縮小中';
   const outcome=!c.valid?'参考値':!s.inside?'許容外':state==='失敗'?'再進入':'許容内';
   $('Live').textContent='現在 '+length(s.delta)+'　'+outcome+'　'+trend;
   $('Live').style.color=!c.valid?gold:s.inside?mint:bad;
   for(const [k,locate] of Object.entries(jumps)){
    const target=locate(c),button=$(k);
-   button.hidden=!Number.isFinite(target)||k==='Checkpoint'&&!full;
+   button.hidden=!Number.isFinite(target)||k==='Checkpoint'&&(!full||lap>1);
    if(button.hidden)continue;
    if(button.dataset.jump!==String(target)||button.dataset.entry!==String(index)){
     button.dataset.jump=target;button.dataset.entry=index;
@@ -10345,8 +11185,9 @@ function renderLoomRange(root,input){
    button.setAttribute('aria-pressed',String(target===frame));
   }
   const first=c.series[c.failedAt];
-  $('Reason').textContent=!c.valid?'近似範囲・軌道・数値精度を確認':state==='失敗'?(first.positionRatio>1?first.strainRatio>1?'位置・伸び率超過':'位置ずれ超過':'伸び率超過')+'　'+time(e.result.frames[c.failedAt].time)+' 時点':
-    frame===end?(full?'全区間で配置を維持':'「1周」で続きを再生'):horizon+'　配置の維持';
+  const warning=e.result.energyDrift>1e-4?'エネルギー誤差 '+pct(e.result.energyDrift)+'（上限 0.01%）':'近似範囲・軌道・数値精度を確認';
+  $('Reason').textContent=!c.valid?warning:state==='失敗'?(first.positionRatio>1?first.strainRatio>1?'位置・伸び率超過':'位置ずれ超過':'伸び率超過')+'　'+time(e.result.frames[c.failedAt].time)+' 時点':
+    frame===end?(full?'この周は配置を維持':'「1周」で続きを再生'):horizon+'　配置の維持';
   $('Position').textContent=length(s.worst);
   $('Position').style.color=s.worst>c.tolerance?bad:blue;
   $('Strain').textContent=pct(s.strain);
@@ -10373,13 +11214,19 @@ function renderLoomRange(root,input){
   then=now;
   const f=Math.floor(playhead);
   if(f!==frame){frame=f;paint()}
-  if(frame===end){playing=false;refresh()}else raf=requestAnimationFrame(tick);
+  if(frame===end){
+   playing=false;refresh();
+   if(full&&series.limit>lap)advance();
+  }else raf=requestAnimationFrame(tick);
  }
  function seek(i){
   playing=false;playhead=frame=clamp(i,0,end);refresh();paint();
  }
  function play(){
-  if(!playing&&frame===end)seek(0);
+  if(!playing&&frame===end){
+   if(full&&series.limit>lap){advance();return}
+   seek(0);
+  }
   playing=!playing;refresh();
  }
  $('Prev').onclick=()=>choose(index-1);$('Next').onclick=()=>choose(index+1);
@@ -10408,13 +11255,13 @@ function renderLoomRange(root,input){
   });
  };
  function compare(){
-  $('At').textContent=time(sample.frames[frame].time)+' までの最大値　／　許容値を 100% として比較';
+  $('At').textContent=(lap>1?'第'+lap+'周　':'')+time(sample.frames[frame].time)+' までの最大値　／　許容値を 100% として比較';
   const rows=$('Rows');rows.replaceChildren();
   for(const [i,e] of entries.entries()){
    const c=curves[i],s=c.series[frame];
    const row=document.createElement('button');row.className='lfCompareRow';
    row.setAttribute('aria-pressed',String(i===index));
-   const values=[label(i)+'　'+e.name,pct(s.worst/c.tolerance),pct(s.strain/limit.strain),status(i)];
+   const values=[label(i)+'　'+e.name+(lap>1?'　'+overall(i):''),pct(s.worst/c.tolerance),pct(s.strain/limit.strain),status(i)];
    for(const [j,v] of values.entries()){
     const cell=document.createElement('span');cell.textContent=v;row.append(cell);
     if(j===1||j===2){
@@ -10433,15 +11280,79 @@ function renderLoomRange(root,input){
   if(show){resume=playing;playing=false;refresh()}
   $(pane).hidden=!show;
   for(const child of dom.children)if(child!==$(pane))child.inert=show;
-  const opener=pane==='Info'?$('Help'):$('Count');
+  const opener=pane==='Info'?$('Help'):pane==='LapPrefs'?$('Laps'):$('Count');
   opener.setAttribute('aria-expanded',String(show));
-  if(show)$(pane==='Info'?'Close':'Done').focus();
+  if(show)$(pane==='Info'?'Close':pane==='LapPrefs'?'CloseLaps':'Done').focus();
   else{opener.focus();if(resume){playing=true;refresh()}}
  }
  $('Help').onclick=()=>help(true);$('Close').onclick=()=>help(false);
  $('Info').onclick=e=>{if(e.target===$('Info'))help(false)};
+ let cancelLap=null;
+ function labelLaps(){
+  const target=series.limit===Infinity?'∞':String(series.limit);
+  $('Laps').textContent='周回数 '+lap+'/'+target;
+  $('Laps').title='第'+lap+'周　'+(target==='∞'?'連続再生':'合計 '+target+' 周');
+  map.dataset.limit=target;
+ }
+ labelLaps();
+ function setInput(){ $('LapLimit').disabled=$('Continuous').checked }
+ function prefs(error=''){
+  $('LapNow').textContent='第'+lap+'周　'+time(sample.frames[frame].time)+'　'+overall(index);
+  $('Continuous').checked=series.limit===Infinity;
+  $('LapLimit').value=series.limit===Infinity?lap:series.limit;
+  $('LapMessage').textContent=error;setInput();help(true,'LapPrefs');
+ }
+ $('Laps').onclick=()=>prefs();
+ $('Continuous').onchange=setInput;
+ $('CloseLaps').onclick=()=>help(false,'LapPrefs');
+ $('LapPrefs').onclick=e=>{if(e.target===$('LapPrefs'))help(false,'LapPrefs')};
+ function apply(mode){
+  const target=$('Continuous').checked?Infinity:$('LapLimit').valueAsNumber;
+  if(target!==Infinity&&(!Number.isSafeInteger(target)||target<1)){
+   $('LapMessage').textContent='1 以上の整数で指定してください。';return;
+  }
+  if(mode==='apply'&&target<lap){
+   $('LapMessage').textContent='現在は第'+lap+'周です。周回数を戻すには最初から再試験してください。';return;
+  }
+  if(mode==='apply'&&target===lap&&frame===end){
+   $('LapMessage').textContent='指定の周回数に到達しました。続きを見るには総周回数を増やしてください。';return;
+  }
+  series.limit=mode==='next'?Math.max(lap+1,target):target;
+  labelLaps();resume=false;help(false,'LapPrefs');
+  if(mode==='restart'||mode==='next'||frame===end)advance(mode==='restart');
+  else{playing=true;refresh()}
+ }
+ $('LapPrefs').querySelector('form').onsubmit=e=>{e.preventDefault();apply('apply')};
+ $('NextLap').onclick=()=>apply('next');
+ $('Restart').onclick=()=>apply('restart');
+ function advance(restart=false){
+  if(cancelLap||disposed)return;
+  playing=false;refresh();
+  const nextLap=restart?1:lap+1;
+  function busy(value){
+   $('Calculating').hidden=!value;
+   for(const child of dom.children)if(child!==$('Calculating'))child.inert=value;
+   if(value)$('LapCancel').focus();else $('Laps').focus();
+  }
+  busy(true);
+  const update=(n,total)=>{$('LapProgress').textContent='第'+nextLap+'周を計算中　'+n+' / '+total};
+  function done(error,next){
+   if(disposed)return;
+   cancelLap=null;
+   if(error){busy(false);prefs(error);return}
+   input.advance(next,{index,speed:$('Speed').value,camera,playing:true});
+  }
+  $('LapCancel').onclick=()=>{cancelLap?.();cancelLap=null;busy(false)};
+  try{cancelLap=input.stepFleet(entries,restart,update,done)}
+  catch(e){done(e.message)}
+ }
  dom.onkeydown=e=>{
-  if(e.key==='Escape')for(const key of ['Info','Compare'])if(!$(key).hidden){e.preventDefault();e.stopPropagation();help(false,key)}
+  if(e.key!=='Escape')return;
+  for(const key of ['Info','Compare','LapPrefs','Calculating'])if(!$(key).hidden){
+   e.preventDefault();e.stopPropagation();
+   if(key==='Calculating')$('LapCancel').click();else help(false,key);
+   break;
+  }
  };
  function cursor(e,canvas){
   const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];
@@ -10521,7 +11432,7 @@ function renderLoomRange(root,input){
   ry=Math.min(rx*camera.tilt,maxY);
   const a=Math.min(rx,maxY/camera.tilt),b=ry;
   zoom=clamp(Math.min(a*.088,b*2.34/n),4.4,29);
-  const phase=sample.frames[frame].time*sample.n,start=.21+camera.yaw;
+  const phase=(sample.frames[frame].time-sample.frames[0].time)*sample.n,start=.21+camera.yaw;
   function arc(s,lo,hi,color,w=1,dash=[]){
    c.beginPath();c.ellipse(cx,cy,a*s,b*s,0,-hi,-lo);
    c.strokeStyle=color;c.lineWidth=w;c.setLineDash(dash);c.stroke();c.setLineDash([]);
@@ -10585,7 +11496,7 @@ function renderLoomRange(root,input){
   ctx.fillStyle='#55d7b00d';ctx.fillRect(5,y(1),w-10,base-y(1));
   if(h>54){
    ctx.fillStyle='#9dbbd2';ctx.font='10px Segoe UI,sans-serif';
-   for(const [i,title] of [[0,'0'],[end/2,full?'1/2周':'1/24周'],[end,horizon]]){
+   for(const [i,title] of [[0,lap>1?lap-1+'周':'0'],[end/2,lap>1?lap-.5+'周':full?'1/2周':'1/24周'],[end,lap>1?lap+'周':horizon]]){
     ctx.textAlign=i===0?'left':i===end?'right':'center';
     ctx.fillText(title,x(i),h-2);
    }
@@ -10659,7 +11570,7 @@ function renderLoomRange(root,input){
  return ()=>{
   if(disposed)return;
   disposed=true;cancelAnimationFrame(raf);observer.disconnect();
-  disposeDetail?.();dom.remove();viewer.dispose();
+  cancelLap?.();disposeDetail?.();dom.remove();viewer.dispose();
  };
 }
 </script>
@@ -10857,7 +11768,7 @@ function loomTrials(root,api){
       back:closeFleet,backLabel:'‹ 試験室へ',edit:()=>{closeFleet();back();api.edit(draft)}});
      return;
     }
-    offFleet=mountLoomFleet(fleet,{world,entries,direct,back:closeFleet,
+    offFleet=mountLoomFleet(fleet,{world,entries,direct,stepFleet:jobs.stepFleet,back:closeFleet,
      single:i=>{closeFleet();deploy(world,null,null,list[i])},
      edit:entry=>{
      closeFleet();if(!direct){back();api.edit(entry.design)}
@@ -10903,7 +11814,7 @@ function loomTrials(root,api){
   '<small>検証は試行数に含みません。元の版を残して新しい版に保存します。</small>'+
   '<div class="ltRow"><strong>02　周回のお題</strong></div>'+
   '<div class="ltGroup"><button id="ltEarth">地球へ投入</button><button id="ltSun">太陽へ投入</button></div>'+
-  '<small>選んだ版を最大32案、姿勢誤差なしで比較。1/12周の学習判定に続いて1周まで観察します。合計512体を超える場合は1/12周を比較後、選択案ごとに1周を計算できます。太陽では紐の硬さを 0.1 nN/m に設定します。</small>'+
+  '<small>選んだ版を最大32案、姿勢誤差なしで比較。1/12周の学習判定に続いて1周を観察し、「周回数」でさらに延長できます。合計512体を超える場合は1/12周を比較後、選択案ごとに1周を計算できます。太陽では紐の硬さを 0.1 nN/m に設定します。</small>'+
   '<div class="ltGroup"><button id="ltExport">選択案の学習記録 JSON</button></div></div></div>'+
   '<div id="ltNote" role="status"></div>';
  function methodHint(){
@@ -10963,7 +11874,7 @@ function loomTrials(root,api){
    if(area.hidden&&fleet.hidden)return false;
    if(e.key==='Escape'){
     if(fleet.querySelector('#ldClose')){e.preventDefault();fleet.querySelector('#ldClose').click();return true}
-    if(fleet.querySelector('#lfCompare:not([hidden]),#lfInfo:not([hidden])'))return true;
+    if(fleet.querySelector('#lfCompare:not([hidden]),#lfInfo:not([hidden]),#lfLapPrefs:not([hidden]),#lfCalculating:not([hidden])'))return true;
     e.preventDefault();if(!fleet.hidden)closeFleet();else back();
    }
    return true;

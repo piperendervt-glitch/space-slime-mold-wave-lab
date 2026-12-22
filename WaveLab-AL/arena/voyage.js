@@ -17,7 +17,8 @@ function createVoyage(api){
  const txt=(id,v)=>{if($(id).textContent!==String(v))$(id).textContent=v};
  const time=(t,w)=>w==='earth'?(t/60).toFixed(1)+' 分':(t/86400).toFixed(1)+' 日';
  const mag=x=>Math.hypot(...x);
- let renderer=null,data=null,opts=null,passengers=[],groups=[],worker=null,pending=false;
+ let renderer=null,data=null,opts=null,passengers=[],groups=[],stream=null,pending=false;
+ let recent=[],history=[],waiting=false,flightError='';
  let playing=false,pos=0,rate=1,mode='orbit',focus=0,last='',from=null,earlier=null;
  const live=()=>!stage.hidden;
  const host=()=>api.board();
@@ -28,6 +29,28 @@ function createVoyage(api){
  const card=()=>passengers[focus];
  const unitName=u=>u.name||('#'+num(u.id)+'　'+['平面型','集光型','通信型'][u.kind]+'　G'+u.generation);
  const input=u=>({id:u.id,h:u.h.slice(),kind:u.kind});
+ function rangePicker(laps,minimum=1){
+  return '<div class="odRange"><label for="odLaps">総周回数</label>'+
+   '<div class="odPresets">'+[1,10,100,0].map(n=>'<button data-laps="'+n+'" aria-pressed="'+(n===laps)+'" '+(n&&n<minimum?'disabled':'')+'>'+(n?n+'周':'連続')+'</button>').join('')+'</div>'+
+   '<input type="number" id="odLaps" min="'+minimum+'" step="1" inputmode="numeric" placeholder="∞" aria-label="総周回数を入力" value="'+(laps||'')+'"></div>'+
+   '<small id="odSpan" aria-live="polite"></small>';
+ }
+ function bindRange(cfg,minimum=1){
+  const el=$('odLaps'),buttons=[...panel.querySelectorAll('[data-laps]')];
+  function sync(){
+   const count=el.value===''?0:Number(el.value);
+   const ok=!el.validity.badInput&&(el.value===''||Number.isSafeInteger(count)&&count>=minimum);
+   el.setCustomValidity(ok?'':'総周回数は '+minimum+' 以上の整数を入力してください。');
+   if(ok)cfg.laps=count;
+   for(const b of buttons)b.setAttribute('aria-pressed',ok&&Number(b.dataset.laps)===count);
+   txt('odSpan',!ok?el.validationMessage:count?'第'+count+'周の終点まで。途中で離脱しても続けます。':'空欄で連続。離脱しても止まらず、次の周へ進みます。');
+   const save=$('odApply')||$('launch');
+   if(save)save.disabled=!ok;
+  }
+  el.oninput=sync;
+  for(const b of buttons)b.onclick=()=>{el.value=Number(b.dataset.laps)||'';sync()};
+  sync();
+ }
  function options(initial){
   groups=[];
   function add(title,units,duplicate=false){
@@ -51,7 +74,7 @@ function createVoyage(api){
  function setup(w='earth',initial=null){
   if(pending)return;
   if(!live())options(initial);
-  let cfg=live()?{...opts}:{world:w,beam:false,radio:true,sensors:true,sign:1,group:0,copies:4};
+  let cfg=live()?{...opts}:{world:w,beam:false,radio:true,sensors:true,sign:1,group:0,copies:4,laps:0};
   function render(){
    const source=groups[cfg.group],m=cfg.world,dup=source.duplicate,earth=m==='earth';
    const planet=(key,text,detail)=>'<button data-planet="'+key+'" aria-pressed="'+(m===key)+'"><i class="'+(key==='earth'?'orbEarth':'orbSun')+'"></i><span>'+text+'<small>'+detail+'</small></span></button>';
@@ -65,7 +88,8 @@ function createVoyage(api){
     '<small>'+(cfg.beam?'1体ごとに2 Wの追尾照射。保存した512セルから電波の回折を再計算します。':'自然光は共通の平板特性で計算します。60 GHz用の重みの効果を見るには追尾照射を選んでください。')+'</small>'+
     '<div class="orbitOptions"><div><h2>絶対測位</h2>'+toggle('sensors','あり','なし')+'</div><div><h2>近隣通信</h2>'+toggle('radio','ON','OFF')+'</div></div>'+
     '<div class="launchDirection">進行方向の初速ずれ <select id="sign">'+[1,-1].map(s=>'<option value="'+s+'" '+(cfg.sign===s?'selected':'')+'>'+signed(s*(earth?1:400))+' mm/s</option>').join('')+'</select></div>'+
-    '<p class="minor">目標は基準軌道上の各自の位置から '+(earth?'20 m':'10,000 km')+' 以内を1周維持すること。姿勢を固定した場合と同時に計算します。</p>'+
+    rangePicker(cfg.laps)+
+    '<p class="minor">基準軌道上の目標から '+(earth?'20 m':'10,000 km')+' 以内を保てるか、姿勢固定と比較します。周回数は基準軌道の周期で数えます。</p>'+
     '<div class="row equal">'+action('goBack',live()?'再生に戻る':'環境選択へ')+action('launch','軌道に投入　→','ok')+'</div>','setup');
    for(const b of panel.querySelectorAll('[data-planet]'))b.onclick=()=>{cfg.world=b.dataset.planet;render()};
    for(const b of panel.querySelectorAll('[data-check]'))b.onclick=()=>{cfg[b.dataset.check]=b.value==='true';render()};
@@ -73,15 +97,16 @@ function createVoyage(api){
    $('manifest').onchange=e=>{cfg.group=+e.target.value;render()};
    $('sign').onchange=e=>cfg.sign=+e.target.value;
    on('goBack',()=>live()?close():api.environments());
-   on('launch',()=>launch(cfg));
+   bindRange(cfg);
+   on('launch',()=>{if($('odLaps').reportValidity())launch(cfg)});
   }
   render();
  }
- function stopWorker(){if(worker){worker.terminate();worker=null}}
+ function stopWorker(){stream?.stop();stream=null;waiting=false;recent=[];history=[];flightError=''}
  function leave(){
   stopWorker();close();pending=false;playing=false;stage.hidden=true;
   if(renderer){renderer.dispose();renderer=null}
-  data=null;passengers=[];stage.replaceChildren();api.end();
+  data=earlier=null;passengers=[];stage.replaceChildren();api.end();
  }
  function launch(cfg){
   stopWorker();api.begin();opts={...cfg};
@@ -98,47 +123,105 @@ function createVoyage(api){
   stage.hidden=false;pending=true;data=null;earlier=null;playing=false;pos=0;mode='orbit';focus=0;last='';
   stage.innerHTML='<div class="preflight"><i class="'+(cfg.world==='sun'?'orbSun':'orbEarth')+'"></i><b>'+name(cfg.world)+'を計算中</b><small>'+units.length+'体　／　姿勢選択と固定の比較</small>'+action('abort','戻る')+'</div>';
   on('abort',leave);
-  function compute(pair){
-   const now=Orbital.run(pair.q);
-   const prior=pair.before?Orbital.run({...pair.q,units:pair.before}):null;
-   return {now,prior:prior?.summary};
+  stream=voyageStream(q,before,packet=>{
+   pending=false;playing=true;
+   remember(packet);build();prime();
+  },error=>{
+   if(pending){
+    pending=false;
+    stage.querySelector('.preflight b').textContent='計算を完了できませんでした';
+    stage.querySelector('.preflight small').textContent=error;
+   }else flightError=error;
+  });
+ }
+ function remember(packet){
+  data=packet.now;earlier=packet.prior;
+  recent.push(packet);
+  if(recent.length>3)recent.shift();
+  history.push({lap:data.lap,summary:data.summary});
+  if(history.length>128)history.shift();
+ }
+ function runningOn(){return opts.laps===0||data.lap<opts.laps}
+ function prime(){
+  if(runningOn()&&recent.at(-1).now===data)stream.request(recent.at(-1));
+ }
+ function switchLap(next,play){
+  if(next.now.lap>recent.at(-1).now.lap)remember(next);
+  else{data=next.now;earlier=next.prior}
+  waiting=false;pos=0;playing=play;last='';
+  renderer.update(data,recent.find(p=>p.now.lap===data.lap-1)?.now);
+  select(focus);prime();
+ }
+ function advance(){
+  const next=recent.find(p=>p.now.lap===data.lap+1)||stream.take();
+  if(next){switchLap(next,true);return}
+  if(flightError){
+   waiting=false;playing=false;
+   if(!panel.open)modal('ORBIT','次の周を計算できませんでした','<p>'+esc(flightError)+'</p><small>最後に計算できた周までの記録を残しています。</small>');
+  }else{
+   waiting=true;prime();
   }
-  function receive({now,prior}){
-   if(!pending)return;
-   stopWorker();data=now;earlier=prior;pending=false;playing=true;pos=0;build();
-  }
-  function failed(e){
-   stopWorker();pending=false;
-   stage.querySelector('.preflight b').textContent='計算を完了できませんでした';
-   stage.querySelector('.preflight small').textContent=e.message;
-  }
-  const fallback=()=>{stopWorker();setTimeout(()=>{
-   if(pending)try{receive(compute({q,before}))}catch(e){failed(e)}
-  },0)};
-  try{
-   const js=['physics','plate','orbital'].map(k=>$(k).textContent).join('\n')+
-    '\n onmessage=e=>postMessage(('+compute.toString()+')(e.data));';
-   const url=URL.createObjectURL(new Blob([js],{type:'text/javascript'}));
-   try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
-   worker.onmessage=e=>receive(e.data);worker.onerror=e=>{e.preventDefault();fallback()};
-   worker.postMessage({q,before});
-  }catch{fallback()}
+  last='';
+ }
+ function continueFlight(){
+  if(!runningOn())opts.laps=data.lap+1;
+  pos=data.rows.length-1;playing=true;advance();
+ }
+ function lapDialog(){
+  const cfg={laps:opts.laps},u=data.cumulative[focus];
+  const rows=history.map(h=>h.summary[focus]),m=Math.max(data.tolerance,...rows.map(s=>Math.max(s.max,s.baseMax)))*1.08;
+  const x=i=>8+i*360/Math.max(1,rows.length-1),y=v=>98-90*v/m;
+  const lines=[['max','#71f5d8'],['baseMax','#ffc674']].map(([k,color])=>{
+   const xy=rows.map((s,i)=>x(i)+','+y(s[k])).join(' ');
+   return '<polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+xy+'"/>'+
+    rows.map((s,i)=>'<circle fill="'+color+'" cx="'+x(i)+'" cy="'+y(s[k])+'" r="'+(history[i].lap===data.lap?4:1.7)+'"/>').join('');
+  }).join('');
+  modal('ORBIT　/　FLIGHT TIME','周回数と記録',
+   rangePicker(cfg.laps,data.lap)+
+   '<div class="row equal odSave">'+action('odApply','この飛行に適用','ok')+action('odKeep','戻る')+'</div>'+
+   '<h2>#'+num(card().id)+'　周ごとの最大偏差</h2>'+
+   '<div class="odHistory"><small><span class="pass">━ 姿勢選択</span>　<span class="miss">━ 固定</span>　┈ 許容 '+metric(data.tolerance)+'</small>'+
+   '<svg viewBox="0 0 376 108" role="img" aria-label="各周の最大偏差の推移">'+
+   '<path d="M8 98H368 M8 53H368 M8 8H368" stroke="#7ca8c936"/>'+
+   '<path d="M8 '+y(data.tolerance)+'H368" stroke="#b9d1ee" stroke-dasharray="3 4"/>'+lines+'</svg>'+
+   '<small>第'+history[0].lap+'〜'+history.at(-1).lap+'周　／　縦軸 0 〜 '+metric(m)+'</small></div>'+
+   div('第'+data.lap+'周末までの最大偏差',metric(u.max))+
+   div('初めて離脱を記録',u.firstExit==null?'なし':time(u.firstExit,data.world))+
+   '<h2>記録した周を開く</h2><div class="pills">'+recent.map(p=>'<button data-review-lap="'+p.now.lap+'" aria-pressed="'+(p.now===data)+'">第'+p.now.lap+'周</button>').join('')+'</div>'+
+   '<small>基準軌道の周期で数えます。再生バーは表示中の1周分、時刻は投入からの通算です。詳細は直近3周、グラフは直近128周を保持します。投入し直すと記録が切り替わります。</small>','setup');
+  bindRange(cfg,data.lap);
+  on('odKeep',close);
+  on('odApply',()=>{
+   if(!$('odLaps').reportValidity())return;
+   opts.laps=cfg.laps;close();last='';
+   if(pos===data.rows.length-1&&runningOn())continueFlight();
+   else{prime();draw()}
+  });
+  for(const el of panel.querySelectorAll('[data-review-lap]'))el.onclick=()=>{
+   const packet=recent.find(p=>p.now.lap===+el.dataset.reviewLap);
+   close();switchLap(packet,false);
+  };
  }
  function build(){
   const isEarth=data.world==='earth',N=data.rows.length-1;
   stage.innerHTML='<canvas id="odSky" aria-label="周回環境の3Dビュー"></canvas><div class="odShade"></div>'+
    '<div class="odTop">'+action('odExit','‹　戻る')+'<div class="odSwitch">'+action('odGlobe','全軌道')+action('odLocal','群れ')+'</div>'+action('odSetup','投入条件')+'</div>'+
-   '<div class="odTitle"><div class="cap">'+(isEarth?'EARTH　/　550 KM':'SUN　/　1 AU')+'</div><b>'+name(data.world)+'</b><small>'+(opts.beam?'日光 ＋ 60 GHz':'太陽光のみ')+'　'+(opts.sensors?'測位あり':'測位なし')+'　通信 '+(opts.radio?'ON':'OFF')+'</small><span id="odLive"></span></div>'+
+   '<div class="odTitle"><div class="cap">'+(isEarth?'EARTH　/　550 KM':'SUN　/　1 AU')+'</div><b>'+name(data.world)+'</b><small>'+(opts.beam?'日光 ＋ 60 GHz':'太陽光のみ')+'　'+(opts.sensors?'測位あり':'測位なし')+'　通信 '+(opts.radio?'ON':'OFF')+'</small><span id="odLive"></span><div class="odLapControls"><button id="odLap" title="周回数・履歴" aria-haspopup="dialog"></button><button id="odNext" title="次の周へ">次周 ›</button></div></div>'+
    '<div class="odCard"><div class="odSelect"><select id="odSelect" aria-label="注目個体">'+passengers.map((u,i)=>'<option value="'+i+'">#'+num(u.id)+' '+(i%2?'受信役':'測位役')+'</option>').join('')+'</select><span id="odVerdict"></span></div>'+
    '<div id="odValue"></div><small id="odFixed"></small><div id="odPlot"></div><small id="odSignal"></small><b id="odAct"></b>'+
    '<div class="odBtns">'+action('odWhy','個体の詳細　›','ok')+action('odReport','成績')+'</div></div>'+
-   '<div class="odFoot"><div class="odLegend" id="odLegend"></div><div class="odPlayer">'+action('odPlay','Ⅱ')+'<span id="odTime"></span><input type="range" id="odSeek" aria-label="周回時刻" min="0" max="'+N+'" value="0" step="1"><select id="odRate" aria-label="再生速度">'+[.25,.5,1,2,4,8].map(k=>'<option '+(k===rate?'selected':'')+' value="'+k+'">×'+k+'</option>').join('')+'</select>'+action('odHome','⟲')+'</div></div>';
+   '<div class="odFoot"><div class="odLegend" id="odLegend"></div><div class="odPlayer">'+action('odPlay','Ⅱ')+'<span id="odTime"></span><input type="range" id="odSeek" aria-label="周回時刻" min="0" max="'+N+'" value="0" step="1"><select id="odRate" aria-label="再生速度">'+[.25,.5,1,2,4,8,32,128].map(k=>'<option '+(k===rate?'selected':'')+' value="'+k+'">×'+k+'</option>').join('')+'</select>'+action('odHome','⟲')+'</div></div>';
   renderer=cosmos($('odSky'));renderer.update(data);
   on('odExit',leave);on('odSetup',()=>setup());on('odWhy',diagnose);on('odReport',reports);
   on('odGlobe',()=>setView('orbit'));on('odLocal',()=>setView('swarm'));
+  on('odLap',lapDialog);on('odNext',continueFlight);
   on('odPlay',toggle);on('odHome',()=>renderer.home());
   $('odSelect').onchange=e=>select(+e.target.value);
-  $('odSeek').oninput=e=>{playing=false;pos=+e.target.value;last='';draw()};
+  const seek=$('odSeek');
+  const pauseSeek=()=>{playing=waiting=false;last='';draw()};
+  seek.onpointerdown=pauseSeek;
+  seek.onkeydown=e=>{if(/^(Home|End|Arrow(Left|Up|Right|Down)|Page(Up|Down))$/.test(e.key))pauseSeek()};
+  seek.oninput=e=>{pos=+e.target.value;pauseSeek()};
   $('odRate').onchange=e=>rate=+e.target.value;
   let press;
   const sky=$('odSky');
@@ -154,7 +237,7 @@ function createVoyage(api){
  function select(k){
   focus=k;last='';$('odSelect').value=k;
   $('odPlot').innerHTML=plot(k,'cursorNow');
-  $('odPlot').onclick=e=>{if(!e.currentTarget.contains(e.target))return;playing=false;pos=pickStep(e);draw()};
+  $('odPlot').onclick=e=>{if(!e.currentTarget.contains(e.target))return;playing=waiting=false;pos=pickStep(e);draw()};
   draw();
  }
  function setView(m){
@@ -162,7 +245,9 @@ function createVoyage(api){
   $('odGlobe').setAttribute('aria-pressed',mode==='orbit');$('odLocal').setAttribute('aria-pressed',mode==='swarm');renderer.home();
  }
  function toggle(){
-  if(idx()===data.rows.length-1){pos=0;playing=true}else playing=!playing;
+  if(waiting){waiting=playing=false}
+  else if(idx()===data.rows.length-1){continueFlight();return}
+  else playing=!playing;
   last='';draw();
  }
  function pickStep(e){
@@ -198,28 +283,39 @@ function createVoyage(api){
   const inZone=u.error<=data.tolerance;
   const active=frameNow().units.filter(v=>v.error<=data.tolerance).length;
   txt('odTime',time(frameNow().t,data.world));$('odSeek').value=i;
-  txt('odPlay',!playing&&i===data.rows.length-1?'↺':playing?'Ⅱ':'▶');
+  const end=i===data.rows.length-1;
+  txt('odPlay',waiting?'…':!playing&&end?'▶|':playing?'Ⅱ':'▶');
+  $('odPlay').setAttribute('aria-label',playing?'一時停止':end?'次の周を再生':'再生');
+  txt('odLap',data.lap+' / '+(opts.laps||'∞')+' 周　⌄');
+  txt('odNext',waiting?'計算中…':runningOn()?'次周 ›':'＋1周');
+  $('odNext').disabled=waiting;
+  $('odTime').title='通算 '+time(frameNow().t,data.world);
+  $('odSeek').setAttribute('aria-valuetext','第'+data.lap+'周　通算 '+time(frameNow().t,data.world));
   txt('odLive','圏内 '+active+' / '+passengers.length+'　'+(u.shade?'日陰':'日照'));
-  txt('odVerdict',!inZone?'離脱':data.rows.slice(0,i).some(r=>r.units[focus].error>data.tolerance)?'再進入':'圏内');
+  const exited=data.cumulative[focus].firstExit;
+  txt('odVerdict',!inZone?'離脱':exited!=null&&exited<=frameNow().t?'再進入':'圏内');
   $('odVerdict').className=inZone?'pass':'miss';
   txt('odValue',metric(u.error));txt('odFixed','固定 '+metric(u.baseError)+'　許容 '+metric(data.tolerance));
   moveMarker('cursorNow',focus,i);
   txt('odSignal',u.observed?u.received?'#'+num(u.source)+' から受信 ・ '+metric(u.received.distance):'自機で位置と速度を測定':'測位情報なし');
   txt('odAct',u.decision+'　'+angle(u.angle));
-  $('odLegend').innerHTML=mode==='orbit'?'<span class="pass">━ 姿勢選択</span>　<span class="miss">┄ 姿勢固定</span>　┈ 基準軌道<br>偏差 ×'+(Number.isFinite(scale)?pad(scale,0):'自動')+'　天体と個体は模式寸法':
+  $('odLegend').innerHTML=mode==='orbit'?'<span class="pass">━ 姿勢選択</span>　<span class="miss">┄ 姿勢固定</span>　┈ 基準軌道<br>偏差 ×'+(Number.isFinite(scale)?pad(scale,0):'自動')+(data.lap>1?'　薄線は前周':'')+'　天体と個体は模式寸法':
    '金 測位役　青 受信役　紫 通信　橙 光と電波の力<br>個体は拡大表示'+(renderer.localScale?'　1目盛 '+metric(renderer.localScale):'');
  }
  function frame(dt){
   if(!data||pending||panel.open)return;
   if(playing){
-   pos=Math.min(data.rows.length-1,pos+dt*rate*(data.rows.length-1)/36);
-   if(pos>=data.rows.length-1)playing=false;
+   if(!waiting)pos=Math.min(data.rows.length-1,pos+dt*rate*(data.rows.length-1)/36);
+   if(pos>=data.rows.length-1){
+    if(runningOn())advance();
+    else{waiting=playing=false;last=''}
+   }
   }
   draw();
  }
  function key(e){
   if(e.key==='Escape')leave();
-  if(!data||e.target.closest('select,input'))return;
+  if(!data||e.target.closest('select,input,button'))return;
   if(e.code==='Space'){e.preventDefault();toggle()}
  }
 
@@ -285,13 +381,13 @@ function createVoyage(api){
  }
  function diagnose(){
   const a=card(),s=report(),shape=a.sourceUnit;
-  modal('ORBIT　/　#'+num(a.id),'個体の詳細',
+  modal('ORBIT　/　第'+data.lap+'周　/　#'+num(a.id),'個体の詳細',
    '<div class="detailLead">'+esc(a.description)+'　・　'+(current().scout?'測位役':'受信役')+'</div>'+
-   '<div class="row equal minor">'+action('beamDetail',opts.beam?'電波を3Dで見る':'60 GHzで別試験')+action('timelineDetail','学習の経緯')+action('radioDetail','送受信')+'</div>'+
+   '<div class="row equal minor">'+action('beamDetail',opts.beam?'電磁波・入射角':'60 GHzで別試験')+action('timelineDetail','学習の経緯')+action('radioDetail','送受信')+'</div>'+
    '<div class="scrub"><span id="decisionTime"></span><input id="odDetailSeek" aria-label="判断の時刻" type="range" min="0" max="'+(data.rows.length-1)+'" value="'+idx()+'"></div>'+
    '<div id="moment"></div><div id="historyPanel">'+compare(s)+
    '<div id="odTrace">'+plot(focus,'cursorPast')+'</div>'+
-   '<small>緑は選択した姿勢、橙は0°固定、点線は許容。横軸は1周。網掛けは日陰です。</small>'+
+   '<small>緑は選択した姿勢、橙は0°固定、点線は許容。横軸は第'+data.lap+'周。網掛けは日陰です。</small>'+
    (earlier&&a.original?div('学習前の重みでの最大偏差',metric(earlier[focus].max))+
    '<small>学習前の記録がある全員を同時に戻し、同じ条件で再計算した群れと比較しています。</small>':
    '<small>'+(opts.beam?'この群れには比較できる異なる学習前形状がありません。':'自然光は共通の光学特性で計算。60 GHzの重みは力に使っていません。')+'</small>')+'</div>'+
@@ -312,7 +408,7 @@ function createVoyage(api){
     '<p>'+(lit?'光と電波が出ていく向きが変わると反作用が生じます。進行方向の力は '+signed(+u.force[0].toFixed(4))+' nN。速度が少しずつ変わり、重力のもとで通る位置や到着時刻が変化します。':'この時刻は入射がなく、重力だけで自由落下中です。')+'</p></div>'+
     '<div><h2>なぜこの姿勢？</h2><b class="pass">'+u.decision+'　'+angle(u.angle)+'</b>'+scores(u)+
     div('現在の目標点との差',metric(u.error))+div('理想円軌道との差',metric(u.trackError))+
-    (idx()===toNext?'<small>1周終了時の値。最終姿勢は次の判断候補です。</small>':div('次の時刻までの変化',metric(Math.abs(dx))+(dx>0?' 拡大':' 縮小')))+'</div></div>'+
+    (idx()===toNext?'<small>この周の終点です。位置と速度を保って次の周に進みます。</small>':div('次の時刻までの変化',metric(Math.abs(dx))+(dx>0?' 拡大':' 縮小')))+'</div></div>'+
     '<details id="signals"><summary>群れの送受信　'+observation+'</summary>'+sensors(u)+
     '<div class="row equal minor">'+action('useTether','紐・枠で測れるか')+action('useTrace','環境に記録')+'</div></details>';
    on('useTether',()=>api.sense(diagnose,'chain',data.world,a));on('useTrace',()=>api.sense(diagnose,'trace',data.world,a));
@@ -320,7 +416,7 @@ function createVoyage(api){
   }
   function scrub(i){
    const open=$('signals')?.open;
-   playing=false;pos=i;last='';$('odDetailSeek').value=i;draw();refresh();if(open)$('signals').open=true;
+   playing=waiting=false;pos=i;last='';$('odDetailSeek').value=i;draw();refresh();if(open)$('signals').open=true;
   }
   $('odDetailSeek').oninput=e=>scrub(+e.target.value);
   on('odTrace',e=>scrub(pickStep(e)));
@@ -332,24 +428,26 @@ function createVoyage(api){
  function reports(){
   const rows=data.summary;
   const n=rows.filter(s=>s.passed).length,b=rows.filter(s=>s.basePassed).length;
-  modal('ORBIT　/　RESULTS','1周の成績',
+  modal('ORBIT　/　RESULTS','第'+data.lap+'周の成績',
    '<p>全721時点で各自の目標点から '+metric(data.tolerance)+' 以内なら達成。途中で離脱した後も飛行を追えます。</p>'+
-   div('姿勢選択 / 姿勢固定',n+'体 / '+b+'体 達成')+
+   div('この周の達成　選択 / 固定',n+'体 / '+b+'体')+
+   div('通算で維持　選択 / 固定',data.cumulative.filter(s=>s.passed).length+'体 / '+data.cumulative.filter(s=>s.basePassed).length+'体')+
+   '<small>表示中の周の終点までの計算結果です。再進入しても過去の離脱は残ります。</small>'+
    '<div class="results list">'+rows.map((s,i)=>'<button data-od="'+i+'"><span>#'+num(s.id)+'　'+(i%2?'受信役':'測位役')+'<small>圏内 '+pad(s.inside*100,1)+'%　最大 '+metric(s.max)+'</small></span><em class="'+(s.passed?'pass':'miss')+'">'+(s.passed?'達成':'離脱')+'<br>固定 '+metric(s.baseMax)+'</em></button>').join('')+'</div>'+
    '<small>選択すると姿勢の決め方と送受信の内容を確認できます。通信は各機に追加した理想モデルです。</small>'+
-   '<div class="row equal minor">'+action('odCSV','記録 CSV')+action('relaunch','条件を変更')+'</div>');
+   '<div class="row equal minor">'+action('odCSV','この周の CSV')+action('relaunch','条件を変更')+'</div>');
   for(const b of panel.querySelectorAll('[data-od]'))b.onclick=()=>{select(+b.dataset.od);diagnose()};
   on('relaunch',()=>setup());on('odCSV',csv);
  }
  function csv(){
-  const lines=['world,beam,radio,sensors,delta_v_mmps,time_s,id,scout,source,angle_deg,solar_W,beam_hit_W,error_mm,track_error_mm,baseline_error_mm,tol_mm,dx_mm,dy_mm,dz_mm,vx_mmps,vy_mmps,vz_mmps,fx_nN,fy_nN,fz_nN,sender_error_mm,sender_track_mm'];
+  const lines=['world,beam,radio,sensors,delta_v_mmps,time_s,id,scout,source,angle_deg,solar_W,beam_hit_W,error_mm,track_error_mm,baseline_error_mm,tol_mm,dx_mm,dy_mm,dz_mm,vx_mmps,vy_mmps,vz_mmps,fx_nN,fy_nN,fz_nN,sender_error_mm,sender_track_mm,lap'];
   for(const r of data.rows)for(const u of r.units){
    const packet=u.broadcast||u.received;
-   lines.push([data.world,+opts.beam,+opts.radio,+opts.sensors,data.deltaV,r.t,u.id,+u.scout,u.source??'',u.angle,u.light,u.hit,u.error,u.trackError,u.baseError,data.tolerance,...u.p,...u.v,...u.force,packet?.error??'',packet?.trackError??''].join(','));
+   lines.push([data.world,+opts.beam,+opts.radio,+opts.sensors,data.deltaV,r.t,u.id,+u.scout,u.source??'',u.angle,u.light,u.hit,u.error,u.trackError,u.baseError,data.tolerance,...u.p,...u.v,...u.force,packet?.error??'',packet?.trackError??'',data.lap].join(','));
   }
-  const a=document.createElement('a');a.download='LUNA60-'+data.world+'.csv';
+  const a=document.createElement('a');a.download='LUNA60-'+data.world+(data.lap>1?'-lap'+data.lap:'')+'.csv';
   a.href=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv'}));
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
  }
- return {setup,frame,key,get live(){return live()},state:()=>({data,opts,earlier,passengers,mode,focus,pos,playing})};
+ return {setup,frame,key,get live(){return live()},state:()=>({data,opts,earlier,passengers,mode,focus,pos,playing,waiting,cached:recent.length,history:history.length})};
 }

@@ -64,14 +64,14 @@ const LoomJobs=(()=>{
    try{
     const data=e.data;
     if(data.launch){
-     const {world,design,replay,sectors}=data.launch;
+     const {world,design,replay,sectors,resume}=data.launch;
      const props=LoomModel.physical(design),targets=props.points;
      if(replay)props.points=LoomSearch.perturb(targets,replay.sample);
-     const result=LoomPhysics.run({...props,sectors});
+     const result=LoomPhysics.run({...props,sectors,resume});
      // Recheck the training horizon separately. A later violation of the
      // local approximation must not make the first checkpoint invalid.
      let checkpoint;
-     if(sectors===12){
+     if(sectors===12&&!resume){
       const short=LoomPhysics.run(props);
       const {frames,...meta}=short;
       checkpoint={meta,score:LoomSearch.score(short,targets,world)};
@@ -87,7 +87,7 @@ const LoomJobs=(()=>{
        if(ratio>f.peakStrain){f.peakStrain=ratio;f.peakEdge=k}
       }
      }
-     postMessage({result,score,checkpoint,targets:replay?targets:undefined});return;
+     postMessage({result,score,checkpoint,targets:replay||resume?targets:undefined});return;
     }
     if(data.start){session=(data.start.fit?LoomFit:LoomSearch).create(data.start);step();return}
     if(data.pause!==undefined){paused=data.pause;clearTimeout(timer);if(!paused)step()}
@@ -158,7 +158,7 @@ const LoomJobs=(()=>{
   if(item.job)return;
   designs=designs.filter(i=>i!==item);notify();
  }
- function launch(items,world,update,finish,replay=null,sectors=1){
+ function launch(items,world,update,finish,replay=null,sectors=1,series=null){
   if(!items.length||items.length>32)throw Error('投入は1〜32案を選択してください');
   const todo=items.map(item=>{
    const design=copy(current(item));
@@ -168,7 +168,7 @@ const LoomJobs=(()=>{
   });
   const out=[],w=worker();let ended=false;
   function stop(){ended=true;w.terminate()}
-  function send(){update(out.length,todo.length);w.postMessage({launch:{world,design:todo[out.length].design,replay,sectors}})}
+  function send(){update(out.length,todo.length);w.postMessage({launch:{world,design:todo[out.length].design,replay,sectors,resume:series?.states[out.length]}})}
   function fail(msg){stop();finish(msg)}
   w.onmessage=({data})=>{
    if(ended)return;
@@ -177,6 +177,7 @@ const LoomJobs=(()=>{
    out.push(entry);
    if(out.length<todo.length){send();return}
    stop();
+   if(series){finish(null,out);return}
    for(const test of out){
     const row=designs.find(a=>a.id===test.id);
     if(row&&row.version===test.version){
@@ -193,8 +194,27 @@ const LoomJobs=(()=>{
   w.onerror=e=>{e.preventDefault();fail(e.message||'軌道計算を開始できません')};
   send();return stop;
  }
+ // Advance from a compact solver state. Never feed deformed positions back
+ // as targets, or overwrite a training record with a later lap's result.
+ function stepFleet(entries,restart,update,finish){
+  const items=entries.map(e=>({id:e.id,name:e.name,version:0,original:e.design}));
+  const states=entries.map(e=>restart?undefined:e.result.resume);
+  if(!restart&&states.some(s=>!s))throw Error('終点の状態を取得できません。最初から再試験してください。');
+  return launch(items,entries[0].result.world,update,(error,next)=>{
+   if(error){finish(error);return}
+   for(const [i,e] of next.entries()){
+    const prev=entries[i];
+    e.version=prev.version;
+    if(!restart){
+     e.history={invalid:prev.history?.invalid||!prev.score.valid,
+                failed:prev.history?.failed||prev.score.valid&&!prev.score.passed};
+    }
+   }
+   finish(null,next);
+  },null,12,{states});
+ }
  load();
- return {mark,add,enqueue,remove,cancel,launch,current,notify,pause,rows:run=>datasets.get(run),
+ return {mark,add,enqueue,remove,cancel,launch,stepFleet,current,notify,pause,rows:run=>datasets.get(run),
   subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)},
   get state(){return {designs,progress,paused,capacity,volatile}}};
 })();

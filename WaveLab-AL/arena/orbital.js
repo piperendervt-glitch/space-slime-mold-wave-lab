@@ -56,6 +56,13 @@ function drift(f,p,v){
  const d=-Math.expm1(-1.5*Math.log1p(2*z/R+dot(p,p)/(R*R)));
  return [w*d*x-2*n*v[2],-w*(1-d)*y,w*d*(R+z)+2*n*v[0]];
 }
+// An exit from the assigned window is a measurement, never a stop condition.
+// Propagation through the central body or a non-finite state is not modelled.
+function checkState(f,p,v){
+ const r2=p[0]**2+p[1]**2+(f.radius+p[2])**2,speed2=dot(v,v);
+ if(!Number.isFinite(r2+speed2))throw Error('位置または速度が数値計算の範囲を超えました。');
+ if(r2<=P.planets[f.world].R**2)throw Error('個体または比較機が中心天体に到達しました。衝突後は計算できません。');
+}
 function propagate(f,state,phase,opt,substeps){
  const dt=f.step/substeps;
  let {p,v}=state;
@@ -72,6 +79,7 @@ function propagate(f,state,phase,opt,substeps){
   const k4=accel(add(p,v3,dt),v4,q+f.n*dt);
   const rk=(u,a,b,c,d)=>u.map((x,i)=>x+dt*(a[i]+2*b[i]+2*c[i]+d[i])/6);
   p=rk(p,v,v2,v3,v4);v=rk(v,k1,k2,k3,k4);
+  checkState(f,p,v);
  }
  return {p,v};
 }
@@ -138,7 +146,34 @@ function choose(f,estimate,env,options){
  const decision=opt.angle===0?'正面を保つ':opt.angle>0?'＋X 側に傾ける':'−X 側に傾ける';
  return {opt,decision,scores:pd?null:scores};
 }
-function run({world='earth',units,beam=false,radio=true,sensors=true,sign=1,substeps=2,policy='forecast',limit60=false}){
+// At a lap boundary, the controller and radio are memoryless. Retain the SI
+// live/control states and exact integer occupancy counts, never rounded UI data.
+function snapshot({p,v}){
+ return Object.freeze({p:Object.freeze(p.slice()),v:Object.freeze(v.slice())});
+}
+function restore(f,agents,setup,resume){
+ if(resume==null)return 0;
+ const corrupt=()=>{throw Error('周回の継続データと投入条件を確認してください。')};
+ const {version,lap,bodies}=resume;
+ if(version!==1||resume.setup!==setup||!Number.isSafeInteger(lap)||lap<1||
+    !Number.isSafeInteger((lap+1)*N)||!Array.isArray(bodies)||bodies.length!==agents.length)corrupt();
+ const vector=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite);
+ for(const [i,a] of agents.entries()){
+  const b=bodies[i];
+  for(const key of ['live','base']){
+   const state=b?.[key];
+   if(!vector(state?.p)||!vector(state.v))corrupt();
+   checkState(f,state.p,state.v);
+   a[key]=snapshot(state);
+  }
+  for(const [max,inside,exit,state] of [[b.max,b.inside,b.firstExit,b.live],[b.baseMax,b.baseInside,b.baseFirstExit,b.base]]){
+   if(!Number.isFinite(max)||max<norm(state.p)*1000||!Number.isSafeInteger(inside)||inside<0||inside>lap*N||
+      (exit===null)!==(max<=f.tol*1000)||exit!==null&&(!Number.isFinite(exit)||exit<0||exit>lap*N*f.step))corrupt();
+  }
+ }
+ return lap;
+}
+function run({world='earth',units,beam=false,radio=true,sensors=true,sign=1,substeps=2,policy='forecast',limit60=false,resume=null}){
  if(!Object.hasOwn(worlds,world)||![1,-1].includes(sign)||!['forecast','instant'].includes(policy)||
     !Number.isInteger(substeps)||substeps<1||substeps>16||
     !Array.isArray(units)||!units.length||units.length>12||
@@ -149,13 +184,20 @@ function run({world='earth',units,beam=false,radio=true,sensors=true,sign=1,subs
   id:u.id,slot:(i-(units.length-1)/2)*f.pitch,scout:i%2===0,
   options:optics(u.h,beam,limit60||policy==='instant'),live:init(),base:init()
  }));
+ // Match observable optical responses rather than duplicating the 512
+ // heights per body. Sunlight-only flight intentionally ignores those heights.
+ const setup=JSON.stringify([world,sign,policy,substeps,beam,radio,sensors,limit60,
+  agents.map(a=>[a.id,...(beam?a.options.map(o=>[o.hit,...o.beamForce]):[])])]);
+ const lap=restore(f,agents,setup,resume)+1,start=(lap-1)*N;
  const rows=[];
- const summary=agents.map(a=>({id:a.id,max:0,baseMax:0,inside:0,baseInside:0}));
+ const summary=agents.map(a=>({id:a.id,max:0,baseMax:0,inside:0,baseInside:0,firstExit:null,baseFirstExit:null}));
  for(let k=0;k<=N;k++){
-  const phase=(world==='earth'?PI:0)+TAU*k/N;
-  for(const a of agents)a.broadcast=radio&&sensors&&a.scout?telemetry(f,a,k*f.step):null;
+  const phase=(world==='earth'?PI:0)+TAU*k/N,t=(start+k)*f.step;
+  // Use identical lighting and steering on both sides of a shared endpoint.
+  const localPhase=k===N?(world==='earth'?PI:0):phase;
+  for(const a of agents)a.broadcast=radio&&sensors&&a.scout?telemetry(f,a,t):null;
   const next=[],frame=agents.map((a,i)=>{
-   const ph=phase+a.slot/f.radius;
+   const ph=localPhase+a.slot/f.radius;
    const env=illumination(f,ph,a.live.p),baseEnv=illumination(f,ph,a.base.p);
    const estimate=sense(f,a,agents,radio,sensors);
    const {opt,decision,scores}=choose(f,estimate,env,a.options);
@@ -163,12 +205,13 @@ function run({world='earth',units,beam=false,radio=true,sensors=true,sign=1,subs
    const error=norm(a.live.p)*1000,baseError=norm(a.base.p)*1000;
    const s=summary[i];
    s.max=Math.max(s.max,error);s.baseMax=Math.max(s.baseMax,baseError);
+   if(error>f.tol*1000)s.firstExit??=t;
+   if(baseError>f.tol*1000)s.baseFirstExit??=t;
    if(k<N){
     s.inside+=+(error<=f.tol*1000);s.baseInside+=+(baseError<=f.tol*1000);
     next.push({live:propagate(f,a.live,ph,opt,substeps),
                base:propagate(f,a.base,ph,a.options[0],substeps)});
    }else{
-    s.inside/=N;s.baseInside/=N;
     s.final=error;s.baseFinal=baseError;
     s.passed=s.max<=f.tol*1000;s.basePassed=s.baseMax<=f.tol*1000;
    }
@@ -179,10 +222,25 @@ function run({world='earth',units,beam=false,radio=true,sensors=true,sign=1,subs
     v:mm(a.live.v),baseV:mm(a.base.v),...light,beamForce:opt.beamForce,sunDir:env.sunDir,
     beamDir:[0,0,1],hit:opt.hit,shade:env.shade,baseForce};
   });
-  rows.push({t:k*f.step,phase,shade:illumination(f,phase,zero).shade,units:frame});
+  rows.push({t,phase,shade:illumination(f,localPhase,zero).shade,units:frame});
   for(let i=0;i<next.length;i++)Object.assign(agents[i],next[i]);
  }
- return {world,policy,angles:agents[0].options.map(o=>o.angle),horizon:f.horizon,radius:f.radius,period:f.period,duration:f.period,tolerance:f.tol*1000,
+ const bodies=agents.map((a,i)=>{
+  const s=summary[i],b=resume?.bodies[i];
+  return Object.freeze({live:snapshot(a.live),base:snapshot(a.base),
+   max:Math.max(b?.max??0,s.max),baseMax:Math.max(b?.baseMax??0,s.baseMax),
+   inside:(b?.inside??0)+s.inside,baseInside:(b?.baseInside??0)+s.baseInside,
+   firstExit:b?.firstExit??s.firstExit,baseFirstExit:b?.baseFirstExit??s.baseFirstExit});
+ });
+ const cumulative=summary.map((s,i)=>{
+  const b=bodies[i];
+  s.inside/=N;s.baseInside/=N;
+  return {...s,max:b.max,baseMax:b.baseMax,firstExit:b.firstExit,baseFirstExit:b.baseFirstExit,
+   inside:b.inside/(lap*N),baseInside:b.baseInside/(lap*N),
+   passed:b.firstExit===null,basePassed:b.baseFirstExit===null};
+ });
+ const nextLap=Object.freeze({version:1,lap,setup,bodies:Object.freeze(bodies)});
+ return {lap,cumulative,resume:nextLap,world,policy,angles:agents[0].options.map(o=>o.angle),horizon:f.horizon,radius:f.radius,period:f.period,duration:f.period,tolerance:f.tol*1000,
   pitch:f.pitch*1000,range:1.5*f.pitch*1000,step:f.step,deltaV:f.dv*1000,rows,summary};
 }
 return {run};

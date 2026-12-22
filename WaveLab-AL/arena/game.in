@@ -30,8 +30,10 @@
 <script id="orbital">__ORBITAL__</script>
 <script>const StudioTraining=__TRANSFER__;</script>
 <script>__COSMOS__</script>
+<script id="waveProbe">__WAVEPROBE__</script>
 <script>__INSPECTOR__</script>
 <script>__CHRONICLE__</script>
+<script>__VOYAGESTREAM__</script>
 <script>__VOYAGE__</script>
 <script>const PassiveStudy=__PASSIVE__;</script>
 <script>__GRADIENT__</script>

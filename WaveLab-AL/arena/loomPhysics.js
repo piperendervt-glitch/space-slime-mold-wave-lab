@@ -16,7 +16,7 @@ function acceleration(world,point){
  const {n}=orbit(world);
  return [0,-n*n*point[1]||0,3*n*n*point[2]||0];
 }
-function run({world='earth',points,edges=[],refine=1,sectors=1,stiffness=world==='earth'?1e-6:1e-10}){
+function run({world='earth',points,edges=[],refine=1,sectors=1,resume=null,stiffness=world==='earth'?1e-6:1e-10}){
  if(!Number.isInteger(sectors)||sectors<1||sectors>12)throw Error('観測区間は1〜12を指定してください。');
  // Use the original 1/12-orbit cadence even on extended runs. All snapshots
  // on a shorter run remain bit-identical, without resetting the springs.
@@ -41,6 +41,21 @@ function run({world='earth',points,edges=[],refine=1,sectors=1,stiffness=world==
   const L=length(s,3*i,3*j);
   if(!Number.isFinite(L)||L<=0||used.has(key))throw Error('長さゼロまたは重複した接続があります。');
   used.add(key);a[k]=3*i;b[k]=3*j;degree[i]++;degree[j]++;restLengths.push(L);
+ }
+ // The input geometry always specifies the original unstretched lengths.
+ // Only after computing these lengths do we restore the actual SI states.
+ // The short training path allocates no checkpoint or configuration string.
+ const full=sectors===12,lapFrames=12*framesPerSector;
+ const setup=full?JSON.stringify([world,stiffness,refine,points,edges]):null;
+ let lap=1;
+ if(resume!=null){
+  const {version,state,initialEnergy,energyError,energyScale}=resume;
+  if(!full||version!==1||resume.setup!==setup||!Number.isSafeInteger(resume.lap)||resume.lap<1||
+     !Number.isSafeInteger((resume.lap+1)*lapFrames)||!Array.isArray(state)||state.length!==s.length||
+     !state.every(Number.isFinite)||![initialEnergy,energyError,energyScale].every(Number.isFinite)||
+     energyError<0||energyScale<0)
+   throw Error('紐の継続データ・周回期間・投入条件を確認してください。');
+  s.set(state);lap=resume.lap+1;
  }
  // The Hessian of a taut spring is at most k*I in the edge direction
  // basis. A graph Laplacian bound controls the fastest resolved mode.
@@ -86,7 +101,8 @@ function run({world='earth',points,edges=[],refine=1,sectors=1,stiffness=world==
   for(let i=0;i<2*N;i++)s[i]+=step/6*(sum[i]+d[i]);
   derivative(s,true);
  }
- let initialEnergy=0,energyError=0,energyScale=0;
+ // Compare to the invariant at launch, not to the last lap boundary.
+ let initialEnergy=resume?.initialEnergy??0,energyError=resume?.energyError??0,energyScale=resume?.energyScale??0;
  function save(frame){
   const pos=[],vel=[];
   let speed2=0,y2=0,z2=0,springEnergy=0;
@@ -101,10 +117,11 @@ function run({world='earth',points,edges=[],refine=1,sectors=1,stiffness=world==
   const kinetic=.5*mass*speed2,c=.5*mass*n2;
   const energy=kinetic+springEnergy+c*(y2-3*z2);
   if(!Number.isFinite(energy))throw Error('計算できる範囲を超えました。');
-  if(!frame)initialEnergy=energy;
+  if(!frame&&!resume)initialEnergy=energy;
   energyError=Math.max(energyError,Math.abs(energy-initialEnergy));
   energyScale=Math.max(energyScale,kinetic+springEnergy+c*(y2+3*z2));
-  frames.push({time:sectorTime*frame/framesPerSector,points:pos,velocities:vel,
+  const time=frame===lapFrames?lap*period:(lap-1)*period+sectorTime*frame/framesPerSector;
+  frames.push({time,points:pos,velocities:vel,
     tensions:Array.from(tensions),peakTensions:Array.from(peaks),energy,kinetic,springEnergy});
   peaks.set(tensions);
  }
@@ -113,7 +130,9 @@ function run({world='earth',points,edges=[],refine=1,sectors=1,stiffness=world==
   for(let j=0;j<subdivisions;j++)advance();
   save(frame);
  }
- return {world,frames,period,duration,sectors,radius,n,step,subdivisions,restLengths,
+ const nextLap=full?Object.freeze({version:1,setup,lap,state:Object.freeze(Array.from(s)),
+   initialEnergy,energyError,energyScale}):null;
+ return {world,frames,period,duration,sectors,radius,n,step,subdivisions,restLengths,lap,resume:nextLap,
    stiffness,mass,maxTension,maxStrain,maxRadius,minAltitude,extentRatio:maxRadius/radius,
    fastSpring:world==='sun'&&E>0&&stiffness>1e-10,
    energyError,energyScale,energyDrift:energyScale?energyError/energyScale:0};

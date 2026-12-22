@@ -27,7 +27,7 @@ def build():
                  transfer=json.dumps(transfer,separators=(',',':')), three='/*\n'+read(STUDIO/'LICENSE-Three.txt')+'\n*/\n'+
                  read(ROOT.parent/'legacy/WaveLab/three.min.js'), physics=read(STUDIO/'physics.js'),
                  plate=read(CLAY/'plate.js'), sculpt=payload, legacy=json.dumps(archive,separators=(',',':')))
-    for key in ('model','school','world','deck','orbital','cosmos','inspector','chronicle','voyage','gradient','tether','traces','bundle','strings','loomModel','loomPhysics','loomView','loomSearch','loomFit','loomForces','loomJobs','loomGuide','loomDiagnosis','loomFleet','loomTrials','loom','formationSense','game'):
+    for key in ('model','school','world','deck','orbital','cosmos','waveProbe','inspector','chronicle','voyageStream','voyage','gradient','tether','traces','bundle','strings','loomModel','loomPhysics','loomView','loomSearch','loomFit','loomForces','loomJobs','loomGuide','loomDiagnosis','loomFleet','loomTrials','loom','formationSense','game'):
         parts[key] = read(ROOT/(key+'.js'))
     for key, source in parts.items():
         tag = '__'+key.upper()+'__'
