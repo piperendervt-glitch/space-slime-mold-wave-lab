@@ -1,0 +1,12 @@
+Baseline OK
+E1 empty, flat, signed mirror, step and candidate checks OK
+E2 all nonzero sector displacements point inward. No negative incident-axis force in angle scans.
+E3 unit quaternion OK. Local restoration does not imply convergence.
+E4 partition, charge and thermal differences OK
+E5 year 1, year 1000 and cutoff OK
+E6 annual budget closure (J) 8.3009606e-06
+AL8 illumination and internal-force closure OK
+8 STL and 8 3MF files OK
+N / normalized RMS 426 0.0
+Acoustic CSV synthetic round trip OK
+Verification completed

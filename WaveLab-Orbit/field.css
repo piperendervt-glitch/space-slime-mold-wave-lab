@@ -1,0 +1,28 @@
+#flightDialog #field_empty,#flightDialog #field_before,#flightDialog #field_after{flex:1}
+#fieldPane{margin:0 auto;width:min(100%,660px)}
+#fieldPane .fieldLine,#fieldPane .fieldControls,#fieldPane .fieldLegend,#fieldPane .fieldOptions,#fieldPane label{display:flex;align-items:center;gap:9px}
+#fieldPane .fieldLine{justify-content:space-between;color:#b0cade;font-size:12px}
+#fieldPane .fieldLine strong{color:#e0eff9;font-weight:600}
+#fieldPlot{width:100%;display:block;position:static;height:auto;background:#07131f;border-radius:10px;margin:9px 0}
+#fieldPane .fieldLegend{font:12px 'Segoe UI',sans-serif;color:#b2c9dc}
+#fieldPane .fieldLegend i{height:7px;flex:1;border-radius:4px;background:linear-gradient(90deg,#d8f6ff,#4abdff 27.8%,#0a4aab 44.4%,#030c1a 50%,#a1223e 55.6%,#ff643e 72.2%,#ffdfa1)}
+#fieldPane .fieldLegend small{font-size:11px}
+#fieldPane .fieldControls{margin:10px 0 12px}
+#flightDialog #fieldRun{min-height:32px;padding:7px 13px;color:var(--cyan)}
+#flightDialog #fieldSlider{min-width:0;min-height:28px;background:none;border:0;flex:1;accent-color:var(--cyan);padding:0;margin:0;cursor:pointer}
+#fieldAngle{text-align:right;min-width:41px;font:500 14px 'Segoe UI',sans-serif}
+#fieldPane .fieldOptions{gap:24px;color:#d9e7f3;font-size:12px}
+#fieldPane label{cursor:pointer}
+#fieldPane input:disabled{opacity:.35}
+#fieldMetrics{background:#07131f;border:1px solid #a7c6e126;border-radius:10px;margin-top:15px;padding:12px}
+#fieldMetrics .fieldForces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+#fieldMetrics .fieldForces div{display:grid;gap:2px;color:#a2bfd4}
+#fieldMetrics .fieldForces b{font:500 clamp(12px,3.4vw,19px) "Segoe UI",sans-serif;color:#84f4db}
+#fieldMetrics p{margin:10px 0 0}
+#fieldPane #fieldRisk{color:#ffd194}
+#fieldDetails summary{font-size:12px;color:#a8cadc;cursor:pointer}
+@media(max-width:480px){
+ #fieldPane .fieldLine{font-size:11px}
+ #fieldPane .fieldOptions{gap:16px;font-size:11px}
+ #fieldMetrics{padding:10px}
+}

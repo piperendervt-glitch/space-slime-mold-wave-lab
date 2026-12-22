@@ -1,0 +1,14 @@
+physics-world-tests.cjs PASS inertial force, power and momentum balances, eclipses, continuation, 1/r^2, absorption and perfect reflection, 1 mm differential gravity at 1 au
+studio-core-tests.cjs PASS Studio tile recipes, recovery windows, controls, momentum bounds and time-step convergence.
+studio-experiments.cjs PASS trials 9
+screen.cjs limit 0/100 min 30.98144168484097 median 37.932428517870676 max 46.74160483767734
+mass.cjs limit,hybrid,603,10,11.92,16.506256851716813,23.329344370487416,0,15.65370214089733
+byte match studio-trials.json
+byte match studio-benchmark.csv
+byte match studio-trace.csv
+byte match studio-random.csv
+byte match studio-mass.csv
+build.py LUNA60-Studio.html 7134152
+rebuild matches fff2c9718d7af8b3989cb8cc57a8020ca51491361c8c681ef3b5b709e2401134
+vectors_qa.py PASS 24 vector/frame combinations. Peak relative magnitude error 2.342283744356784e-16 and 3 vector sums verified. History clipping OK.
+separate movie d513f39eec61f27e82dc7c4109c85d95ac45c22360b25f99c253faa0b4061a57

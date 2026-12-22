@@ -1,0 +1,18 @@
+env [0, 0, 0]
+att [0, 0, 0]
+delta [0, 0, 0]
+record [0, 0, 0]
+train [0, 0, 0]
+trained [0, 0, 0]
+trained 140.7892723478844
+ab [0, 0, 0]
+PASS 390
+env [0, 0, 0]
+att [0, 0, 0]
+delta [0, 0, 0]
+record [0, 0, 0]
+train [0, 0, 0]
+trained [0, 0, 0]
+trained 189.44650029420666
+ab [0, 0, 0]
+PASS 1366

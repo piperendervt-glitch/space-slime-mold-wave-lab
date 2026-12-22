@@ -1,0 +1,45 @@
+<section id="space">
+ <div id="sky"></div>
+ <div class="sfTop">
+  <div class="mark"><svg width="38" height="38" viewBox="0 0 44 44" fill="none" stroke="currentColor"><circle cx="22" cy="22" r="15" stroke-opacity=".63"/><ellipse cx="22" cy="22" rx="22" ry="7" transform="rotate(-35 22 22)" stroke-width="1.7"/><circle cx="34.8" cy="11.5" r="2.8" fill="currentColor"/></svg><b>LUNA <i>60</i></b></div>
+  <button id="goLab" title="既存の波動設計と実験 01〜11">実験室 <span>↗</span></button>
+  <div class="sfSpacer"></div>
+  <button id="trainOpen"><i data-g="nn"></i>学習</button>
+  <button id="compareOpen"><i data-g="compare"></i>比較</button>
+  <button id="envOpen" title="詳細設定" aria-label="詳細設定"><i data-g="tune"></i><span>詳細設定</span></button>
+ </div>
+ <div id="flightInfo">
+  <div class="over" id="planetTag">EARTH　/　01</div>
+  <div id="stBox"><b id="sfState"></b><span id="sfTiny"></span></div>
+  <div id="sfDist"></div>
+  <div class="miniLine"><div id="sfMeter"></div></div>
+  <span id="sfTol"></span>
+ </div>
+ <div id="viewTools"><button id="mapToggle"><i data-g="orbit"></i><span>全体マップ</span></button><button id="homeCam" title="視点を戻す"><i data-g="focus"></i></button><button id="clean" title="表示を隠す"><i data-g="eye"></i></button></div>
+ <button id="sfMini" title="全体マップを開く"><canvas id="miniOrbit" width="510" height="270"></canvas><canvas id="miniPlot" width="510" height="278"></canvas></button>
+ <div id="sfPanels">
+  <div id="mapLegend"><span>目標軌道</span><span>飛行済み</span><span>移動予測</span><span>離脱</span><span>再進入</span></div>
+  <div id="mapModes"><button id="globalView">周回全体</button><button id="closeView">偏差を拡大</button><button id="chartView">時間グラフ</button></div>
+  <button id="mapDemo">離脱・再進入の例</button><div id="mapNote"></div>
+  <div id="detailMap"><canvas id="detailChart"></canvas></div>
+ </div>
+ <div id="sfTelemetry"></div>
+ <div id="sfBar">
+  <div class="sfRow">
+    <button id="sPlay" title="再生・一時停止"></button><button id="sRestart" title="最初から"><i data-g="again"></i></button>
+    <span id="sfTime"></span>
+    <div id="sfTrack"><canvas id="sfStrip"></canvas><input type="range" min="0" max="10000" id="sTime" value="0" aria-label="シミュレーション時刻"></div>
+    <select id="sRate" aria-label="時間倍率"><option>0.25×</option><option>1×</option><option>5×</option><option>15×</option><option selected>30×</option><option>60×</option><option>120×</option><option>300×</option><option>600×</option><option>1800×</option><option>3600×</option></select>
+    <button id="logOpen" title="結果と保存"><i data-g="log"></i><span>記録</span></button>
+  </div>
+ </div>
+ <div id="sfToast" hidden></div>
+ <button id="sRestore">表示を戻す</button>
+</section>
+<dialog id="flightDialog">
+ <div id="dialogTop"><b id="sfDialogName"></b><button id="sfClose" aria-label="閉じる">✕</button></div>
+ <div id="sfTabs"></div>
+ <div id="sfBody"></div>
+ <div id="sfFoot"></div>
+</dialog>
+<input type="file" accept=".json" id="sfInput" hidden>

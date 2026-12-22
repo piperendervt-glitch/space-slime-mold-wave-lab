@@ -1,0 +1,24 @@
+import json,base64,re
+from pathlib import Path
+home=Path(__file__).resolve().parent
+def read(s):return (home/s).read_text(encoding='utf-8-sig')
+html=read('base.html')
+def sub(k,v):
+ global html
+ assert html.count(k)==1,k
+ html=html.replace(k,v)
+sub('<body>','<body class="inFlight">')
+sub('<button id="toWave">','<button id="toFlight">宇宙飛行</button><button id="toWave">')
+sub('LUNA 60 ─ Wave Lab ・ 外部照射と人工生命','LUNA 60 ─ 宇宙飛行と Wave Lab')
+sub('</head>','<style>'+read('flight.css')+'</style></head>')
+sub("if(!document.body.classList.contains('design')&&!$('alDlg').open)","if(!document.body.classList.contains('inFlight')&&!document.body.classList.contains('design')&&!$('alDlg').open)")
+assets={p.stem:'data:image/'+('jpeg' if p.suffix=='.jpg' else 'png')+';base64,'+base64.b64encode(p.read_bytes()).decode() for p in sorted((home/'assets').glob('*.*'))}
+bench=json.loads(read('checks/benchmark.json'))
+worker=read('physics.js')+'\nonmessage=e=>{const {c,h,locks}=e.data,train=FlightPhysics.trainer(c,h,locks);for(let i=0;i<c.iterations;i++)postMessage(train())}'
+code='\n;(()=>{\n"use strict";\n'+read('physics.js')+'\nconst MEDIA='+json.dumps(assets)+',TRAINCODE='+json.dumps(worker,ensure_ascii=False)+',PRETRAIN='+json.dumps({k:bench[k] for k in ['best','history']})+';\n'
+for f in ['render','map','flight','panels']:code+=read(f+'.js')+'\n'
+assert '</script>' not in code
+sub('</body>',read('flight.in')+'<script>'+code+'\n})();</script></body>')
+out=home/'LUNA60-Flight.html'
+out.write_text(html,encoding='utf8')
+print(out.name,out.stat().st_size)

@@ -1,0 +1,8 @@
+60GHz-flat1 17408 faces 2097.152 mm3 2.60047 g
+60GHz-ramp1 34832 faces 6356.992 mm3 7.88267 g
+60GHz-trained1 30160 faces 4204.544 mm3 5.21363 g
+60GHz-trained2 22864 faces 3473.408 mm3 4.30703 g
+60GHz-sectors1 30152 faces 4076.544 mm3 5.05491 g
+60GHz-sectors2 23280 faces 3570.688 mm3 4.42765 g
+40kHz-slots 22640 faces 3993.6 mm3 4.95206 g
+40kHz-plate 27760 faces 6451.2 mm3 7.99949 g

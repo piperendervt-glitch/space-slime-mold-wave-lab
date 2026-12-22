@@ -1,0 +1,43 @@
+body:not(.design)>header,body:not(.design)>main{visibility:hidden;pointer-events:none}
+body.design #al{display:none}#toAL{color:var(--accent)}
+#al{position:fixed;inset:0;z-index:5;background:#080e16;display:grid;grid-template-columns:1fr 320px;grid-template-rows:62px 1fr 66px;color:#eaf4fa;font-variant-numeric:tabular-nums}
+.alhead,#alTime,.albrand,.altools,.af,#alKey,#alActions{display:flex;align-items:center;gap:8px}
+.alhead{grid-column:1/-1;padding:0 22px;border-bottom:1px solid #233243;background:#0c131d}
+.albrand{font-size:18px;letter-spacing:1.2px;font-weight:730;margin-right:18px;white-space:nowrap}.albrand svg{color:#70e8d8}.albrand span{font-size:11px;letter-spacing:2.5px;color:#9dacbf;margin-left:8px}
+#al button,#al select,#alForm button{padding:8px 12px;font-size:13px;border-radius:7px}
+#alMode{color:#7fefdc;background:#123334;border-color:#245955;font-weight:600}
+#alStage{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 49% 52%,#162c3b,#091421 55%,#070d14)}
+#alCanvas,#alCanvas canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:none;display:block}
+#alCaption{position:absolute;top:24px;left:26px;pointer-events:none;display:grid;gap:4px;text-shadow:0 2px 5px #050a11}
+#alCaption small,#alLead small{font:600 11px 'Segoe UI',sans-serif;letter-spacing:2.1px;color:#64e6d2}
+#alCaption strong{font-size:clamp(20px,2vw,29px);letter-spacing:.03em}
+#alCaption span,#alKey,#alNotes,#alForm p,.met span,#alLead span{font-size:12px;line-height:1.7;color:#a8bbcf}
+.altools{position:absolute;bottom:20px;right:22px;gap:4px}
+#al .altools button{font-size:12px;padding:6px 10px;background:#0b1522ca}
+#al .altools button.active{background:#123334}
+#alKey{position:absolute;bottom:26px;left:26px;pointer-events:none;flex-wrap:wrap;gap:12px}
+#alKey b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px}
+#alRead{overflow:auto;min-height:0;border-left:1px solid #233243;grid-area:2/2/4/3;padding:22px 19px;background:linear-gradient(150deg,#111d29,#0b111b)}
+#alRead select{width:100%;margin:3px 0}#alPicks{display:flex;flex-wrap:wrap;gap:4px}#alPicks button{flex:1;padding:7px;font-size:12px}
+#alLead{margin:20px 0 12px}#alLead strong{font:500 37px/1.3 'Segoe UI',sans-serif;display:block;letter-spacing:-.6px;color:#f3f8fc}#alLead strong em{font:500 15px 'Segoe UI';color:#a5c1d5;letter-spacing:0}
+.met{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #263343;padding:9px 0;gap:5px}.met b{font:500 14px 'Segoe UI',sans-serif}
+#alGraph{width:100%;height:auto;display:block;margin:12px 0 6px}
+#alNotes{border-top:1px solid #263343;padding:12px 0;white-space:pre-line}
+#alActions{flex-wrap:wrap;gap:5px}#al #alActions button{flex:auto;font-size:12px;padding:7px}
+#alTime{grid-area:3/1/4/2;padding:12px 22px;border-top:1px solid #233243;background:#0c131d}#alPlay{background:#72e5d4!important;color:#052221!important;min-width:40px}
+#alScrub{min-width:32px;flex:1;accent-color:#62e3ce}#alNow{font-size:12px;min-width:72px;text-align:center}
+#alDlg{max-height:90dvh;width:min(480px,94vw);overflow:auto}#alForm{padding:0 20px 20px}
+.af{margin:12px 0;flex-wrap:wrap}.af label{flex:1;color:#9eb4c6;font-size:12px}.af input{display:block;width:100%;background:#0a131e;border:1px solid #2a4052;border-radius:6px;padding:7px;color:white}#alForm h3{font-size:14px;margin:18px 0 8px}#alNotice{position:absolute;left:12px;top:48%;max-width:94%;background:#101e29ed;padding:12px}
+@media(max-width:960px){#al{grid-template-columns:1fr 280px}.albrand span{display:none}#alKey{bottom:60px}#alCaption{left:15px;top:16px}#alTime{padding:8px;gap:4px}}
+@media(max-width:740px){
+ #al{grid-template-columns:1fr;grid-template-rows:50px minmax(220px,1fr) 50px min(37dvh,318px)}
+ #alRead{grid-area:4/1/5/2;padding:10px 14px;border-left:0;border-top:1px solid #2a3744;display:grid;gap:0 12px;grid-template-columns:1fr 1fr;align-content:start}
+ #alPicks,#alNotes,#alActions{grid-column:1/-1}#alPicks select{flex:1}#alLead{grid-area:2/1/3/2;margin:10px 0 0}#alValues{grid-area:2/2/4/3;align-self:center}#alGraph{grid-area:3/1/4/2;margin:5px 0}
+ #alLead strong{font-size:26px}.met{padding:4px 0}.met b{font-size:12px}#alLead small{font-size:10px;letter-spacing:1px}#alNotes,.met span,#alLead span{font-size:11px}#alNotes{padding:7px 0}
+ #alMode{flex:1;max-width:250px}.alhead{padding:0 8px;gap:5px}.albrand{font-size:0;margin-right:0;gap:0}.albrand svg{width:27px}.alhead .space{display:none}
+ #al button,#al select,#al #alPicks button{font-size:12px;padding:7px 8px}#alTime{gap:4px;padding:6px}#alTime button,#alTime select{padding:6px;font-size:11px}
+ #alNow{min-width:52px;font-size:10px}#alCaption{top:10px;left:12px;gap:1px}#alCaption strong{font-size:17px}#alCaption small{font-size:9px}#alCaption span{font-size:10px}.altools{bottom:6px;right:9px}#al .altools button{padding:4px 8px;font-size:11px}#alKey{bottom:38px;left:12px;font-size:10px}#alPlay{min-width:29px}
+ body.design .brand{display:none}#toAL{padding:5px;font-size:11px}
+}
+@media(max-height:620px) and (max-width:740px){#al{grid-template-rows:44px 1fr 46px 22vh}}
+@media(max-width:360px){.albrand{display:none}#al #alPicks button{font-size:11px;padding:6px 4px}}

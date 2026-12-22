@@ -1,0 +1,42 @@
+#flightDialog .prList{display:grid;gap:6px}
+#flightDialog .prRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;text-align:left;justify-content:stretch;gap:18px;padding:10px 14px;align-items:center;white-space:normal;border:1px solid #96b9da21;background:#071522a6;border-radius:10px}
+#flightDialog .prRow:hover{background:#152e41}
+#flightDialog .prRow[aria-pressed=true]{border-color:#5bd4c1b8;background:#113335;box-shadow:inset 3px 0 #72ecd4;color:#fff}
+#flightDialog .prRow span{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+#flightDialog .prRow b{font-weight:600;color:#e6f1ff}
+#flightDialog .prRow small{font-size:11px;line-height:1.4;color:#a8c2d4}
+#flightDialog .prNumbers{text-align:right;white-space:nowrap}
+#flightDialog .prNumbers b{font:500 14px "Segoe UI",sans-serif}
+#flightDialog .prRow strong{padding:5px 9px;font-size:12px;border-radius:6px;letter-spacing:.06em}
+#flightDialog .prYes{background:#55e1bd19;color:#77f4d6}
+#flightDialog .prNo{background:#ff7c5e1f;color:#ffa28b}
+#flightDialog #prHint{margin:0 0 12px}
+#flightDialog .prFoot{width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end;line-height:1.6}
+#flightDialog .prTitle{grid-column:1/-1;font-size:13px;color:#e0f4ff;overflow-wrap:anywhere}
+#flightDialog #prStats{font-size:12px;line-height:1.65;color:#dce9f5}
+#flightDialog #prStats div>span:first-child{display:inline-block;min-width:4em;color:#88a9c1}
+#flightDialog #prStats small{display:block;font-size:11px;color:#afc9df}
+#flightDialog #prActions,#flightDialog .prSave{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+#flightDialog #presetDelete{color:var(--fail);padding-inline:8px}
+#flightDialog .prSave{margin-bottom:12px}
+#flightDialog #prName{min-width:0;flex:1}
+#flightDialog #pr_all,#flightDialog #pr_pass,#flightDialog #pr_fail,#flightDialog #pr_mine{flex:1;padding-inline:6px}
+@media (max-width:660px){
+ #flightDialog .prRow{gap:9px;padding:9px 10px}
+ #flightDialog .prRow small{font-size:10.5px}
+ #flightDialog .prRow strong{padding:5px 7px;font-size:11px}
+ #flightDialog .prNumbers b{font-size:13px}
+ #flightDialog .prFoot{grid-template-columns:minmax(0,1fr);gap:4px}
+ #flightDialog .prTitle{font-size:11px}
+ #flightDialog #prStats{font-size:11px}
+ #flightDialog #prStats small{font-size:10.5px}
+ #flightDialog #prActions button:not(#presetDelete){flex:1}
+ #flightDialog #pr_all,#flightDialog #pr_pass,#flightDialog #pr_fail,#flightDialog #pr_mine{font-size:11px;padding-inline:4px}
+ #flightDialog #prName{font-size:16px}
+}
+@media(max-height:500px){
+ #flightDialog #prStats{font-size:10px;line-height:1.35}
+ #flightDialog .prTitle,#flightDialog #prStats small{font-size:10px}
+ #flightDialog .prFoot{grid-template-columns:minmax(0,1fr) auto;gap:2px 6px}
+ #flightDialog #prActions button{padding:6px;font-size:11px;min-height:31px}
+}

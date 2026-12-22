@@ -1,0 +1,52 @@
+# Space Slime Mold ｜ Wave Lab
+
+電磁波の分布を設計し、その波が物体を押す力を調べ、宇宙で軌道を維持できるかを試すシミュレーションゲーム。初代 Wave Lab から LUNA 60 3D の設計工房までを収録しています。
+
+**[最新のゲーム本体](WaveLab-Studio/LUNA60-Studio.html)**　·　[操作ガイド](WaveLab-Studio/LUNA60-Studio-Report.md)　·　[約53秒の縦動画](WaveLab-Studio/LUNA60-Studio-iPhone.mp4)　·　[自然光と軌道の実験](NATURAL-FLIGHT.md)
+
+GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
+
+## 初めての飛行
+
+1. 「設計工房」→「試行記録」→「設計・学習の見本」→「月・軌道復帰 格子＋NN」を選びます。
+2. 「学習前から設計」で格子と回折層を確認して、そのまま軌道に投入します。失敗したら「再学習」から固定された格子を残して凹凸の高さを探索します。
+3. 「候補を採用」して再投入します。600秒の判定を過ぎても時間を進め、1,071秒付近に再び範囲外へ出る様子を確認してください。見本の「電力 −15%」も試せます。
+4. 「ベクトル」で力の先端の履歴と予測を、「全体マップ」で位置と偏差を観察します。「実験室」から波動設計に戻れます。
+
+## ゲームの発展
+
+| 収録版 | 試せること | ゲーム本体 |
+|---|---|---|
+| 初代 Wave Lab | 波を集める場所と避ける場所を描き、格子を逆設計する | [Wave Lab](WaveLab-AL/legacy/WaveLab/LUNA60-WaveLab.html) |
+| Wave Lab AL | AL1〜AL8・実験1〜6、姿勢・熱・群体・40 kHzの地上試験準備 | [AL](WaveLab-AL/LUNA60-WaveLab-AL.html) |
+| Flight | 宇宙飛行を主画面にして、自由姿勢で学習前後を比較する | [Flight](WaveLab-Flight/LUNA60-Flight.html) |
+| Orbit | 天体、食、照射、判定時間を過ぎた軌道と予測を比較する | [Orbit](WaveLab-Orbit/LUNA60-Orbit.html) |
+| Studio | 2層512セルの造形、照射、学習、軌道投入、再設計を反復する | [Studio](WaveLab-Studio/LUNA60-Studio.html) |
+
+Wave Lab はゲーム全体の名前です。飛行は波動設計の成果を運動として試す機能です。各版は当時の比較試験用に独立した状態で保存しています。初代の集光スコアをそのまま推力へ変換する機能はありません。初代のソースは AL 版のビルド入力も兼ねます。AL の legacy 内には比較試験に必要な小規模な先行計算も収録しています。既存の研究リポジトリ全体やローカルの作業記録は含みません。
+
+## 研究資料と限界
+
+- [初代の操作と理論](WaveLab-AL/legacy/WaveLab/README.md) ／ [AL実験とソースの対応表](WaveLab-AL/README.md) ／ [AL結果](WaveLab-AL/LUNA60-AL-Report.md) ／ [各実験の動画](WaveLab-AL/video)
+- [天体と物理定数](WaveLab-Studio/worlds.md) ／ [Orbitの検証](WaveLab-Orbit/LUNA60-Orbit-Report.md) ／ [Orbitの縦動画](WaveLab-Orbit/LUNA60-Orbit-iPhone.mp4)
+- [工房の9例](WaveLab-Studio/checks/studio-benchmark.csv) ／ [未学習400試験](WaveLab-Studio/checks/studio-random.csv) ／ [質量変更](WaveLab-Studio/checks/studio-mass.csv)
+- [3Dプリント用の試験片](WaveLab-AL/print) ／ [実測入力用CSV](WaveLab-AL/results/measure-template.csv)
+
+学習は製造前の形状探索です。飛行中の材料は形状を保持します。工房の飛行には2層位相板の近似を使い、外部送信機が目標を追跡する条件を含みます。保存した全波解析、簡略化した飛行計算、将来の実機実験は分けて評価します。有限時間の成功から長期自律性は推定できません。
+
+## 再現
+
+Windows、Python 3.12、NumPy、SciPy、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで5版を再構築し、保存した計算と照合します。
+
+~~~powershell
+python verify.py
+python verify.py --full --ui
+~~~
+
+--full は9例の形状探索、未学習400件、質量変更を追加します。--ui は Playwright と Chrome または Chromium を使います。標準試験は保存した電磁場を使用します。GPUでの再計算と動画生成は各版の説明を参照してください。厳密な出力比較ではOS、浮動小数点演算や数値ライブラリの差が現れる場合があります。
+
+Three.js の著作権とライセンスは [LICENSE-Three.txt](WaveLab-Studio/LICENSE-Three.txt) を参照。地球と月のテクスチャは Three.js examples の素材を使用しています。
+
+## 配布ファイルの照合
+
+GitHub 版の工房動画は転送用に再圧縮しています。解像度780×1688、958フレーム、再生時間53.22秒で、元の映像との全フレームの平均SSIMは0.99845です。WaveLab-Studio/checks/rebuild.txt の separate movie は初回配布動画の照合値です。各版のハッシュ一覧は当時の対象ファイルのみを収録しています。今回の自然光試験を含むGitHub版全体の確認にはルートの verify.py を使ってください。

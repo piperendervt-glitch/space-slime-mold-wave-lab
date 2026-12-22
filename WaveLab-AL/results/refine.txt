@@ -1,0 +1,74 @@
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 6.52
+trained 0.4 5.6 23 [0.35711 0.      1.37703] abs 0.13627 box 0.00198 time 1.78
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.77
+trained 0.4 5.6 23 [0.3694  0.      0.89025] abs 0.10891 box 0.01304 time 1.77
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.66
+trained 0.4 5.6 23 [0.36143 0.      1.90136] abs 0.0837 box 0.07845 time 1.72
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 0.97
+trained 0.4 5.6 23 [0.4265  0.      2.37295] abs 0.08902 box 0.1155 time 1.73
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.72
+trained 0.4 5.6 23 [0.59568 0.      1.96284] abs 0.11153 box 0.09029 time 1.73
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.78
+trained 0.4 5.6 23 [0.90157 0.      1.50845] abs 0.12673 box 0.03411 time 1.73
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.74
+trained 0.4 5.6 23 [0.81839 0.      2.17905] abs 0.10781 box 0.06746 time 1.76
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.72
+trained 0.4 5.6 23 [0.51725 0.      2.1964 ] abs 0.14302 box 0.07753 time 1.76
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.77
+trained 0.4 5.6 23 [0.56083 0.      1.6718 ] abs 0.07027 box 0.09759 time 1.76
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.74
+trained 0.4 5.6 23 [0.87433 0.      1.44423] abs 0.08164 box 0.04864 time 1.73
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.73
+trained 0.4 5.6 23 [0.91494 0.      1.96416] abs 0.08005 box 0.06701 time 1.75
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.76
+trained 0.4 5.6 23 [0.63489 0.      2.1289 ] abs 0.06761 box 0.10965 time 1.09
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.73
+trained 0.4 5.6 23 [0.32547 0.      1.34365] abs 0.0735 box 0.08281 time 1.61
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.72
+trained 0.4 5.6 23 [0.76309 0.      1.46172] abs 0.07733 box 0.06336 time 1.59
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.6
+trained 0.4 5.6 23 [0.74625 0.      1.5794 ] abs 0.07824 box 0.06071 time 1.77
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.3
+trained 0.4 5.6 23 [0.54051 0.      1.68965] abs 0.0706 box 0.10205 time 1.84
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.74
+trained 0.4 5.6 23 [0.4623 0.     1.9126] abs 0.07121 box 0.1087 time 1.77
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.71
+trained 0.4 5.6 23 [0.64046 0.      1.52866] abs 0.08334 box 0.06047 time 1.73
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.76
+trained 0.4 5.6 23 [0.60598 0.      1.60379] abs 0.08699 box 0.04726 time 1.75
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.73
+trained 0.4 5.6 23 [0.42454 0.      1.70188] abs 0.07351 box 0.09998 time 1.72
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.76
+trained 0.4 5.6 23 [0.23467 0.      1.47506] abs 0.09866 box 0.07861 time 1.73
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.69
+trained 0.4 5.6 23 [0.37941 0.      1.29081] abs 0.09399 box 0.05007 time 1.69
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.68
+trained 0.4 5.6 23 [0.26824 0.      2.10894] abs 0.08637 box 0.08455 time 1.7
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.68
+trained 0.4 5.6 23 [0.20496 0.      1.75453] abs 0.0905 box 0.07367 time 1.7
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.68
+trained 0.4 5.6 23 [0.29796 0.      1.29585] abs 0.08562 box 0.07283 time 1.68
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.72
+trained 0.4 5.6 23 [0.47057 0.      1.73953] abs 0.07994 box 0.07536 time 1.94
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.95
+trained 0.4 5.6 23 [0.23699 0.      1.96117] abs 0.08192 box 0.08266 time 1.79
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.77
+trained 0.4 5.6 23 [0.14645 0.      1.54752] abs 0.08586 box 0.07015 time 0.93
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.84
+trained 0.4 5.6 23 [0.37857 0.      1.31638] abs 0.08385 box 0.0668 time 1.95
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.86
+trained 0.4 5.6 23 [0.35137 0.      1.41577] abs 0.08136 box 0.058 time 1.74
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.76
+trained 0.4 5.6 23 [0.26923 0.      1.42042] abs 0.08401 box 0.05266 time 1.86
+empty 0.4 5.6 23 [ 0.  0. -0.] abs 0.0 box 3e-05 time 1.83
+trained 0.4 5.6 23 [0.28802 0.      1.83617] abs 0.06753 box 0.10795 time 1.76
+selected {'body': 'trained', 'dx_mm': 0.4, 'sponge_mm': 5.6, 'cycles': 42, 'steps_per_period': 23, 'CFL': 0.5431022789855072, 'cells': 3833037, 'mass_g_proxy': np.float64(9.520660480000002), 'comX': np.float64(-0.03078154174446558), 'comY': np.float64(-1.9407729032231062e-15), 'comZ': np.float64(3.441157642037877), 'Fx': np.float64(0.9149355575789409), 'Fy': np.float64(2.0874358821098365e-06), 'Fz': np.float64(1.9641601379341644), 'Tx': np.float64(-9.030016347752485e-06), 'Ty': np.float64(0.8405822408487539), 'Tz': np.float64(1.4345185860954966e-05), 'abs_W': np.float64(0.08005033839559104), 'box_W': np.float64(3.0878718883173406e-05), 'box_nN': np.float64(0.0670059499504858), 'box_nNmm': np.float64(0.06866145439149633), 'window_nN': np.float64(0.001514268546674999), 'seconds': 1.7514801025390625, 'index': 10, 'period': 10, 'depth': 1.6, 'gap': 5.6, 'shift': 8, 'proxy': 0.4002762039983532}
+empty 0.2 5.6 45 [0. 0. 0.] abs 0.0 box 0.0 time 35.77
+trained 0.2 5.6 45 [0.95918 0.      2.17833] abs 0.07887 box 0.01602 time 18.53
+mirror 0.2 5.6 45 [-0.95927  0.       2.17858] abs 0.07888 box 0.01602 time 18.47
+empty 0.2 8.0 57 [0. 0. 0.] abs 0.0 box 0.0 time 28.58
+trained 0.2 8.0 57 [0.96185 0.      2.19535] abs 0.0783 box 0.01672 time 29.03
+empty 0.13333333333333333 5.6 67 [0. 0. 0.] abs 0.0 box 0.0 time 88.56
+trained 0.13333333333333333 5.6 67 [0.9663  0.      2.20883] abs 0.07884 box 0.00702 time 88.29
+ramp 0.13333333333333333 5.6 67 [ 0.77418 -0.       1.61654] abs 0.0807 box 0.00871 time 87.86
+flat 0.13333333333333333 5.6 67 [ 0.      -0.       1.54423] abs 0.01595 box 0.01281 time 87.9

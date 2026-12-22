@@ -1,0 +1,114 @@
+body.inFlight #al,body.inFlight>main,body.inFlight>header,body:not(.inFlight) #space{display:none!important}
+#space,#flightDialog,#toFlight{--cyan:#78f5de;--mid:#a8bfd1;--fg:#edf6ff;--dim:#6d8ea6;--border:#a5c6e02b;--base:#0c1723;--sun:#ffcb7e;--fail:#ff997c;font-variant-numeric:tabular-nums}
+#space{position:fixed;inset:0;z-index:9;overflow:hidden;background:#030912;color:var(--fg);touch-action:none;isolation:isolate}
+#sky,#sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#space:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#010711d6 0%,#02070f33 17%,transparent 37%,transparent 64%,#02071138 76%,#020912e6 100%);z-index:1}
+#space>*:not(#sky){position:absolute;z-index:2}
+#space button,#space select,#flightDialog button,#flightDialog input,#flightDialog select,#toFlight{border:1px solid var(--border);background:#111e2cc7;border-radius:9px;padding:9px 13px;min-height:38px;font-weight:500;color:var(--fg);font-size:13px;line-height:1.25}
+#space button:hover,#flightDialog button:hover,#space button.sel,#flightDialog button.sel,#toFlight{border-color:#6edfd591;background:#123436;color:var(--cyan)}
+#space button,#space select,.sfTop,.sfRow,#stBox,#sfPanels>div:not(#detailMap),#viewTools,#dialogTop,#sfFoot,#sfTabs,.sfFlex,.mark,.sfTab{display:flex;align-items:center;gap:8px}
+#space svg,#flightDialog svg{display:block;flex:none}.sfSpacer{flex:1}
+#space button:focus-visible,#flightDialog input:focus,#flightDialog select:focus{outline:2px solid var(--cyan)}
+#space .sfTop{left:0;right:0;top:env(safe-area-inset-top);padding:18px 2.6vw;gap:8px}
+.mark{gap:10px;white-space:nowrap;letter-spacing:2px;margin-right:14px}.mark svg{color:var(--cyan)}.mark b{font:700 20px "Segoe UI",sans-serif;letter-spacing:2.2px}.mark i{font-style:normal;color:var(--cyan)}
+#space #goLab{background:transparent;border-color:transparent;border-left:1px solid var(--border);color:var(--mid);border-radius:0;padding:3px 15px;min-height:24px}
+#space #trainOpen{color:var(--cyan)}#space #envOpen{background:#ceeaff15;backdrop-filter:blur(12px)}
+#flightInfo{top:calc(env(safe-area-inset-top) + 104px);left:2.9vw;pointer-events:none;min-width:180px;text-shadow:0 2px 10px #000}
+.over,.sfKicker{font:600 11px/1.5 "Segoe UI",sans-serif;letter-spacing:1.6px;color:var(--mid)}
+#stBox{margin:12px 0 5px;gap:12px}#sfState{font-size:15px;letter-spacing:.08em;color:var(--cyan)}
+#sfState:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;margin:0 8px 2px 0}
+#sfTiny{font-size:12px;color:#d7e7f5}
+#sfDist{font:400 clamp(32px,3.3vw,52px)/1.23 "Segoe UI",sans-serif;letter-spacing:-1px}
+#sfDist small{color:#d1dfeb;font-size:.41em;letter-spacing:0}
+#sfTol,#mapNote{color:#c6d7e6;font-size:12px}
+.miniLine{background:#dae7f734;width:175px;height:3px;margin:10px 0 8px;border-radius:4px}.miniLine>div{height:100%;border-radius:4px;background:var(--cyan)}
+#viewTools{right:2.6vw;top:calc(env(safe-area-inset-top) + 101px);gap:5px}
+#space #viewTools button{padding:8px 10px;backdrop-filter:blur(10px)}
+#space #sfMini{right:2.6vw;bottom:calc(102px + env(safe-area-inset-bottom));padding:0;border-radius:14px;overflow:hidden;display:block;width:247px;background:#081423d9;backdrop-filter:blur(12px)}
+#miniPlot{display:block;width:100%}
+#sfTelemetry{left:2.9vw;bottom:calc(115px + env(safe-area-inset-bottom));display:flex;gap:28px;align-items:end;text-shadow:0 1px 6px #000;pointer-events:none}
+#sfTelemetry div{display:grid;gap:5px;font-size:11px;letter-spacing:.08em;color:#c2d4e2}#sfTelemetry strong{font:500 21px "Segoe UI";letter-spacing:0;color:#fff}#sfTelemetry small{font-size:12px;color:var(--mid)}
+#sfBar{bottom:calc(20px + env(safe-area-inset-bottom));left:2.6vw;right:2.6vw;border:1px solid var(--border);background:#091423e8;backdrop-filter:blur(20px);padding:11px 14px;border-radius:16px}
+#space #sPlay,#flightDialog .primary{background:var(--cyan);color:#04221e;border-color:transparent;font-weight:700}
+#space #sPlay,#space #sRestart,#space #logOpen{padding:8px 10px}#space #sRestart{background:transparent;border-color:transparent}
+#sfTrack{flex:1;position:relative;margin:0 12px;height:34px;min-width:36px}
+#sfTime{font:500 13px "Consolas",monospace;white-space:nowrap;color:#f4fcff}
+#sfStrip,#space #sTime{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;padding:0;background:transparent;outline:none}
+#space #sTime{appearance:none;-webkit-appearance:none;cursor:pointer;opacity:0}
+#sfToast{left:50%;transform:translateX(-50%);bottom:112px;background:#102536ed;max-width:86%;padding:10px 16px;border:1px solid var(--border);color:#dcf7ff;border-radius:10px;font-size:13px}
+#space #sRestore,#space.minimal>*:not(#sky):not(#sRestore),#sfPanels,#space.map #sfMini,#space.map #sfTelemetry,#space.map #sfPanels #detailMap{display:none}
+#space.minimal #sRestore{display:flex;position:absolute;top:16px;right:16px;opacity:.48}
+#space.minimal:before{display:none}
+#space.map #sfPanels{position:absolute;display:block;inset:0;pointer-events:none}
+#sfPanels>div{position:absolute}#mapLegend{bottom:113px;left:3%;font-size:12px;gap:19px!important;flex-wrap:wrap}
+#mapLegend span:before{content:'';width:23px;display:inline-block;border-top:2px dashed #91b4ea;margin:0 6px 3px 0}#mapLegend span:nth-child(2):before{border-top:3px solid #72eed4}#mapLegend span:nth-child(3):before{border-color:#ffc373}
+#mapLegend span:nth-child(n+4):before{border:none;width:8px;height:8px;border-radius:50%;background:#ff8767;margin:0 6px 1px 0}#mapLegend span:nth-child(5):before{background:#77f9dc}
+#mapModes{top:158px;right:2.6vw;pointer-events:auto;gap:4px!important}
+#space #mapModes button{padding:8px;font-size:12px}
+#space #mapNote{bottom:114px;right:3%;max-width:46%;line-height:1.55;text-align:right;display:block;white-space:pre-line}
+#space.map.plot #sfPanels #detailMap{display:block;left:20%;right:5%;top:29%;bottom:25%;min-height:120px}#detailChart{width:100%;height:100%}
+#flightDialog{border:1px solid #385064;border-radius:19px;background:linear-gradient(145deg,#10202f,#0b1420);color:var(--fg);width:min(760px,96vw);max-width:96vw;max-height:93dvh;overflow:hidden;box-shadow:0 25px 80px #000b;font-size:13px;padding:0}
+#flightDialog[open]{display:flex;flex-direction:column}#flightDialog::backdrop{background:#010710a6;backdrop-filter:blur(6px)}
+#dialogTop,#sfFoot{justify-content:space-between;padding:14px 20px;gap:8px;flex-wrap:wrap}
+#dialogTop{font-size:17px}#flightDialog #sfClose{padding:6px 10px;background:none;border:none;min-height:29px}
+#sfTabs{gap:4px;border-bottom:1px solid var(--border);padding:0 18px 11px;overflow:auto;flex:none}
+#sfTabs:empty{display:none}#flightDialog #sfTabs button{font-size:12px;padding:8px 13px;min-height:32px}
+#sfBody{overflow-y:auto;padding:18px 21px;overscroll-behavior:contain;scrollbar-width:thin;min-height:0}
+#sfBody h3{font-size:14px;margin:15px 0 8px;color:#e0f1ff}#sfBody h3:first-child{margin-top:0}
+#sfBody p,#sfFoot small,.sfMuted{font-size:12px;line-height:1.7;color:#aac0d2;margin:7px 0}
+#sfFoot{border-top:1px solid var(--border);background:#0b1520}#sfFoot small{flex:1;margin:0;min-width:92px}
+.sfGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.sfGrid .sfField{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #bfdaff13;padding:8px 0;min-height:53px;cursor:pointer;font-size:13px}
+.sfField small{display:block;font-size:11px;color:#8da6bb;line-height:1.5;margin-top:2px}
+#flightDialog input[type=number],#flightDialog select{padding:7px 8px;min-height:33px;background:#081423;font-size:13px}
+#flightDialog input[type=number]{width:94px;text-align:right}#flightDialog input.invalid{border-color:#ff9070}
+#flightDialog input[type=checkbox]{appearance:none;-webkit-appearance:none;width:38px;min-height:22px;height:22px;padding:2px;border-radius:20px;background:#304354;position:relative;cursor:pointer;margin:0;flex:none}
+#flightDialog input[type=checkbox]:checked{background:#51dfc5}#flightDialog input[type=checkbox]:after{content:'';background:#c6d3df;width:16px;height:16px;border-radius:50%;display:block}#flightDialog input[type=checkbox]:checked:after{transform:translateX(16px);background:#0a2928}
+.sfFlex{flex-wrap:wrap}.sfFlex>*{min-width:0}.sfFlex button{flex:auto}
+.sfBoxes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sfBoxes>div,.sfPanel{background:#0613228c;border:1px solid var(--border);padding:13px 15px;border-radius:11px;min-width:0}
+.sfBoxes strong{display:block;font-size:20px;font-weight:550;margin:3px 0}.sfBoxes p{margin:0!important}
+#flightDialog table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0;table-layout:fixed}
+#flightDialog td,#flightDialog th{text-align:right;padding:7px 4px;border-bottom:1px solid #aecded1f;overflow-wrap:anywhere}
+#flightDialog td:first-child,#flightDialog th:first-child{text-align:left;color:#a1b9cc}
+#trainGraph,#sfComparison{display:block;width:100%;height:170px;margin-top:12px}
+#trainProgress{height:5px;width:100%;accent-color:#6ee6cc}
+#sfHeat{display:block;width:min(100%,320px);aspect-ratio:2;cursor:crosshair;touch-action:none}
+#sfBody .warn,#sfFoot .warn{color:var(--sun)}
+#toFlight{margin:0;padding:6px 9px!important}
+@media(max-width:850px){#sfTelemetry{gap:14px}#sfTelemetry div:nth-child(4){display:none}#space #sfMini{width:202px}#space #mapNote{bottom:145px;max-width:58%}#sfDist{font-size:34px}}
+@media(max-width:660px){
+#space .sfTop{padding:12px 12px;gap:4px}.mark{gap:5px;margin-right:0}.mark svg{width:26px;height:30px}.mark b{font-size:14px;letter-spacing:1px}
+#space button,#space select,#space #viewTools button,#space #logOpen{padding:7px 8px;gap:4px;font-size:12px;min-height:34px}#space #goLab{padding:2px 6px;font-size:11px}#goLab span,#logOpen span,#envOpen span{display:none}
+#space .sfTop button i svg,#space #viewTools button svg{width:15px;height:15px}
+#viewTools{top:calc(72px + env(safe-area-inset-top));right:12px;gap:4px;flex-wrap:wrap;justify-content:end;max-width:158px}
+#flightInfo{top:calc(73px + env(safe-area-inset-top));left:15px;min-width:120px}.over{font-size:10px;letter-spacing:1px}#stBox{margin:7px 0 3px;gap:6px}#sfState{font-size:13px}#sfTiny,#sfTol{font-size:10px}#sfDist{font-size:31px}.miniLine{width:128px;margin:6px 0}
+#sfBar{left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));padding:8px;border-radius:12px}.sfRow{gap:4px}#space #sPlay,#space #sRestart{padding:5px 7px}#sfTrack{margin:0 3px}#sfTime{font-size:11px}#sRate{max-width:62px}
+#sfTelemetry{bottom:calc(83px + env(safe-area-inset-bottom));left:15px;display:grid;grid-template-columns:auto auto;gap:12px 18px}#sfTelemetry div{gap:1px;font-size:10px}#sfTelemetry strong{font-size:16px}#sfTelemetry small{font-size:10px}#sfTelemetry div:nth-child(4){display:grid}
+#space #sfMini{bottom:calc(78px + env(safe-area-inset-bottom));right:12px;width:min(45vw,190px)}
+#sfPanels #mapModes{left:10px;right:10px;top:calc(210px + env(safe-area-inset-top));justify-content:center}
+#sfPanels #mapLegend{left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));gap:8px!important;font-size:10px}
+#mapLegend span:before{width:14px;margin-right:4px}#space #mapNote{left:14px;right:14px;text-align:left;bottom:calc(112px + env(safe-area-inset-bottom));font-size:11px;max-width:none}
+#space.map.plot #sfPanels #detailMap{left:4%;right:4%;top:32%;bottom:23%}
+#sfBody{padding:12px 14px}.sfGrid{grid-template-columns:1fr}#sfFoot,#dialogTop{padding:11px 13px}#sfTabs{padding:0 12px 9px;flex-wrap:wrap}#flightDialog #sfTabs button{padding:6px 9px}
+#flightDialog button{padding:8px 10px;font-size:12px}#sfFoot small{font-size:11px}#dialogTop{font-size:16px}.sfBoxes>div{padding:10px}.sfBoxes strong{font-size:16px}#sfBody p{font-size:11px}
+#al .albrand{display:none}#al #toFlight{font-size:11px}#al #alMode{max-width:none}
+}
+@media(max-height:580px){#sfTelemetry,#space #sfMini{display:none}#flightInfo,#viewTools{top:62px}.sfTop{padding-top:8px!important}#sfBar{bottom:4px;padding:5px}#sfPanels #mapModes{top:114px;left:auto}#space #mapNote{display:none}#sfPanels #mapLegend{bottom:66px}.sfTop button{min-height:30px!important}}
+@media(max-width:374px){#space .sfTop button:not(#envOpen) i,.mark svg{display:none}#sfTelemetry{gap:7px}#sfTelemetry strong{font-size:14px}#sfTime{font-size:10px}#sfPanels #mapLegend{gap:6px!important}}
+#miniOrbit{display:block;width:100%;height:auto}
+#space #mapDemo{position:absolute;right:2.6vw;top:207px;pointer-events:auto;padding:6px 10px;min-height:30px;color:var(--mid);font-size:12px}
+#space #sfMini{box-shadow:0 3px 25px #02081236}
+#flightDialog #sfMessage{overflow-wrap:anywhere}
+#flightDialog #sfBody canvas{max-width:100%}
+#space #sfDist{white-space:nowrap}
+@media(max-width:660px){
+ #space #mapDemo{top:calc(156px + env(safe-area-inset-top));right:12px;min-height:29px;padding:5px 8px;font-size:11px}
+ #space #miniPlot{display:none}
+ #space #sfMini{width:min(45vw,196px)}
+ #flightDialog #sfTabs{flex-shrink:0}
+}
+@media(max-height:605px){#space #mapDemo{display:none}#space.map.plot #sfPanels #detailMap{top:40%;bottom:22%;left:30%}#flightDialog #sfTabs{flex-wrap:nowrap}}
+@media(max-height:480px) and (orientation:landscape){#space:not(.map) #viewTools{top:62px}#flightInfo{transform:scale(.8);transform-origin:top left}#sfPanels #mapModes{top:108px}#space #mapLegend{font-size:10px}#sfBody{padding-top:9px}#sfFoot,#dialogTop{padding:6px 12px}}
+#space.map #clean{display:none}
+#space.minimal #sfPanels{display:none!important}
+#sfDialogName{font-size:clamp(14px,3.9vw,17px)}
+

@@ -1,0 +1,36 @@
+#space #sfNow{margin-top:6px;font:500 12px "Yu Gothic UI",sans-serif;text-shadow:0 1px 5px #03121d}
+#space #miniOrbit{height:112px}
+#space #miniPlot{height:116px;display:block;border-top:1px solid #88adca24}
+#space #forecastOpen{border:0;background:#4556732e;min-height:32px;padding:7px 9px;gap:6px;color:#8aefdf}
+#space #forecastOpen:hover{background:#27767552}
+#space .sfTop button{white-space:nowrap}
+#space #radiationKey,#space.map #waveToggle,#space.map #fluxOpen{display:none}
+#space.radiation:not(.map):not(.minimal) #radiationKey{left:2.9vw;bottom:calc(191px + env(safe-area-inset-bottom));display:grid;justify-items:start;gap:5px;padding:11px 14px;background:#081423d9;border-radius:13px;backdrop-filter:blur(10px);font-size:12px;line-height:1.4}
+#radiationKey i{display:inline-block;width:14px;height:8px;border-radius:3px;background:linear-gradient(90deg,#fa8377,#588df9)}
+#radiationKey b{font-size:11px;color:#c8d6ea;font-weight:500}
+#orders>div{display:grid;grid-template-columns:97px auto 84px;align-items:center;gap:10px;font-size:12px;padding:4px 0}
+#orders span:last-child{text-align:right}#orders i{display:block;border-radius:3px;height:6px;background:#244358}#orders i>i{background:linear-gradient(90deg,#2a8faf,#77fde0)}
+#space.map.plot #sfPanels #detailMap{left:14%;right:6%;top:32%}
+@media(max-width:910px){#space .sfTop button i,.mark b{display:none}#space .mark{margin:0}#space .sfTop{gap:4px}#space .sfTop button{padding:7px 9px}}
+@media(max-width:700px){#space .sfTop .mark b,#space .sfTop button:not(#envOpen) i{display:none}#space .sfTop button{padding:7px 6px;font-size:12px}#space #viewTools{flex-wrap:wrap;max-width:154px}
+#space #waveToggle{order:4}#space #fluxOpen{order:5}
+#space #sfNow{font-size:11px;margin-top:4px}
+#space #forecastOpen{padding:5px;gap:3px}#space #sfMini{width:43vw;bottom:calc(84px + env(safe-area-inset-bottom))}
+#space #miniOrbit{height:80px}#space #miniPlot{height:90px}
+#space.radiation:not(.map):not(.minimal) #radiationKey{font-size:11px;bottom:calc(185px + env(safe-area-inset-bottom));padding:8px 9px;gap:3px;left:13px}
+#space #radiationKey b{font-size:10px}#space #sfTelemetry{grid-template-columns:auto auto;gap:10px}
+#sfTelemetry strong{font-size:14px}#sfTelemetry small{font-size:9px}
+#space.map.plot #sfPanels #detailMap{left:3%;right:3%;top:max(260px,33%);bottom:23%}
+#space #viewTools button{padding:7px}#space .sfTop{left:0;right:0;justify-content:space-between;padding:10px}
+#space #sfDist{font-size:clamp(23px,7.2vw,32px)}#space #planetTag{max-width:50vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:380px){#space .sfTop .mark,#space .sfSpacer{display:none}#space .sfTop{padding:9px 6px}#space .sfTop button{font-size:11px;padding:7px 5px}#space #sfDist{font-size:23px}#space #sfTol{font-size:9px}#space #sfTelemetry{gap:7px}#space #sfTelemetry strong{font-size:12px}#space #sfMini{right:7px;width:45vw}#space #miniOrbit{height:71px}#space #forecastOpen span:last-child{display:none}
+#space.radiation:not(.map):not(.minimal) #radiationKey{font-size:10px;left:8px;padding:6px;bottom:calc(170px + env(safe-area-inset-bottom))}}
+@media(max-height:730px){#space #miniOrbit{height:67px}#space #miniPlot{height:71px}#space #sfMini{bottom:calc(74px + env(safe-area-inset-bottom))}#space.radiation:not(.map):not(.minimal) #radiationKey{bottom:calc(163px + env(safe-area-inset-bottom));gap:2px}}
+@media(max-height:580px){#space.radiation:not(.map):not(.minimal) #radiationKey{bottom:75px;gap:1px;padding:6px;font-size:10px}#space.map.plot #sfPanels #detailMap{left:29%;top:40%;bottom:23%}}
+
+#space .sfTop button#envOpen i{display:flex}#space #envOpen{justify-content:center;min-width:34px}
+#space .sfTop #goLab {border:1px solid var(--border);background:#101f2ac9}
+#space #sfTime{min-width:3.5em}
+@media(max-width:380px){#space .sfTop #envOpen{min-width:30px}#space #sfTime{min-width:2em}}
+@media(max-width:660px) and (min-height:731px){#space #miniOrbit{height:78px}#space #miniPlot{height:91px}}
+@media(min-width:661px) and (max-width:830px){#space #viewTools{max-width:unset}}

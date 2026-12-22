@@ -1,0 +1,22 @@
+<dialog id="studio" aria-labelledby="sdTitle">
+ <div class="sdHeader">
+  <div class="sdLogo"><svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12 18 4 34 12 18 20ZM2 18 18 26 34 18M2 24 18 32 34 24M10 8 26 16M10 16 26 8"/></svg><div><small>LUNA 60　/　STUDIO</small><b id="sdTitle">軌道修正工房</b></div></div>
+  <input type="text" id="sdName" aria-label="設計名" maxlength="24" placeholder="設計名">
+  <button id="sdSave" title="設計と履歴を JSON に保存">保存</button><button id="sdLoad">読込</button><button id="sdClose" autofocus aria-label="設計画面を閉じる">✕</button>
+ </div>
+ <div class="sdNav" id="sdNav"></div>
+ <div class="sdMain">
+  <div class="sdLeft">
+   <div class="sdScene">
+    <div id="sdView"></div>
+    <div id="sdViewTop"><b id="sdViewTag"></b><button id="sdHome" aria-label="視点を初期化">視点リセット</button></div>
+    <div id="sdHint">ドラッグで回転　タップで選択</div>
+    <div id="sdDisplay"><button id="sdExplode">層を分離</button><button id="sdSolo">選択層</button><button id="sdWave">波・推力</button></div>
+   </div>
+   <div id="sdMeters"></div>
+  </div>
+  <div class="sdRight" id="sdPanel"></div>
+ </div>
+ <div class="sdFooter"><button id="sdPrev">戻る</button><div id="sdMsg" role="status"></div><button id="sdNext" class="sdPrimary">次へ</button></div>
+</dialog>
+<input type="file" accept=".json" hidden id="sdFile">

@@ -1,0 +1,35 @@
+<div id="al">
+ <div class="alhead"><div class="albrand"><svg width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 21L10 6Q13 1 16 6L23 18Q26 23 29 18L33 11M2 26L11 11Q13 8 15 11L22 23M11 24L15 17L20 26"/></svg>LUNA 60 <span>WAVE LAB</span></div><button id="toWave">波動設計</button><select id="alMode" aria-label="実験"></select><span class="space"></span><button id="alSettings">条件・保存</button></div>
+ <div id="alStage">
+  <div id="alCanvas"></div>
+  <div id="alCaption"><small id="alKind"></small><strong id="alTitle"></strong><span id="alSub"></span></div>
+  <div class="altools"><button id="alReset" title="斜めから見る">斜め</button><button id="alSection">断面</button><button id="alFocus">追従</button><button id="alSpin">回転</button></div>
+  <div id="alKey"></div><div id="alNotice" hidden></div>
+ </div>
+ <div id="alRead">
+  <div id="alPicks"></div>
+  <div id="alLead"></div><div id="alValues"></div>
+  <canvas id="alGraph" width="600" height="184"></canvas>
+  <div id="alNotes"></div><div id="alActions"></div>
+ </div>
+ <div id="alTime"><button id="alPlay" aria-label="再生・停止">Ⅱ</button><button id="alAgain" title="最初に戻る">↺</button><span id="alNow"></span><input aria-label="時刻" id="alScrub" type="range" min="0" max="10000" value="0"><select aria-label="再生速度" id="alRate"><option>0.1×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>5×</option><option>10×</option><option>50×</option></select><button id="alPhase">位相 1×</button></div>
+</div>
+<dialog id="alDlg"><div class="dhead"><h2>実験条件とデータ</h2><button id="alClose">閉じる</button></div><div id="alForm">
+ <h3>実験 01　固定測定と解放試験</h3>
+ <div class="af"><label>基準入射 W<input id="watts" type="number" min="0" max="5" step=".1" value="1"></label><label>解放時の総質量 g<input id="grams" type="number" min="1" max="100" value="10"></label></div>
+ <p>目標合力を nN で入力。比較表は目標方位に機体の面内軸を合わせ、平面波の受動限界と比較します。電場断面と反力は 60 GHz の有限幅ビームで計算しました。</p>
+ <div class="af"><label>X<input id="tx" type="number" step=".1" value="1"></label><label>Y<input id="ty" type="number" step=".1" value="0"></label><label>Z<input id="tz" type="number" step=".1" value="0"></label></div>
+ <div class="af"><button id="alApply">実験 01 に適用</button><button id="alWaveFit">固定セルを残し再設計</button></div>
+ <p>再設計では波動設計の凹凸と固定マスクを読み、64×64 の単層位相板を探索します。学習前の位相層は変更しません。出力は別の簡略計算です。</p>
+ <h3>同じ単層での比較</h3>
+ <p>現在の波動設計を 60 GHz の位相板として照射します。1 W に規格化し、固定した形状のまま入力、角度、仮定物性を変えます。</p>
+ <div class="af"><button id="inspectBody">比較を計算</button><button id="inspectSave" disabled>比較 CSV</button></div>
+ <div id="bodyCompare"></div>
+ <h3>データ</h3>
+ <div class="af"><button id="alSave">実験 JSON</button><button id="alLoad">復元</button><button id="alCSV">現在の CSV</button></div><input hidden id="alFile" type="file" accept=".json">
+ <p id="alHint"></p>
+ <h3>記録の読み方</h3>
+ <p>水色は入射、黄は出射の代表方向、朱は合力。実験 01 の断面は中心面の Eᵧ。矢印の長さと波の位相は表示用です。物体の時間とは別に再生します。</p>
+ <p>実験 02 以降は個別条件で計算した数値記録です。設定済みの比較対象を切り替えられます。周波数と構造が違うため、ミリ波の計算値を太陽帆には流用しません。実測値は含みません。</p>
+</div></dialog>
+<input hidden type="file" accept=".csv" id="acFile">

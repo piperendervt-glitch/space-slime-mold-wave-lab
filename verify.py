@@ -1,0 +1,47 @@
+"""Build each playable snapshot in a disposable directory. No network or GPU."""
+from pathlib import Path
+import os, shutil, subprocess, sys, tempfile, hashlib
+ROOT = Path(__file__).resolve().parent
+ENV = dict(os.environ, PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1')
+def digest(f):
+    return hashlib.sha256(f.read_bytes()).hexdigest()
+def call(folder, *cmd):
+    result = subprocess.check_output(cmd, cwd=folder, env=ENV)
+    print(folder.name, cmd[-1], 'OK', flush=True)
+    return result
+def check(folder, html):
+    # Reference outputs were made on Windows. Ignore LF/CRLF for HTML only.
+    ref = (folder / html).read_bytes().replace(b'\r\n', b'\n')
+    call(folder, sys.executable, 'build.py')
+    assert (folder / html).read_bytes().replace(b'\r\n', b'\n') == ref, html
+with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
+    w = Path(tmp)
+    for name in ['WaveLab-AL','WaveLab-Flight','WaveLab-Orbit','WaveLab-Studio']:
+        shutil.copytree(ROOT/name, w/name, ignore=shutil.ignore_patterns('__pycache__','*.mp4'))
+    al, studio = w/'WaveLab-AL', w/'WaveLab-Studio'
+    lab = al/'legacy/WaveLab'
+    for test in ['physics.test.cjs', 'mesh.test.cjs']:
+        call(lab, 'node', test)
+    check(lab, 'LUNA60-WaveLab.html')
+    call(al,sys.executable,'verify.py')
+    check(al, 'LUNA60-WaveLab-AL.html')
+    for name in ('Flight', 'Orbit', 'Studio'):
+        folder = w/('WaveLab-'+name)
+        assert digest(folder/'base.html') == digest(ROOT/'WaveLab-AL/LUNA60-WaveLab-AL.html')
+        check(folder,'LUNA60-'+name+'.html')
+    for test in ['physics-world-tests.cjs','orbits.cjs','studio-core-tests.cjs']:
+        call(studio, 'node', test)
+    assert digest(studio/'checks/solar-optics.json') == digest(al/'results/optical.json')
+    for test in ('earth-586','natural-controls','sunlight-orbit'):
+        out = call(studio,'node', test+'.cjs')
+        assert out == (studio/'checks'/(test+'.csv')).read_bytes(), test
+    if '--full' in sys.argv:
+        for test in ('studio-experiments','screen','mass'):
+            call(studio,'node', test+'.cjs')
+        for fn in ('trials.json','benchmark.csv','mass.csv','trace.csv','random.csv'):
+            rel = Path('WaveLab-Studio/checks') / ('studio-'+fn)
+            assert digest(w/rel) == digest(ROOT/rel), fn
+    if '--ui' in sys.argv:
+        for test in ('vectors_qa.py','studio_qa.py'):
+            call(studio,sys.executable,test)
+    print('PASS five builds, dynamics, conservation, and natural-light comparisons')

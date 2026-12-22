@@ -1,0 +1,11 @@
+PASS 1366x768 | score 0.30% -> 6.95%
+PASS 390x844 | score 0.34% -> 7.08%
+一点に集める 7.23% 24 回
+二つに分ける 7.85% 24 回
+三方向に振り分ける 3.97% 24 回
+変える場所を選ぶ 2.03% 24 回
+自由設計 7.11% 24 回
+STL bytes 2781284
+自由設計 0.27% 8 回
+PASS missions, JSON, CSV, STL, acoustic, phase lock, reload
+PASS original Wave Design suite integrated

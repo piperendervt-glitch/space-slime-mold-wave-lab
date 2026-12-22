@@ -1,0 +1,109 @@
+#space .sfTop #studioOpen,#space #studioReturn{background:#143f3cde;color:#99ffe6;border:1px solid #69edd277;font-weight:600}
+#space #studioReturn{pointer-events:auto;display:flex;min-height:28px;margin-top:9px;padding:6px 9px;font-size:11px}
+#space #studioReturn[hidden],#space.map #vectorOpen{display:none}
+#space #viewTools{gap:4px}
+#studio{--line:#98b3d42b;--ink:#e8f4ff;--mut:#9fb5ca;--fresh:#78eddb;--sun:#ffcd83;--bad:#ff937d;position:fixed;inset:0;margin:auto;width:min(1410px,97vw);height:min(930px,96dvh);max-width:none;max-height:none;overflow:hidden;border:1px solid #a7c8ee4a;border-radius:18px;background:#0a1422;color:var(--ink);box-shadow:0 24px 130px #000c;padding:0;font:13px/1.45 "Segoe UI","Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums;isolation:isolate;color-scheme:dark}
+#studio[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+#studio::backdrop{background:#010715cc;backdrop-filter:blur(8px)}
+#studio *{box-sizing:border-box}
+#studio button,#studio select,#studio input:not([type=checkbox]):not([type=range]){display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 11px;min-height:34px;line-height:1.3;font-size:12px;white-space:nowrap;border:1px solid var(--line);border-radius:8px;background:#132437;color:var(--ink);font-weight:500;cursor:pointer;margin:0;min-width:0}
+#studio button:hover,#studio button.sel{color:var(--fresh);background:#113c40;border-color:#66f5d991}
+#studio button:disabled,#studio input:disabled,#studio select:disabled{opacity:.42;cursor:default}
+#studio button.sdPrimary{background:var(--fresh);color:#062322;border-color:transparent;font-weight:700}
+#studio input[type=range]{width:100%;min-width:36px;appearance:auto;height:20px;accent-color:var(--fresh);margin:0;background:none}
+#studio input[type=checkbox]{accent-color:var(--fresh);width:17px;height:17px;vertical-align:middle;margin:0 6px 0 0}
+#studio input[type=number]{width:92px;cursor:text!important}
+#studio button:focus-visible,#studio input:focus-visible{outline:2px solid var(--fresh)}
+.sdHeader,.sdFooter,.sdNav,.sdFlex,.sdLogo,#sdDisplay,#sdViewTop,.sdBetween{display:flex;align-items:center;gap:7px}
+.sdHeader,.sdFooter{padding:11px 18px;background:#0e1b2b}
+.sdHeader{border-bottom:1px solid var(--line)}
+.sdLogo{margin-right:auto;gap:12px;line-height:1.26}.sdLogo b{font-size:17px;letter-spacing:.05em;display:block}.sdLogo svg{color:var(--fresh)}
+#studio small{color:var(--mut);font-size:11px}
+#studio .sdLogo small{color:var(--fresh);letter-spacing:.16em;font-size:10px}
+#studio #sdName{cursor:text;background:#081522;width:185px}
+.sdNav{border-bottom:1px solid var(--line);padding:0 18px;gap:0;overflow-x:auto}
+#studio .sdNav button{padding:12px 19px;border-radius:0;background:none;border-width:0 0 2px;border-color:transparent;color:var(--mut);font-size:13px}
+#studio .sdNav button.sel{border-color:var(--fresh);color:var(--fresh);background:linear-gradient(transparent,#7affda0d)}
+#studio .sdNav button:last-child{margin-left:auto}
+#studio .sdNav span{font:500 11px "Consolas";opacity:.72}
+.sdMain{display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,39%);min-height:0}
+.sdLeft{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;min-width:0;background:#06101d}
+.sdScene{position:relative;isolation:isolate;overflow:hidden}
+#sdView{position:absolute;inset:0;touch-action:none}#sdView canvas{display:block}
+#sdViewTop{position:absolute;left:15px;right:15px;top:13px;justify-content:space-between;pointer-events:none}
+#sdViewTag{font-size:12px;color:#b7eede;font-weight:500;text-shadow:0 1px 5px #000}
+#sdHint{position:absolute;bottom:58px;right:17px;font-size:11px;pointer-events:none;color:var(--mut);text-shadow:0 1px 5px #000}
+#sdDisplay{position:absolute;bottom:13px;right:15px}
+#studio .sdScene button{pointer-events:auto;backdrop-filter:blur(8px);background:#0e2032cf;min-height:29px;padding:6px 10px;font-size:11px}
+#studio .sdScene button.sel{background:#103f42d4}
+#sdMeters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding:15px 0 13px}
+#sdMeters>div{padding:0 1.4vw;min-width:0}
+#sdMeters>div+div{border-left:1px solid var(--line)}
+#sdMeters b{font:500 clamp(16px,1.7vw,25px)/1.44 "Segoe UI";display:block;white-space:nowrap}
+#studio #sdMeters small{white-space:nowrap}
+.sdRight{border-left:1px solid var(--line);min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 19px;scrollbar-width:thin;scrollbar-color:#334a5e transparent;min-width:0}
+.sdFooter{border-top:1px solid var(--line);gap:12px;justify-content:space-between}
+#sdMsg{flex:1;font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+#studio .sdWarn,#studio .sdFail{color:var(--bad)}#studio .sdGood{color:var(--fresh)}
+#studio .sdFooter button{min-width:90px}#studio .sdFooter #sdNext{min-width:134px}
+.sdFlex{flex-wrap:wrap}.sdBetween{justify-content:space-between;flex-wrap:wrap}
+#studio h3{margin:14px 0 8px;font-size:13px;letter-spacing:.04em}
+#studio h3:first-child{margin-top:0}#studio p{line-height:1.63;font-size:12px;color:var(--mut);margin:8px 0}
+#studio .sdSub{margin:13px 0;border-top:1px solid var(--line);padding-top:12px}
+#studio .sdTwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sdCard{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#0d1f31;margin:9px 0}
+#studio .sdCard b{font-weight:600}#studio .sdCard p:last-child{margin-bottom:0}
+#studio .sdBoards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+#studio .sdBoard{display:block;width:100%;padding:5px;position:relative;background:#06101a}
+#studio .sdBoard.sel{border:1px solid var(--fresh)}.sdBoard span{display:block;line-height:1.8;font-size:11px}
+#studio .sdBoard canvas{display:block;width:100%;aspect-ratio:1.2;touch-action:manipulation}
+#studio .sdPalette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:9px 0}
+#studio .sdPalette button{flex-direction:column;gap:4px;padding:6px 2px;font-size:11px}
+#studio .sdPalette canvas{width:32px;height:26px}
+#studio label.sdBar{display:grid;grid-template-columns:minmax(82px,auto) 1fr 64px;align-items:center;gap:9px;font-size:12px;padding:6px 0}
+#studio .sdBar output{text-align:right;color:var(--fresh);font-family:Consolas,monospace}
+#studio .sdToggle{font-size:12px;display:inline-flex;align-items:center;padding:5px 0}
+#studio .sdCellGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:155px;flex-shrink:0}
+#studio .sdCellGrid button{font:600 11px Consolas;min-height:29px;padding:3px 0;border:1px solid transparent;position:relative;text-shadow:0 1px 4px #000;color:white}
+#studio .sdCellGrid button.sel{border:2px solid white}
+#studio .sdCellGrid button.lock:after{content:'';position:absolute;right:2px;top:2px;border-top:6px solid var(--sun);border-left:6px solid transparent}
+#studio .sdCells{display:flex;align-items:center;gap:12px}
+.sdCells>div:last-child{flex:1;min-width:0}
+#studio details{margin:10px 0}#studio summary{font-size:12px;color:#b1e6eb;cursor:pointer;padding:6px 0}
+#studio .sdFull{width:100%}
+#studio #sdSpot{width:100%;height:auto;display:block;background:#05121e;border:1px solid var(--line);border-radius:8px;touch-action:none}
+#studio .sdOptions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}
+#studio .sdOptions label{display:flex;justify-content:space-between;align-items:center;gap:3px;font-size:12px}
+#studio .sdOptions input{max-width:60%}
+#studio .sdReadout{display:grid;grid-template-columns:1fr 1fr;gap:8px}#studio .sdReadout b{display:block;font:500 19px 'Segoe UI'}
+#studio .sdChart{width:100%;height:124px;display:block;margin:9px 0}
+#studio .sdItem{margin:8px 0;border-radius:10px;padding:12px;background:#0d1e30;border:1px solid var(--line)}
+#studio .sdItem:first-child{border-color:#6effd982}
+#studio .sdItem p{margin:6px 0}
+#studio .sdCode{font-family:Consolas,monospace;color:var(--fresh)}
+#studio .sdRule{background:#091421;border-radius:9px;border-left:2px solid var(--sun);padding:10px 13px;margin:11px 0}
+#studio .sdRule p{margin:2px 0}#studio .sdRule b{color:var(--sun)}
+@media(max-width:1000px){#space .sfTop{gap:4px}#space .sfTop .mark b,#space .sfTop button:not(#envOpen) i{display:none}#space .sfTop button{padding:7px 8px}#space .sfTop .mark{margin-right:0}#sdMeters>div{padding:0 8px}.sdMain{grid-template-columns:minmax(0,1fr) minmax(360px,43%)}}
+@media(max-width:740px){#space .sfTop .mark,#space .sfSpacer{display:none}#space .sfTop{justify-content:space-between;gap:3px}#space .sfTop button{font-size:11px;padding:7px 5px}#space #viewTools{max-width:170px;right:9px}#space #viewTools #vectorOpen{order:7}#space #studioReturn{font-size:10px;padding:4px 6px;margin-top:6px}
+#studio{height:100dvh;width:100vw;border:none;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.sdHeader,.sdFooter{padding:9px 10px;gap:5px}.sdLogo svg{display:none}.sdLogo b{font-size:14px}#studio .sdLogo small{font-size:8px;letter-spacing:.1em}
+#studio #sdName{width:min(27vw,140px);font-size:13px}#studio button,#studio select,#studio input:not([type=checkbox]):not([type=range]){min-height:32px;font-size:11px;padding:6px 8px}
+.sdNav{padding:0 6px;justify-content:space-between}#studio .sdNav button{font-size:12px;padding:10px 5px;gap:4px}#studio .sdNav button:last-child{margin:0}
+.sdMain{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,40%) minmax(0,60%)}
+#sdViewTop{left:9px;right:9px;top:6px}#sdViewTag{font-size:10px}#sdHint{display:none}#sdDisplay{bottom:6px;right:7px;gap:4px}
+#studio .sdScene button{font-size:10px;min-height:24px;padding:4px 6px}
+#sdMeters{padding:6px 0}#studio #sdMeters small{font-size:10px}#sdMeters b{font-size:15px;line-height:1.15}
+.sdRight{padding:11px 14px;border-left:0;border-top:1px solid var(--line)}
+#studio .sdBoards{gap:9px;margin:7px 0}#studio .sdBoard canvas{aspect-ratio:1.4}
+#studio .sdFooter button{min-width:auto}#studio .sdFooter #sdNext{min-width:92px}
+#sdMsg{font-size:10px;line-height:1.45}
+#studio .sdPalette button{font-size:10px}
+#studio .sdOptions label{font-size:11px}}
+@media(max-width:375px){#space .sfTop{padding:8px 4px}#space .sfTop button{font-size:10px;padding:6px 4px}#space #goLab span{display:none}#space #sfMini{bottom:76px}
+#studio .sdNav span{display:none}#studio .sdCells{gap:6px}#studio .sdCellGrid{width:128px}.sdHeader{padding:7px 6px}.sdRight{padding:9px}
+#studio #sdName{width:21vw}#studio .sdOptions{grid-template-columns:1fr 1fr;gap:4px}#studio .sdOptions input{width:70px}}
+@media(max-height:540px) and (orientation:landscape){#studio{width:100vw;height:100dvh;border:none;border-radius:0}.sdMain{grid-template-columns:minmax(0,1fr) minmax(340px,45%);grid-template-rows:minmax(0,1fr)}.sdLogo svg,.sdLogo small,#sdHint{display:none}.sdHeader,.sdFooter{padding:4px 9px}#studio .sdNav button{padding:6px 10px}#sdMeters{padding:6px 0}#studio #sdMeters small{font-size:10px}.sdRight{padding:10px}}
+
+#space.map.studioTrial #mapDemo{display:none}
+@media(max-width:740px){#space.map.studioTrial #studioReturn{position:fixed;top:calc(146px + env(safe-area-inset-top));right:12px;margin:0;z-index:4}#space.map.studioTrial #mapModes{pointer-events:none}#space.map.studioTrial #mapModes button{pointer-events:auto}}
+@media(max-width:740px) and (max-height:540px) and (orientation:landscape){#space.map.studioTrial #studioReturn{top:154px}}
