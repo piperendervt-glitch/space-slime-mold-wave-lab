@@ -20,7 +20,9 @@ main{min-height:0;flex:1;display:grid;grid-template-columns:1fr clamp(334px,30vw
 #scene{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 48% 42%,#18314c,#081727 56%,#030a14)}
 #model{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #cap,.tools,.legend,.overlay,#notice{position:absolute}#cap,.legend{pointer-events:none;text-shadow:0 1px 6px #050912}
-#cap{left:19px;top:17px}#cap b{color:var(--mint);font-size:11px;letter-spacing:.12em}#cap p{color:var(--sub);font-size:12px;margin-top:5px}
+#cap{left:19px;top:17px}#cap b{color:var(--mint);font-size:11px;letter-spacing:.12em}
+#size{pointer-events:auto;color:var(--sub);font-size:12px;font-weight:500;padding:3px 0;margin-top:2px;background:transparent;border:0;border-radius:0;border-bottom:1px dashed #597186}
+#size:hover,#size:focus-visible{color:var(--mint)}#size::after{content:' ▾';color:var(--mint)}
 .tools{right:15px;top:17px;gap:5px}.tools button,.overlay button{padding:5px 9px;background:#081526d9;font-size:12px}
 .overlay{right:14px;bottom:15px;display:flex;gap:4px}
 .legend{left:17px;bottom:20px;font-size:12px}.legend i{font-style:normal}
@@ -44,12 +46,25 @@ dialog{background:#0e1f2d;color:var(--ink);padding:20px;border:1px solid #3a5063
 dialog::backdrop{background:#02080ebf}dialog p{font-size:13px;margin:11px 0;color:#c5d7e6}dialog h3{color:var(--mint)}dialog label{display:flex;justify-content:space-between;margin-top:15px}
 table{border-collapse:collapse;font-size:13px;width:100%;margin:12px 0}td,th{border-bottom:1px solid var(--border);text-align:right;padding:7px 4px}th{font-size:11px;color:var(--sub)}td:first-child,th:first-child{text-align:left}tr.selected{color:var(--mint);background:#163631}
 #compareRows tr{cursor:pointer}
+#dimensions{border:1px solid #344e62;border-radius:10px;padding:10px 12px;margin:12px 0 0;min-width:0}
+#dimensions legend{font-weight:600;color:var(--mint);padding:0 5px}
+.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.presets button{padding:8px 2px;font-size:12px}
+.presets small{display:block;font-size:11px;font-weight:400}
+.presets button[aria-pressed=true] small{color:inherit}
+.measures{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.measures label{display:block;font-size:12px;margin-top:10px}
+.measures input{margin-top:4px;width:100%;padding:6px 8px;border:1px solid #39556b;border-radius:6px;background:#081727;cursor:text;font-size:16px}
+.measures input:invalid{border-color:var(--gold)}
+#panelInfo{display:block;text-align:left;font-size:12px;color:var(--mint);margin-top:9px}
+#panelInfo.warn{color:var(--gold)}
+@media(max-width:580px){.presets{grid-template-columns:repeat(2,minmax(0,1fr))}.presets button{padding:6px 2px}#dimensions{padding:7px 9px}#ranking table{font-size:11px}#ranking button{padding-inline:5px}}
 @media(max-width:1090px){nav button{gap:4px;font-size:12px;padding-inline:0}nav svg{width:25px}.legend{font-size:11px;gap:7px;bottom:55px}section{padding:12px}.overlay button{padding-inline:6px}}
 @media(max-width:790px),(max-width:980px) and (min-height:940px){
  header,footer,nav{padding:6px 10px;gap:5px}header h1{font-size:15px;padding:0;border:none;margin:0}header strong{display:none}header svg{width:22px}button,select{font-size:12px;padding:6px 8px}
  nav{gap:4px;padding:5px 7px}nav button{flex-direction:column;gap:0;font-size:10px;padding:4px 0}nav svg{height:22px;width:28px}
  main{display:flex;flex-direction:column}#scene{flex:1}aside{height:clamp(218px,36dvh,385px);border-left:0;border-top:1px solid var(--border)}
- #cap{top:8px;left:10px}#cap b{font-size:9px}h2{font-size:16px;margin:1px 0}#cap p{font-size:11px;margin:1px 0}
+ #cap{top:8px;left:10px}#cap b{font-size:9px}h2{font-size:16px;margin:1px 0}#size{font-size:11px;margin:1px 0}
  .tools{top:8px;right:8px;gap:4px}.tools button,.overlay button{padding:5px 7px;font-size:11px}
  .overlay{bottom:9px;right:9px}.legend{bottom:16px;left:10px;gap:6px}.legend i{display:none}
  section{padding:9px 13px}dl{margin-top:5px}dd{font-size:14px;margin:0}#acc{font-size:26px}h3{font-size:14px}.angles{margin:6px 0;font-size:12px;gap:5px 8px}
@@ -63,7 +78,7 @@ table{border-collapse:collapse;font-size:13px;width:100%;margin:12px 0}td,th{bor
 <header><svg viewBox="0 0 28 28" fill="none" stroke="#75f0d4" stroke-width="1.3"><path d="M14 2 26 8 26 20 14 26 2 20 2 8Z M2 8 14 14 26 8 M14 14V26 M8 5 20 11 20 23 M8 11 8 23 M8 11 20 5"/></svg><strong>LUNA 60</strong><h1>複合個体の光圧実験</h1><button id="compare" class="push">形状比較</button><button id="settings">詳細設定</button></header>
 <nav id="shapes" aria-label="結合の形を選択"></nav>
 <main><div id="scene"><canvas id="model"></canvas>
-<div id="cap"><b>SW29　/　ASSEMBLY</b><h2 id="name"></h2><p id="size"></p></div>
+<div id="cap"><b>SW29　/　ASSEMBLY</b><h2 id="name"></h2><button id="size" title="板の寸法と質量を変更" aria-haspopup="dialog"></button></div>
 <div class="tools"><button id="home">斜め</button><button id="side">側面</button><button id="top">上面</button></div>
 <div class="legend"><span style="color:var(--blue)">入射</span><span style="color:var(--gold)">反射</span><span style="color:var(--mint)">力</span><i style="color:var(--pink)">トルク</i></div>
 <div class="overlay"><button id="rays">光路</button><button id="force">力</button><button id="ghost">透視</button><button id="split">分解</button></div>
@@ -78,12 +93,25 @@ table{border-collapse:collapse;font-size:13px;width:100%;margin:12px 0}td,th{bor
 <footer><button id="play" aria-label="再生・停止">▶</button><button id="reset" aria-label="先頭へ">↺</button><span id="time">0 s</span><input type="range" id="scrub" min="0" max="300" value="0" step=".1" aria-label="実験時間"><small id="durationLabel">300 s</small>
 <select id="speed" aria-label="倍率"><option>1×</option><option>5×</option><option selected>15×</option><option>30×</option><option>60×</option></select><button id="save">CSV</button></footer>
 <dialog id="prefs"><div class="row"><h3>外部光と物理条件</h3><button class="push" data-close>閉じる</button></div>
+<fieldset id="dimensions"><legend>板 1 枚の寸法と質量</legend>
+<div class="presets">
+<button data-mm="50" data-g="10">標準<small>50 mm ・ 10 g</small></button>
+<button data-mm="25" data-g="2.5">一辺 ½・面密度一定<small>25 mm ・ 2.5 g</small></button>
+<button data-mm="25" data-g="1.25">一辺 ½・相似縮小<small>25 mm ・ 1.25 g</small></button>
+<button data-mm="12.5" data-g="0.625">一辺 ¼・面密度一定<small>12.5 mm ・ 0.625 g</small></button>
+</div>
+<div class="measures">
+<label>一辺 mm<input id="sideMM" type="number" inputmode="decimal" min="5" max="100" step=".01" value="50" required><small>5 〜 100 mm</small></label>
+<label>1 枚の質量 g<input id="panelG" type="number" inputmode="decimal" min=".05" max="100" step=".001" value="10" required><small>0.05 〜 100 g</small></label>
+</div>
+<output id="panelInfo" for="sideMM panelG" aria-live="polite"></output>
+</fieldset>
 <label for="rho">全板の鏡面反射率 <output id="rv"></output></label><input type="range" id="rho" min="0" max="100" value="65">
 <label for="flux">放射照度 <output id="fv"></output></label><input type="range" id="flux" min="0" max="3000" value="1361">
 <label><span>自由回転を計算</span><input id="free" type="checkbox" checked></label>
-<p>50 mm 角・10 g の薄板を剛結。入射角は ＋Z から測り、方位角は XY 面の ＋X から ＋Y へ測ります。設定変更で最初から再計算します。</p>
+<p>同じ正方形の薄板を剛結します。寸法と質量は全形状に共通で、変更すると最初から再計算します。入射角は ＋Z から、方位角は XY 面の ＋X から ＋Y へ測ります。</p>
 <p>重力なし、両面不透明の鏡面。入射光の影と多重反射を計算し、吸収分は等方的に放熱すると仮定します。光の点の速度、矢印の長さ、表示用の厚みは模式的です。面を分解しても計算は結合時のままです。</p>
-<p>カメラは重心を追います。光路は代表光線です。物理ニューラルネットワークの回折、継ぎ目、内部回路、熱変形は未計算。自由回転を切ると姿勢を外部拘束します。</p><button id="factory">標準の条件に戻す</button></dialog>
+<p>カメラは重心を追い、板の一辺に合わせて拡大します。軌跡は板と同じ縮尺です。矢印の目盛りは寸法で変わるので、力の比較には数値を使ってください。物理ニューラルネットワークの回折、継ぎ目、内部回路、熱変形は未計算。自由回転を切ると姿勢を外部拘束します。</p><button id="factory">標準の条件に戻す</button></dialog>
 <dialog id="ranking"><div class="row"><h3>同じ光での初期応答</h3><button class="push" data-close>閉じる</button></div><p>共通の初期姿勢に戻して比較します。行を選ぶと、その形を試せます。</p>
 <table><thead><tr><th>形</th><th>質量<br>g</th><th>受光<br>W</th><th>加速度<br>µm/s²</th><th>トルク<br>nN·mm</th></tr></thead><tbody id="compareRows"></tbody></table>
 <p id="rankNote"></p><p>重心に対するトルクがゼロでも、姿勢が乱れた後に自力で戻るとは限りません。</p></dialog>
@@ -4188,6 +4216,54 @@ return {flight,inertia,rotate,unrotate,freeRotation};
 if(typeof module!=='undefined')module.exports=Dynamics29;
 
 ;
+// SW29. Geometrically similar thin, rigid panels with a common mass per panel.
+// Coordinates in the optics and rendering meshes stay in panel-side units.
+const Panel29=(()=>{
+'use strict';
+const node=typeof module!=='undefined' && module.exports;
+const O=node?require('./optical.js'):Optics29,D=node?require('./dynamics.js'):Dynamics29;
+function configure(sideMM=50,panelG=10){
+  if(!Number.isFinite(sideMM)||!Number.isFinite(panelG)||sideMM<5||sideMM>100||panelG<.05||panelG>100)
+    throw RangeError('invalid panel dimensions');
+  const s=sideMM/50,m=panelG/10,area=s*s;
+  const standard=s===1&&m===1;
+  const geometry=id=>{
+    const body=O.geometry(id);
+    body.grams=panelG*body.faces.length;
+    return body;
+  };
+  function solve(id,direction,rho=.65,flux=1361,collect=false){
+    // With identical dimensionless ray paths, incident power scales as area.
+    const v=O.solve(id,direction,rho,flux*area,collect);
+    if(standard)return v;
+    v.flux=flux;
+    v.grams=panelG*v.faces.length;
+    v.acceleration=O.mul(v.force,1/v.grams);
+    v.projection*=area;
+    v.torque=O.mul(v.torque,s);
+    v.errL*=s;
+    for(const panel of v.detail){
+      panel.area*=area;
+      panel.torque=O.mul(panel.torque,s);
+    }
+    return v;
+  }
+  // J/J0 = m*s² and torque/torque0 = s³. Thus a reference body at
+  // flux*s/m has the same attitude history, but p and v are 1/s as large.
+  // Keep the angular time resolution for light builds and retain 2 s exports.
+  const substeps=Math.max(1,2**Math.ceil(Math.log2(s/m)/2)),step=2/substeps;
+  function flight(id,direction,rho=.65,flux=1361){
+    if(standard)return D.flight(id,direction,rho,flux,300,2);
+    const raw=D.flight(id,direction,rho,flux*(s/m),300,step);
+    return raw.filter((_,i)=>i%substeps===0).map(h=>({...h,p:O.mul(h.p,s),v:O.mul(h.v,s)}));
+  }
+  return Object.freeze({sideMM,panelG,s,area,step,geometry,solve,flight});
+}
+return configure;
+})();
+if(typeof module!=='undefined')module.exports=Panel29;
+
+;
 (()=>{
 'use strict';
 const O=Optics29,D=Dynamics29,$=id=>document.getElementById(id),ids=Object.keys(O.catalog),pi=Math.PI,deg=pi/180;
@@ -4202,6 +4278,8 @@ function icon(id){
  return '<svg viewBox="0 0 36 30">'+g.faces.map((face,i)=>'<polygon stroke-width="1.15" stroke="'+palette[i]+'" fill="'+palette[i]+'" fill-opacity=".22" points="'+[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(p=>xy(point(face,...p))).join(' ')+'"/>').join('')+'</svg>'
 }
 let current='cube',body,beam=unit([-1,-2,-3]),rho=.65,flux=1361,free=true,clock=0,playing=false,history=null,loads=null,present=null,yaw=38,pitch=28,zoom=1;
+let panel=Panel29();
+const presets=document.querySelectorAll('#dimensions button');
 const opts={rays:true,force:true,ghost:false,split:false},mark=(id,b)=>$(id).setAttribute('aria-pressed',String(b));
 for(const [i,id] of ids.entries()){
  const button=document.createElement('button');button.id='pick-'+id;button.title=O.geometry(id).label;
@@ -4259,7 +4337,7 @@ function vector(color){
 }
 const net=vector(0x65ffce),turn=vector(0xe0a6ff);
 function setArrow(a,d,k){
- const l=norm(d);a.visible=opts.force&&!opts.split&&l>1.e-7;
+ const l=norm(d);a.visible=opts.force&&!opts.split&&l>k*1.e-9;
  if(!a.visible)return;
  a.setDirection(vec(unit(d)));a.setLength(.52+.82*Math.min(1,l/k),.115,.084)
 }
@@ -4285,13 +4363,13 @@ function displayModel(){
   m.g.position.copy(vec(add(sub(V(axis,s),com),mul(apart,s===0?.93:.49))));
   const mat=m.face.material;
   mat.transparent=opts.ghost;mat.depthWrite=!opts.ghost;mat.opacity=opts.ghost?.28:1;
-  mat.emissive.set(palette[i]);mat.emissiveIntensity=.07*Math.min(1,loads.detail[i].total/2);
+  mat.emissive.set(palette[i]);mat.emissiveIntensity=.07*Math.min(1,loads.detail[i].total/(2*panel.area));
  }
  origin.visible=!opts.split;
- setArrow(net,loads.force,18);setArrow(turn,loads.torque,240);
+ setArrow(net,loads.force,18*panel.area);setArrow(turn,loads.torque,240*panel.area*panel.s);
  let ix=0;
  if(opts.rays&&!opts.split)for(const {path,W} of loads.rays){
-  if(W<1.e-6)continue;
+  if(W<1.e-6*panel.area)continue;
   for(let k=1;k<path.length;k++){
    const s=segment(ix++),color=k===1?0x70ceff:0xffb667;
    s.line.visible=s.dot.visible=true;s.line.material.color.set(color);s.dot.material.color.set(color);
@@ -4302,7 +4380,7 @@ function displayModel(){
  }
  for(;ix<lines.length;ix++)lines[ix].line.visible=lines[ix].dot.visible=false;
  const pos=trailGeometry.attributes.position;
- let j=0;for(const f of history||[]){if(f.t>clock)break;pos.setXYZ(j++,...mul(sub(f.p,present.p),20))}
+ let j=0;for(const f of history||[]){if(f.t>clock)break;pos.setXYZ(j++,...mul(sub(f.p,present.p),1000/panel.sideMM))}
  pos.setXYZ(j++ ,0,0,0);pos.needsUpdate=true;trailGeometry.setDrawRange(0,j);trail.visible=!opts.split;
  $('stage').textContent=opts.split?'分解表示':!flux?'照射なし':!free?'姿勢固定':norm(present.omega)>1.e-7?'回転中':'自由回転';
 }
@@ -4338,20 +4416,26 @@ function readout(){
  $('faces').innerHTML=l.detail.map((z,i)=>'<div class="item"><span style="color:'+palette[i]+'">面 '+(i+1)+' ・ '+(l.faces[i][1]<0?'−':l.faces[i][1]>0?'＋':'')+'XYZ'[l.faces[i][0]]+'</span><div><b style="width:'+100*z.direct/mx+'%;background:'+palette[i]+'"></b></div><span>'+fmt(z.direct)+' W</span></div>').join('');
  $('heat').textContent='吸収 '+fmt(l.heat)+' W　外へ反射 '+fmt(l.escaped)+' W　¹ nN·mm'
 }
+function trajectory(){
+ if(history)return history;
+ if(free)history=panel.flight(current,beam,rho,flux);
+ else{
+  const a=mul(panel.solve(current,beam,rho,flux).acceleration,1.e-6);
+  history=Array.from({length:151},(_,i)=>({t:2*i,p:mul(a,2*i*i),v:mul(a,2*i),q:[0,0,0,1],omega:[0,0,0]}))
+ }
+ return history
+}
 function seek(t){
  clock=clamp(t,0,300);
  if(clock>=300)play(false);
- if(!history){
-  if(free)history=D.flight(current,beam,rho,flux,300,2);
-  else{
-   const a=mul(O.solve(current,beam,rho,flux).acceleration,1.e-6);
-   history=Array.from({length:151},(_,i)=>({t:2*i,p:mul(a,2*i*i),v:mul(a,2*i),q:[0,0,0,1],omega:[0,0,0]}))
-  }
+ // Changing inputs only needs the initial response. Integrate on play, scrub or export.
+ if(clock===0)present={p:[0,0,0],v:[0,0,0],q:[0,0,0,1],omega:[0,0,0]};
+ else{
+  const track=trajectory(),i=Math.min(149,Math.floor(clock/2)),a=track[i],b=track[i+1],s=(clock-a.t)/2;
+  const blend=key=>add(mul(a[key],1-s),mul(b[key],s));
+  present={p:blend('p'),v:blend('v'),q:unit(blend('q')),omega:blend('omega')};
  }
- const i=Math.min(149,Math.floor(clock/2)),a=history[i],b=history[i+1],s=(clock-a.t)/2;
- const blend=key=>add(mul(a[key],1-s),mul(b[key],s));
- present={p:blend('p'),v:blend('v'),q:unit(blend('q')),omega:blend('omega')};
- loads=O.solve(current,D.unrotate(present.q,beam),rho,flux,true);
+ loads=panel.solve(current,D.unrotate(present.q,beam),rho,flux,true);
  displayModel();readout();draw(performance.now())
 }
 let last=0;
@@ -4367,9 +4451,12 @@ function fresh(){
  play(false);history=null;angleText();seek(0)
 }
 function select(id){
- current=id;body=O.geometry(id);
+ current=id;body=panel.geometry(id);
  for(const x of ids)mark('pick-'+x,x===id);
- $('name').textContent=body.label;$('size').textContent=body.faces.length+' 枚　'+body.grams+' g　50 mm 角';
+ $('name').textContent=body.label;$('size').textContent=body.faces.length+' 枚　'+fmt(body.grams)+' g　'+panel.sideMM+' mm 角';
+ $('panelInfo').classList.remove('warn');
+ $('panelInfo').textContent=labels[ids.indexOf(id)]+'　合計 '+fmt(body.grams)+' g　面密度 '+fmt(panel.panelG*1000/panel.sideMM**2)+' kg/m²';
+ for(const b of presets)b.setAttribute('aria-pressed',String(panel.sideMM===+b.dataset.mm&&panel.panelG===+b.dataset.g));
  $('split').disabled=id==='plate';if(id==='plate')opts.split=false;
  mark('split',opts.split);fresh();resize()
 }
@@ -4387,19 +4474,20 @@ function adjust(){
 function compare(){
  const box=$('compareRows');box.replaceChildren();
  for(const [i,id] of ids.entries()){
-  const v=O.solve(id,beam,rho,flux),tr=document.createElement('tr');
+  const v=panel.solve(id,beam,rho,flux),tr=document.createElement('tr');
   tr.className=id===current?'selected':'';tr.dataset.id=id;
   tr.innerHTML='<td><button>'+labels[i]+'</button></td>'+[v.grams,v.power,norm(v.acceleration),norm(v.torque)].map(x=>'<td>'+fmt(x,3)+'</td>').join('');
   tr.onclick=()=>{$('ranking').close();select(id)};box.append(tr)
  }
- $('rankNote').textContent='照度 '+flux+' W/m²、鏡面反射率 '+fmt(rho*100)+'%。受光量は外から最初に入る分だけを合計。反射して別の板を照らす光を重複計上しません。';
+ $('rankNote').textContent=panel.sideMM+' mm 角、1 枚 '+panel.panelG+' g、照度 '+flux+' W/m²、鏡面反射率 '+fmt(rho*100)+'%。受光量は外から最初に入る分だけを合計。反射して別の板を照らす光を重複計上しません。';
  play(false);$('ranking').showModal()
 }
 function save(){
- const lines=['shape,seconds,free,flux_W_m2,rho,beam_x,beam_y,beam_z,x_m,y_m,z_m,vx_m_s,vy_m_s,vz_m_s,qx,qy,qz,qw,omega_x,omega_y,omega_z,input_W,heat_W,escape_W,fx_nN,fy_nN,fz_nN,tx_nN_mm,ty_nN_mm,tz_nN_mm'];
- for(const h of history){
-  const v=O.solve(current,D.unrotate(h.q,beam),rho,flux);
-  lines.push([current,h.t,+free,flux,rho,...beam,...h.p,...h.v,...h.q,...h.omega,v.power,v.heat,v.escaped,...D.rotate(h.q,v.force),...D.rotate(h.q,v.torque)].join(','))
+ const lines=['shape,seconds,free,flux_W_m2,rho,beam_x,beam_y,beam_z,x_m,y_m,z_m,vx_m_s,vy_m_s,vz_m_s,qx,qy,qz,qw,omega_x,omega_y,omega_z,input_W,heat_W,escape_W,fx_nN,fy_nN,fz_nN,tx_nN_mm,ty_nN_mm,tz_nN_mm,side_m,panel_kg,body_kg,integration_step_s'];
+ for(const h of trajectory()){
+  const v=panel.solve(current,D.unrotate(h.q,beam),rho,flux);
+  lines.push([current,h.t,+free,flux,rho,...beam,...h.p,...h.v,...h.q,...h.omega,v.power,v.heat,v.escaped,...D.rotate(h.q,v.force),...D.rotate(h.q,v.torque),
+    panel.sideMM/1000,panel.panelG/1000,body.grams/1000,free?panel.step:0].join(','))
  }
  const a=document.createElement('a');a.download='SW29-'+current+'.csv';a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)
 }
@@ -4411,11 +4499,29 @@ for(const id of ['theta','phi']){
 }
 $('normal').onclick=()=>light([0,0,1]);$('horiz').onclick=()=>light([1,0,0]);
 $('diag').onclick=()=>light([-1,-1,-1]);$('tilt').onclick=()=>light([-1,-2,-3]);$('flip').onclick=()=>light(mul(beam,-1));
-$('settings').onclick=()=>{play(false);$('prefs').showModal()};$('compare').onclick=compare;
-for(const btn of document.querySelectorAll('[data-close]'))btn.onclick=()=>btn.closest('dialog').close();
+$('size').onclick=$('settings').onclick=()=>{play(false);$('prefs').showModal();$('prefs').scrollTop=0};$('compare').onclick=compare;
+const measurements=[$('sideMM'),$('panelG')];
+function configure(mm,g){
+ panel=Panel29(mm,g);
+ $('sideMM').value=panel.sideMM;$('panelG').value=panel.panelG;select(current)
+}
+for(const b of presets)b.onclick=()=>configure(+b.dataset.mm,+b.dataset.g);
+for(const input of measurements)input.oninput=()=>{
+ if(!measurements.every(x=>x.validity.valid)){
+  $('panelInfo').classList.add('warn');$('panelInfo').textContent='一辺は 0.01 mm、質量は 0.001 g 刻みで範囲内の数値を入力してください。';
+  return
+ }
+ panel=Panel29(...measurements.map(x=>x.valueAsNumber));select(current)
+};
+for(const btn of document.querySelectorAll('[data-close]'))btn.onclick=()=>{
+ const box=btn.closest('dialog');
+ if(box===$('prefs')&&!measurements.every(x=>x.reportValidity()))return;
+ box.close()
+};
+$('prefs').onclose=()=>{if(!measurements.every(x=>x.validity.valid))configure(panel.sideMM,panel.panelG)};
 $('flux').oninput=()=>{flux=+$('flux').value;fresh()};$('rho').oninput=()=>{rho=$('rho').value/100;fresh()};
 $('free').onchange=()=>{free=$('free').checked;fresh()};
-$('factory').onclick=()=>{$('flux').value=flux=1361;rho=.65;$('rho').value=65;$('free').checked=free=true;light([-1,-2,-3])};
+$('factory').onclick=()=>{$('flux').value=flux=1361;rho=.65;$('rho').value=65;$('free').checked=free=true;configure();light([-1,-2,-3])};
 $('scrub').oninput=()=>{play(false);seek(+$('scrub').value)};$('reset').onclick=()=>{play(false);seek(0)};
 $('play').onclick=()=>play(!playing);$('save').onclick=save;
 $('home').onclick=()=>cameraPose();$('side').onclick=()=>cameraPose(0,0);$('top').onclick=()=>cameraPose(90,89.99);
@@ -4445,6 +4551,7 @@ function tick(t){
 }
 requestAnimationFrame(tick);
 window.assembly=Object.freeze({select,seek,play,light,camera:cameraPose,render:t=>{automated=true;draw(t)},
- state:()=>({current,beam,rho,flux,free,clock,present,power:loads.power,force:loads.force,torque:loads.torque,yaw,pitch,zoom,playing})})
+ state:()=>({current,beam,rho,flux,free,clock,present,power:loads.power,force:loads.force,torque:loads.torque,yaw,pitch,zoom,playing,
+   sideMM:panel.sideMM,panelG:panel.panelG,grams:body.grams,step:free?panel.step:0})})
 })();
 </script></body></html>

@@ -1,0 +1,13 @@
+shape,mode,formation,joint,n,changed
+cross3,0,0,0,16,0
+cross3,1,16,16,16,0
+cross3,2,16,0,16,0
+cross3,3,16,12,16,0
+cross3,4,16,0,16,0
+cross3,5,16,14,16,0
+cube,0,0,0,16,0
+cube,1,16,16,16,0
+cube,2,5,0,16,0
+cube,3,16,16,16,0
+cube,4,16,0,16,0
+cube,5,16,16,16,0

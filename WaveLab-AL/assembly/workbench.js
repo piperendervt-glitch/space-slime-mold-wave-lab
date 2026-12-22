@@ -12,6 +12,8 @@ function icon(id){
  return '<svg viewBox="0 0 36 30">'+g.faces.map((face,i)=>'<polygon stroke-width="1.15" stroke="'+palette[i]+'" fill="'+palette[i]+'" fill-opacity=".22" points="'+[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(p=>xy(point(face,...p))).join(' ')+'"/>').join('')+'</svg>'
 }
 let current='cube',body,beam=unit([-1,-2,-3]),rho=.65,flux=1361,free=true,clock=0,playing=false,history=null,loads=null,present=null,yaw=38,pitch=28,zoom=1;
+let panel=Panel29();
+const presets=document.querySelectorAll('#dimensions button');
 const opts={rays:true,force:true,ghost:false,split:false},mark=(id,b)=>$(id).setAttribute('aria-pressed',String(b));
 for(const [i,id] of ids.entries()){
  const button=document.createElement('button');button.id='pick-'+id;button.title=O.geometry(id).label;
@@ -69,7 +71,7 @@ function vector(color){
 }
 const net=vector(0x65ffce),turn=vector(0xe0a6ff);
 function setArrow(a,d,k){
- const l=norm(d);a.visible=opts.force&&!opts.split&&l>1.e-7;
+ const l=norm(d);a.visible=opts.force&&!opts.split&&l>k*1.e-9;
  if(!a.visible)return;
  a.setDirection(vec(unit(d)));a.setLength(.52+.82*Math.min(1,l/k),.115,.084)
 }
@@ -95,13 +97,13 @@ function displayModel(){
   m.g.position.copy(vec(add(sub(V(axis,s),com),mul(apart,s===0?.93:.49))));
   const mat=m.face.material;
   mat.transparent=opts.ghost;mat.depthWrite=!opts.ghost;mat.opacity=opts.ghost?.28:1;
-  mat.emissive.set(palette[i]);mat.emissiveIntensity=.07*Math.min(1,loads.detail[i].total/2);
+  mat.emissive.set(palette[i]);mat.emissiveIntensity=.07*Math.min(1,loads.detail[i].total/(2*panel.area));
  }
  origin.visible=!opts.split;
- setArrow(net,loads.force,18);setArrow(turn,loads.torque,240);
+ setArrow(net,loads.force,18*panel.area);setArrow(turn,loads.torque,240*panel.area*panel.s);
  let ix=0;
  if(opts.rays&&!opts.split)for(const {path,W} of loads.rays){
-  if(W<1.e-6)continue;
+  if(W<1.e-6*panel.area)continue;
   for(let k=1;k<path.length;k++){
    const s=segment(ix++),color=k===1?0x70ceff:0xffb667;
    s.line.visible=s.dot.visible=true;s.line.material.color.set(color);s.dot.material.color.set(color);
@@ -112,7 +114,7 @@ function displayModel(){
  }
  for(;ix<lines.length;ix++)lines[ix].line.visible=lines[ix].dot.visible=false;
  const pos=trailGeometry.attributes.position;
- let j=0;for(const f of history||[]){if(f.t>clock)break;pos.setXYZ(j++,...mul(sub(f.p,present.p),20))}
+ let j=0;for(const f of history||[]){if(f.t>clock)break;pos.setXYZ(j++,...mul(sub(f.p,present.p),1000/panel.sideMM))}
  pos.setXYZ(j++ ,0,0,0);pos.needsUpdate=true;trailGeometry.setDrawRange(0,j);trail.visible=!opts.split;
  $('stage').textContent=opts.split?'分解表示':!flux?'照射なし':!free?'姿勢固定':norm(present.omega)>1.e-7?'回転中':'自由回転';
 }
@@ -148,20 +150,26 @@ function readout(){
  $('faces').innerHTML=l.detail.map((z,i)=>'<div class="item"><span style="color:'+palette[i]+'">面 '+(i+1)+' ・ '+(l.faces[i][1]<0?'−':l.faces[i][1]>0?'＋':'')+'XYZ'[l.faces[i][0]]+'</span><div><b style="width:'+100*z.direct/mx+'%;background:'+palette[i]+'"></b></div><span>'+fmt(z.direct)+' W</span></div>').join('');
  $('heat').textContent='吸収 '+fmt(l.heat)+' W　外へ反射 '+fmt(l.escaped)+' W　¹ nN·mm'
 }
+function trajectory(){
+ if(history)return history;
+ if(free)history=panel.flight(current,beam,rho,flux);
+ else{
+  const a=mul(panel.solve(current,beam,rho,flux).acceleration,1.e-6);
+  history=Array.from({length:151},(_,i)=>({t:2*i,p:mul(a,2*i*i),v:mul(a,2*i),q:[0,0,0,1],omega:[0,0,0]}))
+ }
+ return history
+}
 function seek(t){
  clock=clamp(t,0,300);
  if(clock>=300)play(false);
- if(!history){
-  if(free)history=D.flight(current,beam,rho,flux,300,2);
-  else{
-   const a=mul(O.solve(current,beam,rho,flux).acceleration,1.e-6);
-   history=Array.from({length:151},(_,i)=>({t:2*i,p:mul(a,2*i*i),v:mul(a,2*i),q:[0,0,0,1],omega:[0,0,0]}))
-  }
+ // Changing inputs only needs the initial response. Integrate on play, scrub or export.
+ if(clock===0)present={p:[0,0,0],v:[0,0,0],q:[0,0,0,1],omega:[0,0,0]};
+ else{
+  const track=trajectory(),i=Math.min(149,Math.floor(clock/2)),a=track[i],b=track[i+1],s=(clock-a.t)/2;
+  const blend=key=>add(mul(a[key],1-s),mul(b[key],s));
+  present={p:blend('p'),v:blend('v'),q:unit(blend('q')),omega:blend('omega')};
  }
- const i=Math.min(149,Math.floor(clock/2)),a=history[i],b=history[i+1],s=(clock-a.t)/2;
- const blend=key=>add(mul(a[key],1-s),mul(b[key],s));
- present={p:blend('p'),v:blend('v'),q:unit(blend('q')),omega:blend('omega')};
- loads=O.solve(current,D.unrotate(present.q,beam),rho,flux,true);
+ loads=panel.solve(current,D.unrotate(present.q,beam),rho,flux,true);
  displayModel();readout();draw(performance.now())
 }
 let last=0;
@@ -177,9 +185,12 @@ function fresh(){
  play(false);history=null;angleText();seek(0)
 }
 function select(id){
- current=id;body=O.geometry(id);
+ current=id;body=panel.geometry(id);
  for(const x of ids)mark('pick-'+x,x===id);
- $('name').textContent=body.label;$('size').textContent=body.faces.length+' 枚　'+body.grams+' g　50 mm 角';
+ $('name').textContent=body.label;$('size').textContent=body.faces.length+' 枚　'+fmt(body.grams)+' g　'+panel.sideMM+' mm 角';
+ $('panelInfo').classList.remove('warn');
+ $('panelInfo').textContent=labels[ids.indexOf(id)]+'　合計 '+fmt(body.grams)+' g　面密度 '+fmt(panel.panelG*1000/panel.sideMM**2)+' kg/m²';
+ for(const b of presets)b.setAttribute('aria-pressed',String(panel.sideMM===+b.dataset.mm&&panel.panelG===+b.dataset.g));
  $('split').disabled=id==='plate';if(id==='plate')opts.split=false;
  mark('split',opts.split);fresh();resize()
 }
@@ -197,19 +208,20 @@ function adjust(){
 function compare(){
  const box=$('compareRows');box.replaceChildren();
  for(const [i,id] of ids.entries()){
-  const v=O.solve(id,beam,rho,flux),tr=document.createElement('tr');
+  const v=panel.solve(id,beam,rho,flux),tr=document.createElement('tr');
   tr.className=id===current?'selected':'';tr.dataset.id=id;
   tr.innerHTML='<td><button>'+labels[i]+'</button></td>'+[v.grams,v.power,norm(v.acceleration),norm(v.torque)].map(x=>'<td>'+fmt(x,3)+'</td>').join('');
   tr.onclick=()=>{$('ranking').close();select(id)};box.append(tr)
  }
- $('rankNote').textContent='照度 '+flux+' W/m²、鏡面反射率 '+fmt(rho*100)+'%。受光量は外から最初に入る分だけを合計。反射して別の板を照らす光を重複計上しません。';
+ $('rankNote').textContent=panel.sideMM+' mm 角、1 枚 '+panel.panelG+' g、照度 '+flux+' W/m²、鏡面反射率 '+fmt(rho*100)+'%。受光量は外から最初に入る分だけを合計。反射して別の板を照らす光を重複計上しません。';
  play(false);$('ranking').showModal()
 }
 function save(){
- const lines=['shape,seconds,free,flux_W_m2,rho,beam_x,beam_y,beam_z,x_m,y_m,z_m,vx_m_s,vy_m_s,vz_m_s,qx,qy,qz,qw,omega_x,omega_y,omega_z,input_W,heat_W,escape_W,fx_nN,fy_nN,fz_nN,tx_nN_mm,ty_nN_mm,tz_nN_mm'];
- for(const h of history){
-  const v=O.solve(current,D.unrotate(h.q,beam),rho,flux);
-  lines.push([current,h.t,+free,flux,rho,...beam,...h.p,...h.v,...h.q,...h.omega,v.power,v.heat,v.escaped,...D.rotate(h.q,v.force),...D.rotate(h.q,v.torque)].join(','))
+ const lines=['shape,seconds,free,flux_W_m2,rho,beam_x,beam_y,beam_z,x_m,y_m,z_m,vx_m_s,vy_m_s,vz_m_s,qx,qy,qz,qw,omega_x,omega_y,omega_z,input_W,heat_W,escape_W,fx_nN,fy_nN,fz_nN,tx_nN_mm,ty_nN_mm,tz_nN_mm,side_m,panel_kg,body_kg,integration_step_s'];
+ for(const h of trajectory()){
+  const v=panel.solve(current,D.unrotate(h.q,beam),rho,flux);
+  lines.push([current,h.t,+free,flux,rho,...beam,...h.p,...h.v,...h.q,...h.omega,v.power,v.heat,v.escaped,...D.rotate(h.q,v.force),...D.rotate(h.q,v.torque),
+    panel.sideMM/1000,panel.panelG/1000,body.grams/1000,free?panel.step:0].join(','))
  }
  const a=document.createElement('a');a.download='SW29-'+current+'.csv';a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)
 }
@@ -221,11 +233,29 @@ for(const id of ['theta','phi']){
 }
 $('normal').onclick=()=>light([0,0,1]);$('horiz').onclick=()=>light([1,0,0]);
 $('diag').onclick=()=>light([-1,-1,-1]);$('tilt').onclick=()=>light([-1,-2,-3]);$('flip').onclick=()=>light(mul(beam,-1));
-$('settings').onclick=()=>{play(false);$('prefs').showModal()};$('compare').onclick=compare;
-for(const btn of document.querySelectorAll('[data-close]'))btn.onclick=()=>btn.closest('dialog').close();
+$('size').onclick=$('settings').onclick=()=>{play(false);$('prefs').showModal();$('prefs').scrollTop=0};$('compare').onclick=compare;
+const measurements=[$('sideMM'),$('panelG')];
+function configure(mm,g){
+ panel=Panel29(mm,g);
+ $('sideMM').value=panel.sideMM;$('panelG').value=panel.panelG;select(current)
+}
+for(const b of presets)b.onclick=()=>configure(+b.dataset.mm,+b.dataset.g);
+for(const input of measurements)input.oninput=()=>{
+ if(!measurements.every(x=>x.validity.valid)){
+  $('panelInfo').classList.add('warn');$('panelInfo').textContent='一辺は 0.01 mm、質量は 0.001 g 刻みで範囲内の数値を入力してください。';
+  return
+ }
+ panel=Panel29(...measurements.map(x=>x.valueAsNumber));select(current)
+};
+for(const btn of document.querySelectorAll('[data-close]'))btn.onclick=()=>{
+ const box=btn.closest('dialog');
+ if(box===$('prefs')&&!measurements.every(x=>x.reportValidity()))return;
+ box.close()
+};
+$('prefs').onclose=()=>{if(!measurements.every(x=>x.validity.valid))configure(panel.sideMM,panel.panelG)};
 $('flux').oninput=()=>{flux=+$('flux').value;fresh()};$('rho').oninput=()=>{rho=$('rho').value/100;fresh()};
 $('free').onchange=()=>{free=$('free').checked;fresh()};
-$('factory').onclick=()=>{$('flux').value=flux=1361;rho=.65;$('rho').value=65;$('free').checked=free=true;light([-1,-2,-3])};
+$('factory').onclick=()=>{$('flux').value=flux=1361;rho=.65;$('rho').value=65;$('free').checked=free=true;configure();light([-1,-2,-3])};
 $('scrub').oninput=()=>{play(false);seek(+$('scrub').value)};$('reset').onclick=()=>{play(false);seek(0)};
 $('play').onclick=()=>play(!playing);$('save').onclick=save;
 $('home').onclick=()=>cameraPose();$('side').onclick=()=>cameraPose(0,0);$('top').onclick=()=>cameraPose(90,89.99);
@@ -255,5 +285,6 @@ function tick(t){
 }
 requestAnimationFrame(tick);
 window.assembly=Object.freeze({select,seek,play,light,camera:cameraPose,render:t=>{automated=true;draw(t)},
- state:()=>({current,beam,rho,flux,free,clock,present,power:loads.power,force:loads.force,torque:loads.torque,yaw,pitch,zoom,playing})})
+ state:()=>({current,beam,rho,flux,free,clock,present,power:loads.power,force:loads.force,torque:loads.torque,yaw,pitch,zoom,playing,
+   sideMM:panel.sideMM,panelG:panel.panelG,grams:body.grams,step:free?panel.step:0})})
 })();

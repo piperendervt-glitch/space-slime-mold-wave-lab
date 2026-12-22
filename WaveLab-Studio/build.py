@@ -21,7 +21,8 @@ for f in ['render','map','timeline','flight','panels','presets','waves','worldsU
 # Keep solar and swarm studies offline. Unpack only the selected experiment.
 import zlib
 for folder,study in [('sunlab','Solar'),('nursery','Nursery'),('swarm','Swarm'),
-                     ('formation','Formation'),('volume','Volume'),('spatial','Spatial'),('assembly','Assembly')]:
+                     ('formation','Formation'),('volume','Volume'),('spatial','Spatial'),('assembly','Assembly'),
+                     ('compact','Compact')]:
     document=home.parent/'WaveLab-AL'/folder/('LUNA60-'+study+'.html')
     payload=zlib.compress(document.read_text(encoding='utf8').encode('utf8'),9)
     packed=base64.b64encode(payload).decode('ascii')

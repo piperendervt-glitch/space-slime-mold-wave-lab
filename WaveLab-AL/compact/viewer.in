@@ -1,0 +1,525 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LUNA 60 ｜ 25 mm 機体実験室</title>
+<style>
+*{box-sizing:border-box}body{--line:#233548;--dim:#a3b7cc;--mint:#74eed6;--blue:#7ebdff;--amber:#ffc383;background:#06101d;color:#ecf7ff;font:14px/1.5 "Yu Gothic UI",Meiryo,sans-serif;margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;font-variant-numeric:tabular-nums}
+header,nav,footer,.row,.bar,.tools,.legend{display:flex;align-items:center;gap:9px}header,nav,footer{padding:10px 18px;border-bottom:1px solid var(--line);background:#0a1521}
+header{gap:16px}header svg{width:31px;height:31px}header strong{color:var(--mint);letter-spacing:.14em;font-size:12px}h1,h2,h3,p{margin:0}h1{font-size:17px}button,select,input{font:inherit;color:inherit;accent-color:var(--mint);min-width:0}
+button,select{font-weight:600;font-size:13px;padding:7px 12px;background:#101e2d;border:1px solid #2a3c4e;cursor:pointer;border-radius:8px;white-space:nowrap}
+button:hover,select:hover{border-color:#4b7f85}button[aria-pressed=true],#play{color:var(--mint);border-color:#3d857c;background:#113434}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--amber)}.push{margin-left:auto}
+nav{gap:15px;background:#08131e}#stage{display:flex;gap:3px;flex:1;background:#050e18;padding:3px;border:1px solid var(--line);border-radius:10px}#stage button{flex:1;color:var(--dim);border-color:transparent;background:none}#stage button[aria-pressed=true]{background:#153837;border-color:#357668;color:var(--mint)}
+#case{width:clamp(220px,27%,420px);color:#b3f8e8}
+main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,30vw,485px);flex:1}
+#scene{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 45% 44%,#102c42,#071525 58%,#050e19)}
+#sky{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#sky:active{cursor:grabbing}
+#caption,.tools,.legend,.bar{position:absolute;z-index:1}#caption,.legend{pointer-events:none;text-shadow:0 1px 5px #04101b}
+#caption{top:18px;left:19px}#caption b{font-size:11px;letter-spacing:.11em;color:var(--mint)}h2{font-size:21px;margin:5px 0}
+#note{font-size:12px;color:#cee5fb}.tools{right:15px;top:17px;gap:4px}.bar{bottom:13px;right:14px;gap:5px}.tools button,.bar button{padding:6px 9px;font-size:12px;background-color:#0a1826e0}
+.legend{bottom:18px;left:18px;font-size:12px;color:var(--dim);gap:12px}.legend b{color:#84ffe1}.legend i{color:var(--amber);font-style:normal}
+aside{overflow:auto;border-left:1px solid var(--line);background:linear-gradient(#0b1928,#08131f);scrollbar-width:thin}
+section{padding:16px 20px;border-bottom:1px solid var(--line)}
+#metric,small,dt{color:var(--dim);font-size:12px}#value{font-size:clamp(28px,3vw,41px);font-weight:600;letter-spacing:-.04em}#unit{color:var(--dim);margin-left:7px}
+#verdict{background:#103330;border:1px solid #296663;color:var(--mint);border-radius:8px;padding:6px 11px;white-space:nowrap;font-weight:bold;font-size:13px}#verdict.bad{color:#ffae90;background:#321f21;border-color:#74493f}
+#graph{width:100%;height:clamp(87px,16vh,175px);display:block;cursor:crosshair;touch-action:none}
+#reason{font-size:13px;margin-top:7px;color:#c8dced}dl{display:grid;margin:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}dd{margin:3px 0 0;font-weight:600;font-size:15px}h3{font-size:15px}
+#readout{display:grid;grid-template-columns:1.3fr repeat(3,1fr);text-align:right;font-size:13px;gap:9px 4px;margin-top:11px}#readout span:nth-child(4n+1){color:var(--dim);text-align:left}
+#member{padding:3px 7px}.dim{color:var(--dim)}#axes{display:flex;gap:11px}#frame{display:block;margin-top:9px}
+footer{border-bottom:0;border-top:1px solid var(--line);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#seek{flex:1;margin:0}#play{background:var(--mint);color:#052423;font-size:15px;width:42px;height:37px;padding:0}
+#time{min-width:60px;text-align:center}dialog{background:#0d1b28;color:#eaf7ff;border:1px solid #304459;border-radius:14px;width:min(540px,95vw);padding:18px;max-height:90dvh}
+dialog::backdrop{background:#020814c7}dialog p{margin:13px 0;color:#c8d9ec}dialog h3{color:var(--mint)}#stats .row{padding:6px 0;border-bottom:1px solid var(--line)}#save{margin-top:12px}#close{font-size:17px;padding:2px 10px}
+@media(max-width:1000px){#stage button{padding:7px 3px}#stage .long{display:none}.legend{font-size:11px;gap:6px;left:10px}.tools button,.bar button{font-size:11px;padding:5px 6px}.bar{right:8px}section{padding:12px}}
+@media(max-width:760px),(max-width:975px) and (min-height:900px){
+header,nav,footer{padding:7px 11px;gap:6px}header strong{display:none}header svg{width:24px;height:24px}h1{font-size:15px}button,select{font-size:12px;padding:6px 8px}
+nav{display:grid;grid-template-columns:1fr;padding-top:5px}#stage button{padding:5px 0}#case{width:100%;padding:5px 9px}
+main{display:flex;flex-direction:column}#scene{flex:1;min-height:0}#caption{top:10px;left:11px}#caption b{font-size:10px}h2{font-size:16px;margin:2px 0}#note{font-size:11px}
+.tools{right:9px;top:9px}.bar{bottom:9px}.legend{bottom:14px;font-size:10px}.legend span{display:none}
+aside{height:clamp(215px,36dvh,323px);border:0;border-top:1px solid var(--line)}
+section{padding:8px 13px}#value{font-size:25px;line-height:1.15}#graph{height:clamp(63px,9dvh,89px)}#reason{font-size:11px;margin-top:4px}#verdict{font-size:12px}small,#metric,dt{font-size:11px}dd{font-size:13px;margin:0}
+#readout{margin-top:5px;font-size:12px;gap:4px}#frame{margin-top:5px}#play{height:33px;width:35px}footer{font-size:12px;padding-bottom:max(7px,env(safe-area-inset-bottom))}
+}
+@media(max-height:730px) and (max-width:760px){aside{height:205px}nav,header,footer{padding:4px 8px}#graph{height:52px}#reason{margin:0}section{padding:5px 9px}#caption b{display:none}.legend{display:none}.tools,.bar{gap:3px}}
+@media(min-width:761px) and (max-height:530px){header,nav,footer{padding:4px 10px}aside{font-size:12px}#graph{height:65px}section{padding:6px 11px}#value{font-size:23px}.legend{display:none}}
+
+[hidden]{display:none!important}
+#stage button{padding-inline:3px}
+#tag{white-space:nowrap}#note{max-width:min(66vw,480px)}
+#kind{color:#d7ecff;font-size:12px;display:inline-flex;gap:8px}
+h2{font-size:20px}
+#member{max-width:110px}
+#caption{pointer-events:none;text-shadow:0 1px 3px #020810,1px 0 3px #020810}
+#stage button{min-width:0}
+#stage .long{margin-left:4px}
+#scene{isolation:isolate}
+#sky{background:radial-gradient(ellipse at 48% 46%,#12324977,#02091146)}
+#stats .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#stats b{overflow-wrap:anywhere;text-align:right}
+#frame{line-height:1.65}
+#legend{font-size:12px;bottom:16px}
+#reason{overflow-wrap:anywhere}
+#graph,#sky{user-select:none}
+#readout{font-size:12px;gap:9px 1px}
+#readout span{overflow-wrap:anywhere}
+#title{max-width:50vw;line-height:1.25}
+#tools{top:15px}
+#mode{border-color:#406684;color:#9bd2ff}
+#stage button[aria-pressed=true]{border-color:#469c98;background:linear-gradient(135deg,#103e41,#153937)}
+@media(max-width:1270px){#stage .long{display:none}}
+@media(max-width:760px),(max-width:975px) and (min-height:900px){
+ #stage button{font-size:11px;padding:5px 0}
+ #stage{gap:1px}
+ #caption{top:8px}h2{font-size:14px}#note{max-width:73vw;font-size:10px;line-height:1.2}
+ #title{max-width:52vw}
+ #legend{font-size:10px;bottom:14px}#readout{font-size:11px}
+ #tools{top:8px;gap:3px}#tools button,.bar button{font-size:11px;padding:4px 6px}
+ header{min-height:40px}#kind{font-size:10px}#time{min-width:56px}
+ #tag{font-size:9px}#end{font-size:10px}#value{font-size:23px}
+}
+@media(max-width:400px){#stage button{font-size:10px}.legend{display:none}header #kind{display:none}header #info{margin-left:auto}}
+@media(max-width:355px){#stage button{font-size:9px}#note{max-width:90vw}#title{font-size:12px}#end{display:none}}
+#scene{background:radial-gradient(ellipse at 50% 45%,#113048,#071422 62%,#030914)}
+.tools,.bar{flex-wrap:wrap;justify-content:flex-end}
+#caption{max-width:calc(100% - 175px)}
+#title,#note{max-width:100%;text-wrap:balance}
+#note{color:#b5cbde}
+#live{display:inline-block;margin-left:8px;color:var(--mint);font-weight:bold}#live.bad{color:#ffac86}#compare{margin-left:3px}#focus{color:#a8f1e1}#mode{color:#a4dbff}
+#compareList{display:grid;gap:7px;margin:12px 0 0}
+#compareList button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;padding:9px 12px;white-space:normal}
+#compareList small{grid-column:1/-1;color:#b2c8d9;font-weight:400}
+#compareList b{color:var(--mint)}#compareList .bad{color:#ffac89}
+#comparison{width:min(640px,95vw)}
+#closeCompare{padding:3px 10px}
+#save{margin-left:auto}
+#report{gap:8px;margin-top:12px}
+#mode{color:var(--blue)}#beam[aria-pressed=true]{border-color:#a18853;color:#ffce87;background:#382f24}
+#arrow[aria-pressed=true]{border-color:#ae6b53;color:#ffa484;background:#3a2824}
+#torque[aria-pressed=true]{color:#cebcff;background:#272540;border-color:#6f659a}
+#link[aria-pressed=true]{color:#94dfff;background:#0c2b43;border-color:#346c9c}
+#legend{gap:8px;pointer-events:none}
+#readout{margin-top:7px}
+#verdict{max-width:43%;white-space:normal;text-align:center}
+#note,#reason{line-height:1.45}
+#note{width:max-content;max-width:90vw;text-wrap:wrap}
+#span{font-size:13px}
+dl{grid-template-columns:.86fr 1fr 1.23fr}
+#stage button{padding-inline:2px}
+#graph{margin-top:5px}
+@media(max-width:1120px){#legend{display:none}}
+@media(max-width:760px),(max-width:975px) and (min-height:900px){
+ #title{font-size:14px}#caption{max-width:calc(100% - 146px)}#note{font-size:11px;max-width:86vw;width:max-content}
+ #compare{margin-left:0}#readout{margin-top:4px}
+ #graph{margin-top:3px}#reason{font-size:12px}
+ .bar{gap:5px;max-width:calc(100% - 12px);bottom:8px}.bar button{padding:5px 8px}#legend{display:none}
+}
+@media(max-width:400px){header #info{margin-left:0}header #compare{margin-left:auto}}
+@media(max-width:355px){h1{font-size:13px}#title{font-size:12px}#note{font-size:10px}.bar button{padding:4px 5px}.bar{gap:3px}}
+@media(min-width:761px) and (max-height:530px){#tools{top:6px}#caption{top:6px;left:9px}#title{font-size:14px}#note{font-size:10px}.bar{bottom:6px}}
+@media(max-width:520px){
+ .bar{gap:4px;right:8px;max-width:calc(100% - 16px)}
+ .bar:has(#mode:not([hidden])) button{padding-inline:5px}
+}
+@media(max-width:355px){
+ .bar{gap:3px;right:5px;max-width:calc(100% - 10px)}
+ .bar:has(#mode:not([hidden])) button{padding-inline:4px;font-size:10px}
+}
+#radio{padding:3px 7px;color:#99d5ff;font-size:12px}
+#rx{width:100%;font-size:13px;text-align:right;border-collapse:collapse}
+#rx th,#rx td{padding:6px 4px;border-bottom:1px solid var(--line)}
+#rx th{color:var(--dim)}#rx th:first-child,#rx td:first-child{text-align:left;color:var(--mint)}
+#rxcaption{font-size:13px}
+@media(max-width:420px){#rx{font-size:12px}#rx th,#rx td{padding:6px 2px}}
+</style></head>
+<body>
+<header><svg viewBox="0 0 32 32" fill="none" stroke="#79efd9" stroke-width="1.5"><path d="M16 2 29 9 29 23 16 30 3 23 3 9Z M16 30V16L29 9 M16 16 3 9 M9 6 23 12 23 26 M16 2V11" /><circle cx="16" cy="16" r="3" fill="#79efd9"/></svg><strong>LUNA 60</strong><h1>25 mm 機体実験室</h1><span class="push" id="kind"></span><button id="compare">比較</button><button id="info">実験条件</button></header>
+<nav><div id="stage"></div><select id="case" aria-label="試験条件"></select></nav>
+<main><div id="scene">
+<canvas id="sky" aria-label="機体の姿勢と群体の3次元軌跡。ドラッグで回転"></canvas>
+<div id="caption"><b id="tag"></b><h2 id="title"></h2><p id="note"></p></div>
+<div class="tools" id="tools"><button id="home">斜め</button><button id="side">側面</button><button id="top">上面</button></div>
+<div class="legend" id="legend"><b>● 選択中</b><i>× 停止</i><span>┄ 計算済みの未来</span></div>
+<div class="bar"><button id="mode">太陽周回</button><button id="focus">個体</button><button id="follow">追尾</button><button id="link">通信</button><button id="depth">高さ</button><button id="beam">入射光</button><button id="arrow">力</button><button id="torque">トルク</button><button id="glass">透視</button><button id="path">軌跡</button></div></div>
+<aside><section><div class="row"><div><div id="metric"></div><span id="value"></span><span id="unit"></span><small id="live"></small></div><span id="verdict" class="push"></span></div><canvas id="graph"></canvas><p id="reason"></p></section>
+<section><dl><div><dt id="activity">稼働個体</dt><dd id="alive"></dd></div><div><dt id="linklabel">通信経路</dt><dd id="edges"></dd></div><div><dt id="spanlabel">高さの幅</dt><dd id="span"></dd></div></dl></section>
+<section><div class="row"><h3 id="sampleName">個体の計測</h3><button id="radio" hidden>60 GHz</button><select class="push" id="member" aria-label="注目する個体"></select></div>
+<div id="readout"></div><small id="frame"></small></section></aside>
+</main>
+<footer><button id="play" aria-label="再生または一時停止">▶</button><button id="reset" aria-label="先頭へ">↺</button><span id="time"></span><input type="range" min="0" max="1000" step="1" id="seek" value="0" aria-label="再生位置"><small id="end"></small><select id="speed" aria-label="時間倍率"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option></select></footer>
+<dialog id="comparison"><div class="row"><h3 id="compareTitle"></h3><button id="closeCompare" class="push" aria-label="閉じる">×</button></div><p>行を選ぶと、同じ再生位置で試験を切り替えます。判定は試験全体の結果です。</p><div id="compareList"></div></dialog>
+<dialog id="details"><div class="row"><h3 id="name"></h3><button id="close" class="push">×</button></div><section id="signal" hidden><p id="rxcaption"></p>
+<table id="rx"><thead><tr><th>相手</th><th>距離 m</th><th>受信 dBm</th><th>pW</th></tr></thead><tbody></tbody></table></section>
+<p id="description"></p><h3>合格条件</h3><p id="criterion"></p><div id="stats"></div><p id="conditions"></p>
+<div class="row" id="report"><h3>表示と操作</h3><button id="save">記録 CSV</button></div>
+<p id="guide"></p>
+<p>ドラッグで視点を回転、ホイールやピンチで拡大。グラフをなぞると時間を移動できます。破線は事前計算済みの未来です。1× で全体を 22 秒に短縮します。位置と力は記録点間を線形補間し、姿勢は最短回転で補間します。記録の間に半回転を超える高速回転は再現できません。合否は元のシミュレーションに従います。</p></dialog>
+<script type="application/json" id="records">__RECORDS__</script>
+<script>
+'use strict';
+const $=x=>document.getElementById(x),sky=$('sky'),chart=$('graph'),{stages}=JSON.parse($('records').textContent);
+const {abs,min,max,hypot,cos,sin,PI}=Math,r=PI/180;
+const mint='#75f5d8',blue='#92caff',gold='#ffbe77',red='#ff8569',dim='#a1bad1';
+const clamp=(v,a,b)=>min(max(v,a),b),mix=(a,b,u)=>a+(b-a)*u,blend=(a,b,u)=>a.map((v,i)=>mix(v,b[i],u));
+const fmt=x=>!Number.isFinite(x)?'—':x===0?'0':abs(x)<.001||abs(x)>=1e5?x.toExponential(2):String(+x.toPrecision(4));
+function hrs(t){return end>86400*1500?fmt(t/31557600)+' 年':end>86400*4?fmt(t/86400)+' 日':end>=3600?fmt(t/3600)+' h':fmt(t)+' s'}
+const mark=(id,yes)=>$(id).setAttribute('aria-pressed',String(yes));
+let stage,trial,frames,caseIndex,now,end,member=0,playing=false,last=0,fraction=0,yaw=0,tilt=0,zoom=1,hits=[],limits,peak,low,box,space,single;
+let flags={focus:false,link:true,depth:true,beam:true,arrow:true,torque:false,glass:false,path:true,follow:false,mode:false};
+const short={30:'小型化',31:'光回路',32:'学習',33:'復元',34:'群体',35:'周回',36:'自律群'};
+function preferred(s){
+ if(s.id===30&&s.cases.length>2)return 2;
+ if(s.id===36)return max(0,s.cases.findIndex(c=>c.key==='school-0-2-36100'));
+ if(s.id===34)return max(0,s.cases.findIndex(c=>c.key==='cross33'));
+ if(s.id===33)return max(0,s.cases.findIndex(c=>c.key==='cross3-flip-memory'));
+ return 0
+}
+const shape=()=>trial.shape==='cube'?'閉じた立方体':'三軸クロス';
+function apparatus(){return shape()+'  ·  '+(trial.side||25)+' mm  /  '+trial.grams+' g'}
+for(const s of stages){
+ const b=document.createElement('button');b.dataset.id=s.id;b.title=s.name;
+ b.innerHTML='SW'+s.id+'<span class="long">'+short[s.id]+'</span>';
+ b.onclick=()=>{select(s.id,preferred(s));play(true)};$('stage').append(b)
+}
+function updateFlags(){
+ for(const k of Object.keys(flags))mark(k,flags[k]);
+ const close=single||flags.focus;
+ $('mode').textContent=flags.mode?'群体へ':'太陽周回';
+ $('focus').hidden=single||flags.mode||!frames[0].q;
+ $('focus').textContent=flags.focus?'群体へ':'個体';
+ $('mode').hidden=!space||flags.focus;$('follow').hidden=close||flags.mode;
+ $('link').hidden=close||!frames[0].links||flags.mode;
+ $('arrow').hidden=!frames[0].f||flags.mode;
+ $('depth').hidden=close||flags.mode;
+ $('beam').hidden=!(trial.beam||frames[0].beam)||flags.mode;
+ $('torque').hidden=!close||!frames[0].tau;
+ $('glass').hidden=!close;
+ $('path').hidden=close;
+}
+for(const k of Object.keys(flags))$(k).onclick=()=>{
+ flags[k]=!flags[k];if(k==='mode'||k==='follow'||k==='focus')zoom=1;
+ if(k==='focus')flags.beam=flags.arrow=flags.focus;
+ updateFlags();refresh();paint()
+};
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),add=(a,b)=>a.map((x,i)=>x+b[i]),scale3=(a,k)=>a.map(x=>x*k);
+const len=a=>hypot(...a),norm=a=>scale3(a,1/(len(a)||1));
+const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
+function bbox(P){
+ const lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x);
+ for(const p of P)for(let j=0;j<3;j++){lo[j]=min(lo[j],p[j]);hi[j]=max(hi[j],p[j])}
+ const center=blend(lo,hi,.5);let radius=.025;
+ for(const p of P)radius=max(radius,len(sub(p,center)));
+ return {center,radius,floor:lo[2]-.13*radius}
+}
+function sample(){
+ const t=fraction*end;let i=0;while(i<frames.length-1&&frames[i+1].t<=t)i++;
+ const a=frames[i],b=frames[min(i+1,frames.length-1)],u=a===b?0:(t-a.t)/(b.t-a.t);
+ const lerp=k=>a[k].map((p,j)=>blend(p,b[k][j],u));
+ now={...a,t,i,p:lerp('p'),value:mix(a.value,b.value,u),note:a.note||''};
+ for(const k of ['stars','n','v','f','tau'])if(a[k]&&b[k])now[k]=lerp(k);
+ if(a.q&&b.q)now.q=a.q.map((v,j)=>slerp(v,b.q[j],u));
+ for(const k of ['orb','ref','beam'])if(a[k]&&b[k])now[k]=blend(a[k],b[k],u);
+ now.alive=a.alive||a.p.map(()=>true);now.links=a.links||[];
+}
+function play(on){
+ if(on&&fraction===1)seek(0);playing=!!on;last=performance.now();$('play').textContent=playing?'Ⅱ':'▶'
+}
+function seek(f){
+ fraction=clamp(f,0,1);if(fraction===1)play(false);sample();refresh();paint()
+}
+function camera(a=32,b=flags.mode?47:single||flags.focus?24:31,z=1){
+ yaw=a;tilt=clamp(b,-90,90);zoom=clamp(z,.04,70);
+ mark('side',tilt===0);mark('top',tilt===90);mark('home',tilt!==0&&tilt!==90);paint()
+}
+function select(id,k=0){
+ play(false);stage=stages.find(s=>s.id===id);caseIndex=k;trial=stage.cases[k];frames=trial.frames;end=frames.at(-1).t;
+ for(const b of $('stage').children)markButton(b,+b.dataset.id===id);
+ $('case').replaceChildren(...stage.cases.map((c,j)=>new Option(c.label,j)));$('case').value=k;
+ member=0;$('member').replaceChildren(...frames[0].p.map((p,i)=>new Option(String(i+1).padStart(2,'0')+' 号',i)));$('member').value=member;
+ $('title').textContent=stage.name;
+ single=frames[0].p.length===1;
+ $('tag').textContent='SW'+stage.id+'  /  '+trial.side+' mm · '+trial.grams+' g';
+ $('kind').textContent=apparatus();
+ $('legend').innerHTML=single?'<b>姿勢を追尾</b><span>ドラッグで回転</span>':'<b>● 選択中</b><i>× 停止</i><span>┄ 計算済みの未来</span>';
+ $('metric').textContent=trial.metric||stage.metric;$('unit').textContent=trial.unit||stage.unit;
+ $('reason').textContent=trial.reason;$('verdict').textContent=trial.verdict||(trial.passed?'最終 成功':'最終 失敗');$('verdict').classList.toggle('bad',!trial.passed);
+ $('end').textContent=hrs(end);low=min(0,...frames.map(f=>f.value));
+ peak=low+max(1.e-8,(trial.threshold??0)-low,...frames.map(x=>x.value-low))*1.08;
+ box=bbox(frames.flatMap(f=>f.ref?[...f.p,f.ref]:f.p));
+ space=frames[0].stars&&frames[0].orb?bbox(frames.flatMap(f=>[...f.stars,f.orb])):null;
+ flags.arrow=single;flags.link=true;flags.path=true;flags.depth=true;
+ flags.focus=false;flags.mode=!!space;flags.torque=false;flags.beam=single;flags.glass=false;
+ flags.follow=!single&&(trial.follow??box.radius>80);
+ updateFlags();seek(0);camera(32,single?24:space?47:31)
+}
+function markButton(b,on){b.setAttribute('aria-pressed',String(on))}
+function state(){return {stage:stage.id,caseIndex,fraction,playing,yaw,tilt,zoom,value:now.value,member,count:now.alive.filter(Boolean).length,links:now.links.length,mode:flags.mode,shape:trial.shape,flags:{...flags},q:now.q?.[member],t:now.t}}
+function peers(f,i){
+ const list=[];
+ (f.links||[]).forEach(([a,b],j)=>{
+  if(i===a||i===b)list.push({peer:a===i?b:a,db:f.levels?.[j]})
+ });
+ return list.sort((a,b)=>a.peer-b.peer)
+}
+function refresh(){
+ const star=flags.mode;
+ const f=now;$('time').textContent=hrs(f.t);$('seek').value=fraction*1000;$('value').textContent=fmt(f.value);
+ const judged=space&&trial.threshold!=null,away=judged&&f.value>trial.threshold;
+ $('live').textContent=!judged?'':away?'離脱中':frames.slice(0,f.i+1).some(x=>x.value>trial.threshold)?'再進入':'圏内';
+ $('live').classList.toggle('bad',!!away);
+ $('member').hidden=star||single;
+ $('legend').hidden=star||flags.focus;
+ $('sampleName').textContent=star?'太陽を基準にした位置':single?'機体の計測':'個体の計測';
+ $('activity').textContent=single?'入射方向':'稼働個体';
+ $('linklabel').textContent=single?'合力':stage.id===34||stage.id===36?'通信 60 GHz':'通信経路';
+ $('spanlabel').textContent=single?'トルク':'高さの幅';
+ const beam=f.beam||trial.beam;
+ if(single){
+  $('alive').textContent=beam?axisName(beam):'—';
+  $('edges').textContent=f.f?fmt(len(f.f[0]))+' nN':'—';
+  $('span').textContent=f.tau?fmt(len(f.tau[0]))+' nN·mm':'—';
+ }else{
+  $('alive').textContent=f.alive.filter(Boolean).length+' / '+f.p.length;
+  $('edges').textContent=frames[0].links?f.links.length+' 本':'—';
+  const z=f.p.map(p=>p[2]);$('span').textContent=fmt(max(...z)-min(...z))+' m';
+ }
+ $('radio').hidden=!f.tx_mW;
+ if(f.tx_mW){
+  const best=peers(f,member).sort((a,b)=>b.db-a.db)[0];
+  $('linklabel').textContent=(member+1)+' 号 送信';
+  $('edges').textContent=fmt(f.tx_mW[member])+' mW';
+  $('spanlabel').textContent=best?'最強受信 ← '+(best.peer+1)+' 号':'受信';
+  $('span').textContent=best?best.db.toFixed(2)+' dBm':'感度未満';
+  if(!f.alive[member])$('span').textContent='停止';
+ }
+ $('note').textContent=flags.focus?((member+1)+' 号  /  '+shape()+(now.alive[member]?'':'  ·  停止中')):(f.note||apparatus());$('readout').replaceChildren();
+ $('frame').textContent=star?'太陽と群体は拡大表示。1 au の軌道上での微小な偏差はグラフで確認できます。':trial.coords||(single?'機体の重心を固定表示。面の色は機体座標の各軸に対応します。':'局所座標。機体を拡大表示。');
+ const rows=[['','X','Y','Z']];
+ if(star)rows.push(['群 au',...f.orb],...f.stars.map((v,i)=>[i?'星 '+i:'太陽',...v]));
+ else{
+  if(!single)rows.push(['位置 m',...f.p[member]]);
+  if(f.f)rows.push(['力 nN',...f.f[member]]);
+  if(f.tau)rows.push(['nN·mm',...f.tau[member]]);
+  if(f.q)rows.push(['機体 +Z',...basis(f.q[member])[2]]);
+  if(f.v&&!single)rows.push(['速度 m/s',...f.v[member]]);
+ }
+ rows.forEach((row,j)=>row.forEach((x,i)=>{const b=document.createElement('span');b.textContent=typeof x==='number'?fmt(x):x;
+   if(!j&&i)b.style.color=[null,red,mint,blue][i];$('readout').append(b)}));
+}
+__PRIMITIVES__
+function graph(){
+ const [c,w,h]=surface(chart),l=8,b=h-18,t=13,right=w-10;
+ const x=sec=>l+(right-l)*sec/end,y=value=>b-(b-t)*(value-low)/(peak-low);limits=[l,right];
+ for(const f of [0,.5,1])line(c,[l,b-(b-t)*f],[right,b-(b-t)*f],'#2b435875',1,[3,4]);
+ const path=()=>{c.beginPath();for(const f of frames)c.lineTo(x(f.t),y(f.value))};
+ const xx=x(now.t),yy=y(now.value);
+ c.save();c.beginPath();c.rect(l,0,xx-l,b+2);c.clip();path();c.strokeStyle=mint;c.lineWidth=1.9;c.stroke();
+ c.lineTo(right,b);c.lineTo(l,b);c.closePath();const g=c.createLinearGradient(0,t,0,b);g.addColorStop(0,'#59f7c039');g.addColorStop(1,'#59f7c003');c.fillStyle=g;c.fill();c.restore();
+ c.save();c.beginPath();c.rect(xx,0,w-xx,b+2);c.clip();path();c.strokeStyle='#69a6a9';c.lineWidth=1.5;c.setLineDash([4,4]);c.stroke();c.restore();
+ const cut=trial.threshold;
+ if(cut!=null&&cut>=low&&cut<=peak){line(c,[l,y(cut)],[right,y(cut)],gold,1,[3,4]);text(c,fmt(cut)+' '+$('unit').textContent,[right,y(cut)-7],gold,10,'right')}
+ line(c,[xx,t],[xx,b],'#e3fbff88',1,[2,3]);dot(c,[xx,yy],6,'#75f5d847');dot(c,[xx,yy],3.5,mint);
+ text(c,fmt(peak)+' '+$('unit').textContent,[l,6],dim,10,'left');
+ for(const f of [0,.5,1])text(c,hrs(f*end),[x(f*end),h-7],dim,10,f===0?'left':f===1?'right':'center')
+}
+
+function glow(c,x,y,d,col){
+ const g=c.createRadialGradient(x,y,0,x,y,d);
+ g.addColorStop(0,col+'ae');g.addColorStop(.3,col+'40');g.addColorStop(1,col+'00');
+ dot(c,[x,y],d,g)
+}
+function paint(){
+ if(!now)return;
+ graph();
+ const [c,w,h]=surface(sky);if(w<1||h<1)return;
+ const cy=cos(yaw*r),sy=sin(yaw*r),ct=cos(tilt*r),st=sin(tilt*r);
+ const star=flags.mode;
+ let {center,radius,floor}=star?space:box;
+ if(star){
+  center=now.stars[0];radius=max(.2,...frames.map(f=>len(sub(f.orb,f.stars[0]))));floor=center[2]-.25*radius
+ }
+ if(!star&&flags.follow){
+  const b=bbox(now.p.filter((p,i)=>now.alive[i]));
+  if(now.alive.some(a=>a)){
+   center=b.center;radius=max(b.radius,min(1,box.radius));floor=center[2]-radius
+  }
+ }
+ const side=trial.side/1000,close=single||flags.focus;
+ if(close){center=now.p[member];radius=side;floor=center[2]-side*.9}
+ const scale=close?zoom*min(w*.44,h*.405)/side:zoom*min(w*.39,h*(w<530?.326:.36))/radius;
+ const rotate=([x,y,z])=>[x*cy-y*sy,-(x*sy+y*cy)*st-z*ct,-(x*sy+y*cy)*ct+z*st];
+ const project=p=>{const [x,y,z]=rotate(sub(p,center));return [w*.5+x*scale,h*(close?.557:.53)+y*scale,z/radius]};
+ let n=1121;
+ for(let i=0;i<Math.round(w*h/900);i++){
+  n=(n*16807)%2147483647;const x=n/2147483647*w;n=(n*16807)%2147483647;
+  dot(c,[x,n/2147483647*h],.4+i%4*.16,i%3?'#b5daff54':'#def7ff98')
+ }
+ const gridStep=10**Math.floor(Math.log10(radius/3.5))*(radius/3.5/10**Math.floor(Math.log10(radius/3.5))>5?5:2);
+ const range=gridStep*18;
+ if(!close)for(let i=-18;i<=18;i++){
+  const x=i*gridStep,color=i===0?'#52789873':i%5?'#4788a527':'#4788a542';
+  for(const axis of [0,1]){
+   const grid=u=>project([center[0]+(axis?u:x),center[1]+(axis?x:u),floor]);
+   if(abs(st)>.015)line(c,grid(-range),grid(range),color)
+  }
+ }
+ hits=[];
+ const p=now.p.map(project),mobile=w<630,sz=clamp(min(w,h)*.026,5,13);
+ function trace(get,color,width){
+  if(!flags.path)return;
+  const mid=project(get(now));
+  for(let k=1;k<frames.length;k++){
+   const a=project(get(frames[k-1])),b=project(get(frames[k]));
+   if(k-1===now.i){line(c,a,mid,color,width);line(c,mid,b,'#96c9df82',1,[3,4])}
+   else if(k<=now.i)line(c,a,b,color,width);
+   else if(k%2)line(c,a,b,'#9bd3fa79',1,[3,4])
+  }
+ }
+ const beam=now.beam||trial.beam;
+ if(close){
+  const anchor=now.p[member],q=now.q?.[member],centerPx=project(anchor),pixels=side*scale;
+  if(flags.beam&&beam)rays(c,project,rotate,norm(beam),q,side,anchor);
+  if(q)drawBody(c,centerPx,q,rotate,pixels,beam);
+  else dot(c,centerPx,5,mint);
+  if(flags.arrow&&now.f&&len(now.f[member])>1.e-12)vector(c,centerPx,rotate(now.f[member]),pixels*.89,'力','#ff9d6e',w,h,2.7);
+  if(flags.torque&&now.tau&&len(now.tau[member])>1.e-12)vector(c,centerPx,rotate(now.tau[member]),pixels*.81,'トルク','#d4bdff',w,h,2.4);
+  if(flags.beam&&beam){
+   const d=rotate(beam),o=abs(d[0])>.8?[w*.67,h*.78,0]:[w*.835,h*.75,0];
+   vector(c,o,d,min(60,h*.14),'入射','#ffda8a',w,h,1.9)
+  }
+ }else if(star){
+  const at=(f,x)=>add(center,sub(x,f.stars[0]));
+  now.stars.forEach((x,i)=>{
+   const col=['#ffbe56','#79bdff','#ffaa85'][i],q=project(x),rad=sz*(1.22-.21*i);
+   trace(f=>at(f,f.stars[i]),col+'ab',1.3);
+   glow(c,q[0],q[1],rad*6,col);
+   const g=c.createRadialGradient(q[0],q[1],0,q[0],q[1],rad);
+   g.addColorStop(0,'#fffadc');g.addColorStop(.75,col);g.addColorStop(1,'#fff2bf');
+   dot(c,q,rad,g);text(c,i?'星 '+i:'太陽',[q[0]+rad+8,q[1]-rad],col,12)
+  });
+  trace(f=>at(f,f.orb),mint,2);const q=project(now.orb);
+  dot(c,q,5,mint);dot(c,q,10,mint,false);text(c,'群体',[q[0],q[1]+22],mint,12)
+ }else{
+  if(flags.beam&&beam)vector(c,[w*.68,h*.73,0],rotate(beam),min(60,h*.14),'入射','#ffda8a',w,h,1.9);
+  if(flags.beam&&beam){
+   const d=rotate(norm(beam));
+   if(hypot(d[0],d[1])>.05)for(const [x,y] of p){
+    const a=[x-d[0]*sz*4.5,y-d[1]*sz*4.5],b=[x,y];
+    line(c,a,b,'#ffce7775',1.6);dot(c,blend(a,b,fraction*18%1),1.5,'#ffda8a')
+   }
+  }
+  if(flags.depth)now.p.forEach((q,i)=>{
+   const f=project([q[0],q[1],floor]);
+   line(c,p[i],f,'#77aace72',.9,[2,4]);dot(c,f,3,'#76b8da73')
+  });
+  p.forEach((point,j)=>trace(f=>f.p[j],now.alive[j]?(j===member?mint:'#80b8dfad'):red,j===member?2:1.25));
+  if(now.ref){const q=project(now.ref);dot(c,q,sz,gold,false);text(c,'基準',[q[0],q[1]+21],gold,10)}
+  if(flags.link){
+   const busy=now.links.length>22;
+   for(const [k,[i,j]] of now.links.entries()){
+    const selected=i===member||j===member;
+    const margin=now.levels?clamp((now.levels[k]+96)/9,0,1):.5;
+    line(c,p[i],p[j],selected?'#81ffdbb0':busy?'#68ccf73e':'#88d4f783',selected?.85+margin*1.2:.6+margin*.6);
+    if(selected||(!now.alive[member]&&!busy)){
+     const t=(fraction*15+i*.23+j*.13)%1;
+     for(const u of [t,1-t])dot(c,blend(p[i],p[j],u),1.6,'#b0ffee')
+    }
+   }
+  }
+  for(const [i,a] of p.map((pt,i)=>[i,pt]).sort((a,b)=>a[1][2]-b[1][2])){
+   const [x,y,z]=a,selected=i===member,on=now.alive[i];
+   if(x< -50||x>w+50||y< -50||y>h+50)continue;
+   const rad=sz*clamp(1+z*.17,.6,1.6)*(p.length===1?2:1),col=!on?red:selected?mint:blue;
+   hits.push([x,y,i]);
+   if(flags.arrow&&now.f&&len(now.f[i])>1.e-10){
+    const d=rotate(now.f[i]),k=min(w,h)*.034/max(1,len(d)/4);
+    arrow(c,a,[x+d[0]*k,y+d[1]*k],gold,1.8)
+   }
+   glow(c,x,y,rad*3,col);
+   if(!on){
+    dot(c,a,rad,'#441e1a');dot(c,a,rad,red,false,1.3);
+    line(c,[x-4,y-4],[x+4,y+4],red,2);line(c,[x-4,y+4],[x+4,y-4],red,2)
+   }else if(now.q){
+    drawBody(c,a,now.q[i],rotate,rad*1.5,beam,true)
+   }else if(now.n){
+    const normal=norm(now.n[i]),u=norm(cross(abs(normal[1])>.96?[0,0,1]:[0,1,0],normal)),v=cross(normal,u);
+    const corner=(s,t)=>add([x,y],scale3(rotate(add(scale3(u,s),scale3(v,t))),rad));
+    const tile=[corner(-1,-1),corner(1,-1),corner(1,1),corner(-1,1)];
+    c.beginPath();for(const t of tile)c.lineTo(...t);c.closePath();c.fillStyle='#0a2137';c.fill();c.strokeStyle=col;c.lineWidth=1.5;c.stroke();
+    for(const k of [-.5,0,.5])line(c,corner(k,-1),corner(k,1),col+'d9',1);
+    line(c,corner(-1,0),corner(1,0),col+'cf');
+    if(selected)arrow(c,a,add([x,y],scale3(rotate(normal),rad*2.4)),mint,1.5)
+   }else{
+    dot(c,a,rad*.54,col);dot(c,a,rad*.32,'#c8fff7')
+   }
+   if(selected)dot(c,a,rad*1.45,col,false,1.4);
+   if(selected||!on||p.length<=10||!mobile){
+    const q=y+rad+18>h-41?[x+rad+12,y]:[x,y+rad+11];c.fillStyle='#071321bb';c.fillRect(q[0]-10,q[1]-7,20,14);
+    text(c,String(i+1).padStart(2,'0'),q,col,10)
+   }
+  }
+ }
+ const origin=[mobile?33:54,h-(mobile?66:76)];
+ for(let j=0;j<3;j++){
+  const d=rotate([+(j===0),+(j===1),+(j===2)]),col=[red,mint,blue][j],L=mobile?18:26;
+  if(hypot(d[0],d[1])<.09){dot(c,origin,3,col);continue}
+  line(c,origin,[origin[0]+L*d[0],origin[1]+L*d[1]],col,1.6);
+  text(c,'XYZ'[j],[origin[0]+(L+9)*d[0],origin[1]+(L+9)*d[1]],col,11)
+ }
+ const span=10**Math.floor(Math.log10(82/scale)),meters=span*(span*scale*5<82?5:span*scale*2<82?2:1);
+ const a=w-18-meters*scale,b=h-59;line(c,[a,b],[w-18,b],dim,1.2);text(c,close?fmt(meters*1000)+' mm':fmt(meters)+(star?' au':' m'),[(a+w-18)/2,b-11],dim,10)
+}
+__CONTROLS__
+$('radio').onclick=()=>$('info').click();
+$('info').onclick=()=>{
+ play(false);$('name').textContent='SW'+stage.id+'　'+trial.label;$('description').textContent=trial.description;
+ $('criterion').textContent=trial.criterion;$('conditions').textContent=trial.coords||$('frame').textContent;$('stats').replaceChildren();
+ for(const [k,v] of Object.entries(trial.stats||{})){
+  const d=document.createElement('div');d.className='row';d.textContent=k;
+  const b=document.createElement('b');b.textContent=v;d.append(b);$('stats').append(d)
+ }
+ const f=frames[now.i],signal=$('signal');
+ signal.hidden=!f.tx_mW;
+ if(f.tx_mW){
+  const rowset=$('rx').tBodies[0],list=peers(f,member).sort((a,b)=>b.db-a.db);
+  rowset.replaceChildren();
+  $('rxcaption').textContent=(member+1)+' 号 · '+hrs(f.t)+' の記録　送信 '+fmt(f.tx_mW[member])+' mW。'+(list.length?'線幅は受信感度 −96 dBm からの余裕に対応します。':'受信可能な相手なし。');
+  for(const {peer,db} of list){
+   const row=rowset.insertRow(),range=len(sub(f.p[member],f.p[peer]));
+   for(const item of [(peer+1)+' 号',fmt(range),db.toFixed(3),fmt(10**(db/10+9))])row.insertCell().textContent=item
+  }
+  $('rx').hidden=!list.length
+ }
+ $('guide').textContent=single||flags.focus?
+  '視点は重心を追います。三軸クロスは中心で直交する3枚の板、立方体は閉じた6面です。面の色は法線に対応し、赤は機体 X、緑は Y、青は Z です。表面模様は識別用の模式図です。金色の光線は各面との最初の交点までを描きます。矢印の長さと光の速度は表示用で、橙は合力、紫はトルクの方向を示します。':
+  '機体と星は拡大表示です。姿勢が記録された試験では「個体」で拡大して観察できます。個体を選ぶと計測値を表示します。姿勢データがない場合は点か法線の板で表示します。通信線は各記録時刻のリンクです。光点は接続の模式表示で、通信速度や実際のパケットを表しません。縦の点線は基準面への投影、橙の矢印は力の向きです。';
+ $('details').showModal();$('details').scrollTop=0
+};
+$('close').onclick=()=>$('details').close();
+$('save').onclick=()=>{
+ const rows=['seconds,node,x_m,y_m,z_m,fx_nN,fy_nN,fz_nN,tau_x_nN_mm,tau_y_nN_mm,tau_z_nN_mm,qx,qy,qz,qw,nx,ny,nz,alive,neighbors,value,orbit_x_au,orbit_y_au,orbit_z_au,side_mm,mass_g,tx_mW,rx_dBm_by_neighbor'];
+ for(const f of frames)f.p.forEach((p,i)=>{
+  const peersAtTime=peers(f,i),links=peersAtTime.map(r=>1+r.peer);
+  const empty=['','',''];
+  rows.push([f.t,i+1,...p,...(f.f?.[i]||empty),...(f.tau?.[i]||empty),...(f.q?.[i]||['','','','']),...(f.n?.[i]||empty),+(f.alive?.[i]??true),links.join(' '),f.value,...(f.orb||empty),trial.side,trial.grams,f.tx_mW?.[i]??'',f.levels?peersAtTime.map(r=>r.db).join(' '):''].join(','))
+ });
+ const a=document.createElement('a');a.download='SW'+stage.id+'-'+trial.key+'.csv';
+ a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+};
+$('compare').onclick=()=>{
+ play(false);$('compareTitle').textContent='SW'+stage.id+'　'+stage.name;
+ $('compareList').replaceChildren(...stage.cases.map((c,i)=>{
+  const b=document.createElement('button');markButton(b,i===caseIndex);
+  const verdict=document.createElement('b'),sub=document.createElement('small');
+  b.textContent=c.label;verdict.textContent=c.verdict||(c.passed?'成功':'失敗');
+  sub.textContent=c.reason;verdict.classList.toggle('bad',!c.passed);b.append(verdict,sub);
+  b.onclick=()=>{$('comparison').close();switchCase(i)};
+  return b
+ }));
+ $('comparison').showModal();
+ $('compareList').querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest'})
+};
+$('closeCompare').onclick=()=>$('comparison').close();
+addEventListener('keydown',e=>{if(e.code==='Space'&&!$('details').open&&e.target===document.body){e.preventDefault();play(!playing)}});
+new ResizeObserver(()=>paint()).observe(sky);
+const entry=stages.find(s=>s.id===33)||stages[0];
+select(entry.id,preferred(entry));play(true);requestAnimationFrame(tick);
+window.compact=Object.freeze({select,seek,play,camera,state})
+</script></body></html>

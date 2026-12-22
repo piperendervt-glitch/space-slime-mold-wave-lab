@@ -127,7 +127,8 @@ function openPresets(filter='all',key=null){
    ['Formation',FORMATION_STUDY,'群体の育成と太陽周回　SW11〜16'],
    ['Volume',VOLUME_STUDY,'3D 群体実験　SW17〜21'],
    ['Spatial',SPATIAL_STUDY,'群体と星の実験室　SW22〜28'],
-   ['Assembly',ASSEMBLY_STUDY,'複合個体の光圧実験　SW29']
+   ['Assembly',ASSEMBLY_STUDY,'複合個体の光圧実験　SW29'],
+   ['Compact',COMPACT_STUDY,'小型機の学習と群れ　SW30〜36']
   ]){
    const id=study==='Solar'?'prSunlight':'pr'+study;
    $('prHead').insertAdjacentHTML('afterbegin',btn(id,title+'　↗'));

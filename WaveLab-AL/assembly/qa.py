@@ -88,6 +88,57 @@ def check_download(page):
     assert float(rows[0]["ty_nN_mm"]) < 0 < float(rows[-1]["ty_nN_mm"])
 
 
+def check_sizes(page, press):
+    press("#pick-edge2")
+    press("#normal")
+    press("#size")
+    for mm, grams in [(25, 2.5), (25, 1.25), (12.5, .625), (50, 10)]:
+        button = f'#dimensions button[data-g="{grams}"]'
+        press(button)
+        assert page.get_attribute(button, 'aria-pressed') == "true"
+        sample = state(page)
+        assert sample["sideMM"] == mm and sample["panelG"] == grams and sample["grams"] == 2*grams
+        expected = 1361 * (mm/1000)**2
+        close_to(sample["power"], expected)
+        close_to(sample["force"][2], expected*1.65e9/299792458)
+        close_to(sample["torque"][1], -sample["force"][2]*mm/4)
+    page.fill("#sideMM", "0")
+    press("#prefs [data-close]")
+    assert page.is_visible("#prefs") and state(page)["sideMM"] == 50
+    page.fill("#sideMM", "18.25")
+    page.fill("#panelG", "0.813")
+    assert state(page)["sideMM"] == 18.25 and state(page)["grams"] == 1.626
+    assert page.locator('#dimensions [aria-pressed=true]').count() == 0
+    press('#dimensions button[data-g="1.25"]')
+    press("#prefs [data-close]")
+    press("#compare")
+    for shape, count in PANELS.items():
+        labels = page.locator(f'#compareRows tr[data-id="{shape}"] td').all_text_contents()
+        close_to(float(labels[1]), count*1.25)
+        close_to(float(labels[2]), 1361*.025**2, .00051)
+    press('#compareRows tr[data-id="edge2"] button')
+    assert "25 mm" in page.inner_text("#size")
+    # Export without starting playback. Check actual SI inputs and final attitude.
+    with page.expect_download() as event:
+        press("#save")
+    with event.value.path().open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 151
+    for key, value in dict(side_m=.025, panel_kg=.00125, body_kg=.0025, integration_step_s=1).items():
+        close_to(float(rows[-1][key]), value)
+    close_to(float(rows[-1]["z_m"]), .08109985582860794)
+    page.locator("#scrub").press("End")
+    close_to(state(page)["present"]["p"][2], rows[-1]["z_m"])
+    assert "88.59°" in page.inner_text("#rotation")
+    press("#settings")
+    press("#free")
+    page.evaluate("assembly.seek(300)")
+    close_to(state(page)["present"]["p"][2], 1361*.025**2*1.65/299792458/.0025*300**2/2)
+    press("#factory")
+    press("#prefs [data-close]")
+    assert state(page)["sideMM"] == 50 and state(page)["panelG"] == 10 and state(page)["clock"] == 0
+
+
 def standalone(page, press, trials, errors):
     page.goto(APP.as_uri())
     ready(page)
@@ -131,6 +182,7 @@ def standalone(page, press, trials, errors):
     assert state(page)["pitch"] > 89
     press("#home")
     assert state(page)["pitch"] == before["pitch"]
+    check_sizes(page, press)
     press("#pick-plate")
     press("#horiz")
     close_to(state(page)["power"], 0.)

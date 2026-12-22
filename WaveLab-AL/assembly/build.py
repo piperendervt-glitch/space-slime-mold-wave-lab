@@ -6,7 +6,7 @@ def build():
     html=(ROOT/'scene.in').read_text(encoding='utf8')
     license=(legacy/'LICENSE-Three.txt').read_text(encoding='utf8')
     scripts=[(legacy/'three.min.js').read_text(encoding='utf8')]
-    scripts += [(ROOT/f).read_text(encoding='utf8') for f in ('optical.js','dynamics.js','workbench.js')]
+    scripts += [(ROOT/f).read_text(encoding='utf8') for f in ('optical.js','dynamics.js','scale.js','workbench.js')]
     js='/*\n'+license+'\n*/\n'+'\n;\n'.join(scripts)
     assert '</script>' not in js and html.count('__ENGINE__')==1
     APP.write_text(html.replace('__ENGINE__',js),encoding='utf8',newline='\n')
