@@ -6,6 +6,12 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 光で位置を知る　外部測位を減らす実験
+
+[光の実験場](WaveLab-AL/arena/LUNA60-Arena.html)　·　[73秒の縦動画](WaveLab-AL/arena/LUNA60-Navigation-iPhone.mp4)　·　[単体の手順と成績](WaveLab-AL/arena/mapNav.md)　·　[立体・紐の視差](WaveLab-AL/arena/arrayNav.md)　·　[自然光での軌道推定](WaveLab-AL/arena/sunNav.md)
+
+「光の実験場」→「光で位置を知る」→「実例を選ぶ」→「明暗＋記憶で達成」で試験615を再生できます。「太陽で10周を維持」と「太陽で初速を反転」も比較できます。軌道試験では初期位置・時計・姿勢を既知とし、自然光から進行方向の初速差を推定します。
+
 ## 場を読む飛行　単体の適応実験
 
 [光の実験場](WaveLab-AL/arena/LUNA60-Arena.html)　·　[縦画面の実演](WaveLab-AL/arena/LUNA60-Field-iPhone.mp4)　·　[14,000飛行の結果と手順](WaveLab-AL/arena/fieldFlight.md)

@@ -243,6 +243,6 @@ function run({world='earth',units,beam=false,radio=true,sensors=true,sign=1,subs
  return {lap,cumulative,resume:nextLap,world,policy,angles:agents[0].options.map(o=>o.angle),horizon:f.horizon,radius:f.radius,period:f.period,duration:f.period,tolerance:f.tol*1000,
   pitch:f.pitch*1000,range:1.5*f.pitch*1000,step:f.step,deltaV:f.dv*1000,rows,summary};
 }
-return {run};
+return {run,navigation:Object.freeze({N,field,optics,illumination,load,propagate,choose})};
 })();
 if(typeof module!=='undefined')module.exports=Orbital;

@@ -54,8 +54,13 @@
 <script>__LOOMTRIALS__</script>
 <script>__LOOM__</script>
 <script>__FORMATIONSENSE__</script>
-<script>const FieldBank=__FIELDBANK__,FieldCounts=__FIELDCOUNTS__;</script>
+<script>const FieldBank=__FIELDBANK__,FieldCounts=__FIELDCOUNTS__,NavCounts=__NAVCOUNTS__;</script>
 <script>__FIELDFLIGHT__</script>
 <script>__FIELDVOLUME__</script>
 <script>__FIELDLAB__</script>
+<script>__MAPNAV__</script>
+<script>__ARRAYNAV__</script>
+<script>__SUNNAV__</script>
+<script>__NAVVIEW__</script>
+<script>__NAVLAB__</script>
 <script>__GAME__</script></body></html>
