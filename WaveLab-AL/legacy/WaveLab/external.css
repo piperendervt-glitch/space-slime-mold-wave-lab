@@ -1,0 +1,165 @@
+#beOpen{position:absolute;top:calc(100% + 5px);right:0;background:#11243bf0;color:#acd6ff;border-color:#355983}
+#beOpen i svg{width:14px;height:14px}
+#beLab{--line:#243548;--ink:#91abc1;--ice:#82c2ff;--mint:#67eed5;--warm:#ffab74;--shade:#0b1420;
+ width:min(1420px,98vw);max-width:100vw;height:min(940px,96dvh);max-height:100dvh;background:#08111c;overflow:hidden;color:#eaf2fe;
+ padding:0;font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+#beLab[open]{display:flex;flex-direction:column}
+#beLab button,#beLab select{padding:7px 10px;border-radius:8px;font-size:12px;min-height:32px;line-height:1.35;letter-spacing:0}
+#beLab button:not(.active,.beGo):not(:hover),#beLab select{background:#121f2e;color:#c7d9ec;border-color:#29394d}
+#beLab :is(.beGo,.beGo:enabled:hover){background:var(--mint);color:#05241f;border:none;font-size:14px;min-height:40px;font-weight:750;flex:1}
+#beLab .beGo:enabled:hover{filter:brightness(1.12)}
+#beLab small,#beLab p,#beLab summary,#beLab label{font-size:12px;color:var(--ink)}
+#beLab p{margin:7px 0;line-height:1.6}#beLab small{display:block;line-height:1.4}
+#beLab .beMint{color:var(--mint)}#beLab .beBlue{color:var(--ice)}#beLab .beOrange{color:var(--warm)}
+#beLab .beBar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;flex:none;gap:10px;border-bottom:1px solid var(--line);padding:12px 20px;background:#0e1926}
+#beLab .beBar b{font-size:16px}
+#beLab .beBar small{letter-spacing:.16em;color:var(--mint);font-size:9px;font-weight:650}
+#beNav,.beActions,#beAB,.beLine,#beViewLine,#beCamera,#bePlayback,#beLabels{display:flex;align-items:center;gap:6px}
+#beNav{padding:3px;border:1px solid var(--line);background:#060e18;border-radius:10px}
+#beLab #beNav button{min-width:108px;padding:9px 14px}
+#beLab #beNav button:not(.active){background:none;border-color:transparent}
+#beLab #beNav button.active{color:#89fce6;border-color:#256759;background:#0f3638}
+#beLab .beActions{justify-content:flex-end}
+#beGrid{min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(378px,33vw,466px);overflow:hidden}
+#beControls{min-width:0;overflow-y:auto;scrollbar-width:thin;border-left:1px solid var(--line);background:#0c1724;padding:14px 17px 20px}
+.beLine{justify-content:space-between;margin:9px 0}
+.beLine b{margin-right:auto}
+#beVisual{min-width:0;min-height:0;display:flex;flex-direction:column;background:#060d17}
+#beWorld,#bePlot{flex:1;position:relative;isolation:isolate;min-height:0;overflow:hidden}
+#beScene,#beChart{display:block;width:100%;height:100%;position:absolute;inset:0}
+#beWorld{background:radial-gradient(ellipse at 52% 56%,#102335,#050c15 70%)}
+#beLab[data-view="2"] #beWorld{flex:.93}
+#bePlot{border-top:1px solid var(--line);background:radial-gradient(ellipse at 50% 50%,#0b2430,#060f1c)}
+#beLabels,#beCamera,#bePlane{position:absolute;z-index:3}
+#beLabels{top:14px;left:16px;right:16px;pointer-events:none;justify-content:space-between;font-weight:600;color:#92dfff;font-size:12px;text-shadow:0 1px 5px #000}
+#bePower{color:#b1c6d9}
+#beCamera{bottom:12px;left:50%;transform:translateX(-50%)}
+#bePlane{right:10px;top:8px}
+#beLab #beCamera button,#beLab #bePlane{background:#0b1928e8;backdrop-filter:blur(5px)}
+#bePlayback,#beViewLine{min-height:42px;justify-content:space-between;flex:none;padding:9px 16px;gap:12px}
+#bePlayback{border-top:1px solid var(--line);background:#0c1723}
+#bePlayback input{flex:1;width:40px}#beNow{min-width:60px}
+#beLegend{font-size:11px;color:#a0b0c1;text-align:right}
+.beStats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#beMeters{padding:14px 18px 16px;border-top:1px solid var(--line);background:#0a1520;flex:none}
+.beStats div+div{border-left:1px solid var(--line);padding-left:14px}
+.beStats strong{display:block;margin-top:2px;font-size:clamp(14px,1.36vw,22px);white-space:nowrap;letter-spacing:-.02em}
+#bePresets{margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+#beLab #beDemo{color:var(--mint);background:#102e32;border-color:#2b665d}
+#beMotifs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#beLab #beMotifs button{padding:3px 2px;flex-direction:column;gap:2px;font-size:11px;overflow:hidden}
+#beMotifs canvas{display:block;width:100%;height:clamp(30px,4.8vh,52px);object-fit:contain;border-radius:5px;pointer-events:none}
+#beDrawing{display:grid;grid-template-columns:56% 1fr;gap:12px;align-items:center;margin:12px 0 6px}
+#bePad{display:block;width:100%;height:auto;aspect-ratio:1;box-shadow:0 0 0 1px #32546a;border-radius:6px;touch-action:none}
+#beTools{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#beLab #beTools button{font-size:12px;padding:5px 2px}
+#beLab #beHint{font-size:11px;margin:6px 0 4px}
+#beLab #beDrawing small{font-size:10px}
+#beLab .beScale{display:flex;gap:8px;align-items:center;min-height:32px}
+.beScale span{width:80px}.beScale input{width:60px;flex:1}.beScale output{width:62px;font-size:12px}
+#beLab #beLockHint{font-size:11px}
+#beLayers{border-top:1px solid var(--line);margin:12px 0;padding-top:12px}
+#beLayers button,#beType button{flex:1}
+#beNext{width:100%}
+#beWhy{margin-top:12px;padding:10px 0 4px;border-top:1px solid var(--line)}
+#beWhy summary{cursor:pointer}#beWhy summary:hover{color:#fff}
+.beIllum{padding:12px;border:1px solid #273e58;background:#0a1420;border-radius:10px;margin:10px 0}
+.beIllum b{display:block;color:var(--ice);margin-bottom:6px}
+#beColB b{color:var(--mint)}
+#beLab #beVerdict{font-size:17px}#beGoal{font-size:11px;color:var(--ink)}
+#beTrial .beStats{margin:12px 0}#beTrial .beStats strong{font-size:14px}
+#beTrial .beStats div+div{padding-left:7px}
+#beTrial table{margin:0 0 6px;font-size:14px}#beTrial td,#beTrial th{padding:5px}
+#beChange{padding:9px;border:1px solid #35535e;background:#112a35;border-radius:7px;color:var(--mint);font-weight:600;font-size:12px}
+#beMenu{width:min(375px,94%);padding:17px 20px;background:#0e1928}
+#beMenu h3{margin:0;font-size:16px}
+#beMenu button{display:flex;width:100%;margin:8px 0;padding:10px}
+#beToast{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:12px;border-radius:9px;border:1px solid #426779;background:#102432;z-index:8;padding:12px;width:max-content;max-width:90%;pointer-events:none}
+@media(max-width:925px){
+ #beGrid{grid-template-columns:minmax(0,1fr) 340px}
+ #beLab #beNav button{min-width:0;padding:7px 9px}
+ #beControls{padding:10px 11px}#beLab .beBar{padding:10px 12px}
+ #beLab button,#beLab select{font-size:11px;padding:5px 8px}
+ #beLab .beStats strong{font-size:13px}#beLab .beStats small{font-size:10px}
+ #beMeters{padding:9px 10px}.beStats div+div{padding-left:7px}
+ #beViewLine{padding:7px 10px;gap:4px}#beLegend{font-size:10px}
+ #beAB{gap:3px}#beLab #beAB button{padding:4px 6px}
+}
+@media(max-width:710px) and (orientation:portrait),(max-height:520px) and (orientation:landscape){
+ #rcEntry #rcDirectory{top:62px;right:0}
+}
+@media(max-width:740px) and (orientation:portrait),(max-width:640px){
+ #beLab{width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+ #beLab .beBar{grid-template-columns:1fr auto;gap:7px;padding:8px 10px 6px}
+ #beNav{grid-row:2;grid-column:1/3;gap:1px;padding:2px}
+ #beLab #beNav button{flex:1;padding:6px 1px;font-size:11px;min-height:29px}
+ #beLab .beBar b{font-size:14px}#beLab .beBar small{font-size:8px}
+ #beGrid{display:block;overflow:auto}
+ #beControls{overflow:visible;padding:9px 12px calc(16px + env(safe-area-inset-bottom));border:0}
+ #beWorld{flex:none;height:clamp(200px,27dvh,335px)}
+ #beLab[data-view="1"] #beWorld{height:clamp(230px,33dvh,360px)}
+ #beLab[data-view="2"] #beWorld{height:clamp(163px,22dvh,245px);flex:none}
+ #beLab[data-view="2"] #beCamera{display:none}
+ #bePlot{flex:none;height:clamp(179px,25dvh,310px)}
+ #beCamera{bottom:6px;gap:4px}
+ #beLab #beCamera button,#beLab #bePlane{font-size:10px;min-height:25px;padding:4px 7px}
+ #beLabels{top:7px;left:10px;right:10px;font-size:10px}
+ #beViewLine,#bePlayback{min-height:32px;padding:4px 9px}
+ #beLab #beAB button{min-height:25px}
+ #beMeters{padding:6px 10px}
+ #bePresets{margin:0 0 6px;padding:0 0 7px}
+ #beDrawing{margin:9px 0 5px;gap:9px}
+ #beLab #beTools button{min-height:30px}
+ #beLab #beHint{line-height:1.35}
+ #beLab .beLine{margin:6px 0}#beLab #beLayers{padding-top:7px}
+ #beLab .beScale{min-height:31px}
+ #beLab #beTrial td,#beLab #beTrial th{padding:3px;line-height:1.5}
+ #beTrial .beStats{margin:6px 0}
+ #beLab #beSummary{font-size:11px}
+ #beLab #beChange{padding:6px 8px}
+}
+@media(max-width:365px){
+ #beLab .beLine{gap:4px}#beLab .beLine button{padding:5px}
+ #beLab #beTools button,#beLab #beMotifs button{font-size:10px;min-height:25px}
+ #beLab #beDrawing small{display:none}
+ #beLab #beLegend{font-size:9px}
+ #beLab .beStats strong{font-size:12px}
+ #beLab .beScale span{width:72px}
+}
+@media(max-height:590px) and (orientation:landscape) and (min-width:641px){
+ #beLab{width:100vw;height:100dvh;border-radius:0}
+ #beLab .beBar{padding:4px 8px}#beLab .beBar small{display:none}
+ #beLab[data-view="2"] #beWorld{display:none}
+ #beLab #beMeters{padding:4px 8px}
+ #beLab #beViewLine,#beLab #bePlayback{min-height:31px;padding:2px 6px}
+ #beGrid{grid-template-columns:minmax(0,1fr) 325px}
+}
+
+#beLab #beEnlarge{color:var(--ice)}
+#beEnlarge span{font-size:21px;line-height:1}
+#beLab #beEnlarge[aria-pressed=true]{background:#113336;color:var(--mint);border-color:#326e68}
+@media(min-width:741px){
+ #beLab.beLarge[data-view="0"] #beGrid{grid-template-columns:minmax(0,1fr) min(62vw,790px)}
+ #beLab.beLarge #beDrawing{grid-template-columns:minmax(0,1fr) minmax(145px,25%);gap:16px}
+ #beLab.beLarge #beMotifs{grid-template-columns:repeat(10,minmax(0,1fr))}
+ #beLab.beLarge #beMotifs button{font-size:10px}
+ #beLab.beLarge #beDrawing #beTools button{height:42px}
+}
+@media(max-width:740px){
+ #beLab.beLarge #beDrawing{grid-template-columns:1fr}
+ #beLab.beLarge #beTools{grid-template-columns:repeat(4,1fr)}
+ #beLab.beLarge #beDrawing small{display:none}
+ #beLab[data-view="2"] #beControls{display:flex;flex-direction:column}
+ #beLab[data-view="2"] #beTrial{order:-3}
+ #beLab[data-view="2"] #beTrain{order:-2}
+ #beLab[data-view="2"] #beLayers{order:-1}
+ #beLab[data-view="2"] #bePresets{margin-top:9px}
+ #beLab[data-view="2"] #beTrial p{margin:4px 0}
+ #beLab[data-view="2"] #beWorld{height:clamp(145px,20dvh,232px)}
+ #beLab[data-view="2"] #bePlot{height:clamp(167px,23.5dvh,290px)}
+}
+@media(max-width:348px){
+ #beOpen{padding:3px!important;font-size:9px!important}
+ #beOpen i{display:none}
+ #beLab #beNav button{letter-spacing:-.04em;font-size:10px}
+}

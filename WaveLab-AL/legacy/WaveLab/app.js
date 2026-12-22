@@ -284,10 +284,10 @@ function loop(t){
  let dt=Math.min(.1,(t-prevT)*.001);prevT=t;
  // Two bright bands per period. Limit strobing when fast playback drops frames.
  if(playing)phase=(phase+TAU*Math.min(.18,dt*.72*rate))%TAU;
- scene?.render(phase,dt);requestAnimationFrame(loop)
+ if(!$('beLab').open)scene?.render(phase,dt);requestAnimationFrame(loop)
 }
 document.onkeydown=e=>{
- if($('rcLab').open)return;
+ if($('rcLab').open||$('beLab').open)return;
  if($('dialog').open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
  if(e.ctrlKey||e.metaKey){if(['z','y'].includes(e.key.toLowerCase())){e.preventDefault();$(e.key.toLowerCase()==='y'||e.shiftKey?'redo':'undo').click()}return}
  if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}
@@ -408,7 +408,7 @@ $('rcDirectory').onclick=()=>{
  directions=!directions;scene?.direction(directions);
  $('rcDirectory').classList.toggle('active',directions);$('rcDirectory').setAttribute('aria-pressed',String(directions))
 };
-installRecoilLab({
+const sharedLabAPI={
  get(){stop();return {model:current().dump(),channel,mode,directions,turn,playing}},
  scene,save,play:on=>{if(playing!==on)$('play').click()},
  apply(model,input){
@@ -416,6 +416,9 @@ installRecoilLab({
   plane=0;tab='shape';sync();setMode('field');refresh();note('設計を反映しました。元に戻すこともできます')
  },
  restore(){scene?.mode(mode);scene?.direction(directions);scene?.spin(turn);refresh(false)}
-});
+};
+installRecoilLab(sharedLabAPI);
+installExternalLab(sharedLabAPI);
 sync();refresh();view('home');requestAnimationFrame(loop);
+if(location.hash==='#external'||document.body.hasAttribute('data-external'))$('beOpen').click();
 })();

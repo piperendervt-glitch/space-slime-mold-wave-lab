@@ -6,6 +6,18 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 自由に描いた格子を外部照射で試す
+
+[外部照射実験室](WaveLab-AL/legacy/WaveLab/LUNA60-External.html) ／ [縦画面の操作動画](WaveLab-Studio/LUNA60-External-iPhone.mp4) ／ [全42条件の数値](WaveLab-AL/legacy/WaveLab/external-results.csv) ／ [計算方法と注意点](WaveLab-AL/legacy/WaveLab/README.md#外部照射実験室)
+
+ダウンロードした LUNA60-External.html を WebGL 2 対応ブラウザーで開くと実験室から始まります。通常版では「一点に集める」画面の「自由造形・外部照射」から入ります。
+
+1. **自由造形**で下絵を選ぶか、白紙から曲線、格子、テーパーなどを描きます。「拡大作図」で細い線を調整できます。物理NNは0〜3枚の位相層です。
+2. **外部照射**で一方向の連続照射、または途中で切替を選びます。A・B それぞれの入射角と電力、目標の速度角を設定し、3Dで波の向きと力の向きを確かめます。
+3. **直進・転向**で時間を動かします。学習しても失敗する場合は「形を直す」「照射を変える」から再試行できます。画面上の「保存・読込」で実験条件と設計の JSON、試験画面で時系列 CSV を保存できます。
+
+すぐに試すには「見本を読込」の「転向」→「目標方向を学習」。同じ円柱列を残して位相層2枚を更新すると、600秒後の目標35°に対する速度の誤差が6.34°から1.92°へ縮まります。「強さだけ変更」では転向角は0°です。見本ボタンは形状と条件の両方を切り替えます。自分の設計は先に JSON 保存してください。
+
 ## 格子と物理ニューラルネットワークで直進を試す
 
 [波動設計を直接開く HTML](WaveLab-AL/legacy/WaveLab/LUNA60-WaveLab.html) ／ [29秒の操作動画](WaveLab-Studio/LUNA60-Couplers-iPhone.mp4) ／ [試験条件と計算方法](WaveLab-AL/legacy/WaveLab/README.md#格子と直進試験) ／ [51条件の結果](WaveLab-AL/legacy/WaveLab/recoil-results.csv)

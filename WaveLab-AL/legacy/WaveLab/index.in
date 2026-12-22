@@ -27,7 +27,7 @@
     <button data-view="side" title="横から見る"><i data-i="side"></i></button>
     <button id="orbit" title="自動回転"><i data-i="orbit"></i></button>
   </div>
-  <div id="rcEntry"><button id="rcDirectory" title="進行方向の目印を表示・非表示" class="active" aria-pressed="true">波向き ↗</button><button id="rcOpen">格子・直進試験 <i data-i="next"></i></button></div>
+  <div id="rcEntry"><button id="beOpen">自由造形・外部照射 <i data-i="next"></i></button><button id="rcDirectory" title="進行方向の目印を表示・非表示" class="active" aria-pressed="true">波向き ↗</button><button id="rcOpen">格子・直進試験 <i data-i="next"></i></button></div>
   <div id="key"><div class="fieldKey"><span></span>正 <span></span>負<span class="muted" id="component">電場の実部</span></div><div id="scale"></div></div>
   <div id="clock"><button class="icon" id="play" title="波の再生・停止 (Space)"><i data-i="pause"></i></button><button id="speed" title="位相の表示速度を変更">1×</button></div>
 <div id="sliceBar" class="glass" hidden>断面 y <input id="slice" type="range" min="-25.2" max="25.2" step="0.4" value="0"><output id="sy"></output></div>
@@ -58,6 +58,7 @@
   </div>
  </aside>
 </main>
+<dialog id="beLab" aria-labelledby="beTitle"></dialog>
 <dialog id="rcLab" aria-labelledby="rcTitle"></dialog>
 <dialog id="dialog"><div class="dhead"><h2 id="dtitle"></h2><button id="close" class="icon" title="閉じる"><i data-i="close"></i></button></div><div id="body"></div></dialog>
 <input id="file" type="file" accept="application/json,.json" hidden>
