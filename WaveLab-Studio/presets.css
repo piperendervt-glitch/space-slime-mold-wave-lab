@@ -42,7 +42,7 @@
  #flightDialog #prActions button{padding:6px;font-size:11px;min-height:31px}
 }
 
-#flightDialog #prSwarm,#flightDialog #prNursery,#flightDialog #prSunlight{display:block;width:100%;border:1px solid #469c9a;background:#11393d;color:#a9fff0;margin:0 0 8px;padding:11px}
+#flightDialog #prFormation,#flightDialog #prSwarm,#flightDialog #prNursery,#flightDialog #prSunlight{display:block;width:100%;border:1px solid #469c9a;background:#11393d;color:#a9fff0;margin:0 0 8px;padding:11px}
 #prSunModal{box-sizing:border-box;width:100vw;height:100dvh;max-width:100%;max-height:100%;margin:0;border:0;border-radius:0;padding:0;background:#070f1b;color:#deedf5}
 #prSunModal[open]{display:flex;flex-direction:column}
 #prSunModal>button{align-self:flex-start;margin:5px 12px;padding:6px 12px;background:#122a38;color:#94e9d6;border:1px solid #2e5261;border-radius:7px;cursor:pointer;font-size:12px}

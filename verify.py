@@ -30,6 +30,9 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
     swarm = al/'swarm'
     check(swarm,'LUNA60-Swarm.html')
     call(swarm,sys.executable,'check.py')
+    formation = al/'formation'
+    check(formation,'LUNA60-Formation.html')
+    call(formation,sys.executable,'check.py')
     lab = al/'legacy/WaveLab'
     for test in ['physics.test.cjs', 'mesh.test.cjs', 'direction.test.cjs', 'patterns.test.cjs', 'recoil.test.cjs', 'external.test.cjs', 'sketch.test.cjs', 'illumination.test.cjs', 'bench-motion.test.cjs', 'bench-presets.test.cjs']:
         call(lab, 'node', test)
@@ -54,6 +57,12 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         out = call(studio,'node', test+'.cjs')
         assert out == (studio/'checks'/(test+'.csv')).read_bytes(), test
     if '--full' in sys.argv:
+        formation_repeat = w/'formation-repeat'
+        call(formation,sys.executable,'run.py','--out',str(formation_repeat))
+        expected = {f.name for f in formation.glob('*.csv')} | {'results.json','LUNA60-Formation.html'}
+        assert {f.name for f in formation_repeat.iterdir()}==expected, 'formation file list'
+        for fn in sorted(expected):
+            assert digest(formation/fn)==digest(formation_repeat/fn), 'formation '+fn
         swarm_repeat = w/'swarm-repeat'
         call(swarm,sys.executable,'run.py','--out',str(swarm_repeat))
         expected = {f.name for f in swarm.glob('*.csv')} | {'results.json'}
@@ -77,6 +86,8 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
             rel = Path('WaveLab-Studio/checks') / ('studio-'+fn)
             assert digest(w/rel) == digest(ROOT/rel), fn
     if '--ui' in sys.argv:
+        call(formation,sys.executable,'qa.py')
+        call(formation,sys.executable,'studio_qa.py')
         call(swarm,sys.executable,'qa.py')
         call(swarm,sys.executable,'studio_qa.py')
         call(nursery,sys.executable,'qa.py')
@@ -85,4 +96,4 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         call(sun,sys.executable,'studio_qa.py')
         for test in ('vectors_qa.py','studio_qa.py','motion_qa.py','wave_flow_qa.py','recoil_qa.py','external_qa.py','bench_qa.py'):
             call(studio,sys.executable,test)
-    print('PASS eight builds, swarm network and transfer, dynamics, conservation, and natural-light comparisons')
+    print('PASS nine builds, formation, swarm network and transfer, dynamics, conservation, and natural-light comparisons')

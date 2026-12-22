@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>群体の軌道実験 ｜ LUNA 60 Wave Lab</title>
+<style>
+:root{font:14px/1.5 system-ui,"Yu Gothic UI",Meiryo,sans-serif;--mint:#68ebce;--blue:#8bc7ff;--orange:#ffbe81;--lost:#ff977f;--dim:#9aafc4;--line:#203243;color:#e9f5ff;background:#050b14;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd{margin:0}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--mint);-webkit-tap-highlight-color:transparent}
+button,select{background:#101e2d;border:1px solid #293d52;border-radius:8px;padding:6px 12px;font-size:13px;min-height:36px;white-space:nowrap}
+button[aria-pressed=true],button.selected{background:#103633;color:#87ffe0;border-color:#327d71}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button:active{transform:translateY(1px)}
+button svg{width:16px;vertical-align:-3px;margin-right:6px}
+@media(hover:hover){button:hover,select:hover{color:#e4fff8;border-color:#52877e;background:#153434}}
+#app{height:100vh;height:100dvh;min-height:575px;max-width:2520px;margin:auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header,footer,nav,.row,.head,.logo,#modes,#controls,#legend,.pair,.summary{display:flex;align-items:center;gap:10px}
+header,footer,nav{padding:10px clamp(14px,1.7vw,28px);background:#0a1420;border-bottom:1px solid var(--line)}
+.logo{color:var(--mint);font-size:12px;font-weight:700;letter-spacing:.16em;border-right:1px solid var(--line);padding-right:18px}
+.logo svg{width:34px;height:32px}
+h1{font-size:17px;letter-spacing:.055em;margin-left:6px}
+#compare{margin-left:auto}
+nav{gap:14px;background:#09121e}
+#stage,#modes{background:#050d17;display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:11px}
+#stage{flex:auto}
+#stage button,#modes button{color:var(--dim);border-color:transparent;border-radius:7px;background:transparent;padding:4px 6px;flex:1;font-size:12px}
+#stage button{min-width:0;font-size:12px;font-weight:650}
+#stage button[aria-pressed=true],#modes button[aria-pressed=true]{color:var(--mint);background:linear-gradient(125deg,#14393a,#123131);border-color:#336e63}
+#stage button:hover,#modes button:hover{color:#bfffea}
+#modes button{padding:4px 15px;font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(348px,29vw,540px);min-height:0}
+#space{position:relative;overflow:hidden;isolation:isolate}
+#sky,#chart{position:absolute;display:block;inset:0;width:100%;height:100%;touch-action:none}
+#sky{z-index:-1;cursor:grab}
+#sky:active{cursor:grabbing}
+#chart{cursor:crosshair}
+.top,.bottom{position:absolute;left:clamp(14px,1.7vw,28px);right:clamp(14px,1.7vw,28px);pointer-events:none;display:flex;justify-content:space-between;gap:8px;text-shadow:0 1px 6px #010916}
+.top{top:20px;align-items:flex-start}
+.bottom{bottom:15px;align-items:center}
+.top button,.bottom button{pointer-events:auto;min-height:32px;font-size:12px;padding:6px 10px;background:#0b1926e5}
+.eyebrow{font-size:11px;color:var(--mint);font-weight:650;letter-spacing:.15em}
+h2{font-size:21px;margin-top:3px;letter-spacing:.03em}
+#controls,.pair{gap:5px}
+#hint,#note{font-size:12px;color:var(--dim);margin-top:6px}
+#note{color:#ffce9b;max-width:50vw}
+#legend{font-size:12px;color:#b8ccdf;gap:15px}
+#legend span{white-space:nowrap}
+#legend span:before{content:"";display:inline-block;width:7px;height:7px;background:var(--blue);border-radius:50%;margin-right:6px;vertical-align:1px}
+#legend .link:before{width:16px;height:2px;background:var(--mint);vertical-align:3px}
+#legend .fail:before{background:var(--lost)}
+#legend .star:before{background:var(--orange)}
+aside{min-height:0;overflow:auto;background:linear-gradient(148deg,#0e1c2b,#0a1420 63%);border-left:1px solid var(--line)}
+#replay{display:flex;flex-direction:column;min-height:100%;padding:clamp(15px,2.5vh,28px) clamp(16px,1.65vw,31px);gap:clamp(11px,2.1vh,23px)}
+#metric,dt,.muted{color:var(--dim);font-size:12px}
+.head{justify-content:space-between}
+#value{font-size:clamp(32px,2.8vw,50px);font-weight:500;line-height:1.15;letter-spacing:-.035em}
+#unit{margin-left:6px;color:#bdd0e1;font-size:14px}
+#result{border:1px solid #2b685d;background:#0c2c2c;padding:5px 9px;border-radius:7px;font-weight:600;font-size:12px;white-space:nowrap}
+#result.bad{border-color:#69473f;background:#2e2123}
+.ok{color:var(--mint)}
+.bad{color:var(--lost)}
+#plot{position:relative;flex:1;min-height:115px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:15px 0;gap:12px}
+dd{font-size:17px;font-weight:580;margin-top:4px}
+#reason{font-size:13px;color:#d5e4ef;line-height:1.6}
+#stats{display:grid;gap:4px}
+#stats div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #1d2c3c;padding:4px 0}
+#stats dd{font-size:13px;margin:0;text-align:right}
+#stats dt{white-space:nowrap}
+footer{border-top:1px solid var(--line);border-bottom:0;gap:14px}
+#clock{font-size:14px;text-align:center;min-width:78px;white-space:nowrap}
+#end{font-size:12px;color:var(--dim);white-space:nowrap}
+#scrub{min-height:34px;width:0;flex:1;margin:0}
+#play,#reset{font-size:16px;width:39px;height:39px;padding:0}
+#play{background:var(--mint);color:#082a27;border:none;display:grid;place-items:center}
+#play svg{margin:0}
+dialog{background:#0b1622;color:#eff6ff;border:1px solid #30485d;border-radius:15px;max-height:90dvh;width:min(94vw,690px);padding:18px 22px;overflow:auto}
+dialog::backdrop{background:#030914bf;backdrop-filter:blur(5px)}
+dialog h2{font-size:18px}
+dialog h3{margin:15px 0 4px;color:var(--mint);font-size:14px}
+dialog p{font-size:13px;line-height:1.8;color:#c1d0e0;overflow-wrap:anywhere;white-space:pre-line}
+dialog .head{margin-bottom:12px}
+#save{margin-top:15px}
+table{width:100%;border-collapse:collapse;text-align:center;margin-block:12px}
+th,td{font-size:12px;border-bottom:1px solid var(--line);padding:5px}
+th:first-child{text-align:left}
+tbody th{font-weight:500}
+td button{font-size:12px;padding:4px 10px;width:100%;min-height:31px}
+td button.selected{border-color:var(--blue)}
+tr.current{background:#102532}
+tr.current th{color:var(--mint)}
+@media(max-width:1040px){
+#stage button,#modes button{padding:3px;font-size:11px}
+#modes button{padding-inline:9px}
+nav{gap:7px}#hint{display:none}h2{font-size:17px}
+#legend{gap:9px;font-size:11px}
+.top button,.bottom button{padding:5px 7px;min-height:30px;font-size:11px}
+main{grid-template-columns:minmax(0,1fr) 310px}
+}
+@media(max-height:710px) and (min-width:751px){
+header,footer,nav{padding-block:6px}
+#replay{gap:9px;padding:11px 14px}
+.top{top:12px}.bottom{bottom:9px}
+#stats div{padding-block:2px}#stats dt,#stats dd{font-size:11px}
+#value{font-size:27px}.summary{padding-block:8px}
+#plot{min-height:85px}#reason{font-size:12px}
+}
+@media(max-width:750px),(max-width:975px) and (min-height:900px){
+#app{height:auto;min-height:max(625px,100vh);min-height:max(625px,100dvh);grid-template-rows:auto auto 1fr auto} main{min-height:auto}
+header,footer,nav{padding:7px 11px;gap:7px}
+.logo{border:0;padding:0}.logo svg{width:28px;height:27px}.logo span{display:none}
+h1{margin:0;font-size:15px;letter-spacing:0}
+button,select{font-size:12px;min-height:32px;padding:5px 8px}
+nav{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding-block:5px}
+#stage,#modes{gap:1px;padding:2px}
+#stage button,#modes button{min-height:29px;padding:4px 0;font-size:12px}
+#stage button span{display:none}
+#modes button{font-size:12px}
+main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(220px,1fr) auto}
+.top,.bottom{left:12px;right:12px}
+.top{top:11px}.bottom{bottom:10px}
+.eyebrow{font-size:10px}h2{font-size:16px}#note{font-size:11px;margin-top:2px;max-width:78vw}
+#legend{font-size:10px;gap:9px}
+aside{border:0;border-top:1px solid var(--line);overflow:visible;background:#0a1420}
+#replay{padding:10px 14px;gap:7px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#replay>.head,#plot,#reason,#stats{grid-column:1/-1}
+#metric{font-size:11px}
+#value{font-size:25px}#unit,#result{font-size:11px}#result{padding:4px 7px}
+#plot{min-height:0;height:clamp(78px,11vh,140px)}
+.summary{gap:8px;padding:0 0 7px;border-top:none;grid-column:1/-1}
+dt{font-size:10px}dd{font-size:14px;margin-top:1px}
+#reason{font-size:12px;line-height:1.4}
+#stats{grid-template-columns:1fr 1fr;gap:2px 16px}
+#stats div{padding:2px 0;gap:4px;border:0}
+#stats dd,#stats dt{font-size:11px}#stats dt{white-space:normal}
+#stats div:nth-child(n+5){display:none}
+#clock{min-width:56px;font-size:12px}#end{display:none}
+#play,#reset{width:34px;height:34px}#speed{padding:4px}
+dialog{padding:12px}td,th{font-size:11px;padding:5px 2px}td button{font-size:11px;padding:5px 6px}
+}
+@media(max-width:750px) and (max-height:735px){
+#replay{gap:4px;padding:6px 11px}
+#stats{display:none}
+#plot{height:69px}
+#value{font-size:21px}
+#note{font-size:10px}
+}
+@media(max-width:370px){
+header button svg{display:none}
+header h1{font-size:14px}
+h2{font-size:14px}
+#legend{gap:6px}#legend span:before{margin-right:3px}
+#stats dd,#stats dt{font-size:10px}
+}
+@media(min-width:751px) and (max-height:520px){
+#app{min-height:370px}
+header,footer,nav{padding:4px 10px}
+header button,footer button,#stage button,#modes button{min-height:26px}
+#stats,#hint{display:none}
+#replay{gap:6px;padding:8px 12px}
+#plot{min-height:58px}
+#value{font-size:22px}#reason{font-size:11px}
+.summary{padding:6px 0}dd{font-size:14px}
+#space h2{font-size:15px}#note{font-size:10px}
+}
+#stage button[data-id="16"]{margin-left:6px;position:relative}
+#stage button[data-id="16"]:before{content:"";position:absolute;left:-6px;top:16%;bottom:16%;background:#506072;width:1px}
+#views{background:#07121ed9;border:1px solid #334757;border-radius:10px;padding:3px}
+#views button{border-color:transparent;color:var(--dim);background:transparent;font-size:13px;padding-inline:15px}
+#views button[aria-pressed="true"]{background:#103633;color:#87ffe0;border-color:#327d71}
+#verdict{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1/-1}
+#verdict div{display:flex;gap:6px;align-items:center;padding:9px;background:#09111d;border:1px solid var(--line);border-radius:8px;white-space:nowrap;font-size:12px}
+#verdict div>span:first-child{color:var(--dim)}
+#verdict div>span:last-child{margin-left:auto;font-size:11px}
+#solar{border-bottom:0;padding-bottom:0}
+#network{border-top:0;padding-top:0}
+#solar[hidden]+#network{border-top:1px solid var(--line);padding-top:10px}
+#reason{overflow-wrap:anywhere}
+#legend .goal:before{background:transparent;border:1px solid var(--blue)}
+#legend .limit:before{background:transparent;border:1px dashed var(--orange)}
+#legend .swarm:before{background:var(--mint)}
+#stats{min-width:0}
+#stats dd{overflow-wrap:anywhere}
+td button small{display:block;color:var(--dim);margin-top:2px;font-size:10px}
+@media(max-width:1150px){
+#views button{font-size:12px;padding-inline:11px}
+#stage button span{display:none}
+#verdict div{gap:4px;font-size:11px;padding:6px}
+#verdict div>span:last-child{font-size:10px}
+}
+@media(max-width:750px),(max-width:975px) and (min-height:900px){
+#views{gap:1px;padding:2px}#views button{min-height:27px;padding:4px 8px;font-size:11px}
+#stage button{font-size:11px}#stage button[data-id="16"]{margin-left:4px}#stage button[data-id="16"]:before{left:-4px}
+#solar[hidden]+#network{padding-top:0;border-top:0}
+#solar{padding:0}#solar:not([hidden])~#stats{display:none}
+#solar:not([hidden])~#network{border-bottom:0;padding-bottom:0}
+#verdict div{padding:6px 8px}
+#verdict{gap:6px}
+#name{font-size:15px}
+#note{max-width:65vw}
+#legend{gap:7px;font-size:10px}
+#legend span:before{margin-right:3px}
+#reason{font-size:11px}
+#stats div{min-width:0}
+#stats dd{flex-shrink:0}
+}
+@media(max-width:370px){
+#views button{padding-inline:6px}
+#verdict div{font-size:10px;padding:5px 6px}
+h1{font-size:13px}
+#name{font-size:13px}
+}
+@media(max-height:735px) and (max-width:750px){
+#verdict div{padding-block:4px}
+#solar:not([hidden])~#network dd,#solar dd{font-size:12px}
+}
+#stage button b{font-weight:inherit}
+#focus[aria-pressed=true]{color:#87ffe0;border-color:#327d71;background:#103633}
+@media(max-width:1050px){
+#controls{position:relative}
+#focus{position:absolute;right:0;top:36px}
+}
+@media(max-width:505px){
+#stage button b{display:none}
+#stage button[data-id="16"]{flex:1.55}
+#stage button[data-id="16"] b{display:inline}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="logo"><svg viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M4 18 15 4 31 12 25 27 4 18 31 12 M15 4 25 27"/><g fill="#092323" stroke-width="1.7"><circle cx="4" cy="18" r="3"/><circle cx="15" cy="4" r="3.1"/><circle cx="31" cy="12" r="3"/><circle cx="25" cy="27" r="3.2"/><circle cx="18" cy="15" r="2.2" fill="currentColor"/></g></svg><span>LUNA 60</span></div>
+ <h1>群体の軌道実験</h1>
+ <button id="compare"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h4v4H1zm0 5h4v4H1zm0 5h4v4H1zm5-10h4v4H6zm0 5h4v4H6zm0 5h4v4H6zm5-10h4v4h-4zm0 5h4v4h-4zm0 5h4v4h-4z"/></svg>成績表</button>
+ <button id="details"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="7"/><path d="M8 7v5 M8 4v1.5"/></svg>実験条件</button>
+</header>
+<nav><div id="stage" aria-label="実験の選択"></div><div id="modes" aria-label="通信方式"></div></nav>
+<main>
+<section id="space" aria-label="群体の立体表示">
+ <canvas id="sky" aria-label="ドラッグで回転、ホイールやピンチで拡大"></canvas>
+ <div class="top"><div><div id="tag" class="eyebrow"></div><h2 id="name"></h2><p id="hint"></p><p id="note"></p></div>
+ <div id="controls"><button id="focus" hidden>稼働のみ</button><button id="angle">斜め</button><button id="up">上面</button><button id="home" aria-label="視点を戻す" title="視点を戻す">⟲</button></div></div>
+ <div class="bottom"><div id="legend"></div><div id="views" class="pair"><button id="global" data-view="orbit">公転</button><button id="offset" data-view="offset">偏差</button><button id="local" data-view="local">隊形</button></div></div>
+</section>
+<aside>
+ <section id="replay">
+  <div class="head"><div><p id="metric"></p><strong id="value"></strong><span id="unit"></span></div><span id="result"></span></div>
+  <div id="plot"><canvas id="chart" aria-label="記録した時系列。押すとその時刻へ移動"></canvas></div>
+  <dl class="summary" id="solar" hidden><div><dt>半径方向 km</dt><dd id="radial"></dd></div><div><dt>進行方向 km</dt><dd id="along"></dd></div><div><dt>群の半径 m</dt><dd id="spread"></dd></div></dl>
+  <dl class="summary" id="network"><div><dt>稼働個体</dt><dd id="alive"></dd></div><div><dt>通信経路</dt><dd id="links"></dd></div><div><dt>最大連結群</dt><dd id="largest"></dd></div></dl>
+  <div id="verdict" hidden>
+   <div><span>軌道</span><strong id="orbitNow"></strong><span id="orbitOK"></span></div>
+   <div><span>群体</span><strong id="groupNow"></strong><span id="groupOK"></span></div>
+  </div>
+  <p id="reason"></p>
+  <dl id="stats"></dl>
+ </section>
+</aside>
+</main>
+<footer id="playbar"><button id="play" aria-label="再生"></button><button id="reset" title="最初に戻る" aria-label="最初に戻る">↺</button><output id="clock" for="scrub"></output><input id="scrub" type="range" min="0" max="10000" value="0" aria-label="再生位置"><span id="end"></span><select id="speed" aria-label="再生速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></footer>
+</div>
+<dialog id="info">
+ <div class="head"><h2 id="title"></h2><button id="close">閉じる</button></div>
+ <p id="desc"></p><h3>判定基準</h3><p id="rules"></p>
+ <h3>方式別の最終判定</h3><p id="outcomes"></p>
+ <h3>表示の読み方</h3>
+ <p id="guide"></p>
+ <p>個体は見やすく拡大しています。線は送受信できる経路、光点は通信の模式図です。光点の速度や頻度は実際の通信時間を表しません。停止した個体には × を表示します。</p>
+ <h3>操作方法</h3><p>ドラッグで回転、ホイールやピンチで拡大。グラフと下のバーで時刻を選びます。グラフの破線はこれから再生する記録です。1× で全期間を約 22 秒に短縮します。位置は記録点間を補間し、接続と集合状態の更新は記録点ごとです。太陽周回の偏差と半径は線形補間で表示します。最終判定は元の数値計算に基づきます。</p>
+ <button id="save">選択した記録を CSV 保存</button>
+</dialog>
+<dialog id="all">
+ <div class="head"><h2>通信方式ごとの成績</h2><button id="closeAll">閉じる</button></div>
+ <p>セルを押すと、その実験と通信方式の記録が開きます。判定基準は実験ごとに異なります。太陽周回では総合判定の下に軌道・群体の順で個別判定を示します。</p>
+ <table><thead><tr><th>実験</th><th>通信なし</th><th>受動</th><th>能動</th></tr></thead><tbody id="scores"></tbody></table>
+</dialog>
+<script type="application/json" id="records">__RECORDS__</script>
+<script>
+'use strict';
+
+const el=id=>document.getElementById(id), sky=el('sky'), chart=el('chart');
+const {stages}=JSON.parse(el('records').textContent);
+const {sin,cos,PI,abs,max,min,hypot}=Math, tau=2*PI, rad=PI/180;
+const mint='#67efd2',blue='#8ccaff',muted='#9bb4cf',orange='#ffba79',red='#ff967a';
+const modes=['通信なし','受動光','能動 60 GHz'];
+const AU=149597870.7, tol=100; // km; all three projections share one record.
+const clamp=(x,a,b)=>max(a,min(b,x)),mix=(x,y,f)=>x+(y-x)*f,blend=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
+const num=(x,n=4)=>x===0?'0':abs(x)<.001||abs(x)>=1e6?x.toExponential(2):x.toLocaleString('en-US',{maximumSignificantDigits:n});
+const signed=x=>(x>0?'+':'')+num(x);
+const verdict=p=>p?'成功':'失敗';
+const mark=(obj,on)=>obj.setAttribute('aria-pressed',String(!!on));
+const clock=t=>num(t/clockUnit,4)+' '+clockText;
+const nodeId=i=>String(i+1).padStart(2,'0');
+const btn=(name,action)=>{const b=document.createElement('button');b.textContent=name;b.onclick=action;return b};
+let stage,trial,caseIndex=2,frames,duration,clockUnit,clockText,playing=false,last=0,fraction=0,instant,view='local';
+let yaw=18,tilt=52,zoom=1,points=[],pointers=new Map(),hit=null,highlight=-1,bounds;
+let solar=false,focused=false,hasGuide=false,firstIn=-1,firstExit=-1,offsetRadius=107,peak=0,extent=null;
+function camera(az=view==='offset'?0:17,alt=view==='offset'?90:54,scale=1){
+ yaw=az;tilt=clamp(alt,-90,90);zoom=clamp(scale,.1,80);
+ mark(el('up'),tilt===90&&yaw===0);mark(el('angle'),tilt===54&&yaw===17);
+ paint()
+}
+function play(flag){
+ playing=!!flag;
+ if(playing&&fraction>=1){fraction=0;update()}
+ last=performance.now();
+ const label=playing?'一時停止':'再生';
+ el('play').setAttribute('aria-label',label);el('play').title=label;
+ el('play').innerHTML='<svg viewBox="0 0 16 16" fill="currentColor"><path d="'+(playing?'M3 2h4v12H3zm6 0h4v12H9z':'M3 1v14l11-7z')+'"/></svg>'
+}
+function seek(t){
+ play(false);fraction=clamp(t,0,1);update()
+}
+function tick(now){
+ if(playing){
+  fraction=min(1,fraction+clamp(now-last,0,150)*Number(el('speed').value)/22000);
+  last=now;update();if(fraction===1)play(false)
+ }
+ requestAnimationFrame(tick)
+}
+function connectivity(f){
+ const adj=f.alive.map(()=>[]);
+ for(const [i,j] of f.links){adj[i].push(j);adj[j].push(i)}
+ const open=new Set(f.alive.flatMap((ok,i)=>ok?[i]:[]));
+ const count=open.size,groups=[];
+ while(open.size){
+  const q=[open.values().next().value];open.delete(q[0]);
+  for(const i of q)for(const j of adj[i])if(open.delete(j))q.push(j);
+  groups.push(q)
+ }
+ return {count,largest:max(0,...groups.map(g=>g.length)),adj}
+}
+function replayAt(fraction){
+ const t=frames[0].t+fraction*duration;
+ let i=0;
+ while(i<frames.length-1&&frames[i+1].t<=t)i++;
+ const a=frames[i],b=frames[min(i+1,frames.length-1)],r=a===b?0:(t-a.t)/(b.t-a.t);
+ const f={...a,t,i,p:a.p.map((v,k)=>blend(v,b.p[k],r)),signals:blend(a.signals,b.signals,r)};
+ if(solar){
+  // Unwrap the reference phase locally. Keep full numerical precision at saved times.
+  const delta=b.phase-a.phase;
+  f.phase=a.phase+r*Math.atan2(sin(delta),cos(delta));
+  for(const key of ['radial','along','spread','value'])f[key]=mix(a[key],b[key],r)
+ }
+ return f
+}
+function markVerdict(id,passed,prefix='最終 '){
+ el(id).textContent=prefix+verdict(passed);
+ el(id).className=passed?'ok':'bad'
+}
+function populate(){
+ el('tag').textContent=stage.code+'  /  '+['OFFLINE','PASSIVE','ACTIVE'][caseIndex];
+ el('name').textContent=stage.name;
+ el('hint').textContent=view==='orbit'?'太陽中心　1 au の基準円と群の重心':view==='offset'?'移動する目標点が原点　半径 100 km の許容域':solar?'全個体の重心からの相対位置':'ドラッグで回転　ホイールで拡大';
+ el('legend').innerHTML=view==='orbit'?'<span class="goal">1 au</span><span class="swarm">重心</span>':
+  view==='offset'?'<span class="limit">100 km</span><span class="swarm">重心</span>':
+  '<span>個体</span><span class="link">通信</span>'+(hasGuide?'<span class="star" id="guideId"></span>':solar?'<span class="fail">停止</span>':'<span class="goal">目標</span><span class="fail">停止</span>');
+ el('focus').hidden=!(view==='local'&&solar&&frames.some(f=>f.alive.includes(false)));
+ mark(el('focus'),focused);el('focus').textContent=focused?'全個体':'稼働のみ';
+ for(const id of ['views','solar','verdict'])el(id).hidden=!solar;
+ for(const b of el('views').children)mark(b,b.dataset.view===view);
+ for(const b of el('stage').children)mark(b,+b.dataset.id===stage.id);
+ for(const b of el('modes').children)mark(b,+b.dataset.mode===caseIndex);
+ el('metric').textContent=stage.metric;el('unit').textContent=stage.unit;
+ markVerdict('result',trial.passed,solar?'総合 ':'最終 ');
+ if(solar){markVerdict('orbitOK',trial.orbitOK);markVerdict('groupOK',trial.groupOK)}
+ el('reason').textContent=trial.reason;
+ el('stats').replaceChildren();
+ for(const [key,val] of Object.entries(trial.stats)){
+  const row=document.createElement('div');
+  for(const [type,str] of [['dt',key],['dd',val]]){
+   const cell=document.createElement(type);cell.textContent=str;row.append(cell)
+  }
+  el('stats').append(row)
+ }
+ el('end').textContent=clock(frames.at(-1).t)
+}
+function select(id,k=caseIndex){
+ const found=stages.find(s=>s.id===id||s.code===id);
+ if(!found||!found.cases[k])throw RangeError('実験・方式を確認してください');
+ stage=found;trial=found.cases[k];caseIndex=k;frames=trial.frames;duration=frames.at(-1).t-frames[0].t;
+ [clockUnit,clockText]=duration>86400?[86400,'日']:duration>=3600?[3600,'時間']:duration>=120?[60,'分']:[1,'秒'];
+ focused=false;hasGuide=frames.some(f=>f.guide>=0);
+ solar=stage.id>=16;view=solar?'offset':'local';highlight=-1;
+ firstIn=frames.findIndex(f=>f.value<=tol);
+ firstExit=frames.findIndex((f,i)=>firstIn>=0&&i>firstIn&&f.value>tol);
+ peak=max(...frames.map(f=>f.value));offsetRadius=max(tol,peak)*1.07;
+ // One camera scale through approach, split and re-formation.
+ extent=([11,13,14].includes(stage.id))?frames.flatMap(f=>[...f.p,...(f.slots||[])]):null;
+ populate();play(false);fraction=0;instant=null;camera();update()
+}
+function chooseMode(k){
+ const wasPlaying=playing,f=fraction,oldView=view,oldFocus=focused,cam=[yaw,tilt,zoom];
+ select(stage.id,k);view=oldView;focused=oldFocus;populate();seek(f);camera(...cam);
+ if(wasPlaying&&f<1)play(true)
+}
+function setView(name){
+ if(!solar||!['orbit','offset','local'].includes(name))return;
+ view=name;focused=false;highlight=-1;populate();camera();update()
+}
+function focusActive(on){
+ if(view!=='local'||!solar||el('focus').hidden)return;
+ focused=!!on;highlight=-1;populate();camera();update()
+}
+function globalView(on){setView(on?'orbit':'offset')}
+function update(){
+ instant=replayAt(fraction);
+ Object.assign(instant,connectivity(instant));
+ const {p,count,largest,links,value,t,adj,radial,along,spread,coherent}=instant;
+ el('alive').textContent=count+' / '+p.length;el('links').textContent=links.length+' 本';el('largest').textContent=largest+' 体';
+ if(solar){
+  for(const [id,x] of Object.entries({radial,along,spread})){
+   el(id).textContent=id==='spread'?num(x):signed(x);el(id).dataset.raw=x
+  }
+  const inside=value<=tol;
+  const entered=firstIn>=0&&instant.i>=firstIn,left=firstExit>=0&&instant.i>=firstExit;
+  el('orbitNow').textContent=inside?(left?'再進入':firstIn===0?'圏内':'進入'):(entered?'離脱':'圏外');
+  el('orbitNow').className=inside?'ok':'bad';
+  el('groupNow').textContent=coherent?'集合':'分散';
+  el('groupNow').className=coherent?'ok':'bad'
+ }
+ el('clock').textContent=clock(t);el('scrub').value=Math.round(fraction*10000);
+ const nearEdge=solar&&num(value)===String(tol)&&value!==tol;
+ el('value').textContent=(nearEdge?(value>tol?'>':'<'):'')+num(value);el('value').dataset.raw=value;
+ if(view==='local'&&hasGuide)el('guideId').textContent=instant.guide>=0?'測位 '+nodeId(instant.guide):'測位なし';
+ const msg=(instant.note||'').replace(/^圏[内外]\s*・\s*/,'')+(view==='offset'&&peak>10*tol?'　自動縮尺':'');
+ el('note').textContent=highlight>=0?(highlight===instant.guide?'測位個体 ':'個体 ')+nodeId(highlight)+'　'+(instant.alive[highlight]?'隣接 '+adj[highlight].length+' 体':'停止'):msg;
+ drawChart();paint()
+}
+function state(){
+ return {stage:stage.id,code:stage.code,caseIndex,fraction,playing,yaw,tilt,zoom,view,focused,guide:instant.guide??-1,global:view==='orbit',
+   count:instant.count,largest:instant.largest,links:instant.links.length,value:instant.value,
+   radial:instant.radial,along:instant.along,spread:instant.spread,coherent:instant.coherent}
+}
+function canvas(el){
+ const w=el.clientWidth,h=el.clientHeight,d=min(devicePixelRatio||1,2.5);
+ if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){
+  el.width=Math.round(w*d);el.height=Math.round(h*d)
+ }
+ const c=el.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return {c,w,h}
+}
+function line(c,a,b,color,width=1,dash=[]){
+ c.beginPath();c.moveTo(...a.slice(0,2));c.lineTo(...b.slice(0,2));c.strokeStyle=color;c.lineWidth=width;
+ c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function dot(c,[x,y],r,color,edge='',width=1){
+ c.beginPath();c.arc(x,y,r,0,tau);
+ if(color){c.fillStyle=color;c.fill()}if(edge){c.strokeStyle=edge;c.lineWidth=width;c.stroke()}
+}
+function label(c,str,x,y,color=muted,size=11,align='left'){
+ c.font='550 '+size+'px system-ui,sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(str,x,y)
+}
+function glow(c,[x,y],r,color){
+ const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');dot(c,[x,y],r,g)
+}
+function drawChart(){
+ const {c,w,h}=canvas(chart);if(w<2||h<2)return;
+ const fine=solar&&peak<10;
+ const values=frames.map(s=>s.value),lo=solar?0:min(...values),hi=fine?max(1e-6,peak*1.1):solar?max(tol*1.1,...values):max(...values),pad=lo===hi?max(1,abs(lo)*.15):0;
+ const a=lo-pad,b=hi+pad,labels=[num(a,3),num(b,3)];
+ c.font='11px system-ui';const left=10+max(...labels.map(s=>c.measureText(s).width)),right=w-7,top=8,bottom=h-21;
+ bounds=[left,right];
+ const x=t=>left+(right-left)*(t-frames[0].t)/duration;
+ const y=v=>bottom-(bottom-top)*(v-a)/(b-a);
+ for(let i=0;i<=2;i++){
+  const v=mix(a,b,i/2),m=y(v);
+  line(c,[left,m],[right,m],'#243748',1,[3,4]);
+  if(i!==1||h>100)label(c,num(v,3),left-6,m,muted,10,'right');
+  const tx=mix(left,right,i/2);label(c,clock(frames[0].t+duration*(i/2)),tx,h-6,muted,10,['left','center','right'][i])
+ }
+ if(solar&&!fine){
+  const level=y(tol);line(c,[left,level],[right,level],orange,1,[4,4]);
+  const yText=level+(level-top<16||values.at(-1)>tol?9:-9);
+  label(c,'100 km',right-3,clamp(yText,top+5,bottom-6),orange,10,'right')
+ }
+ const xp=x(instant.t),yp=y(instant.value);
+ function path(){
+  c.beginPath();c.moveTo(left,y(values[0]));
+  for(let i=1;i<frames.length;i++){if(!solar)c.lineTo(x(frames[i].t),y(values[i-1]));c.lineTo(x(frames[i].t),y(values[i]))}
+ }
+ path();c.setLineDash([3,3]);c.strokeStyle='#407778';c.lineWidth=1.5;c.stroke();c.setLineDash([]);
+ c.save();c.beginPath();c.rect(0,0,xp,h);c.clip();path();
+ c.strokeStyle=mint;c.lineWidth=1.7;c.stroke();c.lineTo(right,bottom);c.lineTo(left,bottom);c.closePath();
+ const wash=c.createLinearGradient(0,top,0,bottom);wash.addColorStop(0,'#4be7cb2d');wash.addColorStop(1,'#4be7cb04');
+ c.fillStyle=wash;c.fill();c.restore();line(c,[xp,top],[xp,bottom],'#b0d4ec82',1,[2,3]);glow(c,[xp,yp],12,'#60ffeab0');dot(c,[xp,yp],3.7,'#102c3c',mint,2)
+}
+
+// Orthographic camera on world positions in au, km or m. Never magnify errors on the 1 au map.
+function cameraModel(w,h){
+ let center=[0,0,0],radius=1,unit='au';
+ if(view==='offset'){
+  unit='km';radius=offsetRadius;
+  // For the decade run, grow the field of view with the largest excursion so far.
+  if(peak>10*tol)radius=1.07*max(tol,instant.value,...frames.slice(0,instant.i+1).map(f=>f.value))
+ }else if(view==='local'){
+  unit='m';
+  const pos=focused?instant.p.filter((_,i)=>instant.alive[i]):extent||[...instant.p,...(instant.slots||[])];
+  if(!extent&&instant.target)pos.push(instant.target);
+  if(!pos.length)pos.push(...instant.p);
+  if(!solar||focused)center=[0,1,2].map(k=>(min(...pos.map(p=>p[k]))+max(...pos.map(p=>p[k])))/2);
+  radius=max(1,...pos.map(p=>hypot(...p.map((v,k)=>v-center[k]))))
+ }
+ const height=max(80,h-(h<360?109:h<580?142:182));
+ const size=view==='local'&&stage.id>=13?min(w*.415,height*.58):min(w*.39,height*.47);
+ const scale=zoom*size/radius;
+ const cx=w/2,cy=h*.5+(h<360?10:15),ca=cos(yaw*rad),sa=sin(yaw*rad),cb=cos(tilt*rad),sb=sin(tilt*rad);
+ const axis=([x,y,z])=>{
+  const xx=ca*x-sa*y,yy=sa*x+ca*y;
+  return [xx,-sb*yy-cb*z,-cb*yy+sb*z]
+ };
+ const project=p=>{
+  const [x,y,z]=axis(p.map((v,k)=>v-center[k]));
+  return [cx+x*scale,cy+y*scale,z]
+ };
+ return {center,radius,scale,axis,project,unit}
+}
+let skyBase;
+function stars(c,w,h){
+ if(!skyBase||skyBase.width!==sky.width||skyBase.height!==sky.height){
+  const img=skyBase=document.createElement('canvas');img.width=sky.width;img.height=sky.height;
+  const g=img.getContext('2d');g.scale(img.width/w,img.height/h);
+  let seed=60332;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  g.fillStyle='#040a13';g.fillRect(0,0,w,h);
+  glow(g,[w*.5,h*.52],max(w,h)*.75,'#10253d');
+  for(let i=0;i<28;i++){
+   const x=rand(),y=.85-.73*x+(rand()-.5)*.4;
+   glow(g,[x*w,y*h],min(w,h)*(.14+.27*rand()),i%3?'#164c6819':'#3a337b1e')
+  }
+  for(let i=0;i<w*h/490;i++){
+   const s=rand()**4,x=rand()*w,y=rand()*h;
+   g.globalAlpha=.12+.65*rand();dot(g,[x,y],.28+s*.83,i%4?'#b1d4f6':'#ebdbc5');
+   if(s>.94)glow(g,[x,y],5,'#619eff77')
+  }
+ }
+ c.drawImage(skyBase,0,0,w,h)
+}
+function nice(n){const u=10**Math.floor(Math.log10(n));return (n/u>5?5:n/u>2?2:1)*u}
+function grid(c,w,h,v){
+ const {center,scale,project,axis,unit}=v;
+ const step=nice(68/scale),point=(x,y)=>project([x,y,center[2]]);
+ const X=step*Math.round(center[0]/step),Y=step*Math.round(center[1]/step);
+ const n=min(90,Math.ceil(hypot(w,h)/(step*scale)));
+ c.save();c.globalAlpha=clamp(abs(sin(tilt*rad))*1.4,.08,1);
+ for(let i=-n;i<=n;i++){
+  const x=X+i*step,y=Y+i*step,span=n*step;
+  line(c,point(x,Y-span),point(x,Y+span),'#709bc31b');
+  line(c,point(X-span,y),point(X+span,y),'#709bc31b')
+ }
+ c.restore();
+ const xx=16,yy=h-59,len=step*scale;
+ line(c,[xx,yy],[xx+len,yy],'#83a5c3',1.2);
+ for(const x of [xx,xx+len])line(c,[x,yy-3],[x,yy+3],'#83a5c3');
+ label(c,num(step)+' '+unit,xx,yy-12,muted,10);
+ if(view==='local'&&h>=330&&w>=345){
+  const origin=[w-47,h-87];
+  for(const [i,lbl] of (solar?['R','T','Z']:['X','Y','Z']).entries()){
+   const color=[red,mint,blue][i],d=axis([0,1,2].map(k=>Number(k===i)));
+   if(hypot(d[0],d[1])<.2)continue;
+   const tip=origin.map((v,k)=>v+d[k]*18);
+   line(c,origin,tip,color,1);dot(c,tip,2.5,color);
+   label(c,lbl,...origin.map((v,k)=>v+d[k]*27),color,9,'center')
+  }
+ }
+}
+function trail(c,v,get,color,width=1.2){
+ c.beginPath();
+ for(let i=0;i<=instant.i;i++)c.lineTo(...v.project(get(frames[i])).slice(0,2));
+ c.lineTo(...v.project(get(instant)).slice(0,2));c.strokeStyle=color;c.lineWidth=width;c.stroke()
+}
+function ring(c,v,r,color,dash=[],fill=''){
+ c.beginPath();for(let i=0;i<=160;i++)c.lineTo(...v.project([r*cos(i*tau/160),r*sin(i*tau/160),0]).slice(0,2));
+ if(fill){c.fillStyle=fill;c.fill()}
+ c.lineWidth=1.2;c.strokeStyle=color;c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function marker(c,p){
+ glow(c,p,24,'#68efd291');dot(c,p,10,'#0d2d31bd',mint,1.2);dot(c,p,4.6,mint,'#dafff6',1.5)
+}
+function orbitPosition({phase,radial,along}){
+ const r=1+radial/AU,t=along/AU;
+ return [r*cos(phase)-t*sin(phase),r*sin(phase)+t*cos(phase),0]
+}
+function orbital(c,v,w,h){
+ const {project}=v,sun=project([0,0,0]);
+ const here=project(orbitPosition(instant)),goal=project([cos(instant.phase),sin(instant.phase),0]);
+ const r=clamp(min(w,h)*.049,10,35);
+ line(c,sun,goal,'#ffbc6570',1,[3,5]);
+ ring(c,v,1,blue,[4,5]);
+ for(let i=0;i<12;i++){
+  const a=i*tau/12;
+  dot(c,project([cos(a),sin(a),0]),1.7,blue)
+ }
+ trail(c,v,orbitPosition,mint,1.85);
+ glow(c,sun,r*7.8,'#ff852b62');glow(c,sun,r*3,'#ff8c43c4');
+ const g=c.createRadialGradient(sun[0]-r*.28,sun[1]-r*.23,0,sun[0],sun[1],r);
+ g.addColorStop(0,'#fffbe1');g.addColorStop(.7,'#ffbd4e');g.addColorStop(1,'#ed6925');dot(c,sun,r,g,'#ffd98f',1.3);
+ label(c,'太陽',sun[0],sun[1]+r+16,orange,12,'center');
+ dot(c,goal,14,'',blue);marker(c,here);
+ const side=here[0]+60>w?-1:1,dy=here[1]>sun[1]?-25:25;
+ const dest=[here[0]+22*side,here[1]+dy];line(c,here,dest,'#95fff0b9');
+ label(c,'重心',dest[0]+side*5,dest[1],mint,12,side>0?'left':'right')
+}
+function offset(c,v,w,h){
+ const {project,radius,scale}=v;
+ const rel=f=>[f.radial,f.along,0],center=project([0,0,0]),here=project(rel(instant));
+ const guide=min(radius*1.08,max(104,(min(w,h)-100)*.47/scale));
+ ring(c,v,tol,orange,[5,5],'#57ebcd0d');
+ for(const [i,title] of ['外向き R','進行 T'].entries()){
+  const p=t=>project(i?[0,t,0]:[t,0,0]),b=p(guide);
+  line(c,p(-guide),b,'#adcde26f',1);
+  const a=Math.atan2(b[1]-center[1],b[0]-center[0]);
+  for(const d of [-.52,.52])line(c,b,[b[0]-6*cos(a+d),b[1]-6*sin(a+d)],blue,1.2);
+  if(hypot(center[0]-b[0],center[1]-b[1])>26){
+   const x=clamp(b[0]+26*sin(a),26,w-26),y=clamp(b[1]-14*cos(a),15,h-15);
+   label(c,title,x,y,blue,10,'center')
+  }
+ }
+ // The dashed portion uses recorded future samples, not a prediction.
+ c.beginPath();c.moveTo(...here.slice(0,2));
+ for(let i=instant.i+1;i<frames.length;i++)c.lineTo(...project(rel(frames[i])).slice(0,2));
+ c.setLineDash([3,5]);c.strokeStyle='#a2bfe884';c.lineWidth=1.5;c.stroke();c.setLineDash([]);
+ line(c,center,here,'#98b9cfb8',1,[3,4]);
+ trail(c,v,rel,mint,2);
+ dot(c,center,3.2,'#0d1a27',blue,1.6);
+ label(c,'目標',center[0]-10,center[1]+12,blue,10,'right');
+ marker(c,here);
+ // A second, explicit scale for metre-level motion inside the 100 km overview.
+ if(peak<10&&peak>=1e-6&&w>=325&&h>=280){
+  const radius=1/nice(1/(1.04*peak)),r=min(72,w*.108,h*.12),x=w-r-14,y=r+(h>500?65:52);
+  const inset=f=>[x+r*f.radial/radius,y-r*f.along/radius];
+  dot(c,[x,y],r,'#081523fa','#546883');
+  line(c,[x-r,y],[x+r,y],'#364a5e');line(c,[x,y-r],[x,y+r],'#364a5e');
+  dot(c,[x,y],2.5,blue);
+  c.beginPath();for(const f of frames)c.lineTo(...inset(f));
+  c.setLineDash([2,3]);c.strokeStyle='#8bb1c58f';c.lineWidth=1.2;c.stroke();c.setLineDash([]);
+  c.beginPath();for(let i=0;i<=instant.i;i++)c.lineTo(...inset(frames[i]));
+  c.lineTo(...inset(instant));c.strokeStyle=mint;c.lineWidth=1.7;c.stroke();dot(c,inset(instant),3,mint);
+  label(c,'上面 半径 '+num(radius*1000)+' m',x,y+r+12,muted,10,'center')
+ }
+}
+function targets(c,v){
+ if(solar&&!focused){
+  const o=v.project([0,0,0]);dot(c,o,4,'#0d1a27',blue,1);
+  for(const d of [-1,1])line(c,[o[0]-7,o[1]-7*d],[o[0]+7,o[1]+7*d],blue)
+ }
+ if(instant.slots)instant.slots.forEach((slot,i)=>{
+  if(!slot||!instant.alive[i])return;
+  const goal=v.project(slot);
+  line(c,points[i],goal,'#82c3fc80',1,[2,4]);dot(c,goal,5,'#122a4666',blue)
+ });
+ if(instant.target){
+  const goal=v.project(instant.target);dot(c,goal,10,'',orange,1.4)
+ }
+}
+function craft(c,p,r,on,sig,i,selected){
+ const [x,y]=p,hot=clamp(sig,0,1);
+ const color=!on?red:hot>.47?mint:blue;
+ glow(c,p,r*(3+hot),color+(on?'45':'26'));
+ if(selected)dot(c,p,r*1.5,'',color,1.6);
+ c.save();c.translate(x,y);
+ if(on){
+  c.rotate(-.31);c.scale(r,r);
+  // Layered body icons are deliberately enlarged; frame attitude is not sampled.
+  const poly=[[-.9,-.45],[-.68,-.7],[.68,-.7],[.9,-.45],[.9,.45],[.68,.7],[-.68,.7],[-.9,.45]];
+  for(let j=2;j>=0;j--){
+   c.beginPath();
+   for(const [a,b] of poly)c.lineTo(a,b+j*.14);
+   c.closePath();c.fillStyle=j?'#0b1f35':hot>.47?'#1b6666':'#16426b';
+   c.strokeStyle=j?'#45728d':color;c.lineWidth=.075;c.fill();c.stroke()
+  }
+  for(let j=-3;j<=3;j++)line(c,[j*.19,-.52],[j*.19,.52],hot>.47?'#b6ffe9':'#81b1e9',.068);
+  line(c,[-.74,.06],[.74,.06],'#102230',.15);
+  dot(c,[0,0],.23,'#081e35');dot(c,[0,0],.13,hot>.47?'#faffcc':blue);
+  c.restore();if(hot>.01)glow(c,p,r*1.55,'#8dffd4'+Math.round(hot*140).toString(16).padStart(2,'0'))
+ }else{
+  c.restore();dot(c,p,r*.86,'#271e27',red,1.2);
+  for(const s of [-1,1])line(c,[x-r*.4,y-r*.4*s],[x+r*.4,y+r*.4*s],red,1.6)
+ }
+}
+function local(c,v){
+ const {alive,signals,links}=instant;
+ points=instant.p.map(v.project);
+ if(!focused)for(let i=0;i<points.length;i++)trail(c,v,f=>f.p[i],alive[i]?'#8cbbf598':'#ff997a7a');
+ targets(c,v);
+ for(const [i,j] of links){
+  const a=points[i],b=points[j],active=highlight===i||highlight===j;
+  const color=caseIndex===1?'#9fcdff':mint;
+  const dense=links.length>30;
+  line(c,a,b,color+(dense?'12':'20'),4);
+  line(c,a,b,color+(highlight<0?(dense?'64':'9d'):active?'ff':'53'),active?1.9:1.2);
+  if(highlight>=0&&!active)continue;
+  const t=(fraction*24+(i*13+j*19)*.117)%1;
+  for(const q of [t,1-t]){
+   const p=blend(a,b,q);
+   glow(c,p,dense?4:7,color+'9f');dot(c,p,dense?1.25:1.7,'#e1fffa')
+  }
+ }
+
+ const size=clamp(min(sky.clientWidth,sky.clientHeight)*.032,6,17);
+ const order=points.map((p,i)=>i).sort((a,b)=>a===instant.guide?1:b===instant.guide?-1:points[a][2]-points[b][2]);
+ const placed=[];
+ for(const i of order){
+  if(focused&&!alive[i])continue;
+  const [x,y]=points[i];
+  const nearest=min(...points.map((p,k)=>k===i||(focused&&!alive[k])?Infinity:hypot(p[0]-x,p[1]-y)));
+  const r=clamp(nearest*.25,2.7,size),selected=highlight===i,observer=instant.guide===i;
+  craft(c,points[i],r,alive[i],signals[i],i,selected);
+  if(observer)dot(c,points[i],r*1.35+1,'',orange,1.8);
+  if(nearest<17&&!selected&&!observer)continue;
+  for(const [dx,dy] of [[0,1],[0,-1],[1,0],[-1,0]]){
+   const lx=x+dx*(r+13),ly=y+dy*(r+10);
+   if(!selected&&!observer&&(points.some(([a,b],k)=>i!==k&&abs(lx-a)<r+10&&abs(ly-b)<r+7)||
+    placed.some(([a,b])=>abs(lx-a)<21&&abs(ly-b)<15)))continue;
+   placed.push([lx,ly]);c.fillStyle='#071522e0';c.fillRect(lx-10,ly-7,20,14);
+   label(c,nodeId(i),lx,ly,observer?orange:alive[i]?signals[i]>.47?mint:blue:red,10,'center');break
+  }
+ }
+}
+function paint(){
+ if(!instant)return;
+ const {c,w,h}=canvas(sky);if(w<2||h<2)return;
+ const v=cameraModel(w,h);stars(c,w,h);grid(c,w,h,v);points=[];
+ if(view==='orbit')orbital(c,v,w,h);
+ else if(view==='offset')offset(c,v,w,h);
+ else local(c,v)
+}
+function comparison(){
+ play(false);el('scores').replaceChildren();
+ for(const s of stages){
+  const tr=document.createElement('tr');
+  if(s===stage)tr.className='current';
+  const th=document.createElement('th');th.textContent=s.code+'　'+s.name;tr.append(th);
+  s.cases.forEach((u,k)=>{
+   const td=document.createElement('td'),b=btn(u.passed?'成功':'失敗',()=>{el('all').close();select(s.id,k)});
+   if(s.id>=16){
+    const info=document.createElement('small');info.textContent='軌'+(u.orbitOK?'○':'×')+' 群'+(u.groupOK?'○':'×');
+    b.append(info)
+   }
+   b.className=u.passed?'ok':'bad';if(s===stage&&k===caseIndex)b.classList.add('selected');
+   b.title=u.reason;b.dataset.pass=u.passed;td.append(b);tr.append(td)
+  });
+  el('scores').append(tr)
+ }
+ el('all').showModal()
+}
+function details(){
+ play(false);
+ el('title').textContent=stage.code+'　'+stage.name;
+ el('desc').textContent=stage.description;
+ el('rules').textContent=stage.criterion;
+ el('outcomes').textContent=stage.cases.map((u,k)=>modes[k]+'　'+(solar?'総合 ':'')+verdict(u.passed)+
+  (solar?'　軌道 '+verdict(u.orbitOK)+'　群体 '+verdict(u.groupOK):'')+'\n'+u.reason+'\n'+
+  Object.entries(u.stats).map(([key,v])=>key+' '+v).join('　')).join('\n\n');
+ el('guide').textContent=solar?'公転　太陽を中心とする 1 au の基準円です。目標と重心の位置は実際の縮尺なので、両者はほぼ重なります。\n偏差　移動する目標点を中心とする回転座標です。橙の破線が許容半径 100 km。上面では右が太陽から外向きの R、上が公転の進行方向 T です。水色の破線は未再生の計算結果です。偏差が小さいときは右上に別縮尺の上面図を表示します。\n隊形　全個体の重心を基準にした位置です。群の半径は重心から最遠の個体までの距離です。集合は稼働中の 1 体から半径 50 m 以内に自身を含め 6 体以上が稼働する状態を表します。最大連結群は通信によるつながりを表します。':'薄い線が移動の軌跡、青い輪が目標の位置です。個体を押すと通信相手の数を確認できます。最大連結群は双方向通信でつながる最も大きな集団の個体数です。';
+ if(hasGuide)el('guide').textContent+='\n橙の輪はその時刻に位相を観測する個体です。通信線は利用可能な経路を示し、位相データの配信を意味しません。';
+ if(solar&&frames.some(f=>f.alive.includes(false)))el('guide').textContent+='\n「稼働のみ」は停止個体を除いて表示範囲を調整します。偏差と群の半径は停止個体を含めて計算します。';
+ el('info').showModal()
+}
+function save(){
+ const rows=[['seconds','value','node','alive','x_m','y_m','z_m','signal','neighbors',
+  'radial_km','along_km','phase_rad','spread_m','coherent','slot_x_m','slot_y_m','target_x_m','target_y_m','guide_node']];
+ for(const f of frames){
+  const net=connectivity(f);
+  f.p.forEach((p,i)=>rows.push([f.t,f.value,i+1,+f.alive[i],...p,f.signals[i],net.adj[i].map(j=>j+1).join(' '),
+   f.radial,f.along,f.phase,f.spread,solar?+f.coherent:'',f.slots?.[i]?.[0],f.slots?.[i]?.[1],f.target?.[0],f.target?.[1],f.guide>=0?f.guide+1:'']))
+ }
+ const blob=new Blob(['\ufeff',rows.map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.download=stage.code+'-'+trial.mode+'.csv';a.href=URL.createObjectURL(blob);
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6000)
+}
+for(const s of stages){
+ const b=btn('',()=>select(s.id));
+ b.innerHTML='<span>SW</span>'+(s.id>=16?'<b>16</b>'+s.code.slice(4):s.code.slice(2));
+ b.title=s.code+' '+s.name;b.setAttribute('aria-label',b.title);b.dataset.id=s.id;el('stage').append(b)
+}
+modes.forEach((name,i)=>{const b=btn(name,()=>chooseMode(i));b.dataset.mode=i;el('modes').append(b)});
+for(const b of el('views').children)b.onclick=()=>setView(b.dataset.view);
+el('play').onclick=()=>play(!playing);el('reset').onclick=()=>seek(0);
+el('scrub').oninput=e=>seek(Number(e.target.value)/10000);
+el('details').onclick=details;el('close').onclick=()=>el('info').close();el('save').onclick=save;
+el('compare').onclick=comparison;el('closeAll').onclick=()=>el('all').close();
+el('focus').onclick=()=>focusActive(!focused);
+el('angle').onclick=()=>camera(17,54);el('home').onclick=()=>camera();el('up').onclick=()=>camera(0,90);
+function spread(){const [a,b]=[...pointers.values()];return max(5,hypot(a.x-b.x,a.y-b.y))}
+sky.onpointerdown=e=>{
+ sky.setPointerCapture(e.pointerId);
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ hit=pointers.size===1?{x:e.clientX,y:e.clientY}:null
+};
+sky.onpointermove=e=>{
+ const p=pointers.get(e.pointerId);if(!p)return;
+ if(hit&&hypot(e.clientX-hit.x,e.clientY-hit.y)>5)hit=null;
+ const span=pointers.size===2?spread():1;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pointers.size===2)camera(yaw,tilt,zoom*spread()/span);
+ else if(pointers.size===1&&!hit)camera(yaw-(e.clientX-p.x)*.42,tilt+(e.clientY-p.y)*.42,zoom)
+};
+sky.onpointerup=e=>{
+ if(hit&&points.length){
+  const box=sky.getBoundingClientRect();
+  const dist=points.map(([x,y],i)=>focused&&!instant.alive[i]?Infinity:hypot(x-e.clientX+box.left,y-e.clientY+box.top));
+  const closest=min(...dist),id=closest<25?dist.indexOf(closest):-1;
+  highlight=highlight===id?-1:id;update()
+ }
+ hit=null;pointers.delete(e.pointerId)
+};
+sky.onpointercancel=sky.onlostpointercapture=e=>{pointers.delete(e.pointerId);hit=null};
+sky.addEventListener('wheel',e=>{e.preventDefault();camera(yaw,tilt,zoom*Math.exp(-.0015*e.deltaY))},{passive:false});
+function graphSeek(e){seek((e.clientX-chart.getBoundingClientRect().left-bounds[0])/(bounds[1]-bounds[0]))}
+chart.onpointerdown=e=>{chart.setPointerCapture(e.pointerId);graphSeek(e)};
+chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))graphSeek(e)};
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('button,select,input')||document.querySelector('dialog[open]'))return;
+ if(e.code==='Space'){e.preventDefault();play(!playing)}
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight'))seek(fraction+(e.key==='ArrowLeft'?-.02:.02));
+
+});
+select(11,2);
+new ResizeObserver(()=>{update()}).observe(el('space'));
+window.addEventListener('resize',update);
+window.formation=Object.freeze({select,seek,play,camera,global:globalView,view:setView,focus:focusActive,state});
+requestAnimationFrame(tick)
+</script>
+</body>
+</html>

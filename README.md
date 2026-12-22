@@ -6,6 +6,12 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 群体の育成と太陽周回 SW11〜16
+
+[単体版](WaveLab-AL/formation/LUNA60-Formation.html) ／ [縦動画 約 79 秒](WaveLab-AL/formation/LUNA60-Formation-iPhone.mp4) ／ [結果・条件・再現手順](WaveLab-AL/formation/README.md) ／ [45 条件の成績表](WaveLab-AL/formation/summary.csv) ／ [測位機の故障・引き継ぎ](WaveLab-AL/formation/robust.md)
+
+「プリセット」→「群体の育成と太陽周回」。SW11〜15 の自由空間で隊形を学習したあと、SW16A〜J で 12 体を太陽周回軌道に投入します。SW16B は隊形を維持しても目標から離れる例、G は 1 体だけが目標との角度差を測る例です。I は測位の引き継ぎ、J は 10 年間の追試です。通信と測位、光圧の切り替えを理想化した数値実験です。
+
 ## 群体実験 SW01〜10
 
 [単体版](WaveLab-AL/swarm/LUNA60-Swarm.html) ／ [縦動画 59 秒](WaveLab-AL/swarm/LUNA60-Swarm-iPhone.mp4) ／ [実験結果と再現手順](WaveLab-AL/swarm/README.md) ／ [全 30 条件の集計](WaveLab-AL/swarm/summary.csv) ／ [三重星系](WaveLab-AL/swarm/triple.md)
@@ -95,14 +101,14 @@ Wave Lab はゲーム全体の名前です。飛行は波動設計の成果を�
 
 ## 再現
 
-Windows、Python 3.12、NumPy、SciPy、Numba、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで7版を再構築し、保存した計算と照合します。
+Windows、Python 3.12、NumPy、SciPy、Numba、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで9版を再構築し、保存した計算と照合します。
 
 ~~~powershell
 python verify.py
 python verify.py --full --ui
 ~~~
 
---full は9例の形状探索、未学習400件、質量変更に加え、AL9〜32 の再学習と保存済み結果の再現を確認します。--ui は Playwright と Chrome または Chromium を使います。標準試験は保存した電磁場を使用します。GPUでの再計算と動画生成は各版の説明を参照してください。厳密な出力比較ではOS、浮動小数点演算や数値ライブラリの差が現れる場合があります。
+--full は9例の形状探索、未学習400件、質量変更に加え、AL9〜32 と SW01〜16 の再学習と保存済み結果の再現を確認します。--ui は Playwright と Chrome または Chromium を使います。標準試験は保存した電磁場を使用します。GPUでの再計算と動画生成は各版の説明を参照してください。厳密な出力比較ではOS、浮動小数点演算や数値ライブラリの差が現れる場合があります。
 
 Three.js の著作権とライセンスは [LICENSE-Three.txt](WaveLab-Studio/LICENSE-Three.txt) を参照。地球と月のテクスチャは Three.js examples の素材を使用しています。
 

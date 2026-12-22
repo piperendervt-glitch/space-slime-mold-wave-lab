@@ -25,6 +25,11 @@ nursery=(home.parent/'WaveLab-AL/nursery/LUNA60-Nursery.html').read_text(encodin
 code='const NURSERY='+json.dumps(nursery,ensure_ascii=False).replace('<',r'\u003c')+';\n'+code
 swarm=(home.parent/'WaveLab-AL/swarm/LUNA60-Swarm.html').read_text(encoding='utf8')
 code='const SWARM_STUDY='+json.dumps(swarm,ensure_ascii=False).replace('<',r'\u003c')+';\n'+code
+# A self-contained compressed copy keeps the flight screen quick to parse.
+import zlib
+formation=(home.parent/'WaveLab-AL/formation/LUNA60-Formation.html').read_text(encoding='utf8')
+packed=base64.b64encode(zlib.compress(formation.encode('utf8'),9)).decode('ascii')
+code='const FORMATION_STUDY="'+packed+'";\n'+code
 assert '</script>' not in code
 sub('</body>',read('flight.in')+read('studio.in')+'<script>'+code+'\n})();</script></body>')
 out=home/'LUNA60-Studio.html'
