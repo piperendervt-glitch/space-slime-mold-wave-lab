@@ -60,7 +60,7 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
     call(arena, 'node', 'experiments.cjs', '--check')
     call(arena, 'node', 'school.test.cjs', '--check')
     for test in ('orbital.test.cjs', 'passive.cjs', 'traces.test.cjs', 'gradient.test.cjs',
-                 'tether.test.cjs', 'chain-noise.cjs', 'bundle.test.cjs'):
+                 'tether.test.cjs', 'chain-noise.cjs', 'bundle.test.cjs', 'calibration.cjs'):
         call(arena, 'node', test, '--check')
     lab = al/'legacy/WaveLab'
     for test in ['physics.test.cjs', 'mesh.test.cjs', 'direction.test.cjs', 'patterns.test.cjs', 'recoil.test.cjs', 'external.test.cjs', 'sketch.test.cjs', 'illumination.test.cjs', 'bench-motion.test.cjs', 'bench-presets.test.cjs']:
