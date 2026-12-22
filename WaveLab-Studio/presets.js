@@ -120,14 +120,16 @@ function openPresets(filter='all',key=null){
   '<p id="prHint"></p></div><div class="prList" id="prList"></div>';
  note(local?(canStore?'このブラウザーに条件と形状を保存します。別の端末に移すには「記録」から JSON を保存してください。':'ブラウザー保存が使えません。新しい記録はこの画面を閉じると消えます。JSON でも保存してください。'):'地球高度 550 km・許容 150 mm。判定時間内の最大偏差と初回離脱を表示します。飛行条件を選ぶと再計算します。');
  if(filter==='all'){
-  $('prHead').insertAdjacentHTML('afterbegin',btn('prSunlight','太陽光だけの軌道実験　AL9〜14　↗'));
-  $('prHead').insertAdjacentHTML('afterbegin',btn('prNursery','物理人工生命の培養実験　AL15〜32　↗'));
   for(const [study,body,title] of [
+   ['Solar',SOLAR_STUDY,'太陽光だけの軌道実験　AL9〜14'],
+   ['Nursery',NURSERY_STUDY,'物理人工生命の培養実験　AL15〜32'],
    ['Swarm',SWARM_STUDY,'群体実験　SW01〜10'],
    ['Formation',FORMATION_STUDY,'群体の育成と太陽周回　SW11〜16'],
-   ['Volume',VOLUME_STUDY,'3D 群体実験　SW17〜21']
+   ['Volume',VOLUME_STUDY,'3D 群体実験　SW17〜21'],
+   ['Spatial',SPATIAL_STUDY,'群体と星の実験室　SW22〜28'],
+   ['Assembly',ASSEMBLY_STUDY,'複合個体の光圧実験　SW29']
   ]){
-   const id='pr'+study;
+   const id=study==='Solar'?'prSunlight':'pr'+study;
    $('prHead').insertAdjacentHTML('afterbegin',btn(id,title+'　↗'));
    click(id,async()=>{
     const trigger=$(id);
@@ -142,8 +144,6 @@ function openPresets(filter='all',key=null){
     }finally{trigger.disabled=false}
    });
   }
-  click('prNursery',()=>openStudy(NURSERY,'培養実験 AL15〜32'));
-  click('prSunlight',()=>openStudy(SOLAR_STUDY,'太陽光だけの軌道実験 AL9〜14'))
  }
  if(local)click('presetSave',keep);
  for(const row of list){

@@ -36,6 +36,13 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
     volume = al/'volume'
     check(volume,'LUNA60-Volume.html')
     call(volume,sys.executable,'check.py')
+    spatial = al/'spatial'
+    check(spatial,'LUNA60-Spatial.html')
+    call(spatial,sys.executable,'check.py')
+    assembly = al/'assembly'
+    check(assembly,'LUNA60-Assembly.html')
+    call(assembly,'node','sweep.cjs','--check')
+    call(assembly,'node','dynamic-test.cjs','--check')
     lab = al/'legacy/WaveLab'
     for test in ['physics.test.cjs', 'mesh.test.cjs', 'direction.test.cjs', 'patterns.test.cjs', 'recoil.test.cjs', 'external.test.cjs', 'sketch.test.cjs', 'illumination.test.cjs', 'bench-motion.test.cjs', 'bench-presets.test.cjs']:
         call(lab, 'node', test)
@@ -60,6 +67,15 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         out = call(studio,'node', test+'.cjs')
         assert out == (studio/'checks'/(test+'.csv')).read_bytes(), test
     if '--full' in sys.argv:
+        spatial_repeat = w/'spatial-repeat'
+        call(spatial,sys.executable,'run.py','--out',str(spatial_repeat))
+        expected = {f.name for f in spatial.glob('*.csv')} | {'records.json','evolve-winner.json','LUNA60-Spatial.html'}
+        assert {f.name for f in spatial_repeat.iterdir()}==expected, 'spatial file list'
+        for fn in sorted(expected):
+            assert digest(spatial/fn)==digest(spatial_repeat/fn), 'spatial '+fn
+        reference = w/'assembly-repeat'
+        call(assembly,sys.executable,'-c','import sys, reference; reference.run(sys.argv[1])',str(reference))
+        assert digest(reference/'reference.csv') == digest(assembly/'reference.csv')
         volume_repeat = w/'volume-repeat'
         call(volume,sys.executable,'run.py','--out',str(volume_repeat))
         expected = {f.name for f in volume.glob('*.csv')} | {'results.json','LUNA60-Volume.html'}
@@ -101,6 +117,9 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
             rel = Path('WaveLab-Studio/checks') / ('studio-'+fn)
             assert digest(w/rel) == digest(ROOT/rel), fn
     if '--ui' in sys.argv:
+        call(assembly,sys.executable,'qa.py')
+        call(spatial,sys.executable,'qa.py')
+        call(spatial,sys.executable,'studio_qa.py')
         call(volume,sys.executable,'qa.py')
         call(volume,sys.executable,'studio_qa.py')
         call(formation,sys.executable,'qa.py')
@@ -113,4 +132,4 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         call(sun,sys.executable,'studio_qa.py')
         for test in ('vectors_qa.py','studio_qa.py','motion_qa.py','wave_flow_qa.py','recoil_qa.py','external_qa.py','bench_qa.py'):
             call(studio,sys.executable,test)
-    print('PASS ten builds, spatial and planar formation, swarm network and transfer, dynamics, conservation, and natural-light comparisons')
+    print('PASS twelve builds, rigid assemblies, spatial and planar formation, swarm network and transfer, dynamics, conservation, and natural-light comparisons')

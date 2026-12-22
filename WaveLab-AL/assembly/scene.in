@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUNA 60 ｜ 複合個体の光圧実験</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--rail:#0b1826;--bg:#060f1a;--border:#24374a;--sub:#a1b6ca;--ink:#e6f1fc;--mint:#71ebd5;--gold:#ffbe75;--blue:#7acbff;--pink:#d5acff}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI","Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+button,select,input{font:inherit;color:inherit;cursor:pointer;font-weight:600;min-width:0;accent-color:var(--mint)}
+button,select{font-size:13px;background:#101f2e;border:1px solid #2b4054;border-radius:8px;padding:7px 11px;white-space:nowrap}
+button:hover,select:hover{border-color:#67aeac}button[aria-pressed=true]{background:#113631;color:var(--mint);border-color:#42877e}
+header,nav,footer,.row,.tools,.legend,.item{display:flex;align-items:center;gap:9px}
+header,footer{padding:10px 18px;background:#0b1723;border-bottom:1px solid var(--border)}header strong{letter-spacing:.13em;color:var(--mint);font-size:12px}
+header svg{width:29px}header h1{font-size:17px;border-left:1px solid var(--border);padding-left:16px;margin-left:9px}
+.push{margin-left:auto}h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.4;margin-top:6px}h3{font-size:15px;font-weight:600}
+nav{gap:5px;border-bottom:1px solid var(--border);padding:8px 18px}
+nav button{flex:1;color:var(--sub);background:transparent;border-color:transparent;padding:8px 6px;display:flex;align-items:center;justify-content:center;gap:10px}
+nav svg{width:32px;height:28px;overflow:visible;flex-shrink:0}
+main{min-height:0;flex:1;display:grid;grid-template-columns:1fr clamp(334px,30vw,485px)}
+#scene{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 48% 42%,#18314c,#081727 56%,#030a14)}
+#model{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#cap,.tools,.legend,.overlay,#notice{position:absolute}#cap,.legend{pointer-events:none;text-shadow:0 1px 6px #050912}
+#cap{left:19px;top:17px}#cap b{color:var(--mint);font-size:11px;letter-spacing:.12em}#cap p{color:var(--sub);font-size:12px;margin-top:5px}
+.tools{right:15px;top:17px;gap:5px}.tools button,.overlay button{padding:5px 9px;background:#081526d9;font-size:12px}
+.overlay{right:14px;bottom:15px;display:flex;gap:4px}
+.legend{left:17px;bottom:20px;font-size:12px}.legend i{font-style:normal}
+#notice{top:50%;left:50%;transform:translate(-50%,-50%);background:#061321;padding:15px;max-width:80%}
+aside{background:linear-gradient(#0e1e2e,#081320);border-left:1px solid var(--border);overflow:auto;scrollbar-width:thin}
+section{padding:16px 19px;border-bottom:1px solid var(--border)}
+small,.sub,dt{font-size:12px;color:var(--sub)}
+#acc{font-size:38px;font-weight:600;letter-spacing:-.045em;color:var(--mint);line-height:1.3;margin-right:5px}
+#stage{padding:4px 9px;font-size:12px;border-radius:6px;background:#163735;color:var(--mint);border:1px solid #2c625e}
+dl{margin:11px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}dd{margin:3px 0 0;font-weight:bold;font-size:15px}
+#grid{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));font-size:12px;text-align:right;gap:8px;margin-top:10px}
+#grid span:nth-child(4n+1){text-align:left;color:var(--sub)}
+.angles{margin:11px 0 8px;display:grid;grid-template-columns:auto minmax(0,1fr) 54px;gap:7px 9px;align-items:center;font-size:13px}
+output{text-align:right}input[type=range]{width:100%;margin:0}.flex{display:flex;gap:5px}.flex button{flex:1;padding:5px 4px;font-size:12px}
+#faces{display:grid;gap:7px;margin-top:10px}
+.item{font-size:12px}.item>div{height:5px;border-radius:3px;background:#24394e;flex:1;overflow:hidden}.item b{display:block;height:100%;background:#70e9cf}.item span:last-child{width:70px;text-align:right}
+footer{border-top:1px solid var(--border);border-bottom:0;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#play{background:var(--mint);color:#08241f;width:41px}#time{min-width:53px;text-align:right}
+#scrub{flex:1}
+dialog{background:#0e1f2d;color:var(--ink);padding:20px;border:1px solid #3a5063;border-radius:13px;max-height:92dvh;width:min(630px,96vw)}
+dialog::backdrop{background:#02080ebf}dialog p{font-size:13px;margin:11px 0;color:#c5d7e6}dialog h3{color:var(--mint)}dialog label{display:flex;justify-content:space-between;margin-top:15px}
+table{border-collapse:collapse;font-size:13px;width:100%;margin:12px 0}td,th{border-bottom:1px solid var(--border);text-align:right;padding:7px 4px}th{font-size:11px;color:var(--sub)}td:first-child,th:first-child{text-align:left}tr.selected{color:var(--mint);background:#163631}
+#compareRows tr{cursor:pointer}
+@media(max-width:1090px){nav button{gap:4px;font-size:12px;padding-inline:0}nav svg{width:25px}.legend{font-size:11px;gap:7px;bottom:55px}section{padding:12px}.overlay button{padding-inline:6px}}
+@media(max-width:790px),(max-width:980px) and (min-height:940px){
+ header,footer,nav{padding:6px 10px;gap:5px}header h1{font-size:15px;padding:0;border:none;margin:0}header strong{display:none}header svg{width:22px}button,select{font-size:12px;padding:6px 8px}
+ nav{gap:4px;padding:5px 7px}nav button{flex-direction:column;gap:0;font-size:10px;padding:4px 0}nav svg{height:22px;width:28px}
+ main{display:flex;flex-direction:column}#scene{flex:1}aside{height:clamp(218px,36dvh,385px);border-left:0;border-top:1px solid var(--border)}
+ #cap{top:8px;left:10px}#cap b{font-size:9px}h2{font-size:16px;margin:1px 0}#cap p{font-size:11px;margin:1px 0}
+ .tools{top:8px;right:8px;gap:4px}.tools button,.overlay button{padding:5px 7px;font-size:11px}
+ .overlay{bottom:9px;right:9px}.legend{bottom:16px;left:10px;gap:6px}.legend i{display:none}
+ section{padding:9px 13px}dl{margin-top:5px}dd{font-size:14px;margin:0}#acc{font-size:26px}h3{font-size:14px}.angles{margin:6px 0;font-size:12px;gap:5px 8px}
+ #grid{margin-top:6px;gap:5px 3px}dt,small{font-size:11px}footer{font-size:12px;padding-bottom:max(7px,env(safe-area-inset-bottom))}
+ #play{width:35px}#time{min-width:42px}dialog{padding:12px}table{font-size:12px}td,th{padding:6px 2px}
+}
+@media(max-width:370px){.legend{display:none}nav button{font-size:9px}header h1{font-size:13px}#hint{display:none}#durationLabel{display:none}}
+@media(max-height:710px){header,footer,nav{padding-block:4px}section{padding-block:5px}#hint{display:none}#cap b{display:none}nav svg{height:17px}}
+</style></head>
+<body>
+<header><svg viewBox="0 0 28 28" fill="none" stroke="#75f0d4" stroke-width="1.3"><path d="M14 2 26 8 26 20 14 26 2 20 2 8Z M2 8 14 14 26 8 M14 14V26 M8 5 20 11 20 23 M8 11 8 23 M8 11 20 5"/></svg><strong>LUNA 60</strong><h1>複合個体の光圧実験</h1><button id="compare" class="push">形状比較</button><button id="settings">詳細設定</button></header>
+<nav id="shapes" aria-label="結合の形を選択"></nav>
+<main><div id="scene"><canvas id="model"></canvas>
+<div id="cap"><b>SW29　/　ASSEMBLY</b><h2 id="name"></h2><p id="size"></p></div>
+<div class="tools"><button id="home">斜め</button><button id="side">側面</button><button id="top">上面</button></div>
+<div class="legend"><span style="color:var(--blue)">入射</span><span style="color:var(--gold)">反射</span><span style="color:var(--mint)">力</span><i style="color:var(--pink)">トルク</i></div>
+<div class="overlay"><button id="rays">光路</button><button id="force">力</button><button id="ghost">透視</button><button id="split">分解</button></div>
+<div id="notice" hidden></div></div>
+<aside><section><div class="row"><div><small>瞬間加速度の大きさ</small><div><span id="acc"></span><small>µm/s²</small></div></div><span id="stage" class="push"></span></div>
+<dl><div><dt>受光量</dt><dd id="watts"></dd></div><div><dt>合力</dt><dd id="load"></dd></div><div><dt>トルク nN·mm</dt><dd id="moment"></dd></div></dl></section>
+<section><div class="row"><h3>光の進む向き</h3><small class="push" id="hint">0° は ＋Z</small><button id="flip" class="push">反転</button></div>
+<div class="angles"><label for="theta">入射角</label><input type="range" min="0" max="360" step="1" id="theta"><output id="tv"></output><label for="phi">方位角</label><input type="range" min="0" max="360" step="1" id="phi"><output id="pv"></output></div>
+<div class="flex"><button id="normal">＋Z</button><button id="horiz">＋X</button><button id="diag">対角</button><button id="tilt">斜め入射</button></div></section>
+<section><div class="row"><h3>重心の運動</h3><small class="push" id="rotation"></small></div><div id="grid"></div></section>
+<section><div class="row"><h3>面ごとの直接受光</h3><small id="bounces" class="push"></small></div><div id="faces"></div><p class="sub" style="margin-top:10px" id="heat"></p></section></aside></main>
+<footer><button id="play" aria-label="再生・停止">▶</button><button id="reset" aria-label="先頭へ">↺</button><span id="time">0 s</span><input type="range" id="scrub" min="0" max="300" value="0" step=".1" aria-label="実験時間"><small id="durationLabel">300 s</small>
+<select id="speed" aria-label="倍率"><option>1×</option><option>5×</option><option selected>15×</option><option>30×</option><option>60×</option></select><button id="save">CSV</button></footer>
+<dialog id="prefs"><div class="row"><h3>外部光と物理条件</h3><button class="push" data-close>閉じる</button></div>
+<label for="rho">全板の鏡面反射率 <output id="rv"></output></label><input type="range" id="rho" min="0" max="100" value="65">
+<label for="flux">放射照度 <output id="fv"></output></label><input type="range" id="flux" min="0" max="3000" value="1361">
+<label><span>自由回転を計算</span><input id="free" type="checkbox" checked></label>
+<p>50 mm 角・10 g の薄板を剛結。入射角は ＋Z から測り、方位角は XY 面の ＋X から ＋Y へ測ります。設定変更で最初から再計算します。</p>
+<p>重力なし、両面不透明の鏡面。入射光の影と多重反射を計算し、吸収分は等方的に放熱すると仮定します。光の点の速度、矢印の長さ、表示用の厚みは模式的です。面を分解しても計算は結合時のままです。</p>
+<p>カメラは重心を追います。光路は代表光線です。物理ニューラルネットワークの回折、継ぎ目、内部回路、熱変形は未計算。自由回転を切ると姿勢を外部拘束します。</p><button id="factory">標準の条件に戻す</button></dialog>
+<dialog id="ranking"><div class="row"><h3>同じ光での初期応答</h3><button class="push" data-close>閉じる</button></div><p>共通の初期姿勢に戻して比較します。行を選ぶと、その形を試せます。</p>
+<table><thead><tr><th>形</th><th>質量<br>g</th><th>受光<br>W</th><th>加速度<br>µm/s²</th><th>トルク<br>nN·mm</th></tr></thead><tbody id="compareRows"></tbody></table>
+<p id="rankNote"></p><p>重心に対するトルクがゼロでも、姿勢が乱れた後に自力で戻るとは限りません。</p></dialog>
+<script>__ENGINE__</script></body></html>
