@@ -112,6 +112,6 @@ const SunNav=(()=>{
   return {world,sign,laps,noise,bias,seed,limit:f.tol,period:f.period,radius:f.radius,rows,max,
    rmse:Math.sqrt(sse/rows.length),observations:updates,passed:max.x<=f.tol};
  }
- return {run};
+ return {run,sensing:Object.freeze({observer,earthTiming,solarReading,gaussian})};
 })();
 if(typeof module!=='undefined')module.exports=SunNav;

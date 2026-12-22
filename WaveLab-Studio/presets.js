@@ -141,7 +141,12 @@ function openPresets(filter='all',key=null){
     try{
      const bytes=Uint8Array.from(atob(body),c=>c.charCodeAt(0));
      const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
-     const contents=await new Response(stream).text();
+     let contents=await new Response(stream).text();
+     if(contents.includes('/*LUNA_CORE_')){
+      const src=document.getElementById('studioRuntime').textContent;
+      const core=src.split('/*LUNA_SHARED_START*/')[1].split('/*LUNA_SHARED_END*/')[0];
+      contents=contents.replace('/*LUNA_CORE_RAW*/',()=>core).replace('/*LUNA_CORE_TRIM*/',()=>core.replace(/[ \t]+$/gm,''));
+     }
      if(trigger.isConnected&&$('flightDialog').open&&!$('prSunModal'))openStudy(contents,title)
     }catch{
      trigger.textContent='展開できません。LUNA60-'+study+'.html を直接開いてください'

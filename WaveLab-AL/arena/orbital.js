@@ -14,9 +14,10 @@ const worlds={
  earth:{radius:6371000+550000,dv:.001,pitch:40,tol:20},
  sun:{radius:AU,dv:.4,pitch:10000000,tol:10000000}
 };
-function field(world,sign,policy){
+function field(world,sign,policy,steps=N,horizonScale=1){
+ if(!Number.isInteger(steps)||steps<1)throw Error('軌道の分割数が不正です');
  const cfg=worlds[world],n=Math.sqrt(P.planets[world].mu/cfg.radius**3);
- const step=TAU/(n*N),arc=world==='earth'?PI:PI/2;
+ const step=TAU/(n*steps),arc=(world==='earth'?PI:PI/2)*horizonScale;
  const h=n*step,s=Math.sin(arc),c=Math.cos(arc);
  const b=Math.cos(arc-h)-c;
  const pulse={s,c,arc,xx:(4*b-1.5*h*(2*arc-h))/(n*n),
@@ -44,6 +45,7 @@ function illumination(f,phase,p){
  return {shade,sunDir:[sx,0,sz],flux:shade?0:1361};
 }
 function load(env,opt){
+ if(opt.solarLoad)return opt.solarLoad(env,opt);
  const {sunDir,flux}=env,{normal,beamForce}=opt;
  const cosine=dot(sunDir,normal),light=flux*AREA*Math.abs(cosine);
  // Symmetric coating on the two faces. Undeviated transmission transfers
@@ -179,7 +181,7 @@ function run({world='earth',units,beam=false,radio=true,sensors=true,sign=1,subs
     !Array.isArray(units)||!units.length||units.length>12||
     units.some(u=>u?.id==null)||new Set(units.map(u=>u.id)).size!==units.length)
   throw Error('天体・初期速度・個体数・識別番号を確認してください。');
- const f=field(world,sign,policy,beam),init=()=>({p:zero,v:[f.dv,0,0]});
+ const f=field(world,sign,policy),init=()=>({p:zero,v:[f.dv,0,0]});
  const agents=units.map((u,i)=>({
   id:u.id,slot:(i-(units.length-1)/2)*f.pitch,scout:i%2===0,
   options:optics(u.h,beam,limit60||policy==='instant'),live:init(),base:init()
@@ -243,6 +245,6 @@ function run({world='earth',units,beam=false,radio=true,sensors=true,sign=1,subs
  return {lap,cumulative,resume:nextLap,world,policy,angles:agents[0].options.map(o=>o.angle),horizon:f.horizon,radius:f.radius,period:f.period,duration:f.period,tolerance:f.tol*1000,
   pitch:f.pitch*1000,range:1.5*f.pitch*1000,step:f.step,deltaV:f.dv*1000,rows,summary};
 }
-return {run,navigation:Object.freeze({N,field,optics,illumination,load,propagate,choose})};
+return {run,navigation:Object.freeze({N,field,optics,illumination,load,propagate,choose,predict})};
 })();
 if(typeof module!=='undefined')module.exports=Orbital;

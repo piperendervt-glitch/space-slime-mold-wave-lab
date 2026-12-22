@@ -70,6 +70,7 @@ function environments(){
  modal('LUNA 60　/　WAVE LAB','実験環境を選ぶ',
   '<div class="orbCards"><button id="earthRoute"><i class="orbEarth"></i><span>地球周回<small>高度 550 km</small></span></button><button id="sunRoute"><i class="orbSun"></i><span>太陽周回<small>距離 1 au</small></span></button></div>'+
   '<small>周回環境には、育てた個体や保存した重みを投入できます。</small>'+
+  '<button id="evoStart"><svg viewBox="0 0 48 48" fill="none" stroke="#90f6e2" stroke-width="1.5"><path d="M5 28L23 7L43 25L24 41Z M23 7L24 41 M5 28L27 23L43 25 M12 32L23 7L35 32"/><circle cx="23" cy="7" r="3" fill="#ffcb76"/></svg><span><b>Evolution Lab　太陽光で進化</b><small>世代をたどる　／　自動探索・周回試験</small></span>›</button>'+
   '<button id="navStart"><svg viewBox="0 0 48 42" fill="none" stroke="#71edda" stroke-width="1.5"><circle cx="23" cy="20" r="10"/><circle cx="23" cy="20" r="18" stroke-opacity=".4"/><path d="M23 0v14M23 26v16M3 20h14m12 0h15"/><circle cx="32" cy="11" r="3" fill="#ffbe70" stroke="none"/></svg><span><b>光で位置を知る</b><small>明暗・記憶・紐の視差・自然光での周回</small></span>›</button>'+
   '<button id="fieldStart"><i></i><span><b>場を読む飛行</b><small>単体の学習　／　電磁場を見て進み方を変える</small></span>›</button>'+
   '<button id="loomStart"><svg viewBox="0 0 48 40"><path d="M4 11L25 2L44 11L44 29L23 38L4 29ZM4 11L23 20L44 11M23 20V38M4 29L25 20L44 29M25 20V2"/><g fill="#bafff3"><circle cx="4" cy="11" r="2.5"/><circle cx="23" cy="20" r="2.5"/><circle cx="44" cy="11" r="2.5"/><circle cx="23" cy="38" r="2.5"/></g></svg><span><b>紐の設計室</b><small>自由に結ぶ　／　姿勢を変えて周回実験</small></span>›</button>'+
@@ -78,6 +79,10 @@ function environments(){
   levels.map(({m,units})=>'<button data-level="'+m.id+'">'+emblem(m)+'<span><small class="cap">0'+m.id+'　'+['','BASIC','SHIFT','PRECISION'][m.id]+'</small><strong>'+m.name+'</strong><small>入射 '+m.angle+'°　許容 '+m.radius+' mm</small></span><em class="pass">'+
   (cleared.includes(m.id)?'✓ 達成':units.length?units.length+' 体':'挑戦　›')+'</em></button>').join('')+
   '</div><small>姿勢固定の数値実験。制限時間は40分、リングまでの高さは200 mm。入射角は ＋Z から ＋X 方向が正です。</small>','start');
+ on('evoStart',()=>{
+  modal('LUNA 60　/　SOLAR EVOLUTION','Evolution Lab　太陽光で進化','<div id="evo"></div>','evLab');
+  cleanInspector=mountEvolution($('evo'),environments);
+ });
  on('navStart',navigationLab);
  on('fieldStart',()=>fieldLab());
  on('loomStart',()=>design(environments));

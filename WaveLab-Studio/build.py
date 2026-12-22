@@ -42,11 +42,24 @@ sub("requestAnimationFrame(loop)\n})();\n\n</script></body>", """requestAnimatio
 });
 
 </script></body>""")
+# The base program already carries Three. Embed it once; reconstitute matching
+# copies on demand, preserving each offline study's exact code and license.
+three = read('../WaveLab-AL/legacy/WaveLab/three.min.js').rstrip()
+trimmed = '\n'.join(line.rstrip(' \t') for line in three.split('\n'))
+start = html.index(three)
+tag = html.rindex('<script>', 0, start)
+assert html.find('</script>',tag)>start+len(three)
+html = html[:tag]+'<script id="studioRuntime">'+html[tag+8:]
+sub(three,'/*LUNA_SHARED_START*/'+three+'/*LUNA_SHARED_END*/')
 for folder,study in [('sunlab','Solar'),('nursery','Nursery'),('swarm','Swarm'),
                      ('formation','Formation'),('volume','Volume'),('spatial','Spatial'),('assembly','Assembly'),
                      ('compact','Compact'),('adaptive','Adaptive'),('clay','Clay'),('arena','Arena')]:
     document=home.parent/'WaveLab-AL'/folder/('LUNA60-'+study+'.html')
-    payload=zlib.compress(document.read_text(encoding='utf8').encode('utf8'),9)
+    raw=document.read_text(encoding='utf8')
+    assert '/*LUNA_CORE_' not in raw
+    content=raw.replace(three,'/*LUNA_CORE_RAW*/').replace(trimmed,'/*LUNA_CORE_TRIM*/')
+    assert content.replace('/*LUNA_CORE_RAW*/',three).replace('/*LUNA_CORE_TRIM*/',trimmed)==raw
+    payload=zlib.compress(content.encode('utf8'),9)
     packed=base64.b64encode(payload).decode('ascii')
     code='const '+study.upper()+'_STUDY="'+packed+'";\n'+code
 assert '</script>' not in code

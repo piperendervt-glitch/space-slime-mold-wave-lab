@@ -1,0 +1,70 @@
+#evoStart{display:flex;align-items:center;gap:12px;text-align:left;margin-top:12px;width:100%;border-color:#5790b3;background:radial-gradient(ellipse at 0 50%,#245371,transparent 70%),linear-gradient(110deg,#173051,#18213b 60%,#132e38)}
+#evoStart svg{width:42px;height:42px}#evoStart span{flex:1}#evoStart small{font-size:11px}
+dialog.evLab{width:1180px;max-height:calc(100dvh - 14px);max-width:calc(100vw - 14px)}
+.evLab #inside{padding:15px 18px}.evLab #inside>.cap{float:right;font-size:10px}
+.evLab h1{font-size:19px;margin:0}.evLab [hidden]{display:none!important}
+.evLab button,.evLab select,.evLab input[type=number]{font:inherit;font-size:12px;min-height:32px;min-width:0;border-radius:7px;padding:6px 10px;cursor:pointer}
+.evLab select,.evLab input[type=number]{border:1px solid var(--line);background:#0a1928;color:#d6e8fa}
+.evLab input[type=number]{width:78px}
+.evHead,.evFlex,.evTime,.evRow,.evTools{display:flex;align-items:center;gap:7px}
+.evHead,.evFlex{flex-wrap:wrap}.evHead{margin:7px 0}
+.evHead #evLine,#evEvolve{border-color:#5acabc88;color:var(--sea)}
+.evHead #evNew{margin-left:auto;color:var(--gold);border-color:#edb96277}
+#evQueue{padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#040f1e8a;font-size:12px}
+.evHint{color:var(--sea);margin-top:7px;font-size:12px}
+.evLineage{padding:10px;border-radius:11px;background:#061321a8;border:1px solid var(--line);margin-bottom:10px}
+.evLineage b{font-size:13px;white-space:nowrap}.evTrack{flex:1;min-width:85px}
+#evHistory{height:28px;display:flex;gap:2px;align-items:end;margin:0 7px}
+#evHistory i{background:#304962;flex:1;border-radius:2px 2px 0 0}#evHistory .past{background:#36898e}#evHistory .active{background:#79ffe0}
+.evTrack input{width:100%;height:12px;display:block;margin:2px 0}
+.evBody{display:grid;grid-template-columns:minmax(0,1fr) 355px;gap:16px}
+.evMain,.evSide{display:flex;flex-direction:column;min-width:0;gap:8px}
+.evScene{flex:1;min-height:370px;position:relative;isolation:isolate;border-radius:14px;border:1px solid var(--line);background:radial-gradient(ellipse at center,#102741,#020811);overflow:hidden}
+.evScene canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.evHud,.evTools,#evLegend{position:absolute;top:12px;left:14px;text-shadow:0 1px 4px #000}
+.evHud,#evLegend{pointer-events:none}.evHud b{font-size:16px}.evHud small{font-size:12px}
+.evTools{left:auto;right:12px;gap:4px}.evTools button{background-color:#051328cf}
+#evLegend{top:auto;bottom:10px;font-size:11px;color:#bfd5e4}
+.evTime input{flex:1;min-width:0}#evClock{font-size:12px;min-width:55px}
+#evParents{font-size:12px;color:var(--muted);min-height:31px}#evParents span{margin-left:auto}
+#evParents button{color:#98e2ff;font-size:11px;min-height:26px;padding:4px 7px}
+.evSide{justify-content:space-between;font-size:12px}
+#evConfig select{flex:auto}.evRow{justify-content:space-between}.evRow strong{font-size:26px}
+#evLimit,#evExplain{color:#b3cede}
+#evPlot svg{display:block;width:100%;max-height:120px;font-size:10px;fill:#acc6e0;background:#05111e99;border-radius:9px}
+#evKey span{color:var(--sea)}#evKey em{font-style:normal;color:var(--gold)}
+.evSense{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;color:#a6bfd5;border:1px solid var(--line);padding:10px;background:#061322;border-radius:10px}
+.evSense b{float:right;color:#e8f5ff}#evLight,#evHeat{color:var(--gold)}#evAct,#evForce{color:var(--sea)}
+.evSide button{flex:auto;font-size:12px}
+.evLab details{margin-top:9px;color:#c3d7e9;font-size:12px;line-height:1.8}
+.evLab summary{cursor:pointer;color:var(--sea)}.evLab details>div{padding:10px}
+.evLab table{border-collapse:collapse;width:100%;text-align:right;font-size:12px}
+.evLab td,.evLab th{border-bottom:1px solid var(--line);padding:4px 2px}
+#evPins:not(:empty){margin-top:8px}#evPins button{color:var(--gold)}
+@media(max-width:960px){
+ .evBody{grid-template-columns:minmax(0,1fr) 294px;gap:9px}.evLab #inside{padding:10px}
+ .evLab button,.evLab select{padding:5px 7px;font-size:11px}.evSense{padding:7px;gap:4px 10px}
+ #evConfig{gap:4px}.evSide{font-size:11px}.evLab #inside>.cap{display:none}
+}
+@media(max-width:760px){
+ .evBody{display:flex;flex-direction:column;gap:6px}.evScene{min-height:clamp(255px,36dvh,440px)}
+ .evLab #inside{padding:8px}.evLab h1{font-size:16px}
+ .evHead,.evLineage,.evTime,.evSide,.evMain,#evParents{gap:4px}
+ .evHead{margin:4px 0}.evHead #evLine{flex:1}
+ .evLab button,.evLab select{font-size:11px;min-height:30px;padding:4px 5px}
+ #evStage{width:98px}.evLineage{padding:4px;margin-bottom:5px}
+ .evLineage b{font-size:11px}#evHistory{height:19px}#evPick{max-width:96px}
+ .evHud{top:7px;left:8px}.evHud b{font-size:13px}.evHud small,#evLegend{font-size:10px}
+ .evTools{top:6px;right:6px}#evLegend{bottom:6px;left:7px}
+ #evClock{min-width:47px;font-size:11px}#evParents{font-size:10px;min-height:22px}
+ #evParents button{font-size:10px;min-height:23px;padding:2px 4px}
+ .evRow strong{font-size:20px}#evPlot svg{max-height:90px}
+ .evLab table{font-size:10px}.evSense{padding:5px 8px}
+}
+@media(max-width:400px){
+ .evTrack{min-width:60px}#evPick{width:82px}#evConfig select{max-width:48%}
+ #evConfig select:nth-child(3){order:-1}
+}
+@media(max-width:365px){
+ .evTrack{min-width:45px}#evPick{width:73px}#evStage{width:75px}
+}

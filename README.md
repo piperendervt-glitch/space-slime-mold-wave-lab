@@ -6,6 +6,12 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## Evolution Lab　太陽光で進化
+
+「光の実験場」→「Evolution Lab　太陽光で進化」→「▶ 進化を再生」で4系統の親子と周回結果をたどれます。「＋ 自動探索」から自分の系統も作れます。太陽の四角錐は姿勢制御を仮定した条件で30周を維持し、初速差の符号を逆にすると約0.34周で離脱しました。材料の応答を固定した対照も比較できます。
+
+[操作と再現手順](WaveLab-AL/arena/evolution.md) ／ [iPhone用の操作動画](WaveLab-AL/arena/LUNA60-Evolution-iPhone.mp4) ／ [116件の検証記録](WaveLab-AL/arena/evoValidation.csv)
+
 ## 光で位置を知る　外部測位を減らす実験
 
 [光の実験場](WaveLab-AL/arena/LUNA60-Arena.html)　·　[73秒の縦動画](WaveLab-AL/arena/LUNA60-Navigation-iPhone.mp4)　·　[単体の手順と成績](WaveLab-AL/arena/mapNav.md)　·　[立体・紐の視差](WaveLab-AL/arena/arrayNav.md)　·　[自然光での軌道推定](WaveLab-AL/arena/sunNav.md)

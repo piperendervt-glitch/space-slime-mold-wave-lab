@@ -60,7 +60,14 @@
 <script>__FIELDLAB__</script>
 <script>__MAPNAV__</script>
 <script>__ARRAYNAV__</script>
-<script>__SUNNAV__</script>
+<script id="sunNav">__SUNNAV__</script>
+<script id="evoFaces">__EVOFACES__</script>
+<script id="evoOrbit">__EVOORBIT__</script>
+<script id="evoBench">__EVOBENCH__</script>
+<script id="evoSearch">__EVOSEARCH__</script>
+<script>const EvoHistory=__EVOHISTORY__,EvoReport=__EVOREPORT__,EvoTriple=__EVOTRIPLE__;</script>
+<script>__EVOVIEW__</script>
+<script>__EVOLAB__</script>
 <script>__NAVVIEW__</script>
 <script>__NAVLAB__</script>
 <script>__GAME__</script></body></html>
