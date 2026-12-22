@@ -20,8 +20,9 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         shutil.copytree(ROOT/name, w/name, ignore=shutil.ignore_patterns('__pycache__','*.mp4'))
     al, studio = w/'WaveLab-AL', w/'WaveLab-Studio'
     lab = al/'legacy/WaveLab'
-    for test in ['physics.test.cjs', 'mesh.test.cjs']:
+    for test in ['physics.test.cjs', 'mesh.test.cjs', 'direction.test.cjs', 'patterns.test.cjs', 'recoil.test.cjs']:
         call(lab, 'node', test)
+    call(lab, 'node', 'recoil-bench.cjs', '--check')
     check(lab, 'LUNA60-WaveLab.html')
     call(al,sys.executable,'verify.py')
     check(al, 'LUNA60-WaveLab-AL.html')
@@ -43,6 +44,6 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
             rel = Path('WaveLab-Studio/checks') / ('studio-'+fn)
             assert digest(w/rel) == digest(ROOT/rel), fn
     if '--ui' in sys.argv:
-        for test in ('vectors_qa.py','studio_qa.py','motion_qa.py','wave_flow_qa.py'):
+        for test in ('vectors_qa.py','studio_qa.py','motion_qa.py','wave_flow_qa.py','recoil_qa.py'):
             call(studio,sys.executable,test)
     print('PASS five builds, dynamics, conservation, and natural-light comparisons')

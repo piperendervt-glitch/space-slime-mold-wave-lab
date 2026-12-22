@@ -1,4 +1,7 @@
 /* LUNA 60 Wave Lab. Camera uses z-up millimetres throughout. */
+// Re[(a+i b) exp(-i t)] = a cos(t) + b sin(t). A positive spatial
+// phase e.g. exp(+i beta x) therefore travels toward increasing x.
+function setWaveClock(out,t){out.set(Math.cos(t),Math.sin(t))}
 function createScene(host){
  const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), vec=(...xs)=>new T.Vector2(...xs);
  const scene=new T.Scene(), camera=new T.OrthographicCamera(-60,60,45,-45,.1,600);
@@ -192,11 +195,55 @@ function createScene(host){
   dirty=true;
  }
  function update(sim,res,changeMesh=true){
-  model=sim;shown=res.input;rx=sim.zRx;
+  model=sim;shown=res.input;rx=sim.zRx;hasEmission=res.emitted>0;
   marker.position.z=rx+.05;uni.source.value=port.position.y=sim.sources[shown].y;uni.beta.value=sim.beta;
   guide.forEach((g,i)=>{let w=g.children[0];w.material.opacity=shown===i?1:.23;w.children[0].material.opacity=shown===i?.82:.17});
   updateGoal(sim.weights[shown]);if(changeMesh)updateMesh(sim);
   if(mode!=='solid')updateField(sim,res);dirty=true;
+ }
+ // Project the positive guide and propagation axes into screen space. These
+ // indicate the sign convention, not local Poynting vectors in interference.
+ const hints=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ hints.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden';
+ hints.setAttribute('aria-hidden','true');host.appendChild(hints);
+ let wantDirection=true,hasEmission=false;
+ function cue(color){
+  const el=document.createElementNS(hints.namespaceURI,'g');hints.appendChild(el);
+  el.innerHTML='<g><path stroke="#06101f" stroke-width="4" stroke-linecap="round"/><path stroke="'+color+'" stroke-width="1.6" stroke-linecap="round"/>'+
+   '<path fill="'+color+'" stroke="#071927" stroke-width=".95"/><circle r="2.6" fill="#f8ffff" stroke="#1c636a"/></g>'+
+   '<text text-anchor="middle" fill="'+color+'" stroke="#07121f" stroke-width="3" paint-order="stroke" style="font:600 11px Segoe UI, Yu Gothic UI, sans-serif"/>'
+  const [axis,caption]=el.children,[base,shaft,head,pulse]=axis.children;
+  return (a,b,label,x,y,t)=>{
+   let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+   el.style.display=d>=22?'':'none';if(d<22)return;
+   axis.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')');
+   for(let l of [base,shaft])l.setAttribute('d','M0 0H'+(d-5));
+   head.setAttribute('d','M'+d+' 0l-11 -5 2 5 -2 5Z');
+   // One traveling marker per phase cycle, without changing the field.
+   const u=t/(2*Math.PI);pulse.setAttribute('cx',(d-10)*(u-Math.floor(u)));
+   caption.setAttribute('x',x);caption.setAttribute('y',y);caption.textContent=label;
+  }
+ }
+ const feedCue=cue('#a8ecff'),exitCue=cue('#7dfadb');
+ function annotate(t){
+  hints.style.display=wantDirection&&mode!=='solid'?'block':'none';
+  if(!model||hints.style.display==='none')return;
+  const w=host.clientWidth,h=host.clientHeight;
+  const project=(x,y,z)=>{
+   const q=V(x,y,z).project(camera);
+   return vec((q.x+1)*w/2,(1-q.y)*h/2)
+  };
+  const y=model.sources[shown].y;
+  const a=project(-54,y,.6),b=project(-30,y,.6);
+  const offset=Math.max(11,1.7*h/frustum);
+  a.y-=offset;b.y-=offset;
+  feedCue(a,b,'入力 '+(shown+1),(a.x+b.x)/2,(a.y+b.y)/2-8,t);
+  const x=Math.cos(az)*17,side=Math.sin(az)*17;
+  const f=project(x,side,2),g=project(x,side,rx);
+  // In plan view the +Z axis points at the viewer. Avoid drawing an
+  // arbitrary in-plane arrow there or when no field leaves the aperture.
+  if(!hasEmission)g.copy(f);
+  exitCue(f,g,w>=375?'受信面へ':'+Z',f.x+(w>=375?29:16),(f.y+g.y)/2+3,t)
  }
  function frameCamera(){
   let aspect=host.clientWidth/Math.max(1,host.clientHeight);
@@ -204,10 +251,10 @@ function createScene(host){
   const mobile=host.clientWidth<=710&&host.clientHeight<550;
   let cos=Math.cos(elev),sin=Math.sin(elev);
   let extent=sin*69+height*cos;
-  frustum=Math.max((mobile?1.37:1.39)*Math.max(59,extent), (mobile?89:99)/aspect)/zoom;
+  frustum=Math.max((mobile?1.37:1.39)*Math.max(59,extent), 104/aspect)/zoom;
   camera.top=frustum*.5;camera.bottom=-camera.top;camera.right=camera.top*aspect;camera.left=-camera.right;
   let v=V(Math.sin(az)*cos,-Math.cos(az)*cos,sin);
-  focus.set(-3,0,height*.43+(mobile?0:1)).add(pan);
+  focus.set(-9,0,height*.43+(mobile?(host.clientHeight<300?-2.8:0):1)).add(pan);
   camera.position.copy(focus).addScaledVector(v,230);camera.lookAt(focus);camera.updateProjectionMatrix();
   uni.ray.value.copy(v).multiplyScalar(-1);
  }
@@ -242,12 +289,14 @@ function createScene(host){
   uni.visibleE.value=+(m!=='solid');layers.children.forEach(o=>{if(o.isMesh)o.material.opacity=mode==='solid'?.81:.31});dirty=true
  }
  function render(t,dt,force=false){
+  // Hidden while the angular or trajectory chart has the stage.
+  if(!host.clientWidth||!host.clientHeight)return;
   if(spin){az+=.24*dt;dirty=true}
   if(t!==energy&&mode!=='solid'){energy=t;dirty=true}
   if(!dirty&&!force)return;
-  uni.phase.value.set(Math.cos(t),Math.sin(t));frameCamera();renderer.render(scene,camera);dirty=false;
+  setWaveClock(uni.phase.value,t);frameCamera();renderer.render(scene,camera);annotate(t);dirty=false;
  }
  setMode('field');
- return {update,updateGoal,updateMesh,view,mode:setMode,render,rotate,zoom:magnify,spin:b=>spin=b,slice:y=>{section.position.y=y;dirty=true}};
+ return {update,updateGoal,updateMesh,view,mode:setMode,render,rotate,direction:on=>{wantDirection=!!on;dirty=true},zoom:magnify,spin:b=>spin=b,slice:y=>{section.position.y=y;dirty=true}};
 }
 

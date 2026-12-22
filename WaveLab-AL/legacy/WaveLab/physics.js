@@ -107,6 +107,11 @@
     return a;
   }
   class WavePhysics {
+    // Center-pad a 64×64 aperture and return the unscaled 128×128 forward DFT.
+    // Divide each squared coefficient by 128² for the Parseval power sum.
+    static angularSpectrum(f) { return spectrum(f); }
+    // In-place inverse transform consumes the 128×128 buffer before cropping.
+    static inverseAngularSpectrum(f) { return crop(fft(f,1)); }
     constructor(options={}) {
       const {mask,locks,phases,phaseLocks,weights,active,iteration}=options;
       const mode=options.mode==='sound'?'sound':'em';
@@ -191,6 +196,17 @@
     _makeMask(rand) {
       const out=arr(), kind=this.config.pattern;
       const a=noise(rand,3),b=noise(rand,9),src=this.sources[this.config.input];
+      // For feed exp(i βr), a real mask modulated at βr − Φ creates a
+      // component with phase Φ alongside other orders. Propagate them all.
+      // These are passive amplitude designs, not literal waveguide dimensions.
+      const mask=v=>.5+.5*Math.tanh(2.2*v);
+      const fringe=phase=>mask(Math.cos(phase));
+      const steer=this.k*Math.sin(20*Math.PI/180);
+      const taper=v=>.5+.5*Math.cos(Math.PI*clamp(4*Math.abs(v)/this.size-1,0,1));
+      const focus=(X,Y,port)=>{
+        const {x,y}=this.detectors[port];
+        return this.k*Math.hypot(X-x,Y-y,this.zRx);
+      };
       for(let i=0;i<M;i++) {
         const x=coord(i%N)-src.x,y=coord((i/N)|0)-src.y;
         const t=this.beta*Math.hypot(x,y);
@@ -198,6 +214,29 @@
         else if(kind==='stripes') out[i]=.5+.5*Math.tanh(2.2*Math.cos(this.beta*x));
         else if(kind==='arcs') out[i]=.5+.5*Math.tanh(2.2*Math.cos(t));
         else if(kind==='random') out[i]=rand();
+        else if(kind==='fresnel'||kind==='split') {
+          // Counter the free-space phase to the detector. No correction for
+          // later phase plates is assumed; those can be trained separately.
+          const X=coord(i%N),Y=coord((i/N)|0);
+          out[i]=kind==='fresnel'?fringe(t+focus(X,Y,this.config.target)):
+            mask(Math.cos(t+focus(X,Y,0))+Math.cos(t+focus(X,Y,2)));
+        }
+        else if(kind==='steerPlus'||kind==='steerMinus') {
+          out[i]=fringe(t+(kind==='steerPlus'?-1:1)*steer*coord((i/N)|0));
+        }
+        else if(kind==='chirp') {
+          // Quadratic X phase gives a linearly varying local spatial frequency.
+          const X=coord(i%N);
+          out[i]=fringe(t+steer*X*X/this.size);
+        }
+        else if(kind==='apodized') {
+          // Raised-cosine edges over the outer 25% on each side of each axis.
+          out[i]=fringe(t)*taper(coord(i%N))*taper(coord((i/N)|0));
+        }
+        else if(kind==='fork') {
+          // Unit winding of the designed order around the aperture centre.
+          out[i]=fringe(t-Math.atan2(coord((i/N)|0),coord(i%N)));
+        }
         else {
           const side=clamp((Math.abs(y)-.32*x)/10,0,1);
           const u=Math.cos(t+.42*b[i])+(.34+.42*side)*a[i]+.12*b[i];
@@ -292,15 +331,18 @@
       return {results,score:score/(this.active.length||1)};
     }
     // Loss differentials use dS = 2 Re(sum conj(adjoint) * dE).
-    gradient() {
+    gradient(atAperture=null) {
       const mask=arr(),phases=this.phases.map(()=>arr());
       let score=0;
       const count=this.active.length||1;
       for(const input of this.active) {
         const result=this.forward(input);
         let a=field();
-        score+=this._objective(result,a)/count;
-        a=this._propagate(a,-this.distance);
+        if(atAperture)score+=atAperture(this,result,a)/count;
+        else{
+          score+=this._objective(result,a)/count;
+          a=this._propagate(a,-this.distance);
+        }
         for(let j=phases.length-1;j>=0;j--) {
           const f=result.planes[j+1];
           for(let i=0;i<M;i++) phases[j][i]+=2*(a.im[i]*f.re[i]-a.re[i]*f.im[i])/count;
@@ -313,10 +355,10 @@
     }
     // Projected gradient ascent. All masks and phases of active inputs are
     // shared. A short line search rejects steps which decrease the objective.
-    step(count=1,trainMask=true,trainLayers=true) {
+    step(count=1,trainMask=true,trainLayers=true,atAperture=null) {
       let prev=0;
       for(let t=0;t<count;t++) {
-        const g=this.gradient(), sets=[];
+        const g=this.gradient(atAperture), sets=[];
         prev=g.score;
         function include(v,d,scale,locks,phase) {
           let rms=0;
@@ -339,7 +381,10 @@
             }
           }
           let score=0;
-          for(const id of this.active) score+=this._objective(this.forward(id));
+          for(const id of this.active) {
+            const result=this.forward(id);
+            score+=atAperture?atAperture(this,result):this._objective(result);
+          }
           if(score/this.active.length>=prev) { accepted=true;break; }
         }
         if(!accepted) {

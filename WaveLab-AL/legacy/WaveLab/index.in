@@ -27,6 +27,7 @@
     <button data-view="side" title="横から見る"><i data-i="side"></i></button>
     <button id="orbit" title="自動回転"><i data-i="orbit"></i></button>
   </div>
+  <div id="rcEntry"><button id="rcDirectory" title="進行方向の目印を表示・非表示" class="active" aria-pressed="true">波向き ↗</button><button id="rcOpen">格子・直進試験 <i data-i="next"></i></button></div>
   <div id="key"><div class="fieldKey"><span></span>正 <span></span>負<span class="muted" id="component">電場の実部</span></div><div id="scale"></div></div>
   <div id="clock"><button class="icon" id="play" title="波の再生・停止 (Space)"><i data-i="pause"></i></button><button id="speed" title="位相の表示速度を変更">1×</button></div>
 <div id="sliceBar" class="glass" hidden>断面 y <input id="slice" type="range" min="-25.2" max="25.2" step="0.4" value="0"><output id="sy"></output></div>
@@ -48,7 +49,7 @@
    </div>
    <div class="row track"><span id="brushName">筆の直径</span><input type="range" id="radius" min="1" max="26" step="1" value="11"><output id="radiusVal"></output></div>
    <div class="row" id="strategy"><span>設計方針</span><div class="space"></div><select id="policy" title="目標面の評価方法"><option value="integral">範囲内に集める</option><option value="match">描いた形に近づける</option></select></div>
-   <div class="row" id="generate" hidden><select id="pattern" aria-label="構造パターン"><option value="organic">有機格子</option><option value="arcs">同心弧</option><option value="stripes">直線格子</option><option value="random">ランダム</option><option value="flat">全面一様</option></select><button id="seed"><i data-i="shuffle"></i>再生成</button></div>
+   <div class="row" id="generate" hidden><select id="pattern" aria-label="構造パターン"><option value="organic">有機格子</option><option value="arcs">同心弧</option><option value="stripes">直線格子</option><option value="fresnel">曲線集光</option><option value="chirp">可変ピッチ</option><option value="apodized">周辺減衰</option><option value="split">二点分岐</option><option value="steerPlus">＋Y 偏向</option><option value="steerMinus">−Y 偏向</option><option value="fork">フォーク</option><option value="random">ランダム</option><option value="flat">全面一様</option></select><button id="seed"><i data-i="shuffle"></i>再生成</button></div>
   </div>
   <div class="stats">
    <div class="row"><span id="scoreName">目標内</span><strong id="score">—</strong><div class="space"></div><button class="text" id="details">計算結果<i data-i="next"></i></button></div>
@@ -57,6 +58,7 @@
   </div>
  </aside>
 </main>
+<dialog id="rcLab" aria-labelledby="rcTitle"></dialog>
 <dialog id="dialog"><div class="dhead"><h2 id="dtitle"></h2><button id="close" class="icon" title="閉じる"><i data-i="close"></i></button></div><div id="body"></div></dialog>
 <input id="file" type="file" accept="application/json,.json" hidden>
 <script>/*SCRIPTS*/</script></body></html>

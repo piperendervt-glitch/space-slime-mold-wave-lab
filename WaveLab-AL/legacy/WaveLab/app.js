@@ -222,7 +222,7 @@ $('clear').onclick=()=>{if(!edit())return;if(tab==='goal'){sim.weights[channel].
 $('seed').onclick=()=>{
  if(!edit())return;
  sim.config.seed=(sim.config.seed+1)>>>0;
- if(!plane)sim.config.pattern=$('pattern').value;
+ if(!plane){sim.config.pattern=$('pattern').value;sim.config.input=channel;}
  const next=new WavePhysics(sim.config),[a,locked]=axes(),b=plane?next.phases[plane-1]:next.mask;
  for(let i=0;i<a.length;i++)if(!locked[i])a[i]=b[i];
  refresh();note('固定を保持して再生成　Seed '+sim.config.seed);
@@ -281,10 +281,13 @@ $('slice').oninput=()=>{const v=+$('slice').value;scene?.slice(v);$('sy').textCo
 $('play').onclick=()=>{playing=!playing;$('play').innerHTML=icon(playing?'pause':'play')};
 $('speed').onclick=()=>{rate=rate===1?2:rate===2?4:rate===4?.25:rate===.25?.5:1;$('speed').textContent=rate+'×'};
 function loop(t){
- let dt=Math.min(.1,(t-prevT)*.001);prevT=t;if(playing)phase=(phase+dt*TAU*.72*rate)%TAU;
+ let dt=Math.min(.1,(t-prevT)*.001);prevT=t;
+ // Two bright bands per period. Limit strobing when fast playback drops frames.
+ if(playing)phase=(phase+TAU*Math.min(.18,dt*.72*rate))%TAU;
  scene?.render(phase,dt);requestAnimationFrame(loop)
 }
 document.onkeydown=e=>{
+ if($('rcLab').open)return;
  if($('dialog').open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
  if(e.ctrlKey||e.metaKey){if(['z','y'].includes(e.key.toLowerCase())){e.preventDefault();$(e.key.toLowerCase()==='y'||e.shiftKey?'redo':'undo').click()}return}
  if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}
@@ -394,11 +397,25 @@ $('help').onclick=()=>open('遊び方と計算の範囲',`
  <p>「変化の予測」を押すと、現在の目標に対して振幅または位相を少し増やすとよい場所を緑で、減らすとよい場所を紫で示します。明るさは評価の勾配の大きさで、固定を外した場合の予測も含みます。一度に大きく変えたときの改善は保証されません。</p>
  <p>課題 04 は最初に全セルを固定します。「解除」で少数のセルだけを自動設計に使い、入力側と反対側のどちらを変えると効果的か試してください。変更枠は初期構造との差で数えます。物理条件を変更すると自由設計に移ります。</p>
  <h3>4　波を観察する</h3>
- <p>ドラッグで回転、ホイールやピンチで拡大、右ドラッグか 2 本指で移動。赤と青は複素振幅の実部の正負です。明るさは見やすく調整し、位相は 1× で毎秒 0.72 周期に減速しています。波の到達時間は表していません。</p>
+ <p>ドラッグで回転、ホイールやピンチで拡大、右ドラッグか 2 本指で移動。赤と青は複素振幅の実部の正負です。明るさは見やすく調整し、位相は 1× で毎秒 0.72 周期に減速し、低速な端末ではコマ間の位相変化を制限します。矢印は導波路の入力方向と受信面への軸を示します。波の到達時間は表していません。</p>
  <h3>計算モデル</h3>
  <p>64 × 64 セル、間隔 0.8 mm。仮定した導波波面に連続散乱振幅を掛け、角スペクトル法で上方へ伝搬させます。格子の厚み、実材料の屈折率、偏波、反射、エバネッセント波を解く 3 次元 Maxwell 解析は行いません。</p>
  <p>波の分布を随伴法で逆伝搬し、各セルを更新します。立体波は縦断面付近を強調します。波の定量比較には受信面の数値と CSV を使ってください。立体の凹凸は振幅 0.5 を境に生成した表示用形状です。音波との比較は同じ格子に対する波長の効果に限ります。</p>
  <small>参考研究　Piggott ほか (2014) DOI 10.1038/srep07210<br>Lin ほか (2018) DOI 10.1126/science.aat8084</small>`);
 
+let directions=true;
+$('rcDirectory').onclick=()=>{
+ directions=!directions;scene?.direction(directions);
+ $('rcDirectory').classList.toggle('active',directions);$('rcDirectory').setAttribute('aria-pressed',String(directions))
+};
+installRecoilLab({
+ get(){stop();return {model:current().dump(),channel,mode,directions,turn,playing}},
+ scene,save,play:on=>{if(playing!==on)$('play').click()},
+ apply(model,input){
+  remember();sim=new WavePhysics(model);channel=input;trial=sim.phases.length?'layers':'both';
+  plane=0;tab='shape';sync();setMode('field');refresh();note('設計を反映しました。元に戻すこともできます')
+ },
+ restore(){scene?.mode(mode);scene?.direction(directions);scene?.spin(turn);refresh(false)}
+});
 sync();refresh();view('home');requestAnimationFrame(loop);
 })();

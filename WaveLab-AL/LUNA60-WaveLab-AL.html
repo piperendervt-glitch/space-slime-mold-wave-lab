@@ -39,6 +39,116 @@ button.hint{font-size:12px;padding:5px 10px}table{width:100%;border-collapse:col
 @media(max-height:520px) and (orientation:landscape){:root{--head:43px}.modes,#clock{bottom:8px;padding:2px}.modes button{padding:6px}.mission{top:5px;left:12px;font-size:10px}#choose{font-size:14px}#key{display:none}.viewbuttons{right:7px;top:8px}.viewbuttons button{padding:5px}#objective{margin:2px 0}.brand span{display:none}.stats{padding:6px 12px}.tabs button{height:38px}#panel{min-width:263px;width:263px}.edit{--pad:12px}.tools button{font-size:12px}.tools button i{display:none}}
 
 
+#rcEntry{position:absolute;right:81px;top:25px;display:flex;gap:5px;align-items:center}
+#rcEntry button{font-size:12px;min-height:34px;padding:7px 10px;gap:2px;backdrop-filter:blur(7px)}
+#rcOpen{color:#93fae9;border-color:#46877f;background:#123234e6}
+#rcOpen .svg{width:14px;height:14px}
+#rcDirectory{color:#c4cedd}
+#rcDirectory.active{background:#0a1b2ad9;color:#a3e4ff;border-color:#365469}
+#rcLab{width:min(1060px,96vw);max-width:96vw;max-height:95dvh;overflow:auto;background:linear-gradient(140deg,#102130,#09111d 70%);font-size:13px;color:#e5f1ff;font-variant-numeric:tabular-nums;overscroll-behavior:contain}
+#rcLab [hidden]{display:none!important}
+#rcLab button,#rcLab select{padding:8px 11px;font-size:13px;border-radius:9px}
+#rcLab button.active{background:#123c3e;border-color:#4cbfa9;color:#88f8e4}
+.rcHead,#rcLab nav,.rcStrip,.rcLine,.rcBottom,.rcResult{display:flex;align-items:center;gap:7px}
+.rcHead,.rcBottom{padding:12px 20px;justify-content:space-between}
+.rcHead{position:sticky;top:0;z-index:2;background:#102130}
+.rcHead div{display:flex;align-items:center;gap:16px}
+.rcHead small{font:600 11px "Segoe UI",sans-serif;color:#79efd6;letter-spacing:.16em}
+.rcHead strong{font-weight:600;font-size:18px}
+#rcLab #rcDone{font-size:17px;background:transparent;border:0;padding:4px 8px}
+#rcLab nav{border-bottom:1px solid #2b4053;padding:0 18px}
+#rcLab nav button{flex:1;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;color:#aabed4;font-size:14px;padding:10px 6px}
+#rcLab nav button.active{color:#78f4dd;border-color:#67e8cc;background:linear-gradient(0deg,#2f837735,transparent)}
+.rcGrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start;padding:16px 20px 10px}
+.rcVisual{min-width:0}
+#rcStage{position:relative;aspect-ratio:500/340;isolation:isolate;overflow:hidden;border-radius:13px;background:#060e18;border:1px solid #304559}
+#rcChart,#rcMount,#rcMount #viewer{position:absolute;inset:0;width:100%;height:100%;display:block}
+#rcCaption{position:absolute;top:11px;left:12px;color:#c5dbea;font:600 12px 'Segoe UI','Yu Gothic UI',sans-serif;letter-spacing:.035em;pointer-events:none}
+#rcStage:has(#rcMount[hidden]) #rcCaption{display:none}
+.rcLine{margin:10px 0}
+.rcLine button{flex:1}
+#rcScrub button{flex:none;min-width:60px}
+#rcScrub input{min-width:40px;width:100%;accent-color:#66ead6;cursor:pointer}
+#rcScrub output{white-space:nowrap;min-width:62px;text-align:right;color:#a8f3ed}
+#rcLab p{font-size:12px;line-height:1.6;color:#b0c4d9;margin:9px 0}
+.rcStats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 0;border-bottom:1px solid #324458}
+.rcStats small{display:block;color:#97b1ca;font-size:12px;margin-bottom:2px}
+.rcStats b{font:600 clamp(14px,1.5vw,18px)/1.4 'Segoe UI',sans-serif}
+.rcResult{margin:8px 0 2px;justify-content:space-between}
+.rcResult b{font-size:16px}
+.rcResult span{color:#afc1d7;font-size:12px}
+.rcControls{min-width:0}
+.rcStrip{justify-content:space-between}
+.rcStrip b{font-weight:600;margin-right:auto}
+#rcLayerStrip{border-top:1px solid #2a3c50;padding-top:12px}
+#rcLab #rcDemo,#rcLab #rcFit{background:#153734;color:#85fae0;border-color:#2f716b}
+#rcTiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+#rcLab #rcTiles button{display:flex;flex-direction:column;min-width:0;gap:3px;font-size:12px;padding:3px 3px 5px;font-weight:500;color:#d8e7f3;background:#122232}
+#rcLab #rcTiles button.active{color:#91ffe7;background:#0c373b;box-shadow:inset 0 0 0 1px #65f1ce}
+#rcTiles canvas{width:100%;border-radius:6px;display:block;object-fit:cover;aspect-ratio:1.55}
+#rcLab #rcGo,#rcLab #rcAdopt{background:#75eed7;color:#062125;border-color:transparent;font-weight:700}
+#rcLab #rcGo{width:100%;margin-top:13px}
+#rcSetup{padding-top:4px}
+.rcFields{display:grid;grid-template-columns:1fr 1fr;gap:15px 12px;margin:19px 0;color:#a9c4d8}
+.rcFields select{display:block;width:100%;margin-top:5px;color:#edf6ff}
+.rcBottom{border-top:1px solid #253849}
+#rcTheory{padding:0 21px 15px;color:#9bdacc}
+#rcTheory summary{cursor:pointer}
+@media(max-width:1050px){
+ #rcEntry{right:70px;top:16px}
+ #rcLab button,#rcLab select{padding:7px 8px;font-size:12px}
+ .rcGrid{gap:15px;padding:13px 14px 8px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+ .rcStrip{gap:4px}
+}
+@media(max-width:820px){
+ #rcEntry{right:64px;top:16px}
+ #rcEntry button{font-size:10px;min-height:27px;padding:5px 6px}
+ #rcLab .rcStrip button{padding:6px;font-size:11px}
+ #rcLab #rcTiles button{font-size:11px}
+}
+@media(max-width:710px) and (orientation:portrait),(max-height:520px) and (orientation:landscape){
+ #rcEntry{right:50px;top:10px}
+ #rcEntry button{padding:3px 6px;font-size:10px}
+ #rcEntry #rcDirectory{position:absolute;right:0;top:30px}
+ #stage .viewbuttons{right:6px}
+}
+@media(max-width:710px) and (orientation:portrait),(max-width:640px){
+ #rcLab{font-size:12px}
+ .rcHead{padding:8px 11px}
+ .rcHead strong{font-size:15px}
+ .rcHead small{font-size:9px}
+ #rcLab nav{padding:0 9px;gap:2px}
+ #rcLab nav button{font-size:12px;padding:7px 0}
+ .rcGrid{display:flex;flex-direction:column;gap:2px;padding:9px 11px 5px}
+ .rcGrid>div{width:100%}
+ #rcLab button,#rcLab select{padding:7px 6px;font-size:12px}
+ #rcLab #rcCaption{font-size:10px;top:7px;left:9px}
+ .rcVisual{max-width:460px;margin:auto}
+ .rcLine,.rcResult{margin:6px 0}
+ .rcStats{padding:5px 0}
+ .rcStats small,.rcResult span{font-size:10px}
+ .rcStats b{font-size:14px}
+ #rcLab p{font-size:11px;line-height:1.45;margin:5px 0 7px}
+ #rcTiles{gap:4px;margin-top:6px}
+ #rcLab #rcTiles button{font-size:10px;gap:1px;padding:2px 2px 3px}
+ #rcTiles canvas{aspect-ratio:2.3;max-height:41px}
+ #rcLayerStrip{padding-top:6px}
+ #rcLab #rcGo{margin-top:8px}
+ .rcFields{margin:8px 0;gap:7px}
+ .rcFields label{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:11px;white-space:nowrap}
+ .rcFields select{width:100%;min-width:0;margin:0}
+ .rcBottom{padding:8px 11px}
+ .rcBottom button{flex:1}
+ #rcTheory{padding:4px 12px 13px}
+}
+@media(max-width:370px){#rcLab nav button{font-size:10px}.rcHead small{display:none}.rcFields label{display:block}.rcResult span{font-size:9px}.rcStats b{font-size:12px}}
+@media(max-height:600px) and (orientation:landscape) and (min-width:641px){
+ .rcHead{position:static;padding:4px 15px}
+ .rcGrid{grid-template-columns:minmax(0,1.07fr) minmax(0,1fr)}
+ .rcVisual{position:sticky;top:7px}
+ .rcFields{margin:9px 0;gap:6px}
+}
+
 body:not(.design)>header,body:not(.design)>main{visibility:hidden;pointer-events:none}
 body.design #al{display:none}#toAL{color:var(--accent)}
 #al{position:fixed;inset:0;z-index:5;background:#080e16;display:grid;grid-template-columns:1fr 320px;grid-template-rows:62px 1fr 66px;color:#eaf4fa;font-variant-numeric:tabular-nums}
@@ -109,6 +219,7 @@ body.design #al{display:none}#toAL{color:var(--accent)}
     <button data-view="side" title="横から見る"><i data-i="side"></i></button>
     <button id="orbit" title="自動回転"><i data-i="orbit"></i></button>
   </div>
+  <div id="rcEntry"><button id="rcDirectory" title="進行方向の目印を表示・非表示" class="active" aria-pressed="true">波向き ↗</button><button id="rcOpen">格子・直進試験 <i data-i="next"></i></button></div>
   <div id="key"><div class="fieldKey"><span></span>正 <span></span>負<span class="muted" id="component">電場の実部</span></div><div id="scale"></div></div>
   <div id="clock"><button class="icon" id="play" title="波の再生・停止 (Space)"><i data-i="pause"></i></button><button id="speed" title="位相の表示速度を変更">1×</button></div>
 <div id="sliceBar" class="glass" hidden>断面 y <input id="slice" type="range" min="-25.2" max="25.2" step="0.4" value="0"><output id="sy"></output></div>
@@ -130,7 +241,7 @@ body.design #al{display:none}#toAL{color:var(--accent)}
    </div>
    <div class="row track"><span id="brushName">筆の直径</span><input type="range" id="radius" min="1" max="26" step="1" value="11"><output id="radiusVal"></output></div>
    <div class="row" id="strategy"><span>設計方針</span><div class="space"></div><select id="policy" title="目標面の評価方法"><option value="integral">範囲内に集める</option><option value="match">描いた形に近づける</option></select></div>
-   <div class="row" id="generate" hidden><select id="pattern" aria-label="構造パターン"><option value="organic">有機格子</option><option value="arcs">同心弧</option><option value="stripes">直線格子</option><option value="random">ランダム</option><option value="flat">全面一様</option></select><button id="seed"><i data-i="shuffle"></i>再生成</button></div>
+   <div class="row" id="generate" hidden><select id="pattern" aria-label="構造パターン"><option value="organic">有機格子</option><option value="arcs">同心弧</option><option value="stripes">直線格子</option><option value="fresnel">曲線集光</option><option value="chirp">可変ピッチ</option><option value="apodized">周辺減衰</option><option value="split">二点分岐</option><option value="steerPlus">＋Y 偏向</option><option value="steerMinus">−Y 偏向</option><option value="fork">フォーク</option><option value="random">ランダム</option><option value="flat">全面一様</option></select><button id="seed"><i data-i="shuffle"></i>再生成</button></div>
   </div>
   <div class="stats">
    <div class="row"><span id="scoreName">目標内</span><strong id="score">—</strong><div class="space"></div><button class="text" id="details">計算結果<i data-i="next"></i></button></div>
@@ -139,6 +250,7 @@ body.design #al{display:none}#toAL{color:var(--accent)}
   </div>
  </aside>
 </main>
+<dialog id="rcLab" aria-labelledby="rcTitle"></dialog>
 <dialog id="dialog"><div class="dhead"><h2 id="dtitle"></h2><button id="close" class="icon" title="閉じる"><i data-i="close"></i></button></div><div id="body"></div></dialog>
 <input id="file" type="file" accept="application/json,.json" hidden>
 <div id="al">
@@ -4140,6 +4252,11 @@ void main() {
     return a;
   }
   class WavePhysics {
+    // Center-pad a 64×64 aperture and return the unscaled 128×128 forward DFT.
+    // Divide each squared coefficient by 128² for the Parseval power sum.
+    static angularSpectrum(f) { return spectrum(f); }
+    // In-place inverse transform consumes the 128×128 buffer before cropping.
+    static inverseAngularSpectrum(f) { return crop(fft(f,1)); }
     constructor(options={}) {
       const {mask,locks,phases,phaseLocks,weights,active,iteration}=options;
       const mode=options.mode==='sound'?'sound':'em';
@@ -4224,6 +4341,17 @@ void main() {
     _makeMask(rand) {
       const out=arr(), kind=this.config.pattern;
       const a=noise(rand,3),b=noise(rand,9),src=this.sources[this.config.input];
+      // For feed exp(i βr), a real mask modulated at βr − Φ creates a
+      // component with phase Φ alongside other orders. Propagate them all.
+      // These are passive amplitude designs, not literal waveguide dimensions.
+      const mask=v=>.5+.5*Math.tanh(2.2*v);
+      const fringe=phase=>mask(Math.cos(phase));
+      const steer=this.k*Math.sin(20*Math.PI/180);
+      const taper=v=>.5+.5*Math.cos(Math.PI*clamp(4*Math.abs(v)/this.size-1,0,1));
+      const focus=(X,Y,port)=>{
+        const {x,y}=this.detectors[port];
+        return this.k*Math.hypot(X-x,Y-y,this.zRx);
+      };
       for(let i=0;i<M;i++) {
         const x=coord(i%N)-src.x,y=coord((i/N)|0)-src.y;
         const t=this.beta*Math.hypot(x,y);
@@ -4231,6 +4359,29 @@ void main() {
         else if(kind==='stripes') out[i]=.5+.5*Math.tanh(2.2*Math.cos(this.beta*x));
         else if(kind==='arcs') out[i]=.5+.5*Math.tanh(2.2*Math.cos(t));
         else if(kind==='random') out[i]=rand();
+        else if(kind==='fresnel'||kind==='split') {
+          // Counter the free-space phase to the detector. No correction for
+          // later phase plates is assumed; those can be trained separately.
+          const X=coord(i%N),Y=coord((i/N)|0);
+          out[i]=kind==='fresnel'?fringe(t+focus(X,Y,this.config.target)):
+            mask(Math.cos(t+focus(X,Y,0))+Math.cos(t+focus(X,Y,2)));
+        }
+        else if(kind==='steerPlus'||kind==='steerMinus') {
+          out[i]=fringe(t+(kind==='steerPlus'?-1:1)*steer*coord((i/N)|0));
+        }
+        else if(kind==='chirp') {
+          // Quadratic X phase gives a linearly varying local spatial frequency.
+          const X=coord(i%N);
+          out[i]=fringe(t+steer*X*X/this.size);
+        }
+        else if(kind==='apodized') {
+          // Raised-cosine edges over the outer 25% on each side of each axis.
+          out[i]=fringe(t)*taper(coord(i%N))*taper(coord((i/N)|0));
+        }
+        else if(kind==='fork') {
+          // Unit winding of the designed order around the aperture centre.
+          out[i]=fringe(t-Math.atan2(coord((i/N)|0),coord(i%N)));
+        }
         else {
           const side=clamp((Math.abs(y)-.32*x)/10,0,1);
           const u=Math.cos(t+.42*b[i])+(.34+.42*side)*a[i]+.12*b[i];
@@ -4325,15 +4476,18 @@ void main() {
       return {results,score:score/(this.active.length||1)};
     }
     // Loss differentials use dS = 2 Re(sum conj(adjoint) * dE).
-    gradient() {
+    gradient(atAperture=null) {
       const mask=arr(),phases=this.phases.map(()=>arr());
       let score=0;
       const count=this.active.length||1;
       for(const input of this.active) {
         const result=this.forward(input);
         let a=field();
-        score+=this._objective(result,a)/count;
-        a=this._propagate(a,-this.distance);
+        if(atAperture)score+=atAperture(this,result,a)/count;
+        else{
+          score+=this._objective(result,a)/count;
+          a=this._propagate(a,-this.distance);
+        }
         for(let j=phases.length-1;j>=0;j--) {
           const f=result.planes[j+1];
           for(let i=0;i<M;i++) phases[j][i]+=2*(a.im[i]*f.re[i]-a.re[i]*f.im[i])/count;
@@ -4346,10 +4500,10 @@ void main() {
     }
     // Projected gradient ascent. All masks and phases of active inputs are
     // shared. A short line search rejects steps which decrease the objective.
-    step(count=1,trainMask=true,trainLayers=true) {
+    step(count=1,trainMask=true,trainLayers=true,atAperture=null) {
       let prev=0;
       for(let t=0;t<count;t++) {
-        const g=this.gradient(), sets=[];
+        const g=this.gradient(atAperture), sets=[];
         prev=g.score;
         function include(v,d,scale,locks,phase) {
           let rms=0;
@@ -4372,7 +4526,10 @@ void main() {
             }
           }
           let score=0;
-          for(const id of this.active) score+=this._objective(this.forward(id));
+          for(const id of this.active) {
+            const result=this.forward(id);
+            score+=atAperture?atAperture(this,result):this._objective(result);
+          }
           if(score/this.active.length>=prev) { accepted=true;break; }
         }
         if(!accepted) {
@@ -4588,6 +4745,9 @@ globalThis.WaveMesh = (() => {
 
 ;
 /* LUNA 60 Wave Lab. Camera uses z-up millimetres throughout. */
+// Re[(a+i b) exp(-i t)] = a cos(t) + b sin(t). A positive spatial
+// phase e.g. exp(+i beta x) therefore travels toward increasing x.
+function setWaveClock(out,t){out.set(Math.cos(t),Math.sin(t))}
 function createScene(host){
  const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), vec=(...xs)=>new T.Vector2(...xs);
  const scene=new T.Scene(), camera=new T.OrthographicCamera(-60,60,45,-45,.1,600);
@@ -4781,11 +4941,55 @@ function createScene(host){
   dirty=true;
  }
  function update(sim,res,changeMesh=true){
-  model=sim;shown=res.input;rx=sim.zRx;
+  model=sim;shown=res.input;rx=sim.zRx;hasEmission=res.emitted>0;
   marker.position.z=rx+.05;uni.source.value=port.position.y=sim.sources[shown].y;uni.beta.value=sim.beta;
   guide.forEach((g,i)=>{let w=g.children[0];w.material.opacity=shown===i?1:.23;w.children[0].material.opacity=shown===i?.82:.17});
   updateGoal(sim.weights[shown]);if(changeMesh)updateMesh(sim);
   if(mode!=='solid')updateField(sim,res);dirty=true;
+ }
+ // Project the positive guide and propagation axes into screen space. These
+ // indicate the sign convention, not local Poynting vectors in interference.
+ const hints=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ hints.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden';
+ hints.setAttribute('aria-hidden','true');host.appendChild(hints);
+ let wantDirection=true,hasEmission=false;
+ function cue(color){
+  const el=document.createElementNS(hints.namespaceURI,'g');hints.appendChild(el);
+  el.innerHTML='<g><path stroke="#06101f" stroke-width="4" stroke-linecap="round"/><path stroke="'+color+'" stroke-width="1.6" stroke-linecap="round"/>'+
+   '<path fill="'+color+'" stroke="#071927" stroke-width=".95"/><circle r="2.6" fill="#f8ffff" stroke="#1c636a"/></g>'+
+   '<text text-anchor="middle" fill="'+color+'" stroke="#07121f" stroke-width="3" paint-order="stroke" style="font:600 11px Segoe UI, Yu Gothic UI, sans-serif"/>'
+  const [axis,caption]=el.children,[base,shaft,head,pulse]=axis.children;
+  return (a,b,label,x,y,t)=>{
+   let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+   el.style.display=d>=22?'':'none';if(d<22)return;
+   axis.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')');
+   for(let l of [base,shaft])l.setAttribute('d','M0 0H'+(d-5));
+   head.setAttribute('d','M'+d+' 0l-11 -5 2 5 -2 5Z');
+   // One traveling marker per phase cycle, without changing the field.
+   const u=t/(2*Math.PI);pulse.setAttribute('cx',(d-10)*(u-Math.floor(u)));
+   caption.setAttribute('x',x);caption.setAttribute('y',y);caption.textContent=label;
+  }
+ }
+ const feedCue=cue('#a8ecff'),exitCue=cue('#7dfadb');
+ function annotate(t){
+  hints.style.display=wantDirection&&mode!=='solid'?'block':'none';
+  if(!model||hints.style.display==='none')return;
+  const w=host.clientWidth,h=host.clientHeight;
+  const project=(x,y,z)=>{
+   const q=V(x,y,z).project(camera);
+   return vec((q.x+1)*w/2,(1-q.y)*h/2)
+  };
+  const y=model.sources[shown].y;
+  const a=project(-54,y,.6),b=project(-30,y,.6);
+  const offset=Math.max(11,1.7*h/frustum);
+  a.y-=offset;b.y-=offset;
+  feedCue(a,b,'入力 '+(shown+1),(a.x+b.x)/2,(a.y+b.y)/2-8,t);
+  const x=Math.cos(az)*17,side=Math.sin(az)*17;
+  const f=project(x,side,2),g=project(x,side,rx);
+  // In plan view the +Z axis points at the viewer. Avoid drawing an
+  // arbitrary in-plane arrow there or when no field leaves the aperture.
+  if(!hasEmission)g.copy(f);
+  exitCue(f,g,w>=375?'受信面へ':'+Z',f.x+(w>=375?29:16),(f.y+g.y)/2+3,t)
  }
  function frameCamera(){
   let aspect=host.clientWidth/Math.max(1,host.clientHeight);
@@ -4793,10 +4997,10 @@ function createScene(host){
   const mobile=host.clientWidth<=710&&host.clientHeight<550;
   let cos=Math.cos(elev),sin=Math.sin(elev);
   let extent=sin*69+height*cos;
-  frustum=Math.max((mobile?1.37:1.39)*Math.max(59,extent), (mobile?89:99)/aspect)/zoom;
+  frustum=Math.max((mobile?1.37:1.39)*Math.max(59,extent), 104/aspect)/zoom;
   camera.top=frustum*.5;camera.bottom=-camera.top;camera.right=camera.top*aspect;camera.left=-camera.right;
   let v=V(Math.sin(az)*cos,-Math.cos(az)*cos,sin);
-  focus.set(-3,0,height*.43+(mobile?0:1)).add(pan);
+  focus.set(-9,0,height*.43+(mobile?(host.clientHeight<300?-2.8:0):1)).add(pan);
   camera.position.copy(focus).addScaledVector(v,230);camera.lookAt(focus);camera.updateProjectionMatrix();
   uni.ray.value.copy(v).multiplyScalar(-1);
  }
@@ -4831,15 +5035,419 @@ function createScene(host){
   uni.visibleE.value=+(m!=='solid');layers.children.forEach(o=>{if(o.isMesh)o.material.opacity=mode==='solid'?.81:.31});dirty=true
  }
  function render(t,dt,force=false){
+  // Hidden while the angular or trajectory chart has the stage.
+  if(!host.clientWidth||!host.clientHeight)return;
   if(spin){az+=.24*dt;dirty=true}
   if(t!==energy&&mode!=='solid'){energy=t;dirty=true}
   if(!dirty&&!force)return;
-  uni.phase.value.set(Math.cos(t),Math.sin(t));frameCamera();renderer.render(scene,camera);dirty=false;
+  setWaveClock(uni.phase.value,t);frameCamera();renderer.render(scene,camera);annotate(t);dirty=false;
  }
  setMode('field');
- return {update,updateGoal,updateMesh,view,mode:setMode,render,rotate,zoom:magnify,spin:b=>spin=b,slice:y=>{section.position.y=y;dirty=true}};
+ return {update,updateGoal,updateMesh,view,mode:setMode,render,rotate,direction:on=>{wantDirection=!!on;dirty=true},zoom:magnify,spin:b=>spin=b,slice:y=>{section.position.y=y;dirty=true}};
 }
 
+
+;
+// Scalar upper-hemisphere estimate for a self-powered emitter in free space.
+// Power not in resolved outgoing modes is assumed to be absorbed internally.
+// No incident free-space momentum is added for the on-board feed.
+const Recoil=(()=>{
+ 'use strict';
+ const W=typeof WavePhysics==='undefined'?require('./physics.js'):WavePhysics;
+ const scale=1e9/299792458, dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), mag=a=>Math.hypot(...a);
+ const mul=(a,k)=>a.map(x=>x*k),unit=a=>mul(a,1/(mag(a)||1));
+ const modes=new WeakMap();
+ function directions(m){
+  if(modes.has(m))return modes.get(m);
+  const list=[],n=2*m.n,d=m.lambda/(n*m.dx);
+  for(let j=0;j<n*n;j++){
+   const col=j%n,row=Math.floor(j/n),x=d*(col<n/2?col:col-n),y=d*(row<n/2?row:row-n);
+   const z2=1-x*x-y*y;
+   if(z2>0)list.push([j,x,y,Math.sqrt(z2)])
+  }
+  modes.set(m,list);return list
+ }
+ // Parseval normalization, multiplied by the normal flux factor cos(theta).
+ // Integrate the spectrum of the LAST aperture, not the cropped receiver.
+ function analyze(m,res,target,adj){
+  if(m.config.mode!=='em')throw Error('この反作用試験は電磁波専用です。');
+  const a=W.angularSpectrum(res.planes.at(-1)),outgoing=[0,0,0],points=[];
+  let fraction=0;
+  const src=directions(m),n=a.re.length;
+  for(const [j,x,y,z] of src){
+   const w=(a.re[j]**2+a.im[j]**2)*z/n;
+   fraction+=w;outgoing[0]+=x*w;outgoing[1]+=y*w;outgoing[2]+=z*w;
+   if(!target)points.push([x,y,z,w])
+  }
+  if(fraction>1+1e-9||mag(outgoing)>fraction+1e-10)throw Error('放射の収支を確認してください');
+  if(!target)return {fraction,outgoing,force:mul(outgoing,-scale),points};
+  // Favor recoil along the chosen line, penalize off-axis mean momentum.
+  const d=dot(target,outgoing),lateral=outgoing.map((v,i)=>v-d*target[i]);
+  const penalty=30,score=-d-penalty*dot(lateral,lateral);
+  if(adj){
+   const g=target.map((v,i)=>-v-2*penalty*lateral[i]);
+   const f={re:new Float64Array(n),im:new Float64Array(n)};
+   for(const [j,x,y,z] of src){
+    const weight=z*(x*g[0]+y*g[1]+z*g[2]);
+    f.re[j]=a.re[j]*weight;f.im[j]=a.im[j]*weight
+   }
+   const v=W.inverseAngularSpectrum(f);
+   adj.re.set(v.re);adj.im.set(v.im)
+  }
+  return score
+ }
+ function measure(m,channel){return analyze(m,m.forward(channel))}
+ function objective(target){
+  if(!mag(target))throw Error('目標方向が未設定です');
+  const axis=unit(target);return (m,res,adj)=>analyze(m,res,axis,adj)
+ }
+ function train(m,channel,target,steps=12){
+  const active=m.active;
+  try{
+   m.active=[channel];
+   m.step(steps,!m.phases.length,!!m.phases.length,objective(target))
+  }finally{m.active=active}
+ }
+ // Exact integrals of R_y(omega*t) F over the powered segment followed by
+ // ballistic coasting. p and v in mm and mm/s. nN / g = 0.001 mm/s².
+ function trace(measured,{mass=10,watts=1,duration=600,cut=duration,spin=0}={}){
+  if(![mass,watts,duration,cut,spin].every(Number.isFinite)||mass<=0||duration<=0||watts<0||cut<0)
+   throw Error('無効な運動条件です');
+  const w=spin*Math.PI/180,base=mul(measured.force,watts);
+  const combine=(b,c,s,t)=>[base[0]*c+base[2]*s,base[1]*t,base[2]*c-base[0]*s].map(v=>b*v);
+  return Array.from({length:241},(_,i)=>{
+   const t=duration*i/240,h=Math.min(cut,t),a=w*h,tiny=Math.abs(a)<.001;
+   const sinc=tiny?1-a*a/6+a**4/120:Math.sin(a)/a;
+   const cosc=tiny?.5-a*a/24+a**4/720:2*(Math.sin(.5*a)/a)**2;
+   const ss=tiny?a/6-a**3/120+a**5/5040:(1-sinc)/a;
+   const v=combine(.001*h/mass,sinc,a*cosc,1);
+   const p=combine(.001*h*h/mass,cosc,ss,.5).map((x,k)=>x+(t-h)*v[k]);
+   const f=t<cut?combine(1,Math.cos(a),Math.sin(a),1):[0,0,0];
+   return {t,p,v,f}
+  })
+ }
+ function grade(path,target){
+  const axis=unit(target);let worst=0,side=0,along=0;
+  for(const {p,v} of path){
+   along=dot(p,axis);side=Math.max(side,mag(p.map((x,i)=>x-along*axis[i])));
+   if(mag(v)>1e-14)worst=Math.max(worst,Math.acos(Math.max(-1,Math.min(1,dot(unit(v),axis))))*180/Math.PI)
+  }
+  return {worst,side,along,ok:along>=1&&worst<=5}
+ }
+ return {measure,trace,train,objective,grade}
+})();
+if(typeof module==='object'&&module.exports)module.exports=Recoil;
+
+;
+// Diffraction and a separate, gravity-free photon recoil test.
+// The draft never mutates the source editor until the player adopts it.
+function installRecoilLab(api){
+ const el=k=>document.getElementById(k),dlg=el('rcLab'),viewer=el('viewer');
+ const all=q=>Array.from(dlg.querySelectorAll(q)),scene=api.scene;
+ const fmt=(x,p=2)=>Math.abs(x)>0&&Math.abs(x)<.00001?'≈0':x.toFixed(p);
+ const length=v=>Math.hypot(...v),angle=x=>fmt(x,2)+'°',mm=x=>fmt(x,3)+' mm';
+ const cyan='#71f3dc',warm='#ff9f68',ice='#91ccff',gray='#a0b7ce',rose='#ff8a80';
+ const examples=[
+  ['arcs','同心弧','入力位置を中心に弧を並べ、上方への放射を狙います。'],
+  ['steerPlus','＋Y 偏向','波を＋Y 側に傾けます。機体は反対の −Y 側へ押されます。'],
+  ['steerMinus','−Y 偏向','波を −Y 側へ。＋Y 偏向と機体が動く向きを比べましょう。'],
+  ['fresnel','曲線集光','導波路と受信点までの距離を使い、中央付近で波の山をそろえます。'],
+  ['split','二点分岐','受信点 A と C に向かう波を重ねた格子です。'],
+  ['fork','フォーク','枝分かれした溝で位相を一周させ、渦状の波を狙います。'],
+  ['chirp','可変ピッチ','X 方向に溝の間隔を変え、場所ごとに出射角を変えます。'],
+  ['apodized','周辺減衰','縁の散乱を弱め、開口の端で強度が急変するのを抑えます。'],
+  ['organic','有機格子','弧状の溝を不規則に変形した初期構造です。'],
+  ['stripes','直線格子','等間隔の溝。扇状に広がる入力と位相が合う場所は限られます。'],
+  ['random','ランダム','同じシードの不規則な構造を基準に比較します。'],
+  ['flat','全面一様','全面を同じ振幅で開いた対照です。無放射とは異なります。']
+ ];
+ let base,draft,prior,mode,channel,shape,result,path,mark,ref,refMark,axis,opts,active,cut,job=0;
+ let playing=false,frame=0,stamp=0,raf=0,plane=1,pending=false,wave=true,solid=false,trialName='',forward=true;
+ const bind=(id,f)=>el(id).onclick=f;
+ const names=['波と構造','出射分布','直進試験'];
+ function select(key,val){
+  for(const b of all('[data-'+key+']')){
+   const on=b.dataset[key]===String(val);
+   b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))
+  }
+ }
+ function buttons(key,items){
+  return items.map(([k,v])=>'<button data-'+key+'="'+k+'">'+v+'</button>').join('')
+ }
+ function layout(){
+  dlg.innerHTML=`<div class="rcHead"><div><small>WAVE LAB</small><strong id="rcTitle">格子と直進試験</strong></div>
+  <button id="rcDone" aria-label="閉じる">✕</button></div>
+  <nav>${buttons('rcmode',names.map((s,i)=>[i,'0'+(i+1)+'　'+s]))}</nav>
+  <section class="rcGrid">
+   <div class="rcVisual">
+    <div id="rcStage"><div id="rcMount"></div><canvas id="rcChart" hidden width="1000" height="680"></canvas>
+    <div id="rcCaption"></div></div>
+    <div id="rcScenes" class="rcLine"><button id="rcSolid">構造だけ</button><button id="rcWave">波を停止</button><button id="rcHome">視点を戻す</button></div>
+    <div id="rcScrub" class="rcLine" hidden><button id="rcRun">再生</button><input type="range" min="0" max="240" step="1" aria-label="試験時刻" id="rcTime"><output id="rcT"></output><button id="rcPlane">Y–Z</button></div>
+    <div id="rcRead"></div>
+   </div>
+   <div class="rcControls">
+    <div id="rcSource" class="rcStrip"><b>格子の形</b><button id="rcOriginal">元の設計</button><button id="rcDemo">直進の見本</button></div>
+    <div id="rcTiles">${buttons('rcpattern',examples.map(([k,s])=>[k,'<canvas width="128" height="84"></canvas>'+s]))}</div>
+    <p id="rcHint"></p>
+    <div class="rcStrip" id="rcLayerStrip"><b>物理NN</b>${buttons('rclayers',[[0,'なし'],[1,'1層'],[2,'2層'],[3,'3層']])}</div>
+    <div id="rcSetup" hidden>
+     <div class="rcStrip"><b>目標方向</b>${buttons('rctarget',[[0,'−Z 直進'],[1,'＋Y 20°'],[-1,'−Y 20°']])}</div>
+     <div class="rcFields">
+      <label>機体質量<select id="rcMass"><option value="1">1 g</option><option value="10" selected>10 g</option><option value="50">50 g</option></select></label>
+      <label>給電電力<select id="rcPower"><option value="0">0 W</option><option value=".5">0.5 W</option><option value="1">1 W</option><option value="2" selected>2 W</option><option value="5">5 W</option></select></label>
+      <label>放射時間<select id="rcCut"><option value="60">60 秒</option><option value="200">200 秒</option><option value="600" selected>600 秒</option></select></label>
+      <label>姿勢・Y 軸<select id="rcSpin"><option value="0">固定</option><option value=".1">＋0.1°/s</option><option value=".3">＋0.3°/s</option><option value="-.3">−0.3°/s</option></select></label>
+     </div>
+     <div class="rcLine"><button id="rcFit">直進を学習</button><button id="rcBack">学習前に戻す</button></div>
+     <p id="rcTraining" role="status"></p>
+    </div>
+    <div id="rcWhich" class="rcLine"><button id="rcPrev">‹ 前の格子</button><button id="rcNext">次の格子 ›</button></div>
+    <button id="rcGo">この構造で直進試験 →</button>
+   </div>
+  </section>
+  <div class="rcBottom"><button id="rcSave">結果 CSV</button><button id="rcAdopt">波動設計に反映</button></div>
+  <details id="rcTheory"><summary>波の向き・反作用・試験の前提</summary>
+  <p>導波路から格子に入り、受信面の側へ進む波を計算します。赤と青は電場の実部の正負。水色と緑の矢印は入力と受信面側の目印です。干渉縞の動きは、局所的なエネルギーの流れと一致しないことがあります。受信面は観測用で、放射を吸収しません。</p>
+  <p>直進試験では送信源と電源を機体に載せ、導波路へ給電します。外へ放射した電磁波の運動量と逆向きに反作用が生じます。機体内部の給電に外力を加えません。放射を止めると得た速度で等速直線運動を続けます。</p>
+  <p>初速ゼロ、重力・抵抗なし。姿勢は外部固定または指定角速度で、自由回転とトルクは解きません。600 秒後に目標方向へ 1 mm 以上進み、速度がある全標本で目標から 5° 以内なら合格です。判定は 2.5 秒刻みで、自己復元や軌道維持を意味しません。</p>
+  <p>64×64 の連続振幅マスクと最大 3 枚の線形位相層。最終開口の角スペクトルを上半球に投影し、各方向の電力を光速で割って合成します。残りは内部吸収とし、排熱の正味の運動量はゼロと仮定します。反射・偏波・実導波路の結合効率や回路損失は未計算です。物理形状に対応する厳密な全波解析や実測ではありません。</p>
+  <p>格子を選び直すと、手描きの固定セルを残して格子を再生成します。物理NNの層数を減らすと上の層は試案から外れます。採用するまでは元の設計を変更しません。</p></details>`;
+ }
+ function patternName(k){return examples.find(x=>x[0]===k)?.[1]||'編集形状'}
+ function tiles(){
+  for(const b of all('[data-rcpattern]')){
+   const m=new WavePhysics({...draft.config,pattern:b.dataset.rcpattern,input:channel}),ctx=b.querySelector('canvas').getContext('2d');
+   ctx.fillStyle='#091725';ctx.fillRect(0,0,128,84);
+   for(let j=0;j<64;j++)for(let i=0;i<64;i++){
+    const a=m.mask[(63-j)*64+i];ctx.fillStyle='rgb('+Math.round(34+162*a)+','+Math.round(49+176*a)+','+Math.round(64+172*a)+')';ctx.fillRect(i*2,Math.round(1.31*j),2,2)
+   }
+  }
+ }
+ function params(){
+  const a=active*Math.PI/9;axis=[0,Math.sin(a),-Math.cos(a)];
+  opts={watts:+el('rcPower').value,mass:+el('rcMass').value,spin:+el('rcSpin').value,cut:+el('rcCut').value,duration:600};
+  cut=opts.cut
+ }
+ function compute(){
+  params();result=Recoil.measure(draft,channel);path=Recoil.trace(result,opts);mark=Recoil.grade(path,axis);
+  ref=prior?Recoil.trace(Recoil.measure(prior,channel),opts):null;refMark=ref?Recoil.grade(ref,axis):null
+ }
+ const stat=(label,value,color)=>'<div><small>'+label+'</small><b style="color:'+color+'">'+value+'</b></div>';
+ const stats=(...items)=>'<div class="rcStats">'+items.join('')+'</div>';
+ const xyz=(v,p=3)=>v.map(x=>Math.abs(x)<.5*10**(-p)?(0).toFixed(p):fmt(x,p)).join(' / ');
+ function summary(){
+  const measured=draft.config.mode==='em',layers=draft.phases.length;
+  const tot=length(result.force)*opts.watts;
+  const title=shape?patternName(shape):'元の設計';
+  el('rcCaption').textContent=title+'　/　'+(layers?'NN '+layers+' 層':'単板')+'　·　入力 '+(channel+1)+'　·　'+draft.config.freq+(measured?' GHz':' kHz');
+  let out='';
+  if(mode<2){
+   const p=draft.forward(channel).powers;
+   out=stats(...p.map((x,i)=>stat('受信 '+('ABC'[i]),fmt(100*x)+'%',x===Math.max(...p)?cyan:gray)));
+   out+='<p>'+(mode===0?'赤と青は波の正負です。導波路から格子へ入り、上の受信面へ進みます。ドラッグで回転できます。':
+    '中心が真上の ＋Z、外周が水平です。各点は放射方向、白い輪は運動量の平均方向を示します。')+'</p>';
+   if(mode===1)out+='<p>放射 '+fmt(100*result.fraction)+'%　｜　反作用 XYZ（nN / W）<br><strong>'+xyz(result.force,4)+'</strong></p>';
+  }else{
+   const zero=length(path.at(-1).v)<1e-14;
+   out=stats(stat('600 秒での前進',mm(mark.along),ice),stat('最大の横ずれ',mm(mark.side),warm),stat('最大角度差',zero&&tot===0?'—':angle(mark.worst),mark.ok?cyan:rose))+
+   '<div class="rcResult"><b style="color:'+(mark.ok?cyan:rose)+'">'+(mark.ok?'直進成功':!tot?'静止':mark.along<1?'距離不足':'角度超過')+'</b><span>目標へ 1 mm 以上・全区間 5° 以内</span></div>'+
+   '<p id="rcNow"></p>';
+   if(ref)out+='<p>学習前 → 現在　'+(opts.watts>0?angle(refMark.worst)+' → '+angle(mark.worst):'無給電')+'　／　横ずれ '+fmt(refMark.side)+' → '+fmt(mark.side)+' mm</p>'
+  }
+  el('rcRead').innerHTML=out;
+  el('rcBack').disabled=!prior;
+  el('rcTraining').textContent=(trialName?trialName+'　':'')+(layers?'格子を保ち、位相層だけを':'単板のため格子の振幅を')+'12回まで調整します。'+(opts.spin?'学習時は姿勢固定です。':'');
+  el('rcFit').disabled=!opts.watts||pending;
+  el('rcHint').textContent=shape?examples.find(x=>x[0]===shape)[2]:'今の編集内容を読み込みました。形を選ぶとここで試せます。';
+  if(!measured)el('rcHint').textContent='音波モードでは格子と受信量を比較できます。電磁波の反作用は「直進の見本」で試せます。';
+ }
+ function show(k=mode){
+  if(mode!==k)dlg.scrollTop=0;
+  mode=k;pause();params();
+  const em=draft.config.mode==='em';
+  if(!em)mode=0;
+  if(em)compute();else result={force:[0,0,0]};
+  select('rcmode',mode);select('rcpattern',shape);select('rclayers',draft.phases.length);select('rctarget',active);
+  all('[data-rcmode]').forEach(b=>b.disabled=!em&&b.dataset.rcmode!=='0');
+  el('rcTitle').textContent=mode===2?'直進試験　機内送信・無重力':'格子と直進試験';
+  el('rcMount').hidden=mode!==0;el('rcChart').hidden=mode===0;
+  el('rcSetup').hidden=el('rcScrub').hidden=mode!==2;
+  el('rcScenes').hidden=mode!==0;
+  el('rcTiles').hidden=el('rcSource').hidden=el('rcHint').hidden=el('rcGo').hidden=mode===2;
+  el('rcGo').disabled=!em;el('rcWhich').hidden=mode!==2;el('rcSave').disabled=!em;
+  el('rcLayerStrip').hidden=mode===2;
+  el('rcSolid').textContent=solid?'波を表示':'構造だけ';
+  el('rcWave').textContent=wave?'波を停止':'波を再生';
+  el('rcWave').disabled=solid;
+  summary();
+  if(!mode){
+   scene?.mode(solid?'solid':'field');scene?.update(draft,draft.forward(channel));scene?.direction(true)
+  }else if(mode===1)plotAngular();
+  else {frame=240;paint()}
+ }
+ function canvas(){
+  const g=el('rcChart').getContext('2d');
+  g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,500,340);
+  const bg=g.createRadialGradient(250,165,5,250,165,295);bg.addColorStop(0,'#11273b');bg.addColorStop(1,'#050c16');g.fillStyle=bg;g.fillRect(0,0,500,340);
+  const line=(pts,col,w=1,dash=[])=>{
+   g.beginPath();g.setLineDash(dash);g.strokeStyle=col;g.lineWidth=w;
+   pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.setLineDash([])
+  };
+  function circle(x,y,r,color,fill=false,w=1){
+   g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.lineWidth=w;
+   if(fill){g.fillStyle=color;g.fill()}else{g.strokeStyle=color;g.stroke()}
+  }
+  const text=(x,y,str,color=gray,align='left',size=15)=>{
+   g.font='600 '+size+'px "Segoe UI","Yu Gothic UI",sans-serif';g.textAlign=align;g.fillStyle=color;g.fillText(str,x,y)
+  };
+  return {g,line,circle,text}
+ }
+ function plotAngular(){
+  const {g,line,circle,text}=canvas(),x=250,y=177,r=136;
+  [1,.866,.5].forEach(t=>circle(x,y,t*r,'#385266'));
+  line([[90,y],[410,y]],'#456479');line([[x,42],[x,313]],'#456479');
+  text(13,23,'放射強度',ice);text(488,23,'相対値  /  dB',gray,'right');
+  text(x,34,'＋Y',ice,'center');text(x,332,'−Y',ice,'center');text(78,y+6,'−X',ice);text(398,y+6,'＋X',ice);
+  let peak=result.points.reduce((s,v)=>Math.max(s,v[3]),0);
+  const ramp=['#254275','#286cba','#4dd1ec','#82f9d8','#f8e993','#ff996c','#fff7e0'];
+  const rgb=t=>ramp[Math.min(6,Math.floor(7*t))];
+  for(let j=0;j<7;j++){g.fillStyle=ramp[j];g.fillRect(463,77+(6-j)*23,9,23)}
+  text(468,68,'0',gray,'center');text(466,258,'−35',gray,'center');
+  if(!peak){text(x,y+8,'放射なし',gray,'center');return}
+  for(const [u,v,,power] of [...result.points].sort((a,b)=>a[3]-b[3])){
+   const t=1+10*Math.log10(power/peak)/35;
+   if(t>0){g.globalAlpha=Math.min(1,.22+t);circle(x+u*r,y-v*r,2.7+4.5*t,rgb(t),true)}
+  }
+  g.globalAlpha=1;
+  const o=result.outgoing,l=length(o),X=x+r*o[0]/l,Y=y-r*o[1]/l;
+  circle(X,Y,10,'#07111a',false,3);circle(X,Y,10,'#fff',false,1.7);
+  text(13,300,'平均方向',gray);text(13,322,'＋Z から '+angle(Math.acos(Math.min(1,o[2]/l))*180/Math.PI),cyan);
+ }
+ function paint(){
+  if(mode!==2)return;
+  const {g,line,circle,text}=canvas(),a=path[frame],i=plane,unit=i?'Y':'X';
+  const extent=Math.max(1,...path.map(v=>length(v.p)),...(ref||[]).map(v=>length(v.p)));
+  const top=57,scale=212/extent,from=[250,top];
+  const p=v=>[250+v[i]*scale,top-v[2]*scale];
+  const project=({p:v})=>p(v);
+  for(let k=0;k<=8;k++)line([[28,top+k*27.75],[472,top+k*27.75]],'#20344a');
+  for(let k=-7;k<=7;k++)line([[250+k*27.75,top],[250+k*27.75,top+222]],'#20344a');
+  const target=axis.map(z=>z*extent),finish=p(target),dx=finish[0]-250,dy=finish[1]-top;
+  g.beginPath();g.moveTo(...from);g.lineTo(250+dx-19.4,top+dy);g.lineTo(250+dx+19.4,top+dy);g.closePath();g.fillStyle='#6df2d713';g.fill();
+  line([from,finish],'#83b9de',1.45,[5,5]);
+  circle(...finish,8,'#83b9de');circle(...finish,3,'#83b9de',true);
+  if(ref)line(ref.map(project),warm,2.5,[5,4]);
+  line(path.map(project),'#79eee698',2,[3,5]);
+  line(path.slice(0,frame+1).map(project),cyan,3);
+  if(cut<600){const q=project(path[Math.round(240*cut/600)]);circle(...q,5,warm,true);text(q[0]+10,q[1]+4,'放射終了',warm)}
+  const [x,y]=project(a);
+  function vector(v,col,n){
+   if(!length(v))return;
+   const dx=v[i]*n/length(v),dy=-v[2]*n/length(v),d=Math.hypot(dx,dy);if(d<2)return;
+   g.save();g.translate(x,y);g.rotate(Math.atan2(dy,dx));line([[0,0],[d,0]],col,2.5);line([[d-7,4],[d,0],[d-7,-4]],col,2.4);g.restore()
+  }
+  // A magnified side view of the two faces, independent of the position scale.
+  g.save();g.translate(x,y);if(!i)g.rotate(opts.spin*a.t*Math.PI/180);
+  g.fillStyle='#0d2330';g.strokeStyle='#e9f8ff';g.fillRect(-14,-4,28,8);g.strokeRect(-14,-4,28,8);
+  for(let k=-12;k<=12;k+=4){g.fillStyle=cyan;g.fillRect(k-1,-6,2,4)}
+  g.restore();
+  vector(a.v,ice,25);vector(a.f,warm,15);
+  text(15,24,length(a.f)?'放射中':length(a.v)?'放射停止・惰性飛行':'静止',length(a.f)?warm:ice);
+  text(250,24,(shape?patternName(shape):'元の設計')+'  /  '+(draft.phases.length?'NN '+draft.phases.length+'層':'単板'),cyan,'center');
+  text(484,25,(i?'Y–Z':'X–Z')+' 投影　'+mm(extent),gray,'right');
+  text(18,48,'−'+unit);text(483,48,'＋'+unit,gray,'right');
+  text(12,283,'−Z',ice);text(14,318,'━ 軌跡',cyan);text(107,318,'┄ 目標軸',ice);
+  text(213,318,'→ 速度',ice);text(300,318,'→ 力',warm);if(ref)text(486,318,'┄ 学習前',warm,'right');
+  el('rcTime').value=frame;el('rcT').textContent=Number(a.t.toFixed(1))+' 秒';
+  el('rcNow').textContent='位置 XYZ　'+xyz(a.p)+' mm　／　速さ '+fmt(length(a.v),4)+' mm/s　／　力 '+fmt(length(a.f),3)+' nN'
+ }
+ function pause(){
+  cancelAnimationFrame(raf);playing=false;el('rcRun').textContent='再生'
+ }
+ function play(){
+  if(playing){pause();return}
+  if(frame===240)frame=0;
+  stamp=performance.now()-frame*40;playing=true;el('rcRun').textContent='停止';
+  const tick=t=>{
+   if(!dlg.open||mode!==2)return;
+   frame=Math.max(0,Math.min(240,Math.floor((t-stamp)/40)));paint();
+   if(frame===240)pause();else raf=requestAnimationFrame(tick)
+  };
+  raf=requestAnimationFrame(tick)
+ }
+ function change(k,next=mode){
+  const d=draft.dump();d.pattern=k;d.input=channel;d.iteration=0;
+  const fresh=new WavePhysics({...draft.config,input:channel,pattern:k});
+  d.mask=d.mask.map((v,j)=>d.locks[j]?v:fresh.mask[j]);
+  draft=new WavePhysics(d);shape=k;prior=null;trialName='';show(next)
+ }
+ function learn(){
+  if(pending||!opts.watts)return;
+  pause();pending=true;const id=++job;
+  const target=axis.slice(),m=new WavePhysics(draft.dump()),source=draft;
+  el('rcFit').disabled=true;el('rcTraining').textContent='放射の向きから形状を計算中…';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(id!==job||!dlg.open)return;
+   try{
+    const n=m.iteration;Recoil.train(m,channel,target,12);
+    if(source!==draft||mode!==2||axis[1]!==target[1])return;
+    trialName='更新 '+(m.iteration-n)+' 回。';
+    if(n!==m.iteration){prior=source;draft=m}else trialName='更新なし。固定範囲を確認してください。';
+   }finally{pending=false;if(id===job&&dlg.open){show();dlg.scrollTop=0}}
+  }))
+ }
+ function saveRun(){
+  const items=['time_s,x_mm,y_mm,z_mm,vx_mm_s,vy_mm_s,vz_mm_s,fx_nN,fy_nN,fz_nN,mass_g,watts,cut_s,spin_deg_s,goal_x,goal_y,goal_z,origin_pattern,phase_plates,input,frequency_GHz,iteration'];
+  const which=examples.some(([k])=>k===draft.config.pattern)?draft.config.pattern:'custom';
+  for(const {t,p,v,f} of path)items.push([t,...p,...v,...f,opts.mass,opts.watts,cut,opts.spin,...axis,which,draft.phases.length,channel+1,draft.config.freq,draft.iteration].join(','));
+  api.save('LUNA60-Recoil.csv',new Blob([items.join('\r\n')],{type:'text/csv'}))
+ }
+ function open(){
+  if(dlg.open)return;
+  base=api.get();draft=new WavePhysics(base.model);prior=null;mode=0;shape='';active=0;trialName='';
+  channel=base.channel;wave=base.playing;solid=false;plane=1;pending=false;
+  layout();el('rcMount').appendChild(viewer);dlg.showModal();dlg.scrollTop=0;
+  scene?.spin(false);scene?.view('home');tiles();show();
+  bind('rcDone',()=>dlg.close());
+  bind('rcOriginal',()=>{draft=new WavePhysics(base.model);shape='';channel=base.channel;prior=null;trialName='';tiles();show(0)});
+  bind('rcDemo',()=>{
+   draft=new WavePhysics({pattern:'steerPlus',layers:2});channel=1;shape='steerPlus';active=0;plane=1;prior=null;
+   el('rcSpin').value=0;el('rcPower').value=2;el('rcMass').value=10;el('rcCut').value=600;el('rcPlane').textContent='Y–Z';
+   trialName='＋Y 偏向と2層の見本。';tiles();show(2);play()
+  });
+  bind('rcSolid',()=>{solid=!solid;show(0)});
+  bind('rcWave',()=>{wave=!wave;api.play(wave);el('rcWave').textContent=wave?'波を停止':'波を再生'});
+  bind('rcHome',()=>scene?.view('home'));
+  bind('rcGo',()=>{show(2);play()});
+  bind('rcRun',play);bind('rcSave',saveRun);
+  bind('rcPlane',()=>{plane=1-plane;el('rcPlane').textContent=plane?'Y–Z':'X–Z';paint()});
+  bind('rcBack',()=>{if(prior){draft=prior;prior=null;trialName='';show()}});
+  bind('rcFit',learn);
+  const step=n=>{const k=examples.findIndex(q=>q[0]===shape);change(examples[(k<0?(n>0?0:examples.length-1):(k+n+examples.length)%examples.length)][0]);dlg.scrollTop=0};
+  bind('rcPrev',()=>step(-1));bind('rcNext',()=>step(1));
+  el('rcTime').oninput=e=>{pause();frame=+e.target.value;paint()};
+  for(const node of all('select'))node.onchange=()=>{if(node.id==='rcSpin')plane=+node.value?0:1;el('rcPlane').textContent=plane?'Y–Z':'X–Z';show()};
+  for(const node of all('[data-rcmode]'))node.onclick=()=>show(+node.dataset.rcmode);
+  for(const node of all('[data-rctarget]'))node.onclick=()=>{active=+node.dataset.rctarget;show()};
+  for(const node of all('[data-rcpattern]'))node.onclick=()=>change(node.dataset.rcpattern);
+  for(const node of all('[data-rclayers]'))node.onclick=()=>{
+   const layers=+node.dataset.rclayers;if(layers===draft.phases.length)return;
+   draft=new WavePhysics({...draft.dump(),layers,iteration:0});prior=null;trialName='';tiles();
+   if(['fresnel','split'].includes(shape))change(shape);else show()
+  };
+  bind('rcAdopt',()=>{
+   const d=draft.dump();if(d.task==='limited')d.task='custom';
+   finish();dlg.close();api.apply(d,channel)
+  })
+ }
+ function finish(){
+  if(!base)return;
+  job++;pause();el('stage').prepend(viewer);api.play(base.playing);api.restore();base=null
+ }
+ dlg.addEventListener('close',finish);
+ bind('rcOpen',open)
+}
 
 ;
 (()=>{
@@ -5066,7 +5674,7 @@ $('clear').onclick=()=>{if(!edit())return;if(tab==='goal'){sim.weights[channel].
 $('seed').onclick=()=>{
  if(!edit())return;
  sim.config.seed=(sim.config.seed+1)>>>0;
- if(!plane)sim.config.pattern=$('pattern').value;
+ if(!plane){sim.config.pattern=$('pattern').value;sim.config.input=channel;}
  const next=new WavePhysics(sim.config),[a,locked]=axes(),b=plane?next.phases[plane-1]:next.mask;
  for(let i=0;i<a.length;i++)if(!locked[i])a[i]=b[i];
  refresh();note('固定を保持して再生成　Seed '+sim.config.seed);
@@ -5125,10 +5733,13 @@ $('slice').oninput=()=>{const v=+$('slice').value;scene?.slice(v);$('sy').textCo
 $('play').onclick=()=>{playing=!playing;$('play').innerHTML=icon(playing?'pause':'play')};
 $('speed').onclick=()=>{rate=rate===1?2:rate===2?4:rate===4?.25:rate===.25?.5:1;$('speed').textContent=rate+'×'};
 function loop(t){
- let dt=Math.min(.1,(t-prevT)*.001);prevT=t;if(playing)phase=(phase+dt*TAU*.72*rate)%TAU;
+ let dt=Math.min(.1,(t-prevT)*.001);prevT=t;
+ // Two bright bands per period. Limit strobing when fast playback drops frames.
+ if(playing)phase=(phase+TAU*Math.min(.18,dt*.72*rate))%TAU;
  if(document.body.classList.contains('design'))scene?.render(phase,dt);requestAnimationFrame(loop)
 }
 document.onkeydown=e=>{
+ if($('rcLab').open)return;
  if(!document.body.classList.contains('design')||$('dialog').open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
  if(e.ctrlKey||e.metaKey){if(['z','y'].includes(e.key.toLowerCase())){e.preventDefault();$(e.key.toLowerCase()==='y'||e.shiftKey?'redo':'undo').click()}return}
  if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}
@@ -5238,12 +5849,26 @@ $('help').onclick=()=>open('遊び方と計算の範囲',`
  <p>「変化の予測」を押すと、現在の目標に対して振幅または位相を少し増やすとよい場所を緑で、減らすとよい場所を紫で示します。明るさは評価の勾配の大きさで、固定を外した場合の予測も含みます。一度に大きく変えたときの改善は保証されません。</p>
  <p>課題 04 は最初に全セルを固定します。「解除」で少数のセルだけを自動設計に使い、入力側と反対側のどちらを変えると効果的か試してください。変更枠は初期構造との差で数えます。物理条件を変更すると自由設計に移ります。</p>
  <h3>4　波を観察する</h3>
- <p>ドラッグで回転、ホイールやピンチで拡大、右ドラッグか 2 本指で移動。赤と青は複素振幅の実部の正負です。明るさは見やすく調整し、位相は 1× で毎秒 0.72 周期に減速しています。波の到達時間は表していません。</p>
+ <p>ドラッグで回転、ホイールやピンチで拡大、右ドラッグか 2 本指で移動。赤と青は複素振幅の実部の正負です。明るさは見やすく調整し、位相は 1× で毎秒 0.72 周期に減速し、低速な端末ではコマ間の位相変化を制限します。矢印は導波路の入力方向と受信面への軸を示します。波の到達時間は表していません。</p>
  <h3>計算モデル</h3>
  <p>64 × 64 セル、間隔 0.8 mm。仮定した導波波面に連続散乱振幅を掛け、角スペクトル法で上方へ伝搬させます。格子の厚み、実材料の屈折率、偏波、反射、エバネッセント波を解く 3 次元 Maxwell 解析は行いません。</p>
  <p>波の分布を随伴法で逆伝搬し、各セルを更新します。立体波は縦断面付近を強調します。波の定量比較には受信面の数値と CSV を使ってください。立体の凹凸は振幅 0.5 を境に生成した表示用形状です。音波との比較は同じ格子に対する波長の効果に限ります。</p>
  <small>参考研究　Piggott ほか (2014) DOI 10.1038/srep07210<br>Lin ほか (2018) DOI 10.1126/science.aat8084</small>`);
 
+let directions=true;
+$('rcDirectory').onclick=()=>{
+ directions=!directions;scene?.direction(directions);
+ $('rcDirectory').classList.toggle('active',directions);$('rcDirectory').setAttribute('aria-pressed',String(directions))
+};
+installRecoilLab({
+ get(){stop();return {model:current().dump(),channel,mode,directions,turn,playing}},
+ scene,save,play:on=>{if(playing!==on)$('play').click()},
+ apply(model,input){
+  remember();sim=new WavePhysics(model);channel=input;trial=sim.phases.length?'layers':'both';
+  plane=0;tab='shape';sync();setMode('field');refresh();note('設計を反映しました。元に戻すこともできます')
+ },
+ restore(){scene?.mode(mode);scene?.direction(directions);scene?.spin(turn);refresh(false)}
+});
 window.editor={get:()=>current().dump(),put:model=>{const prev=snapshot();restore({model});undo.push(prev);redo=[];limitHistory()},resume:()=>{sync();refresh();window.dispatchEvent(new Event('resize'))}};sync();refresh();view('home');requestAnimationFrame(loop);
 })();
 
