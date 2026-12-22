@@ -6,6 +6,14 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 場を読む飛行　単体の適応実験
+
+[光の実験場](WaveLab-AL/arena/LUNA60-Arena.html)　·　[縦画面の実演](WaveLab-AL/arena/LUNA60-Field-iPhone.mp4)　·　[14,000飛行の結果と手順](WaveLab-AL/arena/fieldFlight.md)
+
+「場を読む飛行」→「場を学習する」→ ▶ で、2層の間にできる明暗から入射条件を推定し、飛行中に第2層を切り替える実験を再生できます。7形態の単体を用意しました。「途中で横から衝撃」を選び、場だけを読む場合と測位も使う場合を比べてください。センサーや可変層は仮定した装置です。
+
+「内部をスローで見る」では等速から1/20倍まで選べます。停止すると1周期を24分割したコマ送りも使えます。
+
 ## 何周も飛ばして、個体の内部を観察する
 
 [光の実験場](WaveLab-AL/arena/LUNA60-Arena.html)　·　[縦画面の実演](WaveLab-AL/arena/LUNA60-Continuous-iPhone.mp4)　·　[100周までの記録](WaveLab-AL/arena/orbitSeries.md)　·　[電場と力の計算](WaveLab-AL/arena/waveProbe.md)

@@ -39,9 +39,18 @@ function inspectWaves(host,options){
   <div class="wiView">
    <canvas class="wiSpace" tabindex="0" aria-label="2層の位相板。ドラッグまたは矢印キーで回転、ホイール・ピンチまたはプラスとマイナスで拡大縮小"></canvas>
    <div class="wiHeading"><b>${cfg.ghz} GHz</b>　<span id="wiHeadingAngle"></span><small>照射 ${f(watts,2)} W　<span id="wiOrder"></span></small></div>
-   <div class="wiActions"><button data-wi="pause" title="波の再生と停止"></button><button data-wi="reset" aria-label="視点を戻す" title="視点を戻す">↺</button></div>
+   <div class="wiActions"><button data-wi="reset" aria-label="視点を戻す" title="視点を戻す">↺</button></div>
    <div class="wiHint">ドラッグで回転・ピンチで拡大</div>
    <svg class="wiAxes" viewBox="-36 -36 72 72" aria-hidden="true">${['X','Y','Z'].map((axis,i)=>`<g fill="${['#ff9b85','#79ebcc','#8ccaff'][i]}"><line stroke="${['#ff9b85','#79ebcc','#8ccaff'][i]}"/><text>${axis}</text></g>`).join('')}</svg>
+  </div>
+  <div class="wiPlayback" role="group" aria-label="波のスロー再生">
+   <button data-wi="pause" title="波の再生と停止"></button>
+   <select id="wiRate" data-wi="rate" aria-label="波の再生速度" title="表示だけを減速。等速で毎秒1.05周期">
+    <option value="1">等速</option><option value="0.5">1/2 倍</option>
+    <option value="0.25">1/4 倍</option><option value="0.1">1/10 倍</option><option value="0.05">1/20 倍</option>
+   </select>
+   <button data-wi="step" title="停止中に1周期の1/24ずつ進める" aria-label="コマ送り。波の位相を15度進める">コマ送り</button>
+   <span class="wiPhase" title="時間位相（1周期は360°）"><i aria-hidden="true"></i>位相 <b></b></span>
   </div>
   <div class="wiBeam">
    <label class="wiSlice" hidden>断面 Y　<output></output><input type="range" min="0" max="15" step="1" value="8" aria-label="断面のY座標"></label>
@@ -441,6 +450,7 @@ function inspectWaves(host,options){
    <p>波の進む向きが変わると、入射と出射の運動量流の差が板に残ります。力は各方向の電力に進行方向の単位ベクトルを掛け、入射から全透過・反射を引いて光速で割った値です。未解像の散乱と吸収後の再放射は正味の運動量をゼロと仮定しています。</p>
    <div class="wiVectors">${[['入射 XYZ',input],['出射 XYZ',output],['合力 XYZ',L.force]].map(([n,v])=>`<div>${n}<b>${components(v,4)}　nN</b></div>`).join('')}</div>
    <p>静止から ${ArenaModel.MASS_G} g の個体を無重力・真空・姿勢固定で追尾照射する比較です。力を質量で割ると加速度。速度は初速に加速度を時間積分した変化を加えたものです。ここでは初速がゼロなので、照射中は合力と速度が同じ向きです。真空では力が消えても得た速度は残ります。軌道上の速度は含みません。</p>
+   <p>等速は観察用に毎秒1.05周期まで遅くした表示です。波を停止すると「コマ送り」で1周期の1/24（位相15°）ずつ進めます。再生速度は表示だけに反映し、周波数・入射角・力・飛行時間は変わりません。</p>
    <small>51.2 mm 角の位相板を 5.6 mm 間隔に配置。赤青の縞は入射と最強の透過方向を低速で示す模式図です。矢印の起点と長さは見やすく調整し、透過は強いものから最大4本。円内の水色が入射、橙が合力の XZ 投影です。板内では2枚の薄い位相面が変える透過電場を角スペクトル法で計算し、中央の薄い領域を強調しています。断面では選んだ Y の近くの1面を表示。反射は矢印のみです。力は従来と同じ 4×4 セルごとの回折モデルで求めます。偏光や材料内の多重反射は省略しています。</small>`;
  }
  let yaw,pitch,zoom;
@@ -503,7 +513,23 @@ function inspectWaves(host,options){
  control('explode').onclick=()=>{expanded=!expanded;display()};
  control('before').onclick=()=>{if(old){selected=old;display()}};
  control('now').onclick=()=>{selected=current;display()};
+ // A separate optical clock drives all wave shaders and propagation marks.
+ // Neither the sweep controller nor the physical trial consumes this time.
+ let waveCycles=0,waveRate=1;
+ const phase=$('.wiPhase'),phaseText=phase.querySelector('b');
+ function advanceWave(delta){
+  waveCycles+=delta;
+  // Keep the GPU argument within a single turn to retain phase precision.
+  period.value=waveCycles%1;
+  phase.dataset.cycles=String(waveCycles);
+  const degrees=Math.floor(period.value*360+1e-7)%360;
+  phase.style.setProperty('--phase',degrees+'deg');
+  phaseText.textContent=degrees+'°';
+ }
+ control('rate').onchange=e=>waveRate=Number(e.target.value);
+ control('step').onclick=()=>{if(paused)advanceWave(1/24)};
  function pause(){
+  control('step').disabled=!paused;
   control('pause').textContent=paused?'▶ 波を再生':'Ⅱ 波を停止';
  }
  control('pause').onclick=()=>{paused=!paused;pause()};
@@ -540,20 +566,20 @@ function inspectWaves(host,options){
   if(closed)return;
   if(!root.isConnected){cleanup();return}
   const dt=clamp(now-last,0,125);
-  if(!paused)period.value=(period.value+dt*.00105)%4096;
+  if(!paused)advanceWave(dt*.00105*waveRate);
   if(sweep){
    spinMs+=dt;
    if(spinMs>=50){angle=(angle+spinMs*.018)%360;spinMs=0;pending=true}
   }
   if(pending){pending=false;display()}
   last=now;
-  for(const {dot,shaft} of motion)dot.position.y=(period.value*lambda)%shaft;
+  for(const {dot,shaft} of motion)dot.position.y=(waveCycles*lambda)%shaft;
   view();raf=requestAnimationFrame(frame);
  }
  function cleanup(){
   if(closed)return;closed=true;
   cancelAnimationFrame(raf);texture?.dispose();dispose(scene);renderer.dispose();renderer.forceContextLoss();root.remove();
  }
- reset();pause();display();frame(performance.now());
+ reset();advanceWave(0);pause();display();frame(performance.now());
  return cleanup;
 }

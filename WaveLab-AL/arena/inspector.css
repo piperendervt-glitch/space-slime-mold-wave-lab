@@ -26,6 +26,14 @@
 .waveInspect .wiHint{bottom:10px;left:12px;font-size:11px;color:#b7cddd}
 .waveInspect .wiAxes{width:68px;height:68px;bottom:4px;right:4px;font:600 10px "Segoe UI",sans-serif;text-anchor:middle;dominant-baseline:middle}
 .waveInspect .wiAxes line{stroke-width:1.6}
+.waveInspect .wiPlayback{display:flex;gap:6px;align-items:center}
+.waveInspect .wiPlayback button,.waveInspect #wiRate{min-height:35px;white-space:nowrap}
+.waveInspect .wiPlayback [data-wi="pause"]{color:var(--sea);background:#183337;border-color:#68fadd55;min-width:88px}
+.waveInspect #wiRate{background:#0b1c2d;color:#ddf5ff;border:1px solid var(--line);border-radius:9px;font:inherit;font-weight:600;font-size:12px;padding:4px 9px;cursor:pointer}
+.waveInspect #wiRate:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.waveInspect .wiPhase{color:#abbed2;display:flex;align-items:center;gap:7px;margin-left:auto;font-size:12px;white-space:nowrap}
+.waveInspect .wiPhase b{color:#e1f6ff;min-width:3.3ch;text-align:right}
+.waveInspect .wiPhase i{width:18px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle closest-side,#0a1825 65%,transparent 68%),conic-gradient(var(--sea) var(--phase),#324d63 0)}
 .waveInspect .wiBeam{background:#0b1b2c;border-radius:12px;padding:9px 12px;border:1px solid #87bde629}
 .waveInspect .wiDirection,.waveInspect .wiLine,.waveInspect .wiSlice,.waveInspect .wiStops{display:flex;align-items:center;gap:10px}
 .waveInspect .wiSlice{margin-bottom:6px;border-bottom:1px solid var(--line);padding-bottom:8px;color:#cce2f6;font-size:12px}
@@ -82,6 +90,11 @@
  .waveInspect .wiLegend{font-size:11px}
  .waveInspect .wiStage{gap:6px}
  .waveInspect .wiXYZ b,.waveInspect .wiTime b{display:inline-block;margin-left:5px;font-size:12px}
+ .waveInspect .wiPlayback{gap:4px}
+ .waveInspect .wiPlayback button,.waveInspect #wiRate{font-size:12px;padding:5px 8px}
+ .waveInspect .wiPlayback [data-wi="pause"]{min-width:76px}
+ .waveInspect .wiPhase{gap:4px;font-size:11px}
+ .waveInspect .wiPhase i{width:14px}
  .waveInspect .wiBeam{padding:6px}
  .waveInspect .wiDirection{gap:4px}
  .waveInspect .wiLine button{font-size:11px;padding:4px 6px;min-height:29px}
@@ -109,6 +122,9 @@
  .waveInspect .wiAxes{width:54px;height:54px}
 }
 @container(max-width:321px){
+ .waveInspect .wiPlayback button,.waveInspect #wiRate{font-size:11px;padding:4px}
+ .waveInspect .wiPlayback [data-wi="pause"]{min-width:65px}
+ .waveInspect .wiPhase i{display:none}
  .waveInspect .wiTools{justify-content:space-between}
  .waveInspect .wiVerdict{width:100%;order:1}
  .waveInspect .wiHint{font-size:10px;left:7px}

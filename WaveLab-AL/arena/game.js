@@ -57,16 +57,23 @@ function design(back,seed){
 function sense(back,view='chain',world='earth',unit=active()){
  sensingLab({modal,back,design,show:showWaves,unit,view,world,attach:f=>cleanInspector=f});
 }
+function fieldLab(state){
+ modal('LUNA 60　/　FIELD RESPONSE','場を読む飛行','<div id="fd"></div>','fdLab');
+ const probe=(r,s)=>showWaves({h:r.h},{angle:r.angle,watts:r.watts,initialH:null},()=>fieldLab(s));
+ cleanInspector=mountFieldLab($('fd'),{back:environments,probe},state);
+}
 function environments(){
  modal('LUNA 60　/　WAVE LAB','実験環境を選ぶ',
   '<div class="orbCards"><button id="earthRoute"><i class="orbEarth"></i><span>地球周回<small>高度 550 km</small></span></button><button id="sunRoute"><i class="orbSun"></i><span>太陽周回<small>距離 1 au</small></span></button></div>'+
   '<small>周回環境には、育てた個体や保存した重みを投入できます。</small>'+
+  '<button id="fieldStart"><i></i><span><b>場を読む飛行</b><small>単体の学習　／　電磁場を見て進み方を変える</small></span>›</button>'+
   '<button id="loomStart"><svg viewBox="0 0 48 40"><path d="M4 11L25 2L44 11L44 29L23 38L4 29ZM4 11L23 20L44 11M23 20V38M4 29L25 20L44 29M25 20V2"/><g fill="#bafff3"><circle cx="4" cy="11" r="2.5"/><circle cx="23" cy="20" r="2.5"/><circle cx="44" cy="11" r="2.5"/><circle cx="23" cy="38" r="2.5"/></g></svg><span><b>紐の設計室</b><small>自由に結ぶ　／　姿勢を変えて周回実験</small></span>›</button>'+
   '<div class="row equal minor">'+btn('stringsStart','紐の群れ')+btn('senseStart','群れの測位')+btn('traceStart','電磁波の痕跡')+'</div>'+
   '<h2>無重力でリングに挑戦</h2><small>真空　／　60 GHz　／　1体につき 2 W</small><div class="list">'+
   levels.map(({m,units})=>'<button data-level="'+m.id+'">'+emblem(m)+'<span><small class="cap">0'+m.id+'　'+['','BASIC','SHIFT','PRECISION'][m.id]+'</small><strong>'+m.name+'</strong><small>入射 '+m.angle+'°　許容 '+m.radius+' mm</small></span><em class="pass">'+
   (cleared.includes(m.id)?'✓ 達成':units.length?units.length+' 体':'挑戦　›')+'</em></button>').join('')+
   '</div><small>姿勢固定の数値実験。制限時間は40分、リングまでの高さは200 mm。入射角は ＋Z から ＋X 方向が正です。</small>','start');
+ on('fieldStart',()=>fieldLab());
  on('loomStart',()=>design(environments));
  on('stringsStart',()=>sense(environments,'bundle'));on('senseStart',()=>sense(environments));on('traceStart',()=>sense(environments,'trace'));
  for(const id of ['earth','sun'])on(id+'Route',()=>voyage.setup(id));

@@ -1,0 +1,64 @@
+#fieldStart{margin:10px 0 2px;width:100%;text-align:left;display:flex;align-items:center;gap:13px;background:linear-gradient(110deg,#112743,#0c2730);border-color:#548b94;padding:10px 15px}
+#fieldStart>i{width:32px;height:32px;border-radius:9px;background:radial-gradient(ellipse at 32% 65%,#ffca59,transparent 39%),radial-gradient(at 62% 40%,#84ffda,transparent 56%),#364bce;transform:rotate(-12deg);box-shadow:0 0 18px #39d0d339}
+#fieldStart span{flex:1}#fieldStart small{font-size:11px}
+dialog.fdLab{width:1120px;max-height:calc(100dvh - 16px);max-width:calc(100vw - 16px)}
+.fdLab #inside{padding:17px 22px}.fdLab h1{font-size:21px;margin:0}.fdLab #inside>.cap{font-size:10px}
+.fdLab button,.fdLab select{font:inherit;cursor:pointer;padding:6px 10px;border-radius:7px;font-size:12px;min-height:33px}
+.fdLab select{border:1px solid #96c7e239;color:#deeffa;background:#0b1d2d;min-width:0}
+.fdControls,.fdLine,.fdTimeline,.fdTools,.fdReadout{display:flex;align-items:center;gap:7px}
+.fdControls{margin:10px 0;flex-wrap:wrap}
+.fdControls label{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:7px}
+#fdTrain{margin-left:auto;min-width:130px;font-weight:700}
+.fdMain{display:grid;gap:9px 15px;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:minmax(392px,1fr) 40px}
+.fdScene{position:relative;min-width:0;border:1px solid #7da4ce45;border-radius:12px;background:radial-gradient(ellipse at center,#0b1c33,#030911);overflow:hidden}
+#fdCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.fdHud,.fdTools,.fdLegend,.fdSymbols,#fdProbe{position:absolute;top:12px;right:12px}
+.fdHud,.fdLegend,.fdSymbols{pointer-events:none;text-shadow:0 1px 3px #021529}
+.fdHud{right:auto;left:14px;font-size:13px}
+.fdLegend{top:auto;bottom:43px;display:flex;align-items:center;gap:5px;color:#b6d6ea;font-size:11px}
+.fdLegend i{width:110px;height:6px;border-radius:3px;background:linear-gradient(90deg,#101841,#355cff 10%,#00def0 20%,#57f599 35%,#ffe95b 50%,#ff447c 75%,#fff2ff)}
+.fdLegend i.fdSigned{background:linear-gradient(90deg,#386bff,#23344e,#ff324e)}
+.fdSymbols{top:auto;bottom:15px;left:87px;right:auto;color:var(--muted);font-size:11px}
+.fdSymbols span:first-child{color:#72d7ff}.fdSymbols span+span{color:#ffad57}
+#fdProbe{top:auto;bottom:8px;background:#0a1f2fdb;color:var(--sea)}
+.fdTimeline{grid-row:2}.fdTimeline input{min-width:0;flex:1}.fdTimeline output{min-width:44px;text-align:center;font-size:13px}
+#fdPlay{width:40px}.fdLine{justify-content:space-between}
+.fdSide{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;justify-content:space-between;gap:9px;min-width:0}
+.fdReadout{justify-content:space-between;gap:4px;background:#06101e70;border:1px solid var(--line);padding:9px;border-radius:9px}
+.fdReadout em{font-size:19px;color:#7bacc0}.fdReadout b{font-size:13px;color:var(--sea)}.fdReadout small{font-size:10px}
+#fdForce{color:#ffc674}.fdPixels{display:grid;grid-template-columns:repeat(4,1fr);width:42px;height:42px;gap:1px}.fdPixels i{border-radius:1px}
+#fdWhy,.fdKeys,#fdInfo{font-size:12px;color:#b4cddd}#fdWhy{min-height:38px}
+#fdX{color:#ebf6ff;font-size:19px}#fdStatus{font-size:12px}
+#fdPlot svg{display:block;width:100%;font-size:10px;max-height:141px;background:#0002;border-radius:8px}
+.fdKeys{color:var(--sea)}.fdKeys span{color:var(--gold)}
+#fdScore{padding:8px 0;border-block:1px solid var(--line)}
+#fdScore b{font-size:18px;margin-right:12px}
+#fdInfo{margin-top:11px}#fdInfo summary{color:var(--sea);cursor:pointer}
+@media(max-width:930px){
+ .fdLab #inside{padding:12px}.fdMain{grid-template-columns:minmax(0,1fr) 310px;gap:6px 10px}
+ .fdLab button,.fdLab select{padding:5px 7px}.fdControls label{font-size:0;gap:0}.fdControls label select{font-size:12px}
+ .fdHud{top:9px;left:9px;font-size:11px}.fdHud small{font-size:10px}.fdTools{top:6px;right:6px}
+ .fdSymbols{left:59px;bottom:12px;font-size:10px}.fdLegend{bottom:44px}.fdLegend i{width:70px}
+}
+@media(max-width:760px){
+ .fdLab #inside{padding:10px}.fdLab h1{font-size:17px}.fdLab #inside>.cap{display:none}
+ .fdControls{display:grid;grid-template-columns:auto auto auto;gap:5px;margin:6px 0}
+ .fdControls label select{width:100%;font-size:11px}#fdTrain{grid-column:2/4;margin:0;min-width:0}
+ .fdMain{display:flex;flex-direction:column}
+ .fdScene{height:clamp(271px,36dvh,400px)}
+ .fdReadout{padding:5px 7px}.fdSide{gap:6px}.fdReadout b{font-size:12px}
+ #fdWhy{min-height:0;font-size:11px}.fdLab small,.fdKeys{font-size:11px}
+ .fdHud small{font-size:10px}#fdPlot svg{max-height:108px}.fdReadout small{font-size:10px}
+}
+@media(max-width:372px){
+ .fdLab #inside{padding:8px}.fdLab button,.fdLab select{font-size:11px;padding:5px}
+ .fdSymbols{bottom:49px;left:7px}.fdLegend{bottom:45px;right:6px}.fdLegend i{width:52px}
+ .fdPixels{width:32px;height:32px}.fdReadout{padding:5px;gap:2px}.fdReadout b{font-size:11px}
+ .fdHud{font-size:10px}.fdTools{gap:3px}
+}
+#fdBench{margin-top:12px;border-top:1px solid var(--line);padding-top:9px;font-size:12px;color:var(--muted)}
+#fdBench summary{color:var(--sea);cursor:pointer}
+#fdResults{margin-top:10px}#fdResults table{width:100%;border-collapse:separate;border-spacing:3px;text-align:center}
+#fdResults th{font-weight:500;font-size:11px}#fdResults td{background:linear-gradient(to right,#36877c55 var(--p),#071825 var(--p));color:white}
+#fdResults button{width:100%;padding:3px;font-size:11px}
+@media(max-width:389px){#fdResults th,#fdResults button{font-size:10px}#fdResults table{border-spacing:2px}}
