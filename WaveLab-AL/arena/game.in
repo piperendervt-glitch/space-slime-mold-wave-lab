@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUNA 60　光の実験場</title>
+<style id="skin">__CSS__</style></head>
+<body>
+<canvas id="space" aria-label="無重力の3D実験場。背景をドラッグで回転、ホイールで拡大。右クリックか長押しで操作。"></canvas>
+<div id="hud" hidden>
+  <div id="mission"><div class="cap" id="sector"></div><b id="name"></b><small id="objective"></small></div>
+  <div id="top"><div id="score"></div><button id="menu" aria-label="ゲームメニュー" title="ゲームメニュー（Esc）"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 5H21M3 12H21M3 19H21" stroke="currentColor" fill="none" stroke-width="1.8"/></svg></button></div>
+  <div id="tag" hidden></div>
+  <div id="time"><span id="epoch"></span><span id="clock"></span><span id="rate"></span><i><s></s></i></div>
+  <div id="instruct"></div>
+</div>
+<aside id="deck" aria-label="個体ライブラリ" hidden></aside>
+<div id="toast" role="status" hidden></div>
+<nav id="actions" aria-label="操作" hidden></nav>
+<dialog id="panel" aria-labelledby="title"><div id="inside"></div></dialog>
+<div id="sculpt" hidden><div><button id="back">‹　実験場に戻る</button><button class="ok" id="take">造形を個体にする</button></div></div>
+<input hidden type="file" id="file" accept=".json,application/json">
+<script id="three">__THREE__</script>
+<script id="physics">__PHYSICS__</script>
+<script id="plate">__PLATE__</script>
+<script id="model">__MODEL__</script>
+<script id="school">__SCHOOL__</script>
+<script>__WORLD__</script>
+<script>__DECK__</script>
+<script>const StudioWeights=__LEGACY__, sculptSource="__SCULPT__";</script>
+<script>__GAME__</script></body></html>

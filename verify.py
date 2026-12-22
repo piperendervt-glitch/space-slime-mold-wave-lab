@@ -54,6 +54,11 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
     check(clay,'LUNA60-Clay.html')
     for test in ('swarm.test.cjs','plate.test.cjs','missions.test.cjs'):
         call(clay,'node',test)
+    arena = al/'arena'
+    check(arena, 'LUNA60-Arena.html')
+    call(arena, 'node', 'model.test.cjs')
+    call(arena, 'node', 'experiments.cjs', '--check')
+    call(arena, 'node', 'school.test.cjs', '--check')
     lab = al/'legacy/WaveLab'
     for test in ['physics.test.cjs', 'mesh.test.cjs', 'direction.test.cjs', 'patterns.test.cjs', 'recoil.test.cjs', 'external.test.cjs', 'sketch.test.cjs', 'illumination.test.cjs', 'bench-motion.test.cjs', 'bench-presets.test.cjs']:
         call(lab, 'node', test)
@@ -134,6 +139,8 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         call(compact,sys.executable,'qa.py')
         call(compact,sys.executable,'studio_qa.py')
         call(clay,sys.executable,'qa.py')
+        call(arena,sys.executable,'qa.py')
+        call(arena,sys.executable,'qa_integration.py')
         call(adaptive,sys.executable,'qa.py')
         call(adaptive,sys.executable,'studio_qa.py')
         call(assembly,sys.executable,'qa.py')
@@ -151,4 +158,4 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         call(sun,sys.executable,'studio_qa.py')
         for test in ('vectors_qa.py','studio_qa.py','motion_qa.py','wave_flow_qa.py','recoil_qa.py','external_qa.py','bench_qa.py'):
             call(studio,sys.executable,test)
-    print('PASS fifteen builds, clay challenges, adaptive swarms, compact swarm learning, rigid assemblies, spatial and planar formation, swarm network and transfer, dynamics, conservation, and natural-light comparisons')
+    print('PASS sixteen builds, arena learning and transfer, clay challenges, adaptive swarms, compact swarm learning, rigid assemblies, spatial and planar formation, swarm network and transfer, dynamics, conservation, and natural-light comparisons')

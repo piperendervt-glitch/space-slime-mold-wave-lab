@@ -6,6 +6,12 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 光の実験場　個体を投入してスキルを育てる
+
+**[3Dゲーム単体版](WaveLab-AL/arena/LUNA60-Arena.html)** ／ [操作動画](WaveLab-AL/arena/LUNA60-Arena-iPhone.mp4) ／ [遊び方とスキルツリー](WaveLab-AL/arena/README.md) ／ [物理モデル](WaveLab-AL/arena/physics.md) ／ [通信の比較](WaveLab-AL/arena/radio.md)
+
+「光の実験場」または「プリセット」→「光の実験場」。課題01で通信型を×10で投入し、最初の失敗を観察してから「全個体を学習」を選びます。通過した個体を右クリックして重みを保存し、層を固定して別のお題に挑めます。無重力・姿勢固定での数値実験です。
+
 ## 造形ラボ　手で形を変えて遊ぶ
 
 **[すぐに遊べる単体版](WaveLab-AL/clay/LUNA60-Clay.html)** ／ [43秒の縦動画](WaveLab-AL/clay/LUNA60-Clay-iPhone.mp4) ／ [7つのお題と操作ガイド](WaveLab-AL/clay/README.md) ／ [群れの物理](WaveLab-AL/clay/swarm-validation.md) ／ [個体の物理](WaveLab-AL/clay/plate-validation.md)
@@ -141,7 +147,7 @@ Wave Lab はゲーム全体の名前です。飛行は波動設計の成果を�
 
 ## 再現
 
-Windows、Python 3.12、NumPy、SciPy、Numba、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで15版を再構築し、保存した計算と照合します。
+Windows、Python 3.12、NumPy、SciPy、Numba、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで16版を再構築し、保存した計算と照合します。
 
 ~~~powershell
 python verify.py

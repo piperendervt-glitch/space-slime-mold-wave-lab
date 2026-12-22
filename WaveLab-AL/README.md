@@ -2,7 +2,7 @@
 
 2026-12-22 初回統合版。数値実験と実測準備用。実験の結論、文献、失敗例は LUNA60-AL-Report.md にまとめた。
 
-[造形ラボ　遊べる7つのお題](clay/README.md) ／ [SW37〜44 環境に応じて変わる群れ](adaptive/README.md) ／ [SW30〜36 小型機の学習と群れ](compact/README.md) ／ [SW22〜28 群体と星の実験室](spatial/README.md) ／ [SW29 複合個体の光圧実験](assembly/README.md) ／ [3D 化の経過と実験計画](volume/ROADMAP.md)。それぞれの単体 HTML と Studio の「プリセット」で確認できます。
+[光の実験場　個体投入・重みの固定と分岐](arena/README.md) ／ [造形ラボ　遊べる7つのお題](clay/README.md) ／ [SW37〜44 環境に応じて変わる群れ](adaptive/README.md) ／ [SW30〜36 小型機の学習と群れ](compact/README.md) ／ [SW22〜28 群体と星の実験室](spatial/README.md) ／ [SW29 複合個体の光圧実験](assembly/README.md) ／ [3D 化の経過と実験計画](volume/ROADMAP.md)。それぞれの単体 HTML と Studio の「プリセット」で確認できます。
 
 追加実験 **[AL9〜14 太陽光だけの軌道実験](sunlab/README.md)** は [LUNA60-Solar.html](sunlab/LUNA60-Solar.html) で再生できます。統合版の「プリセット」からも開けます。
 

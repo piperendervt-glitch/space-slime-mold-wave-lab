@@ -3,7 +3,7 @@
  <div class="sfTop">
   <div class="mark"><svg width="38" height="38" viewBox="0 0 44 44" fill="none" stroke="currentColor"><circle cx="22" cy="22" r="15" stroke-opacity=".63"/><ellipse cx="22" cy="22" rx="22" ry="7" transform="rotate(-35 22 22)" stroke-width="1.7"/><circle cx="34.8" cy="11.5" r="2.8" fill="currentColor"/></svg><b>LUNA <i>60</i></b></div>
   <button id="goLab" title="既存の波動設計と実験 01〜11">実験室 <span>↗</span></button>
-  <button id="studioOpen">設計工房</button><button id="clayOpen">造形ラボ</button><div class="sfSpacer"></div>
+  <button id="studioOpen">設計工房</button><button id="clayOpen">造形ラボ</button><button id="arenaOpen">光の実験場</button><div class="sfSpacer"></div>
   <button id="presetOpen">プリセット</button><button id="worldOpen">天体比較</button>
   <button id="trainOpen"><i data-g="nn"></i>学習</button>
   <button id="compareOpen"><i data-g="compare"></i>比較</button>
