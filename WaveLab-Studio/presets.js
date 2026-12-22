@@ -122,21 +122,26 @@ function openPresets(filter='all',key=null){
  if(filter==='all'){
   $('prHead').insertAdjacentHTML('afterbegin',btn('prSunlight','太陽光だけの軌道実験　AL9〜14　↗'));
   $('prHead').insertAdjacentHTML('afterbegin',btn('prNursery','物理人工生命の培養実験　AL15〜32　↗'));
-  $('prHead').insertAdjacentHTML('afterbegin',btn('prSwarm','群体実験　SW01〜10　↗'));
-  $('prHead').insertAdjacentHTML('afterbegin',btn('prFormation','群体の育成と太陽周回　SW11〜16　↗'));
-  click('prFormation',async()=>{
-   const trigger=$('prFormation');
-   trigger.disabled=true;
-   try{
-    const bytes=Uint8Array.from(atob(FORMATION_STUDY),c=>c.charCodeAt(0));
-    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
-    const contents=await new Response(stream).text();
-    if(trigger.isConnected&&$('flightDialog').open)openStudy(contents,'群体の育成と太陽周回 SW11〜16')
-   }catch{
-    trigger.textContent='展開できません。LUNA60-Formation.html を直接開いてください'
-   }finally{trigger.disabled=false}
-  });
-  click('prSwarm',()=>openStudy(SWARM_STUDY,'群体実験 SW01〜10'));
+  for(const [study,body,title] of [
+   ['Swarm',SWARM_STUDY,'群体実験　SW01〜10'],
+   ['Formation',FORMATION_STUDY,'群体の育成と太陽周回　SW11〜16'],
+   ['Volume',VOLUME_STUDY,'3D 群体実験　SW17〜21']
+  ]){
+   const id='pr'+study;
+   $('prHead').insertAdjacentHTML('afterbegin',btn(id,title+'　↗'));
+   click(id,async()=>{
+    const trigger=$(id);
+    trigger.disabled=true;
+    try{
+     const bytes=Uint8Array.from(atob(body),c=>c.charCodeAt(0));
+     const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+     const contents=await new Response(stream).text();
+     if(trigger.isConnected&&$('flightDialog').open&&!$('prSunModal'))openStudy(contents,title)
+    }catch{
+     trigger.textContent='展開できません。LUNA60-'+study+'.html を直接開いてください'
+    }finally{trigger.disabled=false}
+   });
+  }
   click('prNursery',()=>openStudy(NURSERY,'培養実験 AL15〜32'));
   click('prSunlight',()=>openStudy(SOLAR_STUDY,'太陽光だけの軌道実験 AL9〜14'))
  }

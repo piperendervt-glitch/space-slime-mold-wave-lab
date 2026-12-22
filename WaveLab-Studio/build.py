@@ -23,13 +23,13 @@ sun=(home.parent/'WaveLab-AL/sunlab/LUNA60-Solar.html').read_text(encoding='utf8
 code='const SOLAR_STUDY='+json.dumps(sun,ensure_ascii=False).replace('<',r'\u003c')+';\n'+code
 nursery=(home.parent/'WaveLab-AL/nursery/LUNA60-Nursery.html').read_text(encoding='utf8')
 code='const NURSERY='+json.dumps(nursery,ensure_ascii=False).replace('<',r'\u003c')+';\n'+code
-swarm=(home.parent/'WaveLab-AL/swarm/LUNA60-Swarm.html').read_text(encoding='utf8')
-code='const SWARM_STUDY='+json.dumps(swarm,ensure_ascii=False).replace('<',r'\u003c')+';\n'+code
-# A self-contained compressed copy keeps the flight screen quick to parse.
+# Expand each standalone swarm replay only when selected.
 import zlib
-formation=(home.parent/'WaveLab-AL/formation/LUNA60-Formation.html').read_text(encoding='utf8')
-packed=base64.b64encode(zlib.compress(formation.encode('utf8'),9)).decode('ascii')
-code='const FORMATION_STUDY="'+packed+'";\n'+code
+for folder,study in [('swarm','Swarm'),('formation','Formation'),('volume','Volume')]:
+    document=home.parent/'WaveLab-AL'/folder/('LUNA60-'+study+'.html')
+    payload=zlib.compress(document.read_text(encoding='utf8').encode('utf8'),9)
+    packed=base64.b64encode(payload).decode('ascii')
+    code='const '+study.upper()+'_STUDY="'+packed+'";\n'+code
 assert '</script>' not in code
 sub('</body>',read('flight.in')+read('studio.in')+'<script>'+code+'\n})();</script></body>')
 out=home/'LUNA60-Studio.html'

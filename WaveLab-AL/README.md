@@ -6,6 +6,8 @@
 
 [AL15〜32 物理人工生命の育成](nursery/README.md) は [LUNA60-Nursery.html](nursery/LUNA60-Nursery.html) で再生できます。単純な直進から太陽周回まで、引き継いだ個体が以前の課題に合格するか再試験しています。
 
+[SW17〜21 3D 群体実験](volume/README.md) で、三軸の運動と通信、隊形、分離・再合流、故障の引き継ぎを比較できます。[SW20 の追加学習](volume/LEARNING.md) では過去の版を保存し、学習した補正を一つずつ重ねて結果を比較します。[次の実験計画](volume/ROADMAP.md) は回転を加え、太陽周回、連星、三重星へ進みます。
+
 ## 最初に開くもの
 
 ZIP 全体を展開して LUNA60-WaveLab-AL.html を WebGL 2 が使えるブラウザーで開く。外部サーバーやライブラリのダウンロードは不要。iPhone のファイルプレビューで JavaScript が無効な場合は動画を使うか、信頼できる自分の Web 環境で HTML を Safari から開く。外部公開はしていない。

@@ -1,0 +1,19 @@
+{
+  "criterion": "passes, then .5*(mean+worst)",
+  "delta": {
+    "pulse_gain": 0.8
+  },
+  "parent_sha256": "d259553405f7162c9664bf6bb5b3877123ec1cf0cc57645080f562c5bd9fc024",
+  "task": "SW20",
+  "train_seeds": [
+    72200,
+    72201,
+    72202,
+    72203,
+    72204,
+    72205,
+    72206,
+    72207
+  ],
+  "version": 1
+}

@@ -1,0 +1,28 @@
+{
+  "git": "11e304db07d1345c57ab5b671e4cfe6161b6f881",
+  "sha256": {
+    "results/plates.json": "63be6bdd2d3388aa3b6e554fe456b4f73461d6c422a4362559a49f42f79ff301",
+    "results/finalist.json": "c91d01b5c9e4ed9b1fd7dab86bf4e317b790cecded4371a7f1f71a8ce8bb96e4",
+    "results/optical.json": "26207d6df32cf8b0e2f4a32aafc19d465b442bb0310b6f72f2eaef35ef10d2d1",
+    "results/evolution.json": "e427620af15056e28a8231800526d8b718959a75ca4c0fdbb9678e6fe85e8b00",
+    "results/AL6-population.npy": "7226de1777e7f3f4bcc55c6c87573a5c07fd73ba5604bc621d6de3094db48604",
+    "sunlab/optics.py": "80f235fc356188cb19ec4ea30f882671e46f50484e20a4938fd12bb13072735a",
+    "sunlab/winners.json": "99e373c6505c77b56753e06f51d63595a825f36f63a8b7954ae786609d5f6652",
+    "sunlab/training.csv": "841ae49dbe7e9a0a42d85c8503aeccd2b6fbf6bb944ed2bd22339a200030d127",
+    "nursery/results.json": "44d6db5391c1bf8f9575cf66de782030d114eaa2bc63668996b08a320fe943c8",
+    "nursery/training.csv": "67ded76d9c9d01f126ea82c8a8c77937cc516104aa5c6464e308b1f6c49ab8b7",
+    "nursery/retests.csv": "e3d140ec1f7821317201b6a24f1d362c241a0772a7238ca3afcb87708fa2791d",
+    "swarm/motion.py": "313ed71c90cf33017174c0c29805246b9fc5f824e70417f60b93196491e52f73",
+    "swarm/links.py": "65ac01c8ec96aca6ee0a0df2d39b4c0537d8d0b7dcf53c37871584d248ed1a44",
+    "swarm/motion-winners.csv": "645709f41775c334569bed6aba6e1a9a3c086ef81f72cbc122bc2a02af958d3b",
+    "swarm/motion-training.csv": "fa401069ec9d0cd8fa8fc9b537adafe37ca884e89cd752ecab2960303a85d193",
+    "formation/basics.py": "a974106779e8c6af6e71b39e67378294d71562136e66695891946817cb58c638",
+    "formation/basics-trials.csv": "6762201d6925267cc9dc33565a8c8737765df2bb47a0d6e4001109df62e29dec",
+    "formation/basics-winners.csv": "b048022bd32d176bc7aa2b2dab7dcd3c49c9e298ef81d225a668f88241eb80a4",
+    "formation/basics-training.csv": "0e48ee6f8ca53a2ccac557a53169f9841114c96f0c16d99edddf8bd409f0c518",
+    "formation/solar.py": "a9655cb60815330ca83c6256813000405bb20f0bf9c10d704267c0d0436a19cc",
+    "formation/solar-training.csv": "8351e372dcf401404ac1b706ce4369ffa5928ad77afa0ba8603a321382bb4591",
+    "formation/solar-primary.csv": "dc811f1f4a73172158a7d0c4b1bf58ec8d006e1373f620beb27735a5a3f8904f",
+    "formation/robust.csv": "5a12ff80f343790fc2eb4ed995fb1fdaca89a555101d87fe2d157514074f7ecc"
+  }
+}

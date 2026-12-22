@@ -6,6 +6,16 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 3D 群体実験 SW17〜21 と学習の継承
+
+[単体版](WaveLab-AL/volume/LUNA60-Volume.html) ／ [縦動画 62.5 秒](WaveLab-AL/volume/LUNA60-Volume-iPhone.mp4) ／ [実験計画 SW17〜28](WaveLab-AL/volume/ROADMAP.md) ／ [条件と再現手順](WaveLab-AL/volume/README.md) ／ [39 条件の成績](WaveLab-AL/volume/summary.csv)
+
+「プリセット」→「3D 群体実験」。SW19 は初期の高さと上下速度がゼロの 8 体が、光圧を調整して立方体の頂点に向かう過程を再生します。SW21 では故障後に漂流する 9 号を 10 号が避けて測位の役割を引き継ぎます。個体の移動を 3 軸で計算し、姿勢は固定しています。
+
+[学習済みの版を固定する仕組みと結果](WaveLab-AL/volume/LEARNING.md) ／ [学習の比較動画 40 秒](WaveLab-AL/volume/LUNA60-Learning-iPhone.mp4)
+
+SW20 では同じ初期値で「V0 固定版」「V1 効率補正」「V2 効率補正＋Z制動」「対照 Z制動のみ」を比較できます。個体ごとの効率を既知と仮定して追加の制御係数を探索した数値実験です。
+
 ## 群体の育成と太陽周回 SW11〜16
 
 [単体版](WaveLab-AL/formation/LUNA60-Formation.html) ／ [縦動画 約 79 秒](WaveLab-AL/formation/LUNA60-Formation-iPhone.mp4) ／ [結果・条件・再現手順](WaveLab-AL/formation/README.md) ／ [45 条件の成績表](WaveLab-AL/formation/summary.csv) ／ [測位機の故障・引き継ぎ](WaveLab-AL/formation/robust.md)
@@ -101,14 +111,14 @@ Wave Lab はゲーム全体の名前です。飛行は波動設計の成果を�
 
 ## 再現
 
-Windows、Python 3.12、NumPy、SciPy、Numba、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで9版を再構築し、保存した計算と照合します。
+Windows、Python 3.12、NumPy、SciPy、Numba、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで10版を再構築し、保存した計算と照合します。
 
 ~~~powershell
 python verify.py
 python verify.py --full --ui
 ~~~
 
---full は9例の形状探索、未学習400件、質量変更に加え、AL9〜32 と SW01〜16 の再学習と保存済み結果の再現を確認します。--ui は Playwright と Chrome または Chromium を使います。標準試験は保存した電磁場を使用します。GPUでの再計算と動画生成は各版の説明を参照してください。厳密な出力比較ではOS、浮動小数点演算や数値ライブラリの差が現れる場合があります。
+--full は9例の形状探索、未学習400件、質量変更に加え、AL9〜32 と SW01〜21 の数値実験の再現、SW20 の追加学習と旧版の照合を確認します。--ui は Playwright と Chrome または Chromium を使います。標準試験は保存した電磁場を使用します。GPUでの再計算と動画生成は各版の説明を参照してください。厳密な出力比較ではOS、浮動小数点演算や数値ライブラリの差が現れる場合があります。
 
 Three.js の著作権とライセンスは [LICENSE-Three.txt](WaveLab-Studio/LICENSE-Three.txt) を参照。地球と月のテクスチャは Three.js examples の素材を使用しています。
 
