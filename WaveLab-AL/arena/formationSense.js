@@ -19,7 +19,7 @@ function sensingLab(config){
   $('senseBack').onclick=back;
   for(const b of document.querySelectorAll('[data-sense]'))b.onclick=()=>chrome(b.dataset.sense);
   const el=$('instrument');
-  if(tab==='bundle'){config.attach(mountStrings(el,state.world));return}
+  if(tab==='bundle'){config.attach(mountStrings(el,state.world,seed=>config.design(()=>chrome('bundle'),seed)));return}
   if(tab==='trace'){TraceLab.mount(el,PassiveStudy);return}
   if(tab==='relay'){optics(el);return}
   const isPin=tab==='pin',earth=state.world==='earth';

@@ -1,6 +1,6 @@
 /* Local, co-rotating 3D orthographic view. The orbital plane is flat.
    No cross-links are drawn between strings except the two ranging paths. */
-function mountStrings(root,world){
+function mountStrings(root,world,design){
  'use strict';
  const $=id=>root.querySelector('#'+id);
  const num=v=>Number(v.toPrecision(4)).toLocaleString('ja',{maximumFractionDigits:8});
@@ -16,7 +16,7 @@ function mountStrings(root,world){
   '<div class="strLead" id="strStatic"><div>半径誤差の標準偏差<b id="strErr"></b></div><div>1本に対する精度比<b id="strGain"></b></div><div>共通ずれ 10 ppm<b id="strBias"></b></div></div>'+
   '<div class="strLead" id="strMotion" hidden><div>1・2本目の距離<b id="strRange"></b></div><div>初期との差<b id="strDelta"></b></div><div>進行方向のずれ<b id="strSlip"></b></div></div>'+
   '<div class="sControls strControls">'+field('World','中心天体')+field('Strands','紐の本数')+field('Count','1本の個体数')+field('Length','紐の全長')+field('Spacing','隣の紐との間隔')+field('Line','紐の線密度')+field('Radial','<span id="strRadialLabel">半径のずれ</span>')+field('Phase','進行方向のずれ')+'</div>'+
-  '<div id="strRead"></div>';
+  '<button id="strDesign" style="width:100%;margin-top:10px">この配列を紐の設計室で編集　›</button><small id="strDesignHint"></small><div id="strRead"></div>';
  choose('World',['earth','sun'],world,x=>x==='earth'?'地球 550 km':'太陽 1 au');
  choose('Strands',[1,2,4,8,16,32,64],16,x=>x+' 本');
  choose('Count',[2,3,5,11,21,51,101],11,x=>x+' 体');
@@ -123,6 +123,13 @@ function mountStrings(root,world){
   stop();
   const get=k=>+$('s'+k).value;
   s=Bundle.sample({world:$('sWorld').value,length:get('Length'),spacing:get('Spacing'),strands:get('Strands'),count:get('Count'),lineMg:get('Line'),radial:get('Radial'),phase:get('Phase')});
+  const scale=Math.max(s.span,s.length)/6;
+  const dense=Math.min(s.strands>1?s.spacing:Infinity,s.length/(s.count-1))<scale*1.1e-5;
+  const large=s.totalCount>LoomModel.nodeLimit;
+  $('strDesign').disabled=large||dense||scale>1e6;
+  $('strDesignHint').textContent=large?'自由編集は合計256体まで。本数か個体数を減らしてください。':
+   dense||scale>1e6?'配列の幅・全長を6,000 km以下にして、個体間隔を広げてください。':
+   '基準の配置を読み込み、静止から開始します。紐の質量と周回速度差は引き継ぎません。';
   $('strDrift').disabled=$('sSpacing').disabled=s.strands===1;
   if(s.strands===1)$('strDrift').setAttribute('aria-pressed','false');
   ref=$('strDrift').getAttribute('aria-pressed')==='true'?Bundle.sample({...s,radial:0}):null;
@@ -158,6 +165,19 @@ function mountStrings(root,world){
    '<p>端点測距は隣の 1 組のみ、独立雑音 1 µm。両方が同じ半径・既知の長さで鉛直にそろうと仮定。角度既知は紐間の中心角が正確に分かる場合です。たるみ・伸縮・制御・通信・軌道の安定性は未検証です。</p></details>';
   render();
  }
+ $('strDesign').onclick=()=>{
+  const draft=LoomModel.shape('blank',s.world);
+  draft.name='custom';draft.scale=Math.max(s.span,s.length)/6;
+  for(const p of s.positions){
+   const theta=p.arc/s.reference;
+   for(let i=0;i<s.count;i++){
+    const z=s.length*(i/(s.count-1)-.5);
+    const k=draft.points.push([(s.radius+z)*Math.sin(theta)/draft.scale,0,(z*Math.cos(theta)-2*s.radius*Math.sin(theta/2)**2)/draft.scale])-1;
+    if(i)draft.edges.push([k-1,k]);
+   }
+  }
+  design(draft);
+ };
  preset();change();
  for(const select of root.querySelectorAll('select'))select.onchange=()=>{if(select.id==='sWorld')preset();change()};
  $('strFit').onclick=()=>{fit=!fit;$('strFit').setAttribute('aria-pressed',fit);zoom=1;render()};

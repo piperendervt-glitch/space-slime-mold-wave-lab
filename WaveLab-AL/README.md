@@ -4,7 +4,7 @@
 
 [光の実験場　個体投入・重みの固定と分岐](arena/README.md) ／ [造形ラボ　遊べる7つのお題](clay/README.md) ／ [SW37〜44 環境に応じて変わる群れ](adaptive/README.md) ／ [SW30〜36 小型機の学習と群れ](compact/README.md) ／ [SW22〜28 群体と星の実験室](spatial/README.md) ／ [SW29 複合個体の光圧実験](assembly/README.md) ／ [3D 化の経過と実験計画](volume/ROADMAP.md)。それぞれの単体 HTML と Studio の「プリセット」で確認できます。
 
-[紐の群れ](arena/bundle.md) ／ [紐 1 本](arena/tether.md) ／ [枠と回転軸](arena/gradient.md) ／ [受動的な波の分岐](arena/passive.md) ／ [環境に残る跡](arena/traces.md) ／ [地球・太陽周回](arena/orbital.md) を「光の実験場」に収録。
+[紐の設計室　自由な接続と3軸の姿勢](arena/loom.md) ／ [紐の群れ](arena/bundle.md) ／ [紐 1 本](arena/tether.md) ／ [枠と回転軸](arena/gradient.md) ／ [受動的な波の分岐](arena/passive.md) ／ [環境に残る跡](arena/traces.md) ／ [地球・太陽周回](arena/orbital.md) を「光の実験場」に収録。
 
 追加実験 **[AL9〜14 太陽光だけの軌道実験](sunlab/README.md)** は [LUNA60-Solar.html](sunlab/LUNA60-Solar.html) で再生できます。統合版の「プリセット」からも開けます。
 

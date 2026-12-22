@@ -6,6 +6,12 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 紐の設計室　3Dでつないで、軌道上で飛ばす
+
+[ゲーム単体版](WaveLab-AL/arena/LUNA60-Arena.html) ／ [約75秒の縦動画](WaveLab-AL/arena/LUNA60-Loom-iPhone.mp4) ／ [設計室の操作](WaveLab-AL/arena/loom.md) ／ [運動方程式・失敗例](WaveLab-AL/arena/loomPhysics.md)
+
+「光の実験場」→「紐の設計室」。白紙から個体をつなぐか、直線・三角形・四角形・円形・立方体を編集できます。「全体の姿勢」で軌道に対する向きを変え、「周回実験」で張力やたるみを比較します。地球と太陽の基準円軌道に沿う視点で、公転周期の 1/12 を計算します。
+
 ## 紐の群れと軌道のずれ
 
 [実験場を開く](WaveLab-AL/arena/LUNA60-Arena.html) ／ [紐の群れの動画](WaveLab-AL/arena/LUNA60-Strings-iPhone.mp4) ／ [張力・測距の152条件](WaveLab-AL/arena/bundle.md) ／ [周回と通信の動画](WaveLab-AL/arena/LUNA60-Orbits-iPhone.mp4) ／ [光圧と軌道修正](WaveLab-AL/arena/orbital.md)

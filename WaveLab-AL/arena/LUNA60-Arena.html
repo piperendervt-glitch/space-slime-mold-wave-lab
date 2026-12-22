@@ -372,6 +372,123 @@ p{font-size:13px;color:#bdd0e2;margin:8px 0 14px;line-height:1.72}
  .waveInspect .wiActions{right:7px;top:7px}
  .waveInspect .wiActions button{padding:3px 6px}
 }
+
+#loomStart{margin-top:12px;display:flex;align-items:center;width:100%;background:linear-gradient(108deg,#123836,#0e2838);border-color:#51b9aa72;gap:12px;padding:10px 13px;text-align:left}
+#loomStart svg{width:47px;height:38px;stroke:#78efda;fill:none;stroke-width:1.3}
+#loomStart b{font-size:15px}#loomStart span{flex:1}#loomStart small{font-size:11px}
+#panel.loom{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;background:#07121d;border:0;border-radius:0;overflow:hidden;backdrop-filter:none;margin:0}
+.loom #inside{padding:0;height:100%}
+.loom #inside>.cap,.loom #inside>.row{display:none}
+#lm{display:grid;height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;--lmBg:#091724;--stroke:#a0d9ff29;letter-spacing:.01em}
+#lm header,#lm footer,#lm .lmViews,#lm .lmViews>div,#lm .lmActions,#lm .lmTabs,#lm .lmXYZ{display:flex;gap:7px;align-items:center}
+#lm header,#lm footer{padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:#08131f;z-index:2;min-height:56px}
+#lm header{border-bottom:1px solid var(--stroke);padding-top:max(9px,env(safe-area-inset-top))}
+#lm footer{border-top:1px solid var(--stroke);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#lm header strong{letter-spacing:.1em;font-size:16px;margin-left:6px;white-space:nowrap}
+#lmSaved{color:#7797ad}
+#lmWorld{margin-left:auto}
+#lm button,#lm input,#lm select{font-size:12px}
+#lm button{padding:8px 10px;font-weight:600;border-radius:8px;white-space:nowrap}
+#lm input[type=number],#lm select{border:1px solid var(--stroke);border-radius:7px;background:#0a1928;padding:7px 6px;min-width:0;color:var(--text);font-variant-numeric:tabular-nums}
+#lm input[type=number]{appearance:textfield;width:53px;text-align:center}
+#lm input::-webkit-inner-spin-button,#lm input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#lm input[type=range]{min-width:0;margin:0;cursor:pointer;height:27px}
+#lm main{display:grid;grid-template-columns:minmax(0,1fr) clamp(338px,28vw,427px);min-height:0}
+#lmStage{position:relative;min-width:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 54% 54%,#103046 0,#081a2a 41%,#030911 95%)}
+#loomCanvas{position:absolute;display:block;inset:0;width:100%;height:100%;touch-action:none;outline:none;cursor:grab}
+#lm .lmViews{position:absolute;justify-content:space-between;top:13px;left:14px;right:14px;pointer-events:none}
+#lm .lmViews>div,#lmTools{pointer-events:auto;padding:4px;border:1px solid var(--stroke);border-radius:11px;background:#061320df;gap:2px}
+#lm .lmViews button,#lmTools button{padding:6px 10px;background:transparent;border-color:transparent;color:#c6ddec}
+#lm .lmViews button:hover,#lmTools button:hover,#lmTools button[aria-pressed=true]{background:#154141;border-color:#62e7ce70;color:var(--sea)}
+#lm #lmUndoTools button{font-size:18px;line-height:1}
+#lmTools{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:grid;gap:3px}
+#lmTools button,#lmShapes button{display:grid;justify-items:center;gap:3px;font-size:11px}
+#lm svg{stroke:currentColor;fill:none;width:22px;height:22px;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+#lmInfo,#lmCorner{position:absolute;pointer-events:none;font-size:12px;text-shadow:0 1px 4px #000}
+#lmInfo{top:68px;left:50%;transform:translateX(-50%);width:max-content;max-width:81%;text-align:center;background:#07151dc2;border-radius:7px;padding:5px 12px;color:#cae3ec}
+#lmCorner{right:20px;bottom:16px;text-align:right;display:grid;gap:2px;color:#aeccdd}
+#lmCorner b{font-size:16px;color:var(--sea)}
+#lm aside{background:linear-gradient(145deg,#0d1d2b,#07121d);border-left:1px solid var(--stroke);padding:18px 14px;overflow:auto;scrollbar-width:thin;min-width:0}
+#lmShapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#lmShapes button{padding:10px 4px;font-size:12px;color:#d1e4f2;gap:5px;background-color:#739fc809}
+#lmShapes svg{width:31px;height:31px;color:#a6cce4;stroke-width:1.2}
+#lmShapes button[aria-pressed=true],#lmShapes button[aria-pressed=true] svg{color:var(--sea);background-color:#3be7cb0d}
+#lm .lmTabs{margin:20px 0 14px;border-bottom:1px solid var(--stroke);gap:2px}
+#lm .lmTabs button{border:0;border-radius:0;border-bottom:2px solid transparent;background:transparent;padding:9px 2px;color:#a9c5d8;flex:1}
+#lm .lmTabs button[aria-pressed=true]{border-bottom-color:var(--sea);color:var(--sea)}
+#lm .lmActions{gap:4px;margin:9px 0}
+#lm .lmActions button,#lm .lmActions label{flex:1;text-align:center;padding:7px 3px;font-size:12px}
+#lm .lmAngle{display:grid;grid-template-columns:58px 1fr 54px 8px;align-items:center;gap:7px;margin:12px 0}
+#lm aside label{font-size:12px;color:#accadd}
+#lm .lmXYZ label{display:flex;align-items:center;gap:4px;flex:1}
+#lm .lmXYZ input{width:100%}
+#lm aside small,#lmLibrary p{margin-top:15px;color:#a2bdd0;line-height:1.7}
+#lmSetup label{display:flex;align-items:center;gap:5px;margin:10px 0}
+#lmSetup select{margin-left:auto}
+#lm #lmPlay{min-width:118px;font-size:14px}
+#lmStatus{margin-left:auto;font-size:13px;color:#a9c3d5}
+#lmScrub{flex:1;width:0}
+#lmTime{font-size:13px;min-width:66px;text-align:right}
+#lmLibrary{position:absolute;inset:0;background:#020914ae;z-index:5;display:grid;place-items:center}
+#lmLibrary>div{border-radius:16px;max-width:min(410px,93%);background:#0e1c2a;padding:21px;border:1px solid var(--line)}
+#lmStats{margin:16px 0}
+#lmCsv{margin-top:14px}
+@media(max-width:820px) and (orientation:portrait){
+ #lm main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) min(38dvh,332px)}
+ #lm aside{padding:8px 10px;border-top:1px solid var(--stroke);border-left:0}
+ #lmShapes{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ #lmShapes button{font-size:10px;padding:5px 0;gap:2px}
+ #lmShapes svg{width:21px;height:21px}
+ #lm .lmTabs{margin:5px 0}
+ #lm .lmActions,#lm .lmAngle{margin:5px 0}
+ #lm .lmActions button,#lm .lmTabs button{padding:6px 1px;font-size:11px}
+ #lm aside small{font-size:11px;margin-top:7px}
+ #lmTools{left:6px;padding:3px;gap:1px;top:51%}
+ #lmTools button{display:grid;font-size:9px;padding:4px 5px;gap:0}
+ #lmTools svg{width:17px;height:17px}
+ #lmCorner{right:9px;bottom:7px;font-size:10px}
+ #lmCorner b{font-size:12px}
+ #lm aside .def{margin:2px 0;font-size:12px}
+ #lmStats{margin:6px 0}
+ #lmCsv{margin-top:6px}
+}
+@media(max-width:820px),(max-height:590px){
+ #lm header,#lm footer{min-height:44px;gap:5px;padding:6px 8px}
+ #lm header{padding-top:max(6px,env(safe-area-inset-top))}
+ #lm footer{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ #lm header strong{font-size:13px;letter-spacing:.02em;margin-left:0}
+ #lm header button,#lm header select,#lm footer button{font-size:11px;padding:7px 5px}
+ #lmSaved{display:none}
+ #lm #lmPlay{font-size:12px;min-width:86px}
+ #lm .lmViews{top:6px;left:6px;right:6px}
+ #lm .lmViews button{font-size:10px;padding:5px 7px}
+ #lmInfo{top:45px;font-size:10px;padding:3px 6px;max-width:83%}
+ #lmTime,#lmStatus{font-size:11px}
+}
+@media(max-height:700px) and (orientation:portrait){
+ #lm main{grid-template-rows:minmax(0,1fr) 38dvh}
+ #lmTools{top:54%}
+ #lmTools button{font-size:0;padding:4px 6px}
+ #lm .lmAngle{margin:2px 0}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #lm main{grid-template-columns:minmax(0,1fr) 303px}
+ #lm aside{padding:7px}
+ #lmTools{left:6px;top:54%}
+ #lmTools button{font-size:0;padding:4px}
+ #lmTools svg{width:18px;height:18px}
+ #lmInfo{font-size:10px;top:46px}
+ #lmCorner{font-size:10px;bottom:7px}
+ #lmCorner b{font-size:12px}
+ #lmShapes{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ #lmShapes button{font-size:10px;padding:4px 0}
+ #lmShapes svg{width:19px;height:19px}
+ #lm .lmTabs{margin:6px 0}
+ #lm .lmActions button{font-size:11px}
+}
+#lm #lmSpeed{padding:6px 1px}
+#lm #lmAttitude{color:var(--sea);margin-top:7px}
+@media(max-width:375px){#lm footer{gap:3px}#lm #lmPlay{min-width:74px}#lm #lmTime{min-width:54px}#lm #lmSpeed{width:44px}}
 </style></head>
 <body>
 <canvas id="space" aria-label="無重力の3D実験場。背景をドラッグで回転、ホイールで拡大。右クリックか長押しで操作。"></canvas>
@@ -7580,7 +7697,7 @@ if(typeof module!=='undefined')module.exports=Bundle;
 </script>
 <script>/* Local, co-rotating 3D orthographic view. The orbital plane is flat.
    No cross-links are drawn between strings except the two ranging paths. */
-function mountStrings(root,world){
+function mountStrings(root,world,design){
  'use strict';
  const $=id=>root.querySelector('#'+id);
  const num=v=>Number(v.toPrecision(4)).toLocaleString('ja',{maximumFractionDigits:8});
@@ -7596,7 +7713,7 @@ function mountStrings(root,world){
   '<div class="strLead" id="strStatic"><div>半径誤差の標準偏差<b id="strErr"></b></div><div>1本に対する精度比<b id="strGain"></b></div><div>共通ずれ 10 ppm<b id="strBias"></b></div></div>'+
   '<div class="strLead" id="strMotion" hidden><div>1・2本目の距離<b id="strRange"></b></div><div>初期との差<b id="strDelta"></b></div><div>進行方向のずれ<b id="strSlip"></b></div></div>'+
   '<div class="sControls strControls">'+field('World','中心天体')+field('Strands','紐の本数')+field('Count','1本の個体数')+field('Length','紐の全長')+field('Spacing','隣の紐との間隔')+field('Line','紐の線密度')+field('Radial','<span id="strRadialLabel">半径のずれ</span>')+field('Phase','進行方向のずれ')+'</div>'+
-  '<div id="strRead"></div>';
+  '<button id="strDesign" style="width:100%;margin-top:10px">この配列を紐の設計室で編集　›</button><small id="strDesignHint"></small><div id="strRead"></div>';
  choose('World',['earth','sun'],world,x=>x==='earth'?'地球 550 km':'太陽 1 au');
  choose('Strands',[1,2,4,8,16,32,64],16,x=>x+' 本');
  choose('Count',[2,3,5,11,21,51,101],11,x=>x+' 体');
@@ -7703,6 +7820,13 @@ function mountStrings(root,world){
   stop();
   const get=k=>+$('s'+k).value;
   s=Bundle.sample({world:$('sWorld').value,length:get('Length'),spacing:get('Spacing'),strands:get('Strands'),count:get('Count'),lineMg:get('Line'),radial:get('Radial'),phase:get('Phase')});
+  const scale=Math.max(s.span,s.length)/6;
+  const dense=Math.min(s.strands>1?s.spacing:Infinity,s.length/(s.count-1))<scale*1.1e-5;
+  const large=s.totalCount>LoomModel.nodeLimit;
+  $('strDesign').disabled=large||dense||scale>1e6;
+  $('strDesignHint').textContent=large?'自由編集は合計256体まで。本数か個体数を減らしてください。':
+   dense||scale>1e6?'配列の幅・全長を6,000 km以下にして、個体間隔を広げてください。':
+   '基準の配置を読み込み、静止から開始します。紐の質量と周回速度差は引き継ぎません。';
   $('strDrift').disabled=$('sSpacing').disabled=s.strands===1;
   if(s.strands===1)$('strDrift').setAttribute('aria-pressed','false');
   ref=$('strDrift').getAttribute('aria-pressed')==='true'?Bundle.sample({...s,radial:0}):null;
@@ -7738,6 +7862,19 @@ function mountStrings(root,world){
    '<p>端点測距は隣の 1 組のみ、独立雑音 1 µm。両方が同じ半径・既知の長さで鉛直にそろうと仮定。角度既知は紐間の中心角が正確に分かる場合です。たるみ・伸縮・制御・通信・軌道の安定性は未検証です。</p></details>';
   render();
  }
+ $('strDesign').onclick=()=>{
+  const draft=LoomModel.shape('blank',s.world);
+  draft.name='custom';draft.scale=Math.max(s.span,s.length)/6;
+  for(const p of s.positions){
+   const theta=p.arc/s.reference;
+   for(let i=0;i<s.count;i++){
+    const z=s.length*(i/(s.count-1)-.5);
+    const k=draft.points.push([(s.radius+z)*Math.sin(theta)/draft.scale,0,(z*Math.cos(theta)-2*s.radius*Math.sin(theta/2)**2)/draft.scale])-1;
+    if(i)draft.edges.push([k-1,k]);
+   }
+  }
+  design(draft);
+ };
  preset();change();
  for(const select of root.querySelectorAll('select'))select.onchange=()=>{if(select.id==='sWorld')preset();change()};
  $('strFit').onclick=()=>{fit=!fit;$('strFit').setAttribute('aria-pressed',fit);zoom=1;render()};
@@ -7758,6 +7895,1078 @@ function mountStrings(root,world){
  cv.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001));render()};
  const ob=new ResizeObserver(render);ob.observe(cv);
  return ()=>{stop();ob.disconnect()};
+}
+</script>
+<script>/* Design coordinates use the orbit frame, in grid units. R is relative to the
+   original XZ design plane. The camera is never part of a saved design. */
+const LoomModel=(()=>{
+ 'use strict';
+ const nodeLimit=256,edgeLimit=512,rad=Math.PI/180;
+ const clean=v=>Math.abs(v)<1e-10?0:v;
+ const point=(x,y,z)=>[x,y,z].map(clean);
+ const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
+ const centre=points=>[0,1,2].map(i=>points.reduce((n,p)=>n+p[i],0)/(points.length||1));
+ const presets={line:'直線',triangle:'三角形',square:'四角形',ring:'円形',cube:'立方体',blank:'白紙'};
+ const poses={flat:[0,0,0],upright:[90,0,0],face:[0,0,90],radial:[0,90,0]};
+ function shape(name='cube',world='earth'){
+  const points=[],edges=[];
+  function loop(verts){
+   const n=points.length;
+   verts.forEach((v,i)=>{points.push(v);edges.push([n+i,n+(i+1)%verts.length])});
+  }
+  const square=y=>[[-2,y,-2],[2,y,-2],[2,y,2],[-2,y,2]];
+  if(name==='line'){
+   for(let i=-3;i<=3;i++){points.push([i,0,0]);if(i<3)edges.push([i+3,i+4])}
+  }else if(name==='square')loop(square(0));
+  else if(name==='triangle'||name==='ring'){
+   const n=name==='ring'?24:3;
+   loop(Array.from({length:n},(_,i)=>point(3*Math.sin(2*Math.PI*i/n),0,3*Math.cos(2*Math.PI*i/n))));
+  }else if(name==='cube'){
+   loop(square(-2));loop(square(2));
+   for(let i=0;i<4;i++)edges.push([i,i+4]);
+  }else if(name!=='blank')throw Error('形状を確認してください');
+  return {version:1,name,points,edges,world,angles:[0,0,0],scale:world==='sun'?100000:1000,stiffness:0};
+ }
+ function turn([x,y,z],[a,b,c],inverse=false){
+  const spin=(u,v,angle)=>[u*Math.cos(angle*rad)-v*Math.sin(angle*rad),u*Math.sin(angle*rad)+v*Math.cos(angle*rad)];
+  if(inverse){[x,y]=spin(x,y,-c);[x,z]=spin(x,z,-b);[y,z]=spin(y,z,-a)}
+  else{[y,z]=spin(y,z,a);[x,z]=spin(x,z,b);[x,y]=spin(x,y,c)}
+  return point(x,y,z);
+ }
+ function orient(d,angles){
+  const origin=centre(d.points);
+  d.points=d.points.map(p=>{
+   const local=turn(p.map((v,i)=>v-origin[i]),d.angles,true);
+   return turn(local,angles).map((v,i)=>clean(v+origin[i]));
+  });
+  d.angles=angles.slice();
+ }
+ // Determine an actual line or plane before applying a world-frame preset.
+ // A volumetric design has no unique face. Its original XZ reference is used.
+ const dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
+ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const norm=p=>Math.hypot(...p),unit=p=>p.map(x=>x/norm(p));
+ function geometry(d){
+  const origin=centre(d.points),offsets=d.points.map(p=>p.map((v,i)=>v-origin[i]));
+  const longest=a=>a.reduce((best,x)=>norm(x)>norm(best)?x:best,[0,0,0]);
+  const a=longest(offsets),r=norm(a);
+  if(r<1e-10)return {kind:'empty'};
+  const b=longest(offsets.map(p=>cross(a,p)));
+  if(norm(b)<1e-8*r*r)return {kind:'line',axis:unit(a)};
+  const axis=unit(b);
+  if(offsets.every(p=>Math.abs(dot(p,axis))<1e-8*r))return {kind:'plane',axis};
+  return {kind:'volume',axis:turn([0,1,0],d.angles)};
+ }
+ function align(d,key){
+  const g=geometry(d);
+  if(g.kind==='empty'||g.kind==='volume'){orient(d,poses[key]);return}
+  const origin=centre(d.points),target=g.kind==='line'?[1,0,0]:[0,1,0];
+  const normal=turn(g.axis,d.angles,true);
+  if(dot(normal,target)<0)for(let i=0;i<3;i++)normal[i]*=-1;
+  const w=cross(normal,target),c=dot(normal,target);
+  const angles=g.kind==='line'&&key==='upright'?poses.face:poses[key];
+  d.points=d.points.map(p=>{
+   const q=turn(p.map((x,i)=>x-origin[i]),d.angles,true),v=cross(w,q),u=cross(w,v);
+   const flat=q.map((x,i)=>x+v[i]+u[i]/(1+c));
+   return turn(flat,angles).map((x,i)=>clean(x+origin[i]));
+  });
+  d.angles=angles.slice();
+ }
+ function inspect(d){
+  const {points,edges}=d,origin=centre(points);
+  const radii=points.map(p=>distance(p,origin));
+  const lengths=edges.map(([a,b])=>distance(points[a],points[b]));
+  const adjacency=points.map(()=>[]);
+  for(const [a,b] of edges){adjacency[a].push(b);adjacency[b].push(a)}
+  const seen=new Set();
+  function visit(i){if(!seen.has(i)){seen.add(i);adjacency[i].forEach(visit)}}
+  let parts=0;
+  points.forEach((_,i)=>{if(!seen.has(i)){parts++;visit(i)}});
+  return {origin,radius:Math.max(0,...radii),parts,lengths,total:lengths.reduce((a,b)=>a+b,0),isolated:adjacency.filter(e=>!e.length).length};
+ }
+ function validate(d){
+  const err=t=>{throw Error(t)};
+  if(!d||d.version!==1||!Array.isArray(d.points)||!Array.isArray(d.edges)||!Array.isArray(d.angles)||
+     !['earth','sun'].includes(d.world)||!Number.isFinite(d.scale)||d.scale<=0||d.scale>1000000||
+     ![0,1e-10,1e-8,1e-6].includes(d.stiffness)||d.angles.length!==3||
+     !d.angles.every(x=>Number.isFinite(x)&&x>=0&&x<=360))err('紐の設計データを確認してください');
+  if(d.points.length>nodeLimit||d.edges.length>edgeLimit)err('上限は '+nodeLimit+' 体・'+edgeLimit+' 区間です');
+  if(d.points.some(p=>!Array.isArray(p)||p.length!==3||!p.every(v=>Number.isFinite(v)&&Math.abs(v)<=10000)))err('座標が範囲外です');
+  for(let i=0;i<d.points.length;i++)for(let j=0;j<i;j++)if(distance(d.points[i],d.points[j])<1e-5)err('同じ位置に個体があります');
+  const pairs=new Set();
+  for(const e of d.edges){
+   if(!Array.isArray(e)||e.length!==2||!e.every(i=>Number.isInteger(i)&&i>=0&&i<d.points.length)||e[0]===e[1])err('接続先を確認してください');
+   const key=Math.min(...e)+'/'+Math.max(...e);
+   if(pairs.has(key))err('すでに接続されています');pairs.add(key);
+  }
+  return d;
+ }
+ function remove(d,i){
+  d.points.splice(i,1);
+  d.edges=d.edges.filter(e=>!e.includes(i)).map(e=>e.map(j=>j>i?j-1:j));
+ }
+ function split(d,which=-1){
+  const next=[];
+  d.edges.forEach(([a,b],i)=>{
+   if(which!==-1&&i!==which){next.push([a,b]);return}
+   const mid=d.points[a].map((v,j)=>(v+d.points[b][j])/2);
+   let n=d.points.findIndex(p=>distance(p,mid)<1e-5);
+   if(n<0)n=d.points.push(mid)-1;
+   next.push([a,n],[n,b]);
+  });
+  d.edges=next;
+ }
+ function physical(d){
+  const c=centre(d.points);
+  return {world:d.world,points:d.points.map(p=>p.map((x,i)=>(x-c[i])*d.scale)),edges:d.edges.map(e=>e.slice()),
+          stiffness:d.stiffness||(d.world==='earth'?1e-6:1e-10)};
+ }
+ return {presets,poses,nodeLimit,edgeLimit,shape,turn,orient,align,geometry,inspect,centre,distance,validate,remove,split,physical};
+})();
+if(typeof module!=='undefined')module.exports=LoomModel;
+</script>
+<script id="loomPhysics">/* Elastic tension-only test rig. SI in the Hill frame of a circular orbit.
+   X along track, Y orbit normal, Z radially outward. See loomPhysics.md. */
+const LoomPhysics=(()=>{
+'use strict';
+const P=typeof FlightPhysics==='undefined'?require('../../WaveLab-Studio/physics.js'):FlightPhysics;
+const mass=.010,framesPerRun=120;
+function orbit(world){
+ if(!['earth','sun'].includes(world))throw Error('地球または太陽を指定してください。');
+ const radius=world==='earth'?P.planets.earth.R+550000:149597870700;
+ const n=Math.sqrt(P.planets[world].mu/radius**3);
+ return {radius,n,period:2*Math.PI/n};
+}
+const valid=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
+function acceleration(world,point){
+ if(!valid(point))throw Error('座標を確認してください。');
+ const {n}=orbit(world);
+ return [0,-n*n*point[1]||0,3*n*n*point[2]||0];
+}
+function run({world='earth',points,edges=[],refine=1,stiffness=world==='earth'?1e-6:1e-10}){
+ const {radius,n,period}=orbit(world),duration=period/12;
+ if(!Array.isArray(points)||points.length<1||points.length>256||!points.every(valid)||
+    !Array.isArray(edges)||edges.length>512||![1e-6,1e-8,1e-10].includes(stiffness)||![1,2,4,8].includes(refine))
+  throw Error('初期位置・接続・計算刻みを確認してください。');
+ const size=points.length,N=3*size,E=edges.length;
+ const s=new Float64Array(2*N),tmp=s.slice(),d=s.slice(),sum=s.slice();
+ const a=new Uint16Array(E),b=new Uint16Array(E),degree=new Uint16Array(size);
+ const used=new Set(),restLengths=[];
+ for(let k=0;k<size;k++)s.set(points[k],3*k);
+ function length(q,i,j){
+  const x=q[j]-q[i],y=q[j+1]-q[i+1],z=q[j+2]-q[i+2];
+  return Math.sqrt(x*x+y*y+z*z);
+ }
+ for(let k=0;k<E;k++){
+  const edge=edges[k];
+  if(!Array.isArray(edge)||edge.length!==2||edge.some(i=>!Number.isInteger(i)||i<0||i>=size))
+   throw Error('接続先を確認してください。');
+  const [i,j]=edge,key=Math.min(i,j)*size+Math.max(i,j);
+  const L=length(s,3*i,3*j);
+  if(!Number.isFinite(L)||L<=0||used.has(key))throw Error('長さゼロまたは重複した接続があります。');
+  used.add(key);a[k]=3*i;b[k]=3*j;degree[i]++;degree[j]++;restLengths.push(L);
+ }
+ // The Hessian of a taut spring is at most k*I in the edge direction
+ // basis. A graph Laplacian bound controls the fastest resolved mode.
+ let bound=0;
+ for(const [i,j] of edges)bound=Math.max(bound,degree[i]+degree[j]);
+ const K=stiffness/mass,n2=n*n;
+ const frequency=3*n+Math.sqrt(K*bound);
+ const subdivisions=refine*Math.max(1,Math.ceil(duration*frequency/(framesPerRun*.12)));
+ const step=duration/(framesPerRun*subdivisions);
+ const frames=[],tensions=new Float64Array(E),peaks=new Float64Array(E);
+ let maxTension=0,maxStrain=0,maxRadius=0,minAltitude=Infinity;
+ function derivative(q,observe){
+  for(let i=0;i<N;i+=3){
+   d[i]=q[N+i];d[i+1]=q[N+i+1];d[i+2]=q[N+i+2];
+   d[N+i]=-2*n*q[N+i+2];
+   d[N+i+1]=-n2*q[i+1];
+   d[N+i+2]=2*n*q[N+i]+3*n2*q[i+2];
+  }
+  for(let k=0;k<E;k++){
+   const i=a[k],j=b[k],x=q[j]-q[i],y=q[j+1]-q[i+1],z=q[j+2]-q[i+2];
+   const L=Math.sqrt(x*x+y*y+z*z),stretch=L-restLengths[k];
+   if(stretch<=0){if(observe)tensions[k]=0;continue}
+   const w=K*stretch/L,ax=x*w,ay=y*w,az=z*w;
+   d[N+i]+=ax;d[N+i+1]+=ay;d[N+i+2]+=az;
+   d[N+j]-=ax;d[N+j+1]-=ay;d[N+j+2]-=az;
+   if(observe){
+    const force=stiffness*stretch;
+    tensions[k]=force;
+    peaks[k]=Math.max(peaks[k],force);
+    maxTension=Math.max(maxTension,force);
+    maxStrain=Math.max(maxStrain,stretch/restLengths[k]);
+   }
+  }
+ }
+ // A derivative at the current accepted state is already available.
+ function advance(){
+  for(let i=0;i<2*N;i++){sum[i]=d[i];tmp[i]=s[i]+d[i]*step*.5}
+  derivative(tmp,false);
+  for(let i=0;i<2*N;i++){sum[i]+=2*d[i];tmp[i]=s[i]+d[i]*step*.5}
+  derivative(tmp,false);
+  for(let i=0;i<2*N;i++){sum[i]+=2*d[i];tmp[i]=s[i]+d[i]*step}
+  derivative(tmp,false);
+  for(let i=0;i<2*N;i++)s[i]+=step/6*(sum[i]+d[i]);
+  derivative(s,true);
+ }
+ let initialEnergy=0,energyError=0,energyScale=0;
+ function save(frame){
+  const pos=[],vel=[];
+  let speed2=0,y2=0,z2=0,springEnergy=0;
+  for(let i=0;i<N;i+=3){
+   const x=s[i],y=s[i+1],z=s[i+2],vx=s[N+i],vy=s[N+i+1],vz=s[N+i+2];
+   pos.push([x,y,z]);vel.push([vx,vy,vz]);
+   maxRadius=Math.max(maxRadius,Math.sqrt(x*x+y*y+z*z));
+   minAltitude=Math.min(minAltitude,Math.hypot(x,y,radius+z)-P.planets[world].R);
+   speed2+=vx*vx+vy*vy+vz*vz;y2+=y*y;z2+=z*z;
+  }
+  for(const f of tensions)springEnergy+=.5*f*f/stiffness;
+  const kinetic=.5*mass*speed2,c=.5*mass*n2;
+  const energy=kinetic+springEnergy+c*(y2-3*z2);
+  if(!Number.isFinite(energy))throw Error('計算できる範囲を超えました。');
+  if(!frame)initialEnergy=energy;
+  energyError=Math.max(energyError,Math.abs(energy-initialEnergy));
+  energyScale=Math.max(energyScale,kinetic+springEnergy+c*(y2+3*z2));
+  frames.push({time:duration*frame/framesPerRun,points:pos,velocities:vel,
+    tensions:Array.from(tensions),peakTensions:Array.from(peaks),energy,kinetic,springEnergy});
+  peaks.set(tensions);
+ }
+ derivative(s,true);save(0);
+ for(let frame=1;frame<=framesPerRun;frame++){
+  for(let j=0;j<subdivisions;j++)advance();
+  save(frame);
+ }
+ return {world,frames,period,duration,radius,n,step,subdivisions,restLengths,
+   stiffness,mass,maxTension,maxStrain,maxRadius,minAltitude,extentRatio:maxRadius/radius,
+   fastSpring:world==='sun'&&E>0&&stiffness>1e-10,
+   energyError,energyScale,energyDrift:energyScale?energyError/energyScale:0};
+}
+return {run,acceleration};
+})();
+if(typeof module!=='undefined')module.exports=LoomPhysics;
+</script>
+<script>/* Orthographic workbench for the radial tether network. All public points
+   and edits are in the caller's displayed X/Y/Z frame. Only the renderer
+   normalizes length. Magnitudes are visualized relative to each frame. */
+function loomView(canvas,callbacks){
+ 'use strict';
+ callbacks=callbacks||{};
+ const V=(...p)=>new T.Vector3(...p),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const X=V(1,0,0),Y=V(0,1,0),Z=V(0,0,1),axes=[X,Y,Z];
+ const colors=['#5ae7e4','#c5a0ff','#ffbd64'];
+ const rgb=s=>new T.Color(s);
+ const planes={xz:[0,2,1],xy:[0,1,2],yz:[1,2,0]};
+ const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.01,2000);
+ const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+ renderer.autoClear=false;
+ const savedStyle=[canvas.style.background,canvas.style.touchAction,canvas.style.cursor];
+ canvas.style.touchAction='none';
+ if(!canvas.style.background)canvas.style.background='radial-gradient(ellipse at 52% 45%,#123149 0%,#08172a 51%,#030912 100%)';
+ let opts={points:[],edges:[],tool:'move',selected:-1,anchor:-1,plane:'xz',slice:0,grid:1,
+  snap:true,span:7.8,playback:false,tensions:null,accels:null};
+ let width=1,height=1,dpi=1,unit=1,px=.01,yaw=.53,elev=.53,zoom=1,disconnected=false,raf=0;
+ const center=V(),out=V(),right=V(),up=V(),pointers=new Map();
+ let gesture=null,pinch=false,hover=null,skipHint=false;
+ const listeners=[];
+ function listen(event,fn,options){
+  canvas.addEventListener(event,fn,options);
+  listeners.push(()=>canvas.removeEventListener(event,fn,options));
+ }
+ function add(o){scene.add(o);o.frustumCulled=false;return o}
+ function buffer(values,d=3){return new T.Float32BufferAttribute(values,d)}
+ // Distant reference stars are decorative. The editor's grid moves with
+ // the chosen work plane and is independent of the sky and its colours.
+ let seed=610;
+ const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const bg=new T.BufferGeometry(),stars=[];
+ for(let i=0;i<940;i++)stars.push(2*random()-1,2*random()-1,random());
+ bg.setAttribute('position',buffer(stars));
+ const dots=add(new T.Points(bg,new T.ShaderMaterial({
+  transparent:true,depthWrite:false,depthTest:false,blending:T.AdditiveBlending,uniforms:{ratio:{value:1}},
+  vertexShader:`uniform float ratio;varying float shine;
+   void main(){shine=position.z*position.z;gl_Position=vec4(position.xy,1.,1.);gl_PointSize=(1.3+2.2*shine)*ratio;}`,
+  fragmentShader:`varying float shine;
+   void main(){vec2 q=gl_PointCoord-.5;gl_FragColor=vec4(.66,.84,1.,(.061+.42*shine)*exp(-dot(q,q)*14.));}`
+ })));
+ dots.renderOrder=-100;
+ const lattice={stepSize:{value:1},hColor:{value:rgb(colors[0])},vColor:{value:rgb(colors[2])}};
+ const grid=add(new T.Mesh(new T.PlaneGeometry(80,80),new T.ShaderMaterial({
+  uniforms:lattice,transparent:true,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending,
+  vertexShader:`varying vec2 q;
+   void main(){q=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 q;uniform float stepSize;uniform vec3 hColor,vColor;
+   void main(){
+    vec2 p=q/stepSize,s=max(fwidth(p),vec2(.000001));
+    vec2 d=abs(fract(p+.5)-.5)/s;
+    float nearLine=min(d.x,d.y),crossing=max(d.x,d.y);
+    float blur=1.-smoothstep(.11,.46,max(s.x,s.y));
+    float a=.21*(1.-smoothstep(.1,1.,nearLine))+.27*(1.-smoothstep(.5,1.95,crossing));
+    vec2 axis=abs(p)/s;
+    vec3 c=.43*(hColor*exp(-axis.y*axis.y*.88)+vColor*exp(-axis.x*axis.x*.88));
+    c+=vec3(.31,.62,.80)*a*blur;
+    float opacity=max(max(c.r,c.g),c.b);
+    gl_FragColor=vec4(c/max(opacity,.001),opacity*exp(-.25*dot(q,q)));
+   }`
+ })));
+ grid.renderOrder=-80;
+ // Independent of world scale: markers stay selectable at long baselines.
+ function instanced(geometry,material){
+  let mesh;
+  return count=>{
+   if(!mesh||count>mesh.instanceMatrix.count){
+    if(mesh){scene.remove(mesh);mesh.dispose()}
+    const capacity=Math.max(16,2**Math.ceil(Math.log2(Math.max(1,count))));
+    mesh=add(new T.InstancedMesh(geometry,material,capacity));
+   }
+   mesh.visible=count>0;mesh.count=count;mesh.instanceMatrix.needsUpdate=true;
+   if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
+   return mesh;
+  };
+ }
+ const pearl=new T.ShaderMaterial({
+  vertexShader:`
+   varying vec3 n,c;
+   void main(){
+    n=normalize(normalMatrix*normal);c=instanceColor;
+    gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);
+   }`,
+  fragmentShader:`
+   varying vec3 n,c;
+   void main(){
+    vec3 u=normalize(n);
+    float rim=pow(1.-max(u.z,0.),2.);
+    float shade=clamp(dot(u,normalize(vec3(-.4,.64,.55))),0.,1.);
+    float glint=pow(max(dot(u,normalize(vec3(-.34,.47,.83))),0.),22.);
+    float edge=pow(max(dot(u,normalize(vec3(.5,-.85,.21))),0.),4.);
+    vec3 tint=pow(c,vec3(.4545));
+    vec3 rgb=tint*(.29+.62*shade+.25*edge)+glint*vec3(.93,1.,1.)+rim*vec3(.65,.87,1.);
+    gl_FragColor=vec4(rgb,1.);
+   }`
+ });
+ const beads=instanced(new T.SphereGeometry(1,22,14),pearl);
+ const halo=instanced(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+  transparent:true,blending:T.AdditiveBlending,depthWrite:false,
+  vertexShader:`varying vec2 v;varying vec3 tint;
+   void main(){
+    v=position.xy;tint=instanceColor;
+    vec4 center=modelViewMatrix*instanceMatrix[3];
+    center.xy+=position.xy*instanceMatrix[0][0]*4.;
+    gl_Position=projectionMatrix*center;
+   }`,
+  fragmentShader:`varying vec2 v;varying vec3 tint;
+   void main(){
+    float light=.38*exp(-dot(v,v)*7.);
+    if(tint.b>tint.g*1.5){
+     float d=abs(length(v)-.38);
+     light+=.92*(1.-smoothstep(.007,.018+fwidth(d)*.65,d));
+    }
+    gl_FragColor=vec4(tint,light);
+   }`
+ }));
+ const solid=()=>new T.MeshBasicMaterial({color:0xffffff});
+ const wires=instanced(new T.CylinderGeometry(1,1,1,8),solid());
+ const shafts=instanced(new T.CylinderGeometry(1,1,1,7),solid());
+ const tips=instanced(new T.ConeGeometry(1,1,10),solid());
+ const low=rgb('#76abcf'),high=rgb('#ffb657'),muted=rgb('#5988a7'),aqua=rgb('#71fff1');
+ const first=rgb('#9386ff'),firstCable=rgb('#9188fb');
+ const amber=rgb('#ffcc70'),red=rgb('#ff6960'),purple=rgb('#caa0ff'),pale=rgb('#cffcff');
+ const matrix=new T.Matrix4(),q=new T.Quaternion();
+ function stick(mesh,i,a,b,r,color){
+  const d=b.clone().sub(a),length=d.length();
+  q.setFromUnitVectors(Y,length?d.multiplyScalar(1/length):Y);
+  matrix.compose(a.clone().lerp(b,.5),q,V(r,length,r));
+  mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,color);
+ }
+ function segments(color,depthTest=true){
+  const g=new T.BufferGeometry(),material=new T.LineBasicMaterial({color,transparent:true,opacity:.82,depthWrite:false,depthTest});
+  const line=add(new T.LineSegments(g,material));line.renderOrder=8;
+  const points=new T.BufferAttribute(new Float32Array(600),3);g.setAttribute('position',points);
+  return coords=>{
+   line.visible=coords.length>0;
+   points.array.set(coords);points.needsUpdate=true;g.setDrawRange(0,coords.length/3);
+  };
+ }
+ const preview=segments(0x7dfce8,false),plumb=segments(0x95aace);
+ const markerGeo=new T.BufferGeometry();
+ const markPoints=new T.BufferAttribute(new Float32Array(12),3);
+ const markColors=new T.BufferAttribute(new Float32Array(12),3);
+ markerGeo.setAttribute('position',markPoints);markerGeo.setAttribute('shade',markColors);
+ const markers=add(new T.Points(markerGeo,new T.ShaderMaterial({
+  transparent:true,depthTest:false,depthWrite:false,uniforms:{size:{value:43}},
+  vertexShader:`attribute vec3 shade;uniform float size;varying vec3 c;
+   void main(){c=shade;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=size;}`,
+  fragmentShader:`varying vec3 c;
+   void main(){
+    vec2 p=(gl_PointCoord-.5)*2.;
+    float d=length(p),gap=abs(d-.57);
+    float alpha=1.-smoothstep(.06,.14,gap);
+    float tick=1.-smoothstep(.025,.08,min(abs(p.x),abs(p.y)));
+    alpha+=tick*smoothstep(.62,.7,d)*(1.-smoothstep(.76,.88,d));
+    vec3 base=pow(c,vec3(.4545));
+    vec3 col=mix(vec3(.01,.07,.12),base,1.-smoothstep(.035,.09,gap));
+    if(d>.67)col=base;
+    gl_FragColor=vec4(col,alpha+.22*exp(-gap*7.));
+   }`
+ })));
+ markers.renderOrder=20;
+ // Axis key is drawn in the same canvas, so snapshots include the camera
+ // orientation and no HTML element intercepts touch gestures over the scene.
+ const key=document.createElement('canvas');key.width=354;key.height=198;
+ const keyTex=new T.CanvasTexture(key);
+ const keyMat=new T.ShaderMaterial({
+  uniforms:{art:{value:keyTex},size:{value:new T.Vector2()},keyHeight:{value:66}},depthWrite:false,depthTest:false,transparent:true,
+  vertexShader:`uniform vec2 size;uniform float keyHeight;varying vec2 q;
+   void main(){q=vec2(uv.x,1.-(1.-uv.y)*keyHeight/66.);gl_Position=vec4(vec2(-1.)+2.*(uv*vec2(118.,keyHeight)+vec2(4.))/size,0.,1.);}`,
+  fragmentShader:`uniform sampler2D art;varying vec2 q;
+   void main(){gl_FragColor=texture2D(art,q);}`
+ });
+ const legend=add(new T.Mesh(new T.PlaneGeometry(2,2),keyMat));legend.renderOrder=40;
+ let prevPose='';
+ function orient(){
+  const compact=height<290||width<410;
+  const h=keyMat.uniforms.keyHeight.value=compact?42:66;
+  const id=yaw+':'+elev+':'+h;
+  if(id===prevPose)return;
+  prevPose=id;
+  const c=key.getContext('2d');c.setTransform(3,0,0,3,0,0);c.clearRect(0,0,118,66);
+  c.fillStyle='rgba(3,13,24,.68)';c.beginPath();c.roundRect(0,0,118,h,9);c.fill();
+  c.lineWidth=1.5;c.lineCap='round';c.lineJoin='round';
+  const origin=[24,h/2];
+  for(const i of [0,1,2].sort((a,b)=>axes[a].dot(out)-axes[b].dot(out))){
+   const x=axes[i].dot(right)*18,y=-axes[i].dot(up)*18;
+   c.save();c.translate(...origin);c.strokeStyle=colors[i];c.fillStyle=colors[i];
+   c.beginPath();c.moveTo(-x*.56,-y*.56);c.lineTo(x,y);c.stroke();
+   c.beginPath();c.arc(x,y,2.72,0,Math.PI*2);c.fill();c.restore();
+  }
+  c.font='600 10px "Segoe UI","Yu Gothic UI",sans-serif';c.textBaseline='middle';
+  for(const [i,t] of ['X  進行','Y  軌道面の法線','Z  外側'].entries()){
+   c.fillStyle=colors[i];c.fillText(t,46,h/2+(i-1)*(compact?12:18),70);
+  }
+  keyTex.needsUpdate=true;
+ }
+ function pose(){
+  width=Math.max(1,canvas.clientWidth);height=Math.max(1,canvas.clientHeight);
+  dpi=Math.max(.5,Math.min(2,window.devicePixelRatio||1,Math.sqrt(2500000/(width*height))));
+  if(canvas.width!==Math.floor(width*dpi)||canvas.height!==Math.floor(height*dpi)){
+   renderer.setPixelRatio(dpi);renderer.setSize(width,height,false);
+  }
+  dots.material.uniforms.ratio.value=dpi;
+  bg.setDrawRange(0,clamp(Math.round(width*height/330),200,940));
+  keyMat.uniforms.size.value.set(width,height);
+  unit=gesture?.unit||2/Math.max(1e-12,opts.span||1);
+  const size=Math.max(1,Math.min(width,height)-Math.min(48,Math.min(width,height)*.13));
+  px=2/(size*zoom);
+  const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(elev),s=Math.sin(elev);
+  right.set(a,b,0);up.set(-b*s,a*s,c);out.set(c*b,-c*a,s);
+  camera.up.copy(up);camera.position.copy(center).addScaledVector(out,500);
+  camera.lookAt(center);camera.left=-width*px/2;camera.right=-camera.left;
+  camera.top=height*px/2;camera.bottom=-camera.top;
+  camera.updateProjectionMatrix();camera.updateMatrixWorld();
+ }
+ function screen(p){
+  const delta=p.clone().sub(center);
+  return [width*.5+delta.dot(right)/px,height*.5-delta.dot(up)/px];
+ }
+ function project(point){pose();return screen(V(...point).multiplyScalar(unit))}
+ function onPlane(x,y,axis,value){
+  const front=out.getComponent(axis);
+  if(Math.abs(front)<.025)return null;
+  const p=center.clone().addScaledVector(right,(x-width/2)*px).addScaledVector(up,(height/2-y)*px);
+  return p.addScaledVector(out,(value*unit-p.getComponent(axis))/front).multiplyScalar(1/unit);
+ }
+ function place(x,y,drag){
+  const [i,j,k]=planes[opts.plane];
+  const depth=drag?drag.start[k]:opts.slice;
+  const p=onPlane(x,y,k,depth);
+  if(!p)return null;
+  if(drag)p.add(drag.offset);
+  p.setComponent(k,depth);
+  if(opts.snap&&opts.grid>0)for(const a of [i,j]){
+   const v=opts.grid*Math.round(p.getComponent(a)/opts.grid);
+   p.setComponent(a,Number(v.toPrecision(13))||0);
+  }
+  return p.toArray();
+ }
+ function beadRadius(){
+  return clamp(Math.min(width,height)*.0155,5.2,9.2)*clamp(1.36-Math.sqrt(opts.points.length)*.045,.59,1);
+ }
+ function hit(x,y,touch=false){
+  const positions=opts.points.map(p=>V(...p).multiplyScalar(unit)),uv=positions.map(screen);
+  let node=-1,edge=-1,near=Math.max(touch?19:11,beadRadius()+4),depth=-Infinity;
+  for(let i=0;i<positions.length;i++){
+   const d=Math.hypot(x-uv[i][0],y-uv[i][1]),z=out.dot(positions[i]);
+   if(d<near-.05||Math.abs(d-near)<.05&&z>depth){node=i;near=d;depth=z}
+  }
+  if(node<0&&(opts.tool==='cut'||opts.tool==='move')){
+   near=touch?13:7;
+   for(const [i,[a,b]] of opts.edges.entries()){
+    const [u,v]=uv[a],[m,n]=uv[b],dx=m-u,dy=n-v;
+    const t=clamp(((x-u)*dx+(y-v)*dy)/(dx*dx+dy*dy||1),0,1);
+    const d=Math.hypot(x-u-t*dx,y-v-t*dy);
+    const z=out.dot(positions[a])*(1-t)+out.dot(positions[b])*t;
+    if(d<near-.05||Math.abs(d-near)<.05&&z>depth){near=d;edge=i;depth=z}
+   }
+  }
+  return {node,edge};
+ }
+ function draw(){
+  if(disconnected)return;
+  pose();orient();
+  const {edges,points,tensions,accels,selected,anchor,slice,tool}=opts;
+  const [i,j,k]=planes[opts.plane];
+  grid.quaternion.setFromRotationMatrix(matrix.makeBasis(axes[i],axes[j],V().crossVectors(axes[i],axes[j])));
+  grid.position.copy(axes[k]).multiplyScalar(slice*unit);
+  lattice.stepSize.value=Math.max(1e-8,opts.grid*unit);
+  lattice.hColor.value.set(colors[i]);lattice.vColor.value.set(colors[j]);
+  const pts=points.map(p=>V(...p).multiplyScalar(unit));
+  const radius=beadRadius(),r=radius*px;
+  const nodes=beads(pts.length),links=wires(edges.length),glows=halo(pts.length);
+  const loaded=tensions?.length===edges.length;
+  let peak=0;
+  if(loaded)for(const f of tensions)peak=Math.max(peak,Math.abs(f));
+  const cursor=hover&&!opts.playback&&!gesture?hit(...hover):null;
+  for(const [index,[a,b]] of edges.entries()){
+   const amount=peak?Math.sqrt(Math.abs(tensions[index])/peak):0;
+   const hot=cursor?.edge===index;
+   const color=hot?(tool==='cut'?red:pale):loaded?(tensions[index]<0?purple:muted.clone().lerp(high,amount)):
+    index===0?firstCable:low;
+   const half=(hot?2.4:loaded ? .80+amount*.94 : index===0?1.5:1.12)*px;
+   stick(links,index,pts[a],pts[b],half,color);
+  }
+  for(const [n,p] of pts.entries()){
+   const focus=selected===n||anchor===n;
+   const shade=cursor?.node===n&&tool==='cut'?red:focus?amber:cursor?.node===n?pale:n===0?first:aqua;
+   matrix.makeScale(r,r,r).setPosition(p);nodes.setMatrixAt(n,matrix);nodes.setColorAt(n,shade);
+   glows.setMatrixAt(n,matrix);glows.setColorAt(n,shade);
+  }
+  let maximum=0;
+  if(accels)for(const f of accels)maximum=Math.max(maximum,Math.hypot(...f));
+  const stem=shafts(maximum?pts.length:0),cone=tips(maximum?pts.length:0);
+  let arrows=0;
+  if(maximum>0)for(const [n,f] of accels.entries()){
+   const d=V(...f),mag=d.length();if(!mag||!pts[n])continue;
+   d.normalize();
+   const base=pts[n],length=mag/maximum*Math.min(62,height*.15)*px;
+   if(length<r+px*2)continue;
+   const tip=Math.min(length*.3,px*7),mid=base.clone().addScaledVector(d,length-tip);
+   stick(stem,arrows,base,mid,px*.95,amber);
+   stick(cone,arrows++,mid,base.clone().addScaledVector(d,length),tip*.42,amber);
+  }
+  cone.count=stem.count=arrows;
+  let count=0;
+  const ring=(p,color)=>{
+   if(!p||count>=4)return;
+   markPoints.setXYZ(count,p.x,p.y,p.z);markColors.setXYZ(count,color.r,color.g,color.b);count++;
+  };
+  const guide=[],drop=[];
+  if(pts[anchor])ring(pts[anchor],amber);
+  if(selected!==anchor)ring(pts[selected],pale);
+  if(cursor&&cursor.node>=0)ring(pts[cursor.node],tool==='cut'?red:aqua);
+  if(tool==='move'&&cursor?.edge>=0){
+   const [a,b]=edges[cursor.edge];
+   ring(pts[a].clone().lerp(pts[b],.5),aqua);
+  }
+  const curr=gesture?.moving?pts[gesture.node]:cursor?.node>=0?pts[cursor.node]:pts[selected];
+  if(curr){
+   const other=curr.clone().setComponent(k,slice*unit);
+   if(curr.distanceTo(other)>r)for(let a=0;a<10;a++){
+    drop.push(...curr.clone().lerp(other,a/10).toArray(),...curr.clone().lerp(other,a/10+.06).toArray());
+   }
+  }
+  if(cursor&&(tool==='add'||tool==='link'&&pts[anchor])){
+   const v=place(...hover);
+   const end=cursor.node>=0?pts[cursor.node]:v?V(...v).multiplyScalar(unit):null;
+   if(end){
+    if(cursor.node<0)ring(end,aqua);
+    if(pts[anchor])guide.push(...pts[anchor].toArray(),...end.toArray());
+    if(tool==='add'&&cursor.node<0)for(const axis of [axes[i],axes[j]]){
+     guide.push(...end.clone().addScaledVector(axis,-px*15).toArray(),...end.clone().addScaledVector(axis,px*15).toArray());
+    }
+   }
+  }
+  preview(guide);plumb(drop);
+  markers.material.uniforms.size.value=dpi*(radius+6)*3.6;
+  markers.visible=count>0;markerGeo.setDrawRange(0,count);markPoints.needsUpdate=markColors.needsUpdate=true;
+  renderer.clear();renderer.render(scene,camera);
+ }
+ function request(){
+  if(!raf&&!disconnected)raf=requestAnimationFrame(()=>{raf=0;draw()});
+ }
+ function cursor(name){
+  const v=name||(opts.playback||opts.tool==='orbit'?'grab':opts.tool==='move'?'default':'crosshair');
+  if(canvas.style.cursor!==v)canvas.style.cursor=v;
+ }
+ function update(next){
+  opts={...opts,...next};
+  if(!gesture)cursor();
+  request();
+ }
+ function view(name='iso'){
+  if(name==='reset'||name==='iso'){yaw=.53;elev=.53}
+  else if(name==='xz'){yaw=0;elev=0}
+  else if(name==='xy'){yaw=0;elev=Math.PI/2}
+  else if(name==='yz'){yaw=Math.PI/2;elev=0}
+  center.set(0,0,0);zoom=1;hover=null;
+  request();
+ }
+ function position(e){
+  const box=canvas.getBoundingClientRect();return [e.clientX-box.left,e.clientY-box.top];
+ }
+ function warn(){
+  if(!skipHint)callbacks.hint?.('編集面が横向きです。面と同じ向きのビューに切り替えてください。');
+  skipHint=true;
+ }
+ function endMove(g,p,cancelled=false){
+  if(g?.moving){
+   const xyz=cancelled?g.start:place(...p,g);
+   callbacks.move?.(g.node,xyz||g.start,true);
+  }
+ }
+ function translate(dx,dy){center.addScaledVector(right,-dx*px).addScaledVector(up,dy*px)}
+ function magnify(k,x,y){
+  const prev=zoom;zoom=clamp(zoom*k,.11,18);
+  const scale=1-prev/zoom;
+  center.addScaledVector(right,(x-width/2)*px*scale).addScaledVector(up,(height/2-y)*px*scale);
+ }
+ listen('pointerdown',e=>{
+  if(e.button<0||e.button>2)return;
+  pose();const p=position(e),[x,y]=p;
+  hover=null;skipHint=false;
+  pointers.set(e.pointerId,p);
+  if(e.buttons)canvas.setPointerCapture(e.pointerId);
+  if(pointers.size>1){
+   pinch=true;endMove(gesture,gesture?.last);gesture=null;cursor('grabbing');request();return;
+  }
+  const pan=e.shiftKey||e.button>0;
+  const action=pan?'pan':opts.playback?'orbit':opts.tool;
+  const {node,edge}=hit(x,y,e.pointerType==='touch');
+  const g=gesture={id:e.pointerId,x,y,action,node,edge,last:p,unit};
+  if(node>=0&&action==='move'){
+   const k=planes[opts.plane][2];
+   g.start=opts.points[node].slice();
+   const where=onPlane(x,y,k,g.start[k]);
+   if(where)g.offset=V(...g.start).sub(where);
+  }
+  request();
+ });
+ listen('pointermove',e=>{
+  const p=position(e),[x,y]=p;
+  if(!pointers.has(e.pointerId)){
+   if(gesture||pinch||opts.playback||e.pointerType==='touch')return;
+   hover=p;
+   const h=hit(x,y);
+   cursor(h.node>=0&&opts.tool==='move'?'grab':h.node>=0||h.edge>=0?'pointer':null);
+   request();return;
+  }
+  const prev=pointers.get(e.pointerId);pointers.set(e.pointerId,p);
+  if(pinch){
+   if(pointers.size!==2)return;
+   const other=[...pointers.values()].find(q=>q!==p);
+   const a=Math.hypot(prev[0]-other[0],prev[1]-other[1]),b=Math.hypot(x-other[0],y-other[1]);
+   translate((x-prev[0])*.5,(y-prev[1])*.5);
+   if(a>7&&b>7)magnify(b/a,(x+other[0])*.5,(y+other[1])*.5);
+   pose();request();return;
+  }
+  const g=gesture;if(!g||g.id!==e.pointerId)return;
+  if(!g.dragging&&Math.hypot(x-g.x,y-g.y)<4)return;
+  g.dragging=true;cursor('grabbing');
+  const dx=x-g.last[0],dy=y-g.last[1];g.last=p;
+  if(g.node>=0&&g.action==='move'){
+   if(!g.offset){warn();return}
+   g.moving=true;
+   const xyz=place(x,y,g);
+   if(xyz)callbacks.move?.(g.node,xyz,false);
+  }else if(g.action==='pan')translate(dx,dy);
+  else{
+   yaw-=dx*.007;elev=clamp(elev+dy*.007,-Math.PI/2,Math.PI/2);
+  }
+  request();
+ });
+ function release(e){
+  if(!pointers.has(e.pointerId))return;
+  pointers.delete(e.pointerId);
+  const g=gesture,p=position(e),cancelled=e.type!=='pointerup';
+  gesture=null;cursor();request();
+  if(pinch){pinch=pointers.size>0;return}
+  if(!g)return;
+  if(g.moving){endMove(g,p,cancelled);return}
+  if(g.dragging||cancelled||opts.playback||g.action==='pan'||g.action==='orbit')return;
+  if(g.node>=0)callbacks.node?.(g.node);
+  else if(g.edge>=0)callbacks.edge?.(g.edge);
+  else if(g.action==='add'){
+   const xyz=place(g.x,g.y);
+   if(xyz)callbacks.add?.(xyz);else warn();
+  }
+ }
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])listen(name,release);
+ listen('pointerleave',()=>{hover=null;request()});
+ listen('contextmenu',e=>e.preventDefault());
+ listen('wheel',e=>{
+  e.preventDefault();if(gesture||pinch)return;
+  pose();magnify(Math.exp(-clamp(e.deltaY*(e.deltaMode?16:1),-240,240)*.0014),...position(e));request();
+ },{passive:false});
+ const observer=new ResizeObserver(request);observer.observe(canvas);
+ function dispose(){
+  if(disconnected)return;
+  disconnected=true;
+  cancelAnimationFrame(raf);observer.disconnect();listeners.forEach(off=>off());pointers.clear();
+  scene.traverse(obj=>{obj.geometry?.dispose();obj.material?.dispose();if(obj.isInstancedMesh)obj.dispose()});
+  keyTex.dispose();renderer.dispose();
+  [canvas.style.background,canvas.style.touchAction,canvas.style.cursor]=savedStyle;
+  queueMicrotask(()=>{if(!canvas.isConnected)renderer.forceContextLoss()});
+ }
+ request();
+ return {update,project,view,dispose};
+}
+</script>
+<script>/* A separate design workspace. Editing never changes the running optical experiment. */
+function mountLoom(root,back,initial){
+ 'use strict';
+ const M=LoomModel,slot='luna60-tether-editor-v1',copy=x=>JSON.parse(JSON.stringify(x));
+ const $=id=>root.querySelector('#'+id),all=sel=>[...root.querySelectorAll(sel)];
+ const num=x=>Number(x.toPrecision(4)).toLocaleString('ja',{maximumFractionDigits:6});
+ const dist=v=>Math.abs(v)>=1000?num(v/1000)+' km':num(v)+' m';
+ const force=x=>x>=.001?num(x*1e3)+' mN':x>=1e-6?num(x*1e6)+' µN':x>=1e-9?num(x*1e9)+' nN':x?num(x*1e12)+' pN':'0 N';
+ const paths={
+  line:'M2 18L22 6M7 13l2 4m5-8 2 4',triangle:'M12 3L22 20H2Z',square:'M4 4H20V20H4Z',
+  ring:'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12',cube:'M12 2L22 7V17L12 22L2 17V7ZM2 7L12 12L22 7M12 12V22',
+  blank:'M12 4V20M4 12H20',move:'M12 2V22M2 12H22M9 5L12 2L15 5M5 9L2 12L5 15M9 19L12 22L15 19M19 9L22 12L19 15',
+  add:'M6 13V21M2 17H10M10 13L16 7M21 5A3 3 0 1 1 15 5A3 3 0 1 1 21 5',
+  link:'M7 17L17 7M8 18A3 3 0 1 1 2 18A3 3 0 1 1 8 18M22 6A3 3 0 1 1 16 6A3 3 0 1 1 22 6',
+  cut:'M9 12L19 2M5 6L21 20M3 4l5 0 0 4H3ZM3 16H8V21H3ZM7 17L10 14',
+  orbit:'M7 7A7 7 0 1 1 6 16M5 10C-4 14 4 20 17 13Q24 9 21 6M2 6L7 7L7 2'
+ };
+ const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+ const tiles=(key,choices)=>Object.entries(choices).map(([k,v])=>'<button data-'+key+'="'+k+'" aria-label="'+v+'">'+svg(k)+v+'</button>').join('');
+ const row=(id,label)=>'<label class="lmAngle">'+label+'<input aria-label="'+label+'" id="lm'+id+'" type="range" min="0" max="360" step="1"><input aria-label="'+label+' 度" type="number" id="lm'+id+'N" min="0" max="360" step="1">°</label>';
+ const xyz=['X','Y','Z'],axes=['Tilt','Turn','Spin'];
+ const select=(id,options)=>'<select id="lm'+id+'">'+Object.entries(options).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select>';
+ root.innerHTML='<header><button id="lmExit">‹ 戻る</button><strong>紐の設計室</strong><small id="lmSaved"></small>'+
+  select('World',{earth:'地球 550 km',sun:'太陽 1 au'})+'<button id="lmFile">保存・読込</button></header>'+
+  '<main><section id="lmStage"><canvas id="loomCanvas" aria-label="紐と個体をつなぐ3D設計画面"></canvas>'+
+  '<div class="lmViews"><div>'+['iso','xz','xy','yz'].map((v,i)=>'<button data-camera="'+v+'">'+['斜め','XZ','XY','YZ'][i]+'</button>').join('')+'<button data-camera="reset" aria-label="視点を戻す">⟲</button></div>'+
+  '<div id="lmUndoTools"><button id="lmUndo" aria-label="元に戻す">↶</button><button id="lmRedo" aria-label="やり直す">↷</button></div></div>'+
+  '<div id="lmTools">'+tiles('tool',{move:'移動',add:'描く',link:'結ぶ',cut:'切る',orbit:'視点'})+'</div>'+
+  '<div id="lmInfo" role="status"></div><div id="lmCorner"><b id="lmCounts"></b><span id="lmMeters"></span><span id="lmScale"></span></div></section>'+
+  '<aside><section id="lmEditor"><div id="lmShapes">'+tiles('shape',M.presets)+'</div>'+
+  '<div class="lmTabs"><button data-panel="angles">全体の姿勢</button><button data-panel="nodes">個体・接続</button><button data-panel="setup">実験条件</button></div>'+
+  '<div id="lmAngles"><div class="lmActions"><button data-align="flat">軌道面に平行</button><button data-align="upright">軌道面に垂直</button><button data-align="face">進行に正対</button></div>'+
+  row('Tilt','傾き X')+row('Turn','回転 −Y')+row('Spin','向き Z')+
+  '<div class="lmActions"><button data-align="radial">直線を半径方向へ</button><button id="lmZero">姿勢を戻す</button></div>'+
+  '<small id="lmAttitude"></small><small>重心を通る X → −Y → Z 軸の順で回転。紫は最初の個体と辺です。</small></div>'+
+  '<div id="lmNodes"><div class="lmActions"><label>配置面 '+select('Plane',{xz:'XZ',xy:'XY',yz:'YZ'})+'</label><label>高さ <input id="lmSlice" type="number" value="0" step="1"></label><label><input id="lmSnap" type="checkbox" checked> 格子</label></div>'+
+  '<div class="lmXYZ">'+xyz.map(axis=>'<label>'+axis+' <input type="number" id="lm'+axis+'" step="any"></label>').join('')+'</div>'+
+  '<div class="lmActions"><button id="lmPut">座標に追加</button><button id="lmSet">選択点を移動</button><button id="lmBreak">線を終える</button></div>'+
+  '<div class="lmActions"><button id="lmSplit">全区間を二分</button><button id="lmDelete">選択点を削除</button></div>'+
+  '<small>「描く」で点を置き、始点に戻ると閉じます。「結ぶ」で2点を指定。「移動」で線を押すと中間に1体追加します。座標の単位は目盛です。</small></div>'+
+  '<div id="lmSetup"><label>1目盛の長さ '+select('Unit',{1:'1 m',10:'10 m',100:'100 m',1000:'1 km',10000:'10 km',100000:'100 km',1000000:'1,000 km'})+'</label>'+
+  '<label>紐のばね定数 '+select('K',{0:'天体ごとの初期値','1e-6':'1 µN/m','1e-8':'10 nN/m','1e-10':'0.1 nN/m'})+'</label>'+
+  '<label><input id="lmForces" type="checkbox"> 初期の相対加速度を表示</label><small id="lmConditions"></small>'+
+  '<small>円軌道に沿って回る座標で静止から開始。1体10 g。紐は質量ゼロで伸びたときだけ引きます。光圧・衝突・切断・姿勢制御は含みません。</small></div></section>'+
+  '<section id="lmResult" hidden><strong>自由に飛ばした結果</strong><div id="lmStats"></div><small id="lmWarning"></small><button id="lmCsv">軌跡・張力 CSV</button></section></aside></main>'+
+  '<footer><button class="ok" id="lmPlay">▶ 周回実験</button><button id="lmStop" hidden>編集へ</button><span id="lmStatus"></span><select id="lmSpeed" aria-label="再生倍率" hidden><option value="0.25">¼×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><input aria-label="時刻" type="range" min="0" max="1000" id="lmScrub" hidden><span id="lmTime"></span></footer>'+
+  '<section id="lmLibrary" hidden><div><strong>設計の保存</strong><p>形状・接続・姿勢・実験条件をこのブラウザーに自動保存します。複数の案を残したり、別の端末で使う場合は JSON に書き出せます。</p>'+
+  '<div class="lmActions"><button id="lmOut">JSON 書出</button><button id="lmIn">JSON 読込</button><button id="lmDone">閉じる</button></div><input id="lmInput" type="file" accept=".json,application/json" hidden><small id="lmMsg"></small></div></section>';
+ let d=M.shape(),tool='move',selected=-1,anchor=-1,panel='angles',plane='xz',slice=0;
+ let hist=[],future=[],drag=null,view,run=null,worker=null,playing=false,raf=0,index=0,closed=false;
+ let temporary='',timer=0,span=8,bounds,live=false;
+ const cv=$('loomCanvas'),storage=()=>{
+  try{localStorage.setItem(slot,JSON.stringify(d));$('lmSaved').textContent='自動保存済み'}
+  catch(e){$('lmSaved').textContent='端末保存不可・JSON書出を使用'}
+ };
+ function unpack(raw){
+  const a=M.validate(JSON.parse(raw));
+  return {version:1,name:Object.hasOwn(M.presets,a.name)?a.name:'custom',world:a.world,scale:a.scale,stiffness:a.stiffness,angles:a.angles,points:a.points,edges:a.edges};
+ }
+ try{const prior=localStorage.getItem(slot);if(prior)d=unpack(prior)}catch(e){$('lmSaved').textContent='保存データを読めません'}
+ if(initial){hist.push(copy(d));d=M.validate(initial)}
+ const click=(key,fn)=>$(key).onclick=fn;
+ const set=(id,value)=>{$(id).value=value};
+ const press=(attr,value)=>all('[data-'+attr+']').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===value));
+ const resetSelection=()=>{selected=anchor=-1};
+ const setSpan=()=>{span=Math.max(8,...d.points.map(p=>Math.hypot(...p)*2.32))};
+ function guide(){
+  const prefix=anchor<0?'':'#'+(anchor+1)+' → ';
+  $('lmInfo').textContent=temporary||(live?(run?'背景をドラッグして視点を回転':'軌道を計算中…'):({
+   move:'個体をドラッグして移動　背景で視点を回転',
+   add:prefix+'配置面を押して描く　始点で閉じる',link:prefix+(anchor<0?'結ぶ個体を2つ選択':'次の個体を選択'),
+   cut:'線を押して切断　個体を押して削除',orbit:'ドラッグで視点を回転　ピンチ・ホイールで拡大'
+  })[tool]);
+ }
+ function hint(msg){
+  temporary=msg;guide();clearTimeout(timer);timer=setTimeout(()=>{temporary='';guide()},2900);
+ }
+ function draw(){
+  const f=run?.frames[index],g=bounds;
+  const points=f?f.points.map(p=>p.map((v,i)=>v/d.scale+g.origin[i])):d.points;
+  const accels=!live&&$('lmForces').checked?M.physical(d).points.map(p=>LoomPhysics.acceleration(d.world,p)):null;
+  const reference=live;
+  view.update({points,edges:d.edges,selected:live?-1:selected,anchor:live?-1:anchor,plane:reference?'xz':plane,slice:reference?0:slice,grid:1,
+   snap:$('lmSnap').checked,span,tool:live?'orbit':tool,playback:live,tensions:f?.tensions||null,accels});
+ }
+ function sync(){
+  bounds=M.inspect(d);const g=bounds;
+  press('tool',tool);press('shape',d.name);press('panel',panel);
+  const geom=M.geometry(d),line=geom.kind==='line';
+  const angle=geom.axis?Math.acos(Math.min(1,Math.abs(geom.axis[line?0:1])))*180/Math.PI:0;
+  const perp=geom.axis&&Math.abs(geom.axis[1])>(1-1e-9);
+  const axisAligned=geom.axis&&Math.abs(geom.axis[0])>(1-1e-9);
+  const vertical=geom.axis&&Math.abs(geom.axis[2])>(1-1e-9);
+  const match=line?(axisAligned?'flat':perp?'upright':vertical?'radial':''):
+   perp?'flat':vertical?'upright':axisAligned?'face':'';
+  press('align',match);
+  const alignButton=k=>root.querySelector('[data-align='+k+']');
+  alignButton('flat').textContent=line?'進行と平行':'軌道面に平行';
+  alignButton('face').hidden=line;
+  alignButton('radial').hidden=!line;
+  $('lmAttitude').textContent=geom.kind==='empty'?'2体以上を置いてください':
+   (line?'直線と進行方向':(geom.kind==='plane'?'配置面':'設計時の基準面 XZ')+'と軌道面')+'の角度　'+angle.toFixed(1)+'°';
+  for(const k of ['Angles','Nodes','Setup'])$('lm'+k).hidden=k.toLowerCase()!==panel;
+  $('lmCounts').textContent=d.points.length+' 体　'+d.edges.length+' 区間';
+  $('lmMeters').textContent='紐の全長 '+dist(g.total*d.scale);
+  $('lmScale').textContent='1目盛 '+dist(d.scale);
+  $('lmStatus').textContent=g.parts+' 組　'+(g.isolated?'未接続 '+g.isolated+' 体':'合計 '+num(d.points.length*10)+' g');
+  $('lmUndo').disabled=!hist.length;$('lmRedo').disabled=!future.length;
+  $('lmPlay').disabled=d.points.length<2;
+  $('lmDelete').disabled=$('lmSet').disabled=selected<0;
+  $('lmBreak').disabled=anchor<0;$('lmSplit').disabled=!d.edges.length;
+  $('lmSet').textContent=selected<0?'選択点を移動':'#'+(selected+1)+' を移動';
+  if(selected>=0)xyz.forEach((a,i)=>set('lm'+a,+d.points[selected][i].toFixed(7)));
+  axes.forEach((a,i)=>{set('lm'+a,d.angles[i]);set('lm'+a+'N',d.angles[i])});
+  set('lmWorld',d.world);set('lmPlane',plane);set('lmSlice',slice);
+  if(![...$('lmUnit').options].some(o=>+o.value===d.scale))$('lmUnit').add(new Option(dist(d.scale),String(d.scale)));
+  set('lmUnit',d.scale);set('lmK',d.stiffness===0?'0':d.stiffness.toExponential(0));
+  for(const option of $('lmK').options)option.disabled=d.world==='sun'&&+option.value>1e-10;
+  $('lmConditions').textContent='ばね定数 '+force(M.physical(d).stiffness)+'/m。初期値は地球 1 µN/m、太陽 0.1 nN/m。太陽では張力の計算精度を確認した 0.1 nN/m を使います。';
+  guide();draw();
+ }
+ function commit(old){
+  if(JSON.stringify(old)===JSON.stringify(d))return;
+  hist.push(old);if(hist.length>60)hist.shift();future=[];storage();
+ }
+ function edit(change,custom=true){
+  const old=copy(d),selection=[selected,anchor];
+  try{change();if(custom)d.name='custom';M.validate(d);commit(old)}
+  catch(e){d=old;[selected,anchor]=selection;hint(e.message)}
+  sync();
+ }
+ function restore(stack,out){
+  if(!stack.length)return;
+  out.push(d);d=stack.pop();resetSelection();setSpan();storage();sync();
+ }
+ function link(i){
+  if(anchor<0||anchor===i){anchor=anchor===i?-1:i;selected=i;sync();return}
+  const exists=d.edges.some(pair=>pair.includes(i)),last=anchor;
+  edit(()=>{d.edges.push([last,i]);selected=i;anchor=tool==='link'||exists?-1:i});
+ }
+ function add(p){
+  edit(()=>{
+   const i=d.points.push(p.slice())-1;
+   if(anchor>=0)d.edges.push([anchor,i]);
+   anchor=selected=i;
+  });
+ }
+ function drop(i){edit(()=>{M.remove(d,i);resetSelection()})}
+ function node(i){
+  if(live)return;
+  if(tool==='cut')drop(i);
+  else if(tool==='link'||tool==='add')link(i);
+  else{selected=i;panel='nodes';sync()}
+ }
+ function edge(i){
+  if(live)return;
+  if(tool==='cut')edit(()=>{d.edges.splice(i,1);resetSelection()});
+  else if(tool==='move')edit(()=>{M.split(d,i);selected=d.edges[i][1]});
+ }
+ function move(i,p,final){
+  if(live||tool!=='move')return;
+  if(!drag)drag=copy(d);
+  d.points[i]=p.slice();selected=i;
+  if(final){
+   try{M.validate(d);if(M.distance(drag.points[i],p)>1e-8)d.name='custom';commit(drag)}
+   catch(e){d=drag;hint(e.message)}
+   drag=null;panel='nodes';sync();
+  }else draw();
+ }
+ function turnControl(values){
+  M.orient(d,values);sync();
+ }
+ let angleBase=null;
+ axes.forEach((a,i)=>{
+  const range=$('lm'+a),field=$('lm'+a+'N');
+  range.oninput=()=>{
+   if(!angleBase)angleBase=copy(d);
+   const angles=d.angles.slice();angles[i]=+range.value;
+   d=copy(angleBase);turnControl(angles);
+  };
+  range.onchange=()=>{if(angleBase){commit(angleBase);angleBase=null;sync()}};
+  field.onchange=()=>edit(()=>{
+   const angles=d.angles.slice();angles[i]=Math.min(360,Math.max(0,Math.round(+field.value)));M.orient(d,angles);
+  },false);
+ });
+ function pose(name){
+  edit(()=>{M.align(d,name);plane='xz';slice=0},false);
+ }
+ function changeTool(k){
+  if(live)return;
+  temporary='';tool=k;anchor=-1;
+  if(!['orbit','move'].includes(k))panel='nodes';
+  sync();
+ }
+ all('[data-tool]').forEach(b=>b.onclick=()=>changeTool(b.dataset.tool));
+ all('[data-panel]').forEach(b=>b.onclick=()=>{panel=b.dataset.panel;sync()});
+ all('[data-camera]').forEach(b=>b.onclick=()=>{
+  const cam=b.dataset.camera;
+  if(cam==='reset'){setSpan();draw()}
+  if(['xz','xy','yz'].includes(cam)&&!live){plane=cam;set('lmPlane',cam);draw()}
+  view.view(cam);
+ });
+ all('[data-shape]').forEach(b=>b.onclick=()=>{
+  edit(()=>{
+   const key=b.dataset.shape;
+   d={...M.shape(key,d.world),scale:d.scale,stiffness:d.stiffness};
+   resetSelection();plane='xz';slice=0;setSpan();
+   tool=key==='blank'?'add':'move';panel=key==='blank'?'nodes':'angles';
+   temporary='';
+  },false);
+  view.view('reset');
+ });
+ all('[data-align]').forEach(b=>b.onclick=()=>pose(b.dataset.align));
+ click('lmZero',()=>edit(()=>M.orient(d,[0,0,0]),false));click('lmUndo',()=>restore(hist,future));click('lmRedo',()=>restore(future,hist));
+ click('lmBreak',()=>{anchor=-1;sync()});click('lmDelete',()=>{if(selected>=0)drop(selected)});
+ click('lmSplit',()=>edit(()=>{M.split(d);resetSelection()}));
+ const inputPoint=()=>xyz.map(a=>+$('lm'+a).value);
+ click('lmPut',()=>add(inputPoint()));
+ click('lmSet',()=>edit(()=>{if(selected>=0)d.points[selected]=inputPoint()}));
+ $('lmSnap').onchange=draw;
+ $('lmPlane').onchange=e=>{plane=e.target.value;slice=0;sync();view.view(plane)};
+ $('lmSlice').onchange=e=>{slice=Math.min(10000,Math.max(-10000,+e.target.value));sync()};
+ $('lmWorld').onchange=e=>edit(()=>{
+  d.world=e.target.value;
+  if(d.world==='sun'&&d.stiffness>1e-10)d.stiffness=0;
+  hint('目盛の長さは共通。ばね定数は '+force(M.physical(d).stiffness)+'/m です');
+ },false);
+ $('lmUnit').onchange=e=>edit(()=>{d.scale=+e.target.value},false);
+ $('lmK').onchange=e=>edit(()=>{d.stiffness=+e.target.value},false);
+ $('lmForces').onchange=draw;
+ click('lmExit',back);
+ function file(show){$('lmLibrary').hidden=!show;$('lmMsg').textContent=''}
+ click('lmFile',()=>file(true));click('lmDone',()=>file(false));
+ function download(content,type,name){
+  const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ }
+ click('lmOut',()=>{download(JSON.stringify(d,null,2),'application/json','LUNA60-Tether.json');file(false)});
+ click('lmIn',()=>$('lmInput').click());
+ $('lmInput').onchange=async e=>{
+  const source=e.target.files[0];e.target.value='';if(!source)return;
+  try{
+   if(source.size>512000)throw Error('512 KB 以下の設計ファイルを選んでください');
+   const next=unpack(await source.text());if(closed||live)return;
+   edit(()=>{d=next;resetSelection();setSpan();tool='move';panel='angles'},false);
+   view.view('reset');file(false);
+  }catch(e){$('lmMsg').textContent='読込失敗　'+e.message}
+ };
+ const stat=(title,v)=>'<div class="def"><span>'+title+'</span><b>'+v+'</b></div>';
+ function layout(){
+  for(const id of ['lmEditor','lmTools','lmUndoTools'])$(id).hidden=live;
+  $('lmFile').disabled=$('lmWorld').disabled=live;
+  $('lmStatus').hidden=live;$('lmTime').hidden=!live;
+  $('lmStop').hidden=$('lmResult').hidden=!live;
+  $('lmScrub').hidden=$('lmSpeed').hidden=!run;
+  $('lmCsv').disabled=!run;
+  $('lmPlay').disabled=live&&!run;
+  $('lmPlay').textContent=!live?'▶ 周回実験':!run?'計算中…':playing?'Ⅱ 一時停止':'▶ 再生';
+  root.classList.toggle('lmLive',live);
+  temporary='';guide();
+ }
+ function seek(n){
+  index=Math.min(run.frames.length-1,Math.max(0,n));
+  const f=run.frames[index];
+  set('lmScrub',Math.round(1000*index/(run.frames.length-1)));
+  $('lmTime').textContent=f.time>86400?num(f.time/86400)+' 日':num(f.time)+' s';
+  const load=Math.max(0,...f.tensions);
+  const slack=d.edges.filter(([a,b],j)=>M.distance(f.points[a],f.points[b])<run.restLengths[j]*(1-1e-9)).length;
+  $('lmMeters').textContent='現在の最大張力 '+force(load);
+  $('lmScale').textContent='たるみ '+slack+' 区間';
+  $('lmStats').innerHTML=stat('現在の最大張力',force(load))+stat('全期間の最大張力',force(run.maxTension))+
+   stat('全期間の最大伸び率',num(run.maxStrain*100)+' %')+stat('計算時間（公転の 1/12）',run.duration>86400?num(run.duration/86400)+' 日':num(run.duration)+' s')+
+   stat('ばね定数',force(run.stiffness)+'/m')+stat('1体の質量','10 g');
+  draw();
+ }
+ function pause(){
+  cancelAnimationFrame(raf);raf=0;playing=false;
+ }
+ function toggle(){
+  if(playing){pause();layout();return}
+  if(index===run.frames.length-1)seek(0);
+  playing=true;layout();const last=run.frames.length-1;let clock=performance.now(),position=index;
+  const tick=now=>{
+   position+=Math.max(0,now-clock)*last/12000*(+$('lmSpeed').value);clock=now;
+   const n=Math.min(last,Math.round(position));if(index!==n)seek(n);
+   if(n===last){pause();layout()}else raf=requestAnimationFrame(tick);
+  };
+  raf=requestAnimationFrame(tick);
+ }
+ function stop(){
+  pause();if(worker)worker.terminate();worker=null;
+  live=false;run=null;index=0;layout();sync();
+ }
+ function experiment(){
+  const props=M.physical(d);
+  if(d.points.length<2)return;
+  const radius=props.world==='earth'?6921000:149597870700;
+  if(bounds.radius*d.scale/radius>.01){hint('範囲が広すぎます。「実験条件」で1目盛を短くしてください');return}
+  if(d.world==='sun'&&props.stiffness!==1e-10){hint('太陽の試験では「実験条件」で 0.1 nN/m を選んでください');return}
+  live=true;layout();draw();
+  $('lmStats').textContent='各個体の運動を計算しています…';$('lmWarning').textContent='';$('lmTime').textContent='';
+  const fail=msg=>{stop();hint(msg)};
+  const done=data=>{
+   if(closed||!live)return;
+   if(worker)worker.terminate();worker=null;
+   if(data.error){fail(data.error);return}
+   run=data;index=0;
+   $('lmWarning').textContent=(run.extentRatio>.01?'範囲が広いため近似誤差に注意。':'')+
+    '橙はその時刻に張力が強い紐、青灰は弱い紐。圧縮時は力が働きません。接触・破断は省略。最大値は計算刻み内の標本値です。';
+   seek(0);toggle();
+  };
+  const workerText=['physics','loomPhysics'].map(k=>document.getElementById(k).textContent).join('\n')+
+   '\nonmessage=e=>{try{postMessage(LoomPhysics.run(e.data))}catch(err){postMessage({error:err.message})}}';
+  const url=URL.createObjectURL(new Blob([workerText],{type:'text/javascript'}));
+  try{
+   worker=new Worker(url);worker.onmessage=e=>done(e.data);
+   worker.onerror=e=>{e.preventDefault();fail('物理計算を開始できませんでした')};worker.postMessage(props);
+  }catch(e){try{done(LoomPhysics.run(props))}catch(x){fail(x.message)}}
+  finally{URL.revokeObjectURL(url)}
+ }
+ click('lmPlay',()=>{if(run)toggle();else if(!live)experiment()});
+ click('lmStop',stop);
+ $('lmScrub').oninput=e=>{pause();layout();seek(Math.round(e.target.value*(run.frames.length-1)/1000))};
+ click('lmCsv',()=>{
+  const lines=['t_s,body,x_m,y_m,z_m,edge_from,edge_to,tension_N'];
+  for(const f of run.frames){
+   f.points.forEach((p,i)=>lines.push([f.time,i+1,...p,'','',''].join(',')));
+   d.edges.forEach(([a,b],i)=>lines.push([f.time,'','','','',a+1,b+1,f.tensions[i]].join(',')));
+  }
+  download(lines.join('\r\n')+'\r\n','text/csv','LUNA60-Tether-Run.csv');
+ });
+ function key(e){
+  if(e.key==='Escape'){
+   e.preventDefault();
+   if(!$('lmLibrary').hidden)file(false);else if(live)stop();else if(anchor>=0){anchor=-1;sync()}else back();return;
+  }
+  if(!$('lmLibrary').hidden||e.target.matches('input,select'))return;
+  if(e.code==='Space'&&!e.repeat){e.preventDefault();$('lmPlay').click();return}
+  if(live)return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$(e.shiftKey?'lmRedo':'lmUndo').click()}
+  if(e.key==='Delete'&&selected>=0)drop(selected);
+ }
+ view=loomView(cv,{node,edge,add,move,hint});
+ cv.snapshot=()=>copy({...d,selected,anchor,tool,live,index,frame:run?.frames[index]});
+ cv.project=p=>view.project(p);
+ document.addEventListener('keydown',key,true);
+ setSpan();sync();storage();
+ return ()=>{closed=true;clearTimeout(timer);document.removeEventListener('keydown',key,true);pause();worker?.terminate();view.dispose()};
 }
 </script>
 <script>/* Instrument concepts for observing a displacement shared by the entire group.
@@ -7781,7 +8990,7 @@ function sensingLab(config){
   $('senseBack').onclick=back;
   for(const b of document.querySelectorAll('[data-sense]'))b.onclick=()=>chrome(b.dataset.sense);
   const el=$('instrument');
-  if(tab==='bundle'){config.attach(mountStrings(el,state.world));return}
+  if(tab==='bundle'){config.attach(mountStrings(el,state.world,seed=>config.design(()=>chrome('bundle'),seed)));return}
   if(tab==='trace'){TraceLab.mount(el,PassiveStudy);return}
   if(tab==='relay'){optics(el);return}
   const isPin=tab==='pin',earth=state.world==='earth';
@@ -7927,18 +9136,24 @@ function emblem(m){
  '<path d="M42 52L'+x+' '+y+'" stroke-dasharray="3 3" stroke="#76f9e4"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+(r*.46)+'" stroke="#65ffdb" stroke-width="2.5"/>'+
  '<path d="M28 52L42 45L56 52L42 59Z" fill="#9ed6ff54" stroke="#9bd8ff"/><path d="M42 66l'+(-.38*m.angle)+' -14" stroke="#85ccff" stroke-width="3"/></svg>';
 }
+function design(back,seed){
+ modal('LUNA 60　/　TETHERS','紐の設計室','<div id="lm"></div>','loom');
+ cleanInspector=mountLoom($('lm'),back,seed);
+}
 function sense(back,view='chain',world='earth',unit=active()){
- sensingLab({modal,back,show:showWaves,unit,view,world,attach:f=>cleanInspector=f});
+ sensingLab({modal,back,design,show:showWaves,unit,view,world,attach:f=>cleanInspector=f});
 }
 function environments(){
  modal('LUNA 60　/　WAVE LAB','実験環境を選ぶ',
   '<div class="orbCards"><button id="earthRoute"><i class="orbEarth"></i><span>地球周回<small>高度 550 km</small></span></button><button id="sunRoute"><i class="orbSun"></i><span>太陽周回<small>距離 1 au</small></span></button></div>'+
   '<small>周回環境には、育てた個体や保存した重みを投入できます。</small>'+
+  '<button id="loomStart"><svg viewBox="0 0 48 40"><path d="M4 11L25 2L44 11L44 29L23 38L4 29ZM4 11L23 20L44 11M23 20V38M4 29L25 20L44 29M25 20V2"/><g fill="#bafff3"><circle cx="4" cy="11" r="2.5"/><circle cx="23" cy="20" r="2.5"/><circle cx="44" cy="11" r="2.5"/><circle cx="23" cy="38" r="2.5"/></g></svg><span><b>紐の設計室</b><small>自由に結ぶ　／　姿勢を変えて周回実験</small></span>›</button>'+
   '<div class="row equal minor">'+btn('stringsStart','紐の群れ')+btn('senseStart','群れの測位')+btn('traceStart','電磁波の痕跡')+'</div>'+
   '<h2>無重力でリングに挑戦</h2><small>真空　／　60 GHz　／　1体につき 2 W</small><div class="list">'+
   levels.map(({m,units})=>'<button data-level="'+m.id+'">'+emblem(m)+'<span><small class="cap">0'+m.id+'　'+['','BASIC','SHIFT','PRECISION'][m.id]+'</small><strong>'+m.name+'</strong><small>入射 '+m.angle+'°　許容 '+m.radius+' mm</small></span><em class="pass">'+
   (cleared.includes(m.id)?'✓ 達成':units.length?units.length+' 体':'挑戦　›')+'</em></button>').join('')+
   '</div><small>姿勢固定の数値実験。制限時間は40分、リングまでの高さは200 mm。入射角は ＋Z から ＋X 方向が正です。</small>','start');
+ on('loomStart',()=>design(environments));
  on('stringsStart',()=>sense(environments,'bundle'));on('senseStart',()=>sense(environments));on('traceStart',()=>sense(environments,'trace'));
  for(const id of ['earth','sun'])on(id+'Route',()=>voyage.setup(id));
  for(const b of panel.querySelectorAll('[data-level]'))b.onclick=()=>{
@@ -8380,6 +9595,7 @@ function context(x,y,id=null){
   entries.push(null);
  }
  item('orbital','地球・太陽周回に投入',()=>voyage.setup('earth'),'↗');
+ item('loomOpen','紐の設計室',()=>design(close));
  item('sense','群れの測位・受動通信',()=>sense(close));
  item('openDeck','個体ライブラリ',showDeck,'L',!u);
  if(n){

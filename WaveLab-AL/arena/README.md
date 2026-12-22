@@ -4,6 +4,12 @@
 
 HTMLをダウンロードし、WebGL 2 対応ブラウザーで開く。ネット接続は不要。統合版では「光の実験場」、幅が狭いときは「プリセット」→「光の実験場」で入る。最初に表示される環境選択から始める。
 
+## 紐の設計室
+
+[設計・編集と実験の手順](loom.md) ／ [縦画面の操作動画](LUNA60-Loom-iPhone.mp4) ／ [運動方程式と52条件の記録](loomPhysics.md)
+
+「紐の設計室」を開き、形を選ぶか「白紙」で自由に描く。「全体の姿勢」から軌道に対する向きを決めて「周回実験」を押す。「紐の群れ」の既存配列も「この配列を紐の設計室で編集」から引き継げる。自由編集は最大256体、512区間。
+
 ## 紐を何本も並べて測る
 
 [紐の群れの動画](LUNA60-Strings-iPhone.mp4) ／ [張力と測距の結果](bundle.md) ／ [152条件のCSV](bundle.csv)
@@ -69,6 +75,10 @@ HTMLをダウンロードし、WebGL 2 対応ブラウザーで開く。ネッ�
 python WaveLab-AL/arena/build.py
 python WaveLab-Studio/build.py
 node WaveLab-AL/arena/model.test.cjs
+node WaveLab-AL/arena/loomModel.test.cjs
+node WaveLab-AL/arena/loomPhysics.test.cjs --check
+python WaveLab-AL/arena/qa_loom.py
+python WaveLab-AL/arena/loom_film.py
 node WaveLab-AL/arena/experiments.cjs --check
 node WaveLab-AL/arena/school.test.cjs --check
 node WaveLab-AL/arena/orbital.test.cjs --check

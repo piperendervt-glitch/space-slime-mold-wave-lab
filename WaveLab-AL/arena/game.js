@@ -50,18 +50,24 @@ function emblem(m){
  '<path d="M42 52L'+x+' '+y+'" stroke-dasharray="3 3" stroke="#76f9e4"/><ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+(r*.46)+'" stroke="#65ffdb" stroke-width="2.5"/>'+
  '<path d="M28 52L42 45L56 52L42 59Z" fill="#9ed6ff54" stroke="#9bd8ff"/><path d="M42 66l'+(-.38*m.angle)+' -14" stroke="#85ccff" stroke-width="3"/></svg>';
 }
+function design(back,seed){
+ modal('LUNA 60　/　TETHERS','紐の設計室','<div id="lm"></div>','loom');
+ cleanInspector=mountLoom($('lm'),back,seed);
+}
 function sense(back,view='chain',world='earth',unit=active()){
- sensingLab({modal,back,show:showWaves,unit,view,world,attach:f=>cleanInspector=f});
+ sensingLab({modal,back,design,show:showWaves,unit,view,world,attach:f=>cleanInspector=f});
 }
 function environments(){
  modal('LUNA 60　/　WAVE LAB','実験環境を選ぶ',
   '<div class="orbCards"><button id="earthRoute"><i class="orbEarth"></i><span>地球周回<small>高度 550 km</small></span></button><button id="sunRoute"><i class="orbSun"></i><span>太陽周回<small>距離 1 au</small></span></button></div>'+
   '<small>周回環境には、育てた個体や保存した重みを投入できます。</small>'+
+  '<button id="loomStart"><svg viewBox="0 0 48 40"><path d="M4 11L25 2L44 11L44 29L23 38L4 29ZM4 11L23 20L44 11M23 20V38M4 29L25 20L44 29M25 20V2"/><g fill="#bafff3"><circle cx="4" cy="11" r="2.5"/><circle cx="23" cy="20" r="2.5"/><circle cx="44" cy="11" r="2.5"/><circle cx="23" cy="38" r="2.5"/></g></svg><span><b>紐の設計室</b><small>自由に結ぶ　／　姿勢を変えて周回実験</small></span>›</button>'+
   '<div class="row equal minor">'+btn('stringsStart','紐の群れ')+btn('senseStart','群れの測位')+btn('traceStart','電磁波の痕跡')+'</div>'+
   '<h2>無重力でリングに挑戦</h2><small>真空　／　60 GHz　／　1体につき 2 W</small><div class="list">'+
   levels.map(({m,units})=>'<button data-level="'+m.id+'">'+emblem(m)+'<span><small class="cap">0'+m.id+'　'+['','BASIC','SHIFT','PRECISION'][m.id]+'</small><strong>'+m.name+'</strong><small>入射 '+m.angle+'°　許容 '+m.radius+' mm</small></span><em class="pass">'+
   (cleared.includes(m.id)?'✓ 達成':units.length?units.length+' 体':'挑戦　›')+'</em></button>').join('')+
   '</div><small>姿勢固定の数値実験。制限時間は40分、リングまでの高さは200 mm。入射角は ＋Z から ＋X 方向が正です。</small>','start');
+ on('loomStart',()=>design(environments));
  on('stringsStart',()=>sense(environments,'bundle'));on('senseStart',()=>sense(environments));on('traceStart',()=>sense(environments,'trace'));
  for(const id of ['earth','sun'])on(id+'Route',()=>voyage.setup(id));
  for(const b of panel.querySelectorAll('[data-level]'))b.onclick=()=>{
@@ -503,6 +509,7 @@ function context(x,y,id=null){
   entries.push(null);
  }
  item('orbital','地球・太陽周回に投入',()=>voyage.setup('earth'),'↗');
+ item('loomOpen','紐の設計室',()=>design(close));
  item('sense','群れの測位・受動通信',()=>sense(close));
  item('openDeck','個体ライブラリ',showDeck,'L',!u);
  if(n){
