@@ -21,6 +21,8 @@ for f in ['render','map','timeline','flight','panels','presets','waves','worldsU
 # Keep the solar experiment accessible when the Studio HTML is copied alone.
 sun=(home.parent/'WaveLab-AL/sunlab/LUNA60-Solar.html').read_text(encoding='utf8')
 code='const SOLAR_STUDY='+json.dumps(sun,ensure_ascii=False).replace('<',r'\u003c')+';\n'+code
+nursery=(home.parent/'WaveLab-AL/nursery/LUNA60-Nursery.html').read_text(encoding='utf8')
+code='const NURSERY='+json.dumps(nursery,ensure_ascii=False).replace('<',r'\u003c')+';\n'+code
 assert '</script>' not in code
 sub('</body>',read('flight.in')+read('studio.in')+'<script>'+code+'\n})();</script></body>')
 out=home/'LUNA60-Studio.html'

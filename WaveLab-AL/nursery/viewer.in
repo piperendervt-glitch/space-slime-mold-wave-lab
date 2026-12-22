@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>物理生命の育成実験 ｜ LUNA 60 Wave Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.45 system-ui,"Yu Gothic UI",Meiryo,sans-serif;color:#e8f3fe;background:#060c15;--rim:#213240;--text:#a5b9cc;--ice:#69e9d5;--sun:#ffbf77;--blue:#88bafe;--panel:#0a1420;font-variant-numeric:tabular-nums}
+body,p,h1,h2,h3,dl,dd{margin:0}
+h1{font-size:17px;letter-spacing:.05em}
+button,select,input{font:inherit;color:inherit;accent-color:var(--ice);-webkit-tap-highlight-color:transparent}
+button,select{border:1px solid #2a3b4c;background:#111d2b;border-radius:8px;padding:8px 12px;cursor:pointer;white-space:nowrap;font-size:13px;min-height:36px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-offset:1px}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true]{color:var(--ice);background:#0f3235;border-color:#316b69}
+@media(hover:hover){button:hover,select:hover{border-color:#59958f;background:#193438;color:#89fce0}}
+#app{height:100vh;height:100dvh;min-height:615px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:2200px;margin:auto}
+header,nav,footer,.flex,.brand,.bar,.legend,.readout,.controls,.key,.summary,.pair,.split,.copy{display:flex;align-items:center;gap:10px}
+header,nav,footer{background:#0a131e;border-bottom:1px solid var(--rim);padding:10px clamp(16px,2vw,32px)}
+header{gap:16px}
+.brand{letter-spacing:.16em;font-size:12px;color:var(--ice);font-weight:650;border-right:1px solid var(--rim);padding-right:20px}
+.brand svg{width:35px}
+.spacer{flex:1}
+#source{display:flex;align-items:center;gap:8px;color:var(--sun);font-size:12px;font-weight:550}
+#source:before{content:"";width:8px;height:8px;border-radius:50%;background:#ffbc66;box-shadow:0 0 14px #f49338ad}
+nav{background:var(--panel);gap:20px}
+#stage{display:flex;gap:4px;margin:0;padding:3px;border:1px solid var(--rim);background:#060d16;border-radius:11px;flex:auto;max-width:1200px}
+#stage button{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;background:none;flex:1;padding:6px 4px;color:var(--text)}
+#stage button[aria-pressed=true]{color:#e4fff9;border-color:#326e69;background:#123535}
+#stage button[aria-pressed=true] b{color:var(--ice)}
+#stage b,.cap{font:650 11px/1.3 system-ui,sans-serif;letter-spacing:.08em;color:#889eb5}
+#stage button:hover{color:#d7fff7}
+.bar{min-width:0;margin-left:auto}
+#case{width:min(22vw,325px);text-overflow:ellipsis}
+.bar label{color:var(--text);font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,29%);min-height:0}
+#space{position:relative;overflow:hidden;isolation:isolate}
+#sky{display:block;width:100%;height:100%;touch-action:none;cursor:grab;position:absolute;inset:0;z-index:-1}
+#sky:active{cursor:grabbing}
+.viewtop,.viewbottom{position:absolute;left:clamp(14px,2vw,32px);right:clamp(14px,2vw,32px);display:flex;justify-content:space-between;gap:8px;align-items:flex-start;pointer-events:none;text-shadow:0 1px 7px #040c17}
+.viewtop{top:22px}
+.viewbottom{bottom:18px;align-items:center}
+.controls{gap:5px;pointer-events:auto}
+.controls button,#scale{min-height:32px;font-size:12px;padding:6px 10px;pointer-events:auto;background:#0a1421e0}
+#scale[aria-pressed=true]{color:#83f1df;background:#0b2d31e8}
+#name{font-size:20px;font-weight:650;letter-spacing:.02em;margin-top:5px}
+.cap{font-size:11px;color:#69e9d5;letter-spacing:.12em}
+#hint{color:#a2b5ca;font-size:12px;margin-top:6px}
+.legend,.key{font-size:12px;color:#b7c9d9}
+.key{gap:6px;white-space:nowrap}
+.key:before{content:"";width:16px;height:0;border-bottom:2px solid var(--ice)}
+.key.ideal:before{border-bottom:2px dashed var(--blue)}
+.key.limit:before{border-bottom:1px dashed var(--sun)}
+#legendNote{color:var(--text);font-size:11px}
+aside{min-height:0;overflow:auto;background:linear-gradient(165deg,#0e1a28,var(--panel) 45%);border-left:1px solid var(--rim);display:flex;flex-direction:column}
+#track,.body{padding:clamp(16px,2.5vh,30px) clamp(17px,1.7vw,32px)}
+#track{flex:1;display:flex;flex-direction:column;gap:clamp(10px,1.9vh,24px)}
+.readout{justify-content:space-between}
+.metric{color:var(--text);font-size:12px}
+.big{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+#distance{font-weight:500;font-size:clamp(26px,2.55vw,48px);letter-spacing:-.04em;line-height:1.2}
+.unit{font-size:14px;color:var(--text)}
+#live,#result,#split{font-size:12px;font-weight:600;color:var(--ice)}
+#live{padding:5px 9px;border-radius:6px;border:1px solid #28665f;background:#0c2b2c;white-space:nowrap}
+#live.over{color:#ffac8f;border-color:#6b433c;background:#302325}
+#result.over,.bad{color:#ffac8f}
+#result{font-size:15px}
+#split{color:var(--blue);background:#132439;border-radius:5px;padding:3px 7px}
+.plot{position:relative;flex:1;min-height:104px;max-height:31vh}
+#chart{position:absolute;display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.summary{display:grid;grid-template-columns:1.15fr 1.15fr auto;gap:8px;padding-top:14px;border-top:1px solid var(--rim)}
+dt{font-size:12px;color:#9bb2c7;margin-bottom:5px}
+dd{font-size:15px;font-weight:550}
+.actions{display:flex;gap:8px}
+.actions button{flex:auto}
+.body{border-top:1px solid var(--rim);padding-bottom:20px}
+.body h3{font-size:14px;letter-spacing:.03em}
+.headrow{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#free{color:var(--text);font-size:12px}
+#craft{width:40%;height:clamp(96px,15vh,178px)}
+.pair{margin-top:10px;gap:14px}
+.pair dl{flex:1}
+.pair div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #1d2e3c;padding:6px 0}
+.pair dd,.pair dt{font-size:12px;margin:0}
+.pair dd{font-weight:500}
+#fr,#ft{color:var(--sun)}
+footer{border-top:1px solid var(--rim);border-bottom:0;gap:14px}
+footer button{font-weight:600;font-size:15px;padding:5px;width:40px;min-height:39px}
+#play{background:var(--ice);color:#0b2731;border-color:var(--ice);display:grid;place-items:center}
+#clock{width:115px;text-align:center;font-size:14px}
+#scrub{width:0;flex:1;cursor:pointer;min-height:32px;margin:0}
+#speed{padding-left:8px}
+#span{font-size:12px;color:var(--text)}
+dialog{color:#e6f3ff;background:#0c1622;border:1px solid #314961;width:min(94vw,660px);padding:20px 24px;border-radius:16px;max-height:88dvh;overflow:auto}
+dialog::backdrop{background:#01060cc9;backdrop-filter:blur(4px)}
+dialog h2{font-size:18px}
+dialog h3{margin:16px 0 4px;color:var(--ice);font-size:14px}
+dialog p{font-size:13px;color:#c3d4e4;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}
+dialog .headrow{margin-bottom:12px}
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:12px;text-align:right}
+td,th{border-bottom:1px solid var(--rim);padding:9px 5px}
+th{color:var(--text);font-weight:500}
+td:first-child,th:first-child{text-align:left}
+td button{font-size:12px;padding:5px 9px}
+@media(max-width:1120px){
+nav{gap:12px}#stage button{gap:4px;font-size:12px;flex-direction:column;padding:3px;line-height:1.1}
+.bar label,#legendNote{display:none}#case{width:25vw}#source{font-size:11px}
+}
+@media(max-width:960px){
+header{gap:12px}.brand span{display:none}.brand{padding-right:10px}#name{font-size:16px}.controls button,#scale{font-size:11px;padding:5px 8px}.legend{gap:8px}
+#hint{display:none}main{grid-template-columns:minmax(0,1fr) 330px}
+}
+@media(max-width:745px),(max-width:950px) and (min-height:950px){
+:root{font-size:13px}
+#app{min-height:710px}
+header{padding:6px 12px;gap:9px}.brand{border:0;padding:0}.brand svg{width:27px}
+h1{font-size:15px;white-space:nowrap}#source{font-size:10px;gap:5px}
+header button{font-size:11px;padding:5px 8px;min-height:32px}
+nav{display:grid;grid-template-columns:minmax(0,1fr);padding:0 9px 7px;gap:5px}
+#stage{gap:1px;padding:2px;border-color:transparent}
+#stage button{font-size:11px;padding:4px 0;gap:2px;min-width:0;line-height:1.25;letter-spacing:-.025em}
+#stage b{font-size:10px}
+.bar{margin:0;gap:7px}.bar label{display:block;white-space:nowrap;font-size:11px}#split{font-size:11px;white-space:nowrap}#case{flex:1;width:0;font-size:12px;min-height:32px;padding:4px}
+main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(212px,1fr) auto}
+.viewtop,.viewbottom{left:12px;right:12px}
+.viewtop{top:10px}.viewbottom{bottom:9px}
+#name{margin-top:3px;font-size:15px}.cap{font-size:10px}
+.controls button,#scale{min-height:30px}
+.legend,.key{font-size:11px;gap:5px}.legend{gap:10px}
+aside{background:#0a1420;overflow:visible;display:block;border:0;border-top:1px solid var(--rim)}
+#track{display:grid;grid-template-columns:1fr auto;align-items:center;padding:9px 14px 10px;gap:6px 8px}
+.readout{grid-column:1;grid-row:1;justify-content:flex-start;gap:10px}
+#live{font-size:10px;padding:3px 6px}
+.metric{font-size:11px}.big{gap:4px}#distance{font-size:25px;line-height:1.1}.unit{font-size:12px}
+#plotkey{grid-row:1;grid-column:2;flex-direction:column;align-items:flex-end;gap:2px}
+#plotkey .key{font-size:10px}
+.plot{grid-column:1/-1;height:clamp(76px,11vh,145px);min-height:0}
+.summary{grid-column:1;grid-template-columns:1fr 1fr auto;gap:9px;border:0;padding:0}
+dt{font-size:10px;margin-bottom:2px}dd,#result{font-size:12px}
+.actions{grid-column:2;justify-self:end}
+.actions button{font-size:11px;min-height:32px;padding:5px 9px}
+#csv{display:none}
+.body{display:flex;gap:6px;align-items:center;padding:5px 14px}
+.body .headrow{display:block;min-width:71px}
+.body h3{font-size:12px}
+#free{font-size:10px}
+.pair{flex:1;margin:0;gap:10px}.pair div{padding:1px 0;border:0}
+.pair dd,.pair dt{font-size:11px}
+#craft{height:clamp(75px,10vh,122px);width:35%}
+footer{gap:7px;padding:8px 12px}
+#clock{font-size:12px;width:63px}#span{display:none}
+#speed{font-size:12px;min-height:34px;padding:4px}
+footer button{width:35px;min-height:35px}
+dialog{padding:13px}td,th{padding:7px 2px;font-size:11px}
+}
+@media(max-width:374px){
+#source,.bar label{display:none}#stage button{font-size:10px}#distance{font-size:21px}
+.actions button{padding:5px}.summary{gap:4px}dd,#result{font-size:11px}.pair{gap:3px}
+}
+@media(max-height:760px) and (min-width:746px){
+#track,.body{padding:12px 16px}#track{gap:9px}.summary{padding-top:8px}.pair div{padding:3px 0}.pair{margin-top:4px}
+}
+@media(max-height:775px) and (max-width:745px){
+#track{gap:3px;padding:6px 11px}.plot{height:73px}#craft{height:70px}#app{min-height:685px}
+}
+
+#phase{display:flex;gap:5px}
+#phase button{flex:auto;min-width:0;font-size:12px;padding:5px 11px;border-radius:7px}
+#phase span{color:var(--ice);margin-right:6px}
+#stage button[hidden]{display:none}
+#stage button{flex:1}
+#stage b{font-size:13px}
+#matrix{display:flex;align-items:center;gap:7px;margin-left:auto;border-color:#38536b}
+#matrix svg{width:16px;color:var(--ice)}
+#case{width:min(28vw,340px)}
+nav{padding-top:8px;padding-bottom:8px}
+#track{gap:clamp(7px,1.55vh,20px)}
+#metric{font-size:13px}
+#distance{font-size:clamp(26px,2.4vw,44px)}
+#reason{color:#b8cee1;font-size:13px;line-height:1.6}
+#result{font-weight:700}
+#result.over{color:#ffa886}
+#trialInfo{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--text);font-size:12px}
+#retained{color:var(--ice);font-weight:600}
+#plant{padding:16px clamp(17px,1.7vw,32px);border-top:1px solid var(--rim)}
+.tele{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 7px}
+.tele dd{font-size:13px}.tele dt{font-size:11px}
+#fr,#ft{color:var(--sun)}
+#deltaY{font-size:11px;color:#ffc580}#name{max-width:min(45vw,540px);line-height:1.32}
+#passmark{font-size:11px}
+#passmark.bad{color:#ffb296}
+#all{width:min(97vw,850px);padding:18px}
+#matrixGrid{table-layout:fixed;text-align:center}
+#matrixGrid th{text-align:center;padding:5px 0;font-size:11px}
+#matrixGrid th:first-child{width:106px}
+#matrixGrid td{padding:1px;text-align:center;border:2px solid var(--panel);height:24px}
+#matrixGrid td[data-pass]{background:#683c36;color:#ffc3aa;border-radius:4px;font-size:11px}
+#matrixGrid td[data-pass=true]{background:#195550;color:#80ffdf}
+#matrixGrid tr.current td[data-pass]{box-shadow:inset 0 0 0 1px #dceeff}
+#matrixGrid td:nth-child(6),#matrixGrid td:nth-child(10),#matrixGrid td:nth-child(14){border-left-width:4px}
+#matrixGrid button{min-height:22px;width:100%;font-size:11px;padding:2px 3px}
+#matrixGrid button span{padding-left:6px;font-size:10px;color:#9ac0d1}
+#matrixGrid tr:hover td[data-pass],#matrixGrid tr:focus-within td[data-pass]{filter:brightness(1.4)}
+#growth{padding:11px 12px;background:#102131;font-size:13px;border-radius:9px}
+#growth b{color:var(--ice)}
+#all p{font-size:12px}
+#info #save{margin-top:12px}
+#scale:disabled{opacity:.7;cursor:auto}
+@media(max-width:1120px){#phase button{padding:5px 7px}#stage button{padding:5px 0}#stage b{font-size:12px}}
+@media(max-width:960px){#phase span{display:none}header{gap:8px}#phase button{font-size:11px}#details,#matrix{font-size:12px;padding:6px 8px}.viewtop,.viewbottom{left:12px;right:12px}#name{max-width:240px}#trialInfo{font-size:11px}.tele dd{font-size:11px}}
+@media(max-width:745px),(max-width:950px) and (min-height:950px){
+#app{min-height:730px}
+header{flex-wrap:wrap;gap:5px 8px}
+#phase{order:3;flex-basis:100%;gap:3px} #phase button{flex:1}
+#phase button{font-size:11px;min-height:30px;padding:3px}
+#phase span{display:inline;margin-right:3px;font-size:10px}
+#stage button{min-height:29px}
+#matrix,#details{font-size:11px;min-height:31px;padding:4px 8px}
+#name{max-width:53vw;font-size:14px}
+#trialInfo{margin-top:4px;font-size:10px}
+#track{gap:4px 8px}
+#metric{font-size:11px}#distance{font-size:22px}
+#case{width:0}
+.plot{height:clamp(71px,10vh,131px)}
+.summary{grid-column:1/-1;grid-template-columns:1fr 1fr auto}
+.summary dt{display:inline-block;margin:0 4px 0 0;font-size:10px}
+.summary dd{display:inline-block;font-size:12px}
+#reason{grid-column:1/-1;font-size:11px;line-height:1.45}
+#plant{padding:7px 14px 8px}
+.tele{gap:4px}
+.tele dt{font-size:10px;margin:0}
+.tele dd{font-size:11px}
+#all{padding:10px}
+#matrixGrid th:first-child{width:66px}
+#matrixGrid th{font-size:9px}
+#matrixGrid button{font-size:10px;padding:1px}
+#matrixGrid button span{font-size:9px;padding-left:3px}
+#matrixGrid td{border-width:1px}
+#matrixGrid td:nth-child(6),#matrixGrid td:nth-child(10),#matrixGrid td:nth-child(14){border-left-width:2px}
+#matrixGrid td[data-pass]{font-size:9px}
+#growth{font-size:11px}
+}
+@media(max-width:374px){
+#phase span,#matrix svg{display:none}#stage b{font-size:11px}h1{font-size:13px}
+.summary dd,.summary dt{font-size:10px}.summary{gap:3px}
+#name{font-size:12px}
+}
+@media(max-height:760px) and (min-width:746px){#track{gap:7px}#plant{padding:10px 16px}.tele{gap:7px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="brand"><svg viewBox="0 0 36 34" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 22Q8 5 18 5Q29 5 30 19 Q24 33 11 29Z"/><ellipse cx="18" cy="17" rx="18" ry="6" transform="rotate(-37 18 17)"/><circle cx="18" cy="17" r="3.4" fill="currentColor"/></svg><span>LUNA 60</span></div>
+ <h1>物理生命の育成</h1>
+ <div id="phase" role="group" aria-label="学習の段階"></div>
+ <button id="matrix"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h4v4H1zm0 5h4v4H1zm0 5h4v4H1zm5-5h4v4H6zm0 5h4v4H6zm5 0h4v4h-4z"/></svg>再試験</button>
+ <button id="details">実験条件</button>
+</header>
+<nav aria-label="実験を選択">
+ <div id="stage"></div><div class="bar"><label for="case">試験条件</label><span id="split"></span><select id="case" aria-label="試験条件"></select></div>
+</nav>
+<main>
+<section id="space" aria-label="実験軌跡">
+ <canvas id="sky" aria-label="3D表示。ドラッグで回転、ホイールまたはピンチで拡大。"></canvas>
+ <div class="viewtop"><div><div class="cap" id="tag"></div><h2 id="name"></h2><div id="trialInfo"><span id="passmark"></span><span id="retained"></span></div></div>
+ <div class="controls"><button id="angle">斜め</button><button id="up">上面</button><button id="reset" title="視点を戻す" aria-label="視点を戻す">⟲</button></div></div>
+ <div class="viewbottom"><div class="legend"><span class="key">機体</span><span class="key ideal" id="ref"></span><span id="deltaY"></span><span id="legendNote">ドラッグで回転</span></div>
+ <button id="scale"></button></div>
+</section>
+<aside>
+ <section id="track">
+  <div class="readout"><div><p class="metric" id="metric">主指標</p><div class="big"><span id="distance">0</span><span class="unit" id="unit"></span></div></div></div>
+  <div class="legend" id="plotkey"><span class="key limit" id="limit"></span><span class="metric" id="axis"></span></div>
+  <div class="plot"><canvas id="chart" aria-label="主指標の時間変化。選択した時刻に移動。"></canvas></div>
+  <dl class="summary"><div><dt>最大</dt><dd id="peak"></dd></div><div><dt>終点</dt><dd id="end"></dd></div><div><dt>最終判定</dt><dd id="result"></dd></div></dl>
+  <p id="reason"></p>
+ </section>
+ <section id="plant">
+  <dl class="tele"><div><dt>姿勢角</dt><dd id="yaw"></dd></div><div><dt>温度</dt><dd id="temp"></dd></div><div><dt>照射強度比</dt><dd id="flux"></dd></div>
+  <div><dt id="radial">軸方向</dt><dd id="fr"></dd></div><div><dt id="across">横方向</dt><dd id="ft"></dd></div><div><dt>トルク</dt><dd id="torque"></dd></div></dl>
+ </section>
+</aside>
+</main>
+<footer>
+ <button id="play" aria-label="再生"></button><button id="again" aria-label="最初に戻る" title="最初に戻る">↺</button>
+ <output id="clock" for="scrub"></output><input id="scrub" type="range" min="0" max="10000" aria-label="再生位置" value="0"><span id="span"></span>
+ <select id="speed" aria-label="再生速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</footer>
+</div>
+<dialog id="info">
+ <div class="headrow"><h2 id="infoTitle"></h2><button id="close">閉じる</button></div>
+ <p id="desc"></p>
+ <h3>学習と引き継ぎ</h3><p id="growth"></p><p id="design"></p>
+ <h3>判定の読み方</h3><p id="rules"></p>
+ <h3>表示と操作</h3><p id="viewHelp"></p>
+ <p>ドラッグで視点を回転、ピンチやホイールで拡大。グラフを押すとその時刻へ移動します。緑の破線は未再生の計算結果です。標準速度は全期間を約24秒で再生します。時系列は記録点からの補間で、機体や光源の大きさは模式的です。実測や実機での自律制御の実証は含みません。</p>
+ <p><button id="save">この条件の記録を CSV 保存</button></p>
+</dialog>
+<dialog id="all"><div class="headrow"><h2>習得済み課題の再試験</h2><button id="closeAll">閉じる</button></div>
+ <p>行は各段階で選んだ設計、列は試した課題です。各行を選ぶと、その段階の記録へ戻ります。</p>
+ <table id="matrixGrid"><thead id="columns"></thead><tbody id="comparison"></tbody></table>
+ <p><span style="color:#80ffdf">○ 検証2件に成功</span>　<span style="color:#ffb296">× 1件以上失敗</span>　空欄は未試験。過去に失敗した課題も含めて再試験しています。</p>
+</dialog>
+<script id="records" type="application/json">__RECORDS__</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const data=JSON.parse(el('records').textContent), sky=el('sky'), chart=el('chart'), craft=el('craft');
+const {sin,cos,PI,hypot,min,max,abs}=Math, TAU=2*PI, rad=PI/180;
+const mint='#69efda', blue='#86baff', gold='#ffbd70', text='#acc0d5';
+const clamp=(v,a,b)=>min(b,max(a,v));
+const fmt=(n,d=2)=>n.toLocaleString('en-US',{maximumFractionDigits:d});
+
+const AU=149597870700, starts=[15,19,23,27],names=['運動','光と熱','目標復帰','重力と軌道'];
+const phaseOf=id=>starts.filter(k=>id>=k).length;
+const unitText=(x,p=3)=>{
+ const u=abs(x);
+ if(u<1e-12)return '0';
+ if(u<.0001||u>=1e7)return x.toExponential(2);
+ return fmt(x,max(0,min(7,p-1-Math.floor(Math.log10(u)))))
+};
+const signed=x=>(x>1e-12?'+':'')+unitText(x,4);
+const wrap=a=>Math.atan2(sin(a),cos(a));
+let stage,trial,caseIndex,duration,mag,fraction=0,playing=false,yaw=24,tilt=38,zoom=1,enhance=true;
+let last=0,pose,base,projection,orb=false,span,center,unit,div,clockUnit,clockDiv,closeup=false;
+const at=(arr,t)=>{
+ let i=0,j=arr.length-1;
+ while(j-i>1){const mid=(i+j)>>1;if(arr[mid][0]<=t)i=mid;else j=mid}
+ const a=arr[i],b=arr[j],p=clamp((t-a[0])/(b[0]-a[0]),0,1);
+ const row=a.map((v,k)=>k===8?v+wrap(rad*(b[k]-v))*p/rad:v+(b[k]-v)*p);
+ if(orb){
+  // The reference follows a circular arc. Interpolate in its rotating frame,
+  // not along chords, which would fabricate large radial errors at 1 au.
+  const rtn=s=>{const r=hypot(s[4],s[5]),ca=s[4]/r,sa=s[5]/r;
+   return [Math.atan2(sa,ca),ca*(s[1]-s[4])+sa*(s[2]-s[5]),ca*(s[2]-s[5])-sa*(s[1]-s[4]),r]};
+  const u=rtn(a),v=rtn(b),angle=u[0]+wrap(v[0]-u[0])*p,ca=cos(angle),sa=sin(angle);
+  const r=u[3]+(v[3]-u[3])*p,dx=u[1]+(v[1]-u[1])*p,dy=u[2]+(v[2]-u[2])*p;
+  row[4]=r*ca;row[5]=r*sa;row[1]=row[4]+ca*dx-sa*dy;row[2]=row[5]+sa*dx+ca*dy
+ }
+ if(t>=arr.at(-1)[0])return {row:arr.at(-1),i:arr.length-1};
+ return {row,i}
+};
+function canvas(node){
+ const w=node.clientWidth,h=node.clientHeight,dpr=min(devicePixelRatio||1,2.5);
+ const W=Math.round(w*dpr),H=Math.round(h*dpr);
+ if(node.width!==W||node.height!==H){node.width=W;node.height=H}
+ const c=node.getContext('2d');
+ c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);return {c,w,h,dpr}
+}
+function line(c,x,y,X,Y,color,width=1,dash=[]){
+ c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function dot(c,x,y,r,fill,stroke,width=1){
+ c.beginPath();c.arc(x,y,r,0,TAU);
+ if(fill){c.fillStyle=fill;c.fill()}
+ if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke()}
+}
+function arrow(c,x,y,dx,dy,color,sz=5){
+ if(hypot(dx,dy)<1)return;
+ line(c,x,y,x+dx,y+dy,color,1.8);
+ c.save();c.translate(x+dx,y+dy);c.rotate(Math.atan2(dy,dx));c.beginPath();
+ c.moveTo(2,0);c.lineTo(-sz,sz*.58);c.lineTo(-sz*.65,0);c.lineTo(-sz,-sz*.58);
+ c.closePath();c.fillStyle=color;c.fill();c.restore()
+}
+function label(c,str,x,y,color=text,size=11,align='left'){
+ c.font='500 '+size+'px system-ui,sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(str,x,y)
+}
+function random(seed){let a=seed;return ()=>((a=Math.imul(a,1664525)+1013904223>>>0)/4294967296)}
+// Procedural photosphere with limb darkening. The Sun is a visual marker, not to scale.
+function makeSun(){
+ const d=480,r=d/2,s=document.createElement('canvas');s.width=s.height=d;
+ const c=s.getContext('2d'),img=c.createImageData(d,d),rng=random(45);
+ const grid=Float32Array.from({length:65536},()=>rng());
+ const g=(x,y)=>grid[(x&255)+((y&255)<<8)];
+ function noise(x,y){
+  const i=Math.floor(x),j=Math.floor(y);let a=x-i,b=y-j;
+  a=a*a*(3-2*a);b=b*b*(3-2*b);
+  return ((1-a)*g(i,j)+a*g(i+1,j))*(1-b)+((1-a)*g(i,j+1)+a*g(i+1,j+1))*b
+ }
+ for(let y=0;y<d;y++)for(let x=0;x<d;x++){
+  const a=(x-r)/r,b=(y-r)/r,q=a*a+b*b;if(q>1)continue;
+  const z=Math.sqrt(1-q),u=(a+.52*z)*100+135,v=(b+.43*z)*100+123;
+  const n=.38*noise(u*.06,v*.06)+.22*noise(u*.18,v*.18)+.4*noise(u,v)+.15*rng();
+  const p=(y*d+x)*4,t=clamp(.36*z+n-.13,0,1),edge=q>.957?.35:0;
+  img.data[p]=255;img.data[p+1]=95+139*t+edge*105;img.data[p+2]=25+123*t*t+edge*140;img.data[p+3]=255
+ }
+ c.putImageData(img,0,0);return s
+}
+const sun=makeSun();
+function drawStars(c,w,h){
+ const rng=random(8412),count=Math.round(w*h/580),scale=Math.round(w*h/68000)+2;
+ const g=c.createRadialGradient(w*.55,h*.58,0,w*.55,h*.55,max(w,h)*.8);
+ g.addColorStop(0,'#0e1b2e');g.addColorStop(.56,'#070f1d');g.addColorStop(1,'#030913');
+ c.fillStyle=g;c.fillRect(0,0,w,h);
+ for(let i=0;i<scale;i++){
+  const x=rng()*w,y=.1*h+.7*x*h/w+(rng()-.5)*h*.35,r=max(w,h)*(.12+rng()*.27);
+  const fog=c.createRadialGradient(x,y,0,x,y,r);
+  fog.addColorStop(0,i%3?'#24558629':'#25396020');fog.addColorStop(1,'#1b365000');
+  c.fillStyle=fog;c.fillRect(0,0,w,h)
+ }
+ for(let i=0;i<count;i++){
+  const x=rng()*w,y=rng()*h,s=rng()**7;
+  c.globalAlpha=.12+.68*rng();
+  if(s>.86){
+   const halo=c.createRadialGradient(x,y,0,x,y,5);
+   halo.addColorStop(0,'#acdeffae');halo.addColorStop(1,'#47729800');dot(c,x,y,5,halo)
+  }
+  dot(c,x,y,.27+s*.83,i%10?'#d4e8ff':'#ffc690')
+ }
+ c.globalAlpha=1
+}
+
+let yGain=1,arc=[];
+function config(){
+ yGain=1;arc=[];
+ if(orb){
+  span=1.26*AU;center=[0,0,0];
+  const rows=trial.samples;
+  for(let i=1;i<rows.length;i++){
+    const a=rows[i-1],b=rows[i],count=Math.ceil((b[0]-a[0])/180000);
+    arc.push(Array.from({length:count},(_,k)=>at(rows,a[0]+(b[0]-a[0])*(k+1)/count).row))
+  }
+  const peak=max(...trial.samples.map(q=>hypot(q[1]-q[4],q[2]-q[5],q[3]-q[6])));
+  const ratio=min(1e6,.25*AU/max(.001,peak));
+  const base=10**Math.floor(Math.log10(ratio));
+  mag=peak<.01?1:max(1,Math.floor(ratio/base)*base);
+ }else{
+  const axes=[1,2,3].map(i=>trial.samples.flatMap(s=>[s[i],s[i+3]]));
+  center=axes.map(a=>(max(...a)+min(...a))/2);
+  span=max(.000001,...axes.map(a=>(max(...a)-min(...a))*.5))*.99;
+  if(stage.id>=23&&stage.id<=26){
+   const peak=max(...axes[1].map(abs));
+   yGain=max(1,min(1000,Math.floor(.32*span/max(peak,.000001))));
+   center[1]=0
+  }
+ }
+ el('deltaY').textContent=yGain>1?'Y ×'+yGain:''
+}
+function backdrop(w,h,dpr){
+ base=document.createElement('canvas');base.width=sky.width;base.height=sky.height;
+ const c=base.getContext('2d');c.scale(dpr,dpr);
+ const X=w*.5,Y=h*.55,sy=sin(rad*tilt),cy=cos(rad*yaw),sn=sin(rad*yaw);
+ const room=max(75,h-(w<500?108:157)),r=(orb?min(w*.49,room*.55/sy):min(w*.37,room*.4/sy))*zoom;
+ const pos=(x,y,z=0)=>[X+r*(cy*x-sn*y),Y-r*(sy*(sn*x+cy*y)+z*cos(rad*tilt))];
+ projection={pos,r,X,Y};
+ if(orb){
+  drawStars(c,w,h);
+  for(let i=0;i<24;i++){
+   const a=TAU*i/24;line(c,X,Y,...pos(cos(a),sin(a)),i%6?'#7aaed119':'#99bad13e')
+  }
+  for(let i=1;i<=5;i++)if(i!==4){
+   c.beginPath();c.ellipse(X,Y,r*i/5.04,r*sy*i/5.04,0,0,TAU);c.strokeStyle='#9acaf42b';c.stroke()
+  }
+  const R=clamp(r*.097,12,65),g=c.createRadialGradient(X,Y,R*.5,X,Y,R*4.5);
+  g.addColorStop(0,'#ffbd50fa');g.addColorStop(.22,'#f37d2c79');g.addColorStop(1,'#ff702000');
+  dot(c,X,Y,R*4.5,g);c.drawImage(sun,X-R,Y-R,2*R,2*R)
+ }else{
+  const g=c.createRadialGradient(X,Y,0,X,Y,max(w,h)*.8);
+  g.addColorStop(0,'#15324a');g.addColorStop(.5,'#091625');g.addColorStop(1,'#040b14');
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  const depth=-.24;
+  for(let j=-22;j<=22;j++){
+   const d=j*.2,alpha=j%5?'#68a6c81b':'#75bfda33';
+   line(c,...pos(d,-5,depth),...pos(d,5,depth),alpha,.85);
+   line(c,...pos(-5,d,depth),...pos(5,d,depth),alpha,.85)
+  }
+  const x=w<500?28:42,y=h-(w<500?64:84),s=w<500?19:28;
+  for(const [a,b,name,col] of [[1,0,'X',gold],[0,1,'Y',mint]]){
+   const xx=(a*cy-b*sn)*s,yy=-(a*sn+b*cy)*sy*s;
+   arrow(c,x,y,xx,yy,col,3);label(c,name,x+xx*1.36,y+yy*1.36,col,10,'center')
+  }
+ }
+}
+function point(s,ref=false){
+ return [0,1,2].map(j=>((ref?s[4+j]:orb&&enhance?s[4+j]+(s[1+j]-s[4+j])*mag:s[1+j])-center[j])*(j===1?yGain:1)/span)
+}
+function poly(c,points,fill,stroke){
+ c.beginPath();c.moveTo(...points[0]);for(const v of points.slice(1))c.lineTo(...v);c.closePath();c.fillStyle=fill;c.fill();
+ c.lineWidth=.8;c.strokeStyle=stroke;c.stroke()
+}
+function plate(c,s,anchor,size){
+ // Two phase surfaces are a schematic. The yaw, incoming flux and resultant
+ // force direction use the saved physical state. Plate scale is independent.
+ const [x,y,z]=anchor,{pos,r}=projection,a=s[8]*rad,ca=cos(a),sa=sin(a),d=size/r;
+ const P=(u,v,w)=>pos(x+d*(ca*u-sa*v),y+d*(sa*u+ca*v),z+d*w);
+ const ray=t=>pos(x+t*d,y,z);
+ if(s[12]>0){
+  c.save();c.globalAlpha=clamp(.3+.55*s[12],.25,1);
+  for(let j=-1;j<=1;j++){
+   const b=pos(x-2.6*d,y,z+j*.45*d),e=pos(x-.72*d,y,z+j*.45*d);
+   const grad=c.createLinearGradient(...b,...e);grad.addColorStop(0,'#ffaa4100');grad.addColorStop(1,'#ffd779ac');
+   line(c,...b,...e,grad,1.4)
+  }
+  const b=ray(-2.4),e=ray(-.84);arrow(c,...b,e[0]-b[0],e[1]-b[1],gold,4);
+  c.restore()
+ }
+ const order=sin(rad*yaw+a)>0?[.19,-.19]:[-.19,.19];
+ for(const [i,u] of order.entries()){
+  poly(c,[P(u,-1,-.82),P(u,1,-.82),P(u,1,.82),P(u,-1,.82)],i?'#1b485ccc':'#3062a3c5',i?'#99ffeb':'#88baff');
+  for(let k=0;k<6;k++){
+   const l=-.96+k*.32;
+   poly(c,[P(u,l,-.76),P(u,l+.24,-.76),P(u,l+.24,.76),P(u,l,.76)],i?'#63e7d974':'#9cb8ff69','#bcefff88')
+  }
+ }
+ const f=hypot(s[10],s[11]);
+ if(f>1e-12){
+  const b=pos(x,y,z),e=pos(x+2.15*d*s[10]/f,y+2.15*d*s[11]/f,z);
+  arrow(c,...b,e[0]-b[0],e[1]-b[1],gold,5)
+ }
+ dot(c,...pos(x,y,z),3,mint,'#fff')
+}
+function drawOrbit(row,idx){
+ const {c,w,h,dpr}=canvas(sky);
+ if(!base||base.width!==sky.width||base.height!==sky.height)backdrop(w,h,dpr);
+ c.drawImage(base,0,0,w,h);
+ const {pos,r,X,Y}=projection,arr=trial.samples,p=point(row),q=point(row,true);
+ const cur=pos(...p),ref=pos(...q);
+ if(!orb&&closeup){plate(c,row,[0,0,0],min(w*.16,h*.22));return}
+ if(orb){
+  c.beginPath();c.ellipse(X,Y,r/1.26,r/1.26*sin(tilt*rad),0,0,TAU);c.strokeStyle='#93c0fece';c.lineWidth=1.3;c.setLineDash([5,4]);c.stroke();c.setLineDash([])
+ }else{
+  const k=point(arr[0],true),b=point(arr.at(-1),true);
+  c.beginPath();c.moveTo(...pos(...k));
+  for(let i=1;i<arr.length;i++)c.lineTo(...pos(...point(arr[i],true)));
+  c.strokeStyle=blue;c.lineWidth=1.8;c.setLineDash([5,4]);c.stroke();c.setLineDash([]);
+  if(stage.id>=23){
+   c.beginPath();c.ellipse(...ref,9,6,0,0,TAU);c.strokeStyle=blue;c.stroke()
+  }
+  const start=pos(...point(arr[0]));dot(c,...start,3,'#0e2331',mint)
+ }
+ c.beginPath();c.moveTo(...pos(...point(arr[0])));
+ if(orb){
+  for(let j=0;j<arc.length&&j<=idx;j++){
+   for(const a of arc[j])if(a[0]<=row[0])c.lineTo(...pos(...point(a)))
+  }
+ }else for(let j=1;j<=idx;j++)c.lineTo(...pos(...point(arr[j])));
+ c.lineTo(...cur);c.lineWidth=2.25;c.strokeStyle=mint;c.shadowColor=mint;c.shadowBlur=7;c.stroke();c.shadowBlur=0;
+ line(c,...ref,...cur,'#a6c8f2',1,[2,3]);dot(c,...ref,5,'#142d4c',blue,1.6);
+ if(orb){
+  c.shadowColor=mint;c.shadowBlur=12;dot(c,...cur,6,'#53e4c5dd',mint,1);
+  c.shadowBlur=0;dot(c,...cur,3,'#e0fff9');
+ }else{
+  line(c,...cur,...pos(p[0],p[1],-.24),'#73d2c866',1,[3,3]);
+  plate(c,row,p,clamp(r*.145,15,52))
+ }
+ const side=cur[0]<w*.65?1:-1,vert=cur[1]>h*.52?-1:1,extent=orb?18:clamp(r*.21,23,72);
+ const tx=cur[0]+side*extent,ty=cur[1]+vert*extent;
+ line(c,...cur,tx,ty,'#87e9d88f');
+ label(c,'AL'+stage.id,tx+4*side,ty,mint,w<500?11:13,side===1?'left':'right')
+}
+let chartBox=null;
+function drawChart(row,idx){
+ const {c,w,h}=canvas(chart),left=1,right=w-4,top=9,bottom=h-18;
+ const limit=stage.limit,peak=max(limit,trial.metrics.peak,1e-12)*1.08,log=peak>limit*16&&limit>0;
+ el('axis').textContent=log?'対数目盛・基準 1 '+unit:'線形目盛';
+ const val=v=>log?Math.log1p(max(v,0)/div):v;
+ const X=sec=>left+(right-left)*sec/duration,Y=d=>bottom-(bottom-top)*val(d)/val(peak);
+ chartBox={left,right};const a=trial.samples;
+ for(let j=0;j<=4;j++){
+  const x=X(duration*j/4);line(c,x,top,x,bottom,'#233444',.75,[3,3]);
+  if(!j||j===4||j===2)label(c,fmt(duration*j/4/clockDiv,2)+' '+clockUnit,x,h-6,text,10,!j?'left':j===4?'right':'center')
+ }
+ line(c,0,bottom,right,bottom,'#2b3b4d');
+ line(c,0,Y(limit),right,Y(limit),gold,1,[4,4]);
+ const x=X(row[0]),y=Y(row[7]);
+ c.beginPath();c.moveTo(x,y);for(let i=idx+1;i<a.length;i++)c.lineTo(X(a[i][0]),Y(a[i][7]));
+ c.lineWidth=1.5;c.strokeStyle='#69efda88';c.setLineDash([4,3]);c.stroke();c.setLineDash([]);
+ c.beginPath();c.moveTo(0,Y(a[0][7]));for(let i=1;i<=idx;i++)c.lineTo(X(a[i][0]),Y(a[i][7]));
+ c.lineTo(x,y);c.lineWidth=2;c.strokeStyle=mint;c.stroke();
+ c.lineTo(x,bottom);c.lineTo(0,bottom);c.closePath();
+ const g=c.createLinearGradient(0,0,0,bottom);g.addColorStop(0,'#4adcc95e');g.addColorStop(1,'#4adcc906');c.fillStyle=g;c.fill();
+ line(c,x,top-3,x,bottom,'#aed3df9f',1,[2,2]);dot(c,x,y,3,mint,'#fff',1)
+}
+function frame(){
+ pose=at(trial.samples,fraction*duration);
+ const s=pose.row;
+ el('clock').textContent=fmt(s[0]/clockDiv,duration/clockDiv>100?1:2)+' '+clockUnit;
+ el('scrub').value=Math.round(fraction*10000);
+ el('distance').textContent=unitText(s[7]/div,4);el('distance').dataset.raw=s[7];
+ el('fr').textContent=signed(s[10])+' nN';el('ft').textContent=signed(s[11])+' nN';
+ el('yaw').textContent=signed(s[8])+'°';el('temp').textContent=fmt(s[9],5)+' K';
+ el('flux').textContent=fmt(s[12]*100,4)+' %';el('torque').textContent=signed(s[13])+' nN·mm';
+ drawOrbit(s,pose.i);drawChart(s,pose.i)
+}
+function distanceScale(){
+ const applied=orb?enhance&&mag>1:closeup;
+ el('scale').textContent=orb?'偏差 ×'+fmt(applied?mag:1,0):closeup?'軌跡を表示':'機体を拡大';
+ el('scale').setAttribute('aria-pressed',String(applied));el('scale').disabled=orb&&mag===1;
+}
+function play(v){
+ if(v&&fraction===1)fraction=0;
+ playing=Boolean(v);last=performance.now();
+ el('play').innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="'+
+  (playing?'M3 2h4v12H3zM9 2h4v12H9z':'M4 1 L15 8 L4 15Z')+'"/></svg>';
+ el('play').setAttribute('aria-label',playing?'一時停止':'再生')
+}
+function tick(t){
+ if(playing){
+  fraction=clamp(fraction+max(0,min(t-last,120))*Number(el('speed').value)/24000,0,1);last=t;
+  if(fraction>=1)play(false);frame()
+ }
+ requestAnimationFrame(tick)
+}
+function seek(t){play(false);fraction=clamp(Number(t),0,1);frame()}
+
+function select(id,index=2){
+ const s=data.stages.find(t=>t.id===Number(id));
+ if(!s||!Number.isInteger(index)||!s.cases[index])throw RangeError('実験または試験条件を確認してください');
+ if(!stage||orb!==(s.mode==='orbit')){yaw=s.mode==='orbit'?-24:24;tilt=38;zoom=1;closeup=false}
+ stage=s;trial=s.cases[index];caseIndex=index;duration=trial.samples.at(-1)[0];play(false);
+ orb=s.mode==='orbit';base=null;
+ [unit,div]=s.unit==='m'?(orb?['km',1000]:['mm',.001]):[s.unit,1];
+ [clockUnit,clockDiv]=orb?['日',86400]:duration>3600?['時間',3600]:['秒',1];
+ const phase=phaseOf(s.id);
+ for(const b of el('phase').children)b.setAttribute('aria-pressed',String(+b.dataset.phase===phase));
+ for(const b of el('stage').children){
+  b.hidden=phaseOf(+b.dataset.al)!==phase;
+  b.setAttribute('aria-pressed',String(+b.dataset.al===stage.id))
+ }
+ el('case').replaceChildren(...s.cases.map((u,i)=>new Option(u.split+' '+(i%2+1)+'　'+u.name,String(i))));
+ el('case').value=caseIndex;el('split').textContent='AL'+stage.id;
+ el('tag').textContent='AL'+s.id+'  /  '+['MOTION','LIGHT & HEAT','RESTORATION','GRAVITY'][phase-1];
+ el('name').textContent=s.name;
+ el('passmark').textContent='検証 '+s.cases.slice(2).filter(c=>c.passed).length+'/2';
+ el('passmark').classList.toggle('bad',!s.passed);
+ el('retained').textContent='再試験 '+s.retest.filter(Boolean).length+'/'+s.retest.length;
+ el('ref').textContent=orb?'基準円軌道':s.id<=16?'目標方向':s.id<27?'中心線':'目標点';
+ el('metric').textContent=s.metric||'主指標';el('unit').textContent=unit;
+ el('radial').textContent=orb?'外向き':'X 方向';el('across').textContent=orb?'進行方向':'Y 方向';
+ el('limit').textContent='基準 '+unitText(s.limit/div)+' '+unit;
+ el('peak').textContent=unitText(trial.metrics.peak/div,4)+' '+unit;el('end').textContent=unitText(trial.metrics.end/div,4)+' '+unit;
+ el('result').textContent=trial.passed?'成功':'失敗';el('result').classList.toggle('over',!trial.passed);
+ el('reason').textContent=trial.reason;
+ el('span').textContent=fmt(duration/clockDiv,2)+' '+clockUnit;
+ config();distanceScale();camera(yaw,tilt,zoom)
+}
+function camera(y,t,z=1){
+ yaw=Number(y);tilt=clamp(Number(t),10,90);zoom=clamp(Number(z),.5,3.5);
+ base=null;
+ el('angle').setAttribute('aria-pressed',String(tilt!==90));
+ el('up').setAttribute('aria-pressed',String(tilt===90));frame()
+}
+function state(){return {stage:stage.id,caseIndex,fraction,playing,yaw,tilt,zoom,caseCount:stage.cases.length,value:pose.row[7]}}
+function info(){
+ play(false);
+ el('infoTitle').textContent='AL'+stage.id+'　'+stage.name;
+ el('desc').textContent=stage.description;
+ el('growth').textContent='訓練時の損失（小さい方が良好）　'+unitText(stage.trainBefore,5)+' → '+unitText(stage.trainAfter,5)+'\n'+el('passmark').textContent+'　'+el('retained').textContent;
+ el('design').textContent='設計パラメーター　'+stage.genes.map(v=>unitText(v,4)).join(' / ')+'\n'+trial.split+'　'+trial.name;
+ el('rules').textContent=stage.criterion+'\n'+trial.reason+'\nグラフの橙色の線は主指標の判定基準です。終点や特定の区間のみで評価する課題、追加条件を使う課題もあります。「検証」はこの課題の未学習条件での成功件数、「再試験」は現在までの課題で検証2件とも成功した数です。失敗した課題も含めて試験を続けます。';
+ el('viewHelp').textContent=orb?'「偏差」は基準位置と機体のずれだけを強調します。太陽中心の円軌道に対応する位置からの距離を表示し、記録点間を回転座標で補間します。':'格子の上の二層は機体を表す模式図です。姿勢は記録角、橙色の矢印は入射と光圧の合力の向きです。軌跡の縮尺は条件ごとに自動調整します。「Y ×」は横変位だけを拡大した表示です。姿勢と矢印の角度は拡大しません。';
+ el('info').showModal()
+}
+function compare(){
+ play(false);
+ const top=el('columns');top.replaceChildren();
+ const head=top.insertRow();
+ for(const label of ['設計 ↓',...data.stages.map(s=>s.id)]){
+  const th=document.createElement('th');th.textContent=label;head.append(th)
+ }
+ const tbody=el('comparison');tbody.replaceChildren();
+ for(const s of data.stages){
+  const tr=tbody.insertRow(),button=document.createElement('button');
+  tr.classList.toggle('current',s.id===stage.id);
+  const count=document.createElement('span');count.textContent=s.retest.filter(Boolean).length+'/'+s.retest.length;
+  button.append('AL'+s.id,count);button.title=s.name;
+  button.setAttribute('aria-pressed',String(s.id===stage.id));button.onclick=()=>{el('all').close();select(s.id,caseIndex)};
+  tr.insertCell().appendChild(button);
+  s.retest.forEach((flag,j)=>{
+   const td=tr.insertCell();td.dataset.row=s.id;td.dataset.col=15+j;td.dataset.pass=flag;
+   td.title='AL'+s.id+' → '+data.stages[j].name;td.textContent=flag?'○':'×'
+  })
+ }
+ el('all').showModal()
+}
+function save(){
+ const lines=['seconds,x_m,y_m,z_m,target_x_m,target_y_m,target_z_m,metric_'+(stage.unit==='°'?'deg':stage.unit)+',yaw_deg,temperature_K,Fr_nN,Ft_nN,flux_relative,torque_nNmm'];
+ for(const r of trial.samples)lines.push(r.join(','));
+ const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv'}));
+ const a=document.createElement('a');a.href=url;a.download='AL'+stage.id+'-case'+(caseIndex+1)+'.csv';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+names.forEach((n,i)=>{
+ const b=document.createElement('button'),tag=document.createElement('span');
+ tag.textContent='0'+(i+1);b.dataset.phase=i+1;b.append(tag,n);
+ b.onclick=()=>select(starts[i],caseIndex);el('phase').append(b)
+});
+for(const s of data.stages){
+ const b=document.createElement('button'),tag=document.createElement('b');
+ tag.textContent='AL'+s.id;b.dataset.al=s.id;b.title=s.name;b.append(tag);
+ b.onclick=()=>select(s.id,caseIndex);el('stage').append(b)
+}
+el('case').onchange=e=>select(stage.id,+e.target.value);
+el('play').onclick=()=>play(!playing);el('again').onclick=()=>seek(0);
+el('scrub').oninput=e=>seek(+e.target.value/10000);
+el('details').onclick=info;el('close').onclick=()=>el('info').close();
+el('matrix').onclick=compare;el('closeAll').onclick=()=>el('all').close();
+el('save').onclick=save;
+el('scale').onclick=()=>{if(orb)enhance=!enhance;else closeup=!closeup;distanceScale();frame()};
+el('angle').onclick=el('reset').onclick=()=>camera(orb?-24:24,38);
+el('up').onclick=()=>camera(0,90);
+const pointers=new Map();
+function spread(){
+ const [a,b]=[...pointers.values()];
+ return max(5,hypot(a.x-b.x,a.y-b.y))
+}
+sky.onpointerdown=e=>{
+ sky.setPointerCapture(e.pointerId);
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+};
+sky.onpointermove=e=>{
+ const p=pointers.get(e.pointerId);if(!p)return;
+ const d=pointers.size===2?spread():1;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pointers.size===2)camera(yaw,tilt,zoom*spread()/d);
+ else if(pointers.size===1)camera(yaw-(e.clientX-p.x)*.45,tilt+(e.clientY-p.y)*.38,zoom)
+};
+sky.onlostpointercapture=sky.onpointercancel=sky.onpointerup=e=>pointers.delete(e.pointerId);
+sky.addEventListener('wheel',e=>{e.preventDefault();camera(yaw,tilt,zoom*Math.exp(-.0015*e.deltaY))},{passive:false});
+function seekAt(e){seek((e.clientX-chart.getBoundingClientRect().left-chartBox.left)/(chartBox.right-chartBox.left))}
+chart.onpointerdown=e=>{chart.setPointerCapture(e.pointerId);seekAt(e)};
+chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))seekAt(e)};
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('button,input,select')||document.querySelector('dialog[open]'))return;
+ if(e.code==='Space'){e.preventDefault();play(!playing)}
+ if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();seek(fraction+(e.code==='ArrowRight'?1:-1)/duration)}
+ if(e.code==='KeyF')camera(orb?-24:24,38)
+});
+
+select(26);
+new ResizeObserver(()=>{base=null;frame()}).observe(el('app'));
+window.addEventListener('resize',()=>{base=null;frame()});
+window.nursery=Object.freeze({select,seek,camera,play,state});
+requestAnimationFrame(tick)
+</script>
+</body>
+</html>

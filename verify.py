@@ -23,6 +23,10 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
     check(sun,'LUNA60-Solar.html')
     call(sun,sys.executable,'optics_test.py')
     call(sun,sys.executable,'check.py')
+    nursery = al/'nursery'
+    check(nursery,'LUNA60-Nursery.html')
+    call(nursery,sys.executable,'check.py')
+    call(nursery,sys.executable,'gravity_test.py')
     lab = al/'legacy/WaveLab'
     for test in ['physics.test.cjs', 'mesh.test.cjs', 'direction.test.cjs', 'patterns.test.cjs', 'recoil.test.cjs', 'external.test.cjs', 'sketch.test.cjs', 'illumination.test.cjs', 'bench-motion.test.cjs', 'bench-presets.test.cjs']:
         call(lab, 'node', test)
@@ -47,6 +51,11 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         out = call(studio,'node', test+'.cjs')
         assert out == (studio/'checks'/(test+'.csv')).read_bytes(), test
     if '--full' in sys.argv:
+        replay = w/'nursery-repeat'
+        for task in ('train.py','audit.py','longevity.py'):
+            call(nursery,sys.executable,task,'--out',str(replay))
+        for fn in ('results.json','training.csv','trials.csv','retests.csv','refinement.csv','controls.csv','direct.csv','longevity.csv'):
+            assert digest(nursery/fn)==digest(replay/fn), 'nursery '+fn
         call(sun,sys.executable,'optics_test.py','--train')
         fresh = w/'reproduced'
         call(sun,sys.executable,'study.py','--out',str(fresh))
@@ -59,8 +68,10 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
             rel = Path('WaveLab-Studio/checks') / ('studio-'+fn)
             assert digest(w/rel) == digest(ROOT/rel), fn
     if '--ui' in sys.argv:
+        call(nursery,sys.executable,'qa.py')
+        call(nursery,sys.executable,'studio_qa.py')
         call(sun,sys.executable,'qa.py')
         call(sun,sys.executable,'studio_qa.py')
         for test in ('vectors_qa.py','studio_qa.py','motion_qa.py','wave_flow_qa.py','recoil_qa.py','external_qa.py','bench_qa.py'):
             call(studio,sys.executable,test)
-    print('PASS six builds, dynamics, conservation, and natural-light comparisons')
+    print('PASS seven builds, dynamics, conservation, and natural-light comparisons')

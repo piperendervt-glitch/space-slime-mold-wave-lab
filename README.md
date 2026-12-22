@@ -6,6 +6,14 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 物理人工生命の育成 AL15〜32
+
+[育成実験の単体 HTML](WaveLab-AL/nursery/LUNA60-Nursery.html) ／ [50 秒の縦動画](WaveLab-AL/nursery/LUNA60-Nursery-iPhone.mp4) ／ [全課題と再学習の手順](WaveLab-AL/nursery/README.md) ／ [再試験一覧](WaveLab-AL/nursery/retests.csv)
+
+統合版の「プリセット」→「物理人工生命の培養実験 AL15〜32」を開きます。AL26 では横から 2 度外乱を加えます。熱の履歴を利用する個体が光の強度勾配を手掛かりに、中心線へ戻る様子を再生できます。右上の「再試験」では各設計が前の課題をどれだけ維持できたかを確認できます。
+
+各段階の選定直後は 18 課題中 14 課題で合格。最後の個体が再試験で合格したのは 5 課題です。AL29 の円軌道は 1 年の判定では 100 km 以内に収まりましたが、延長すると約 930 日で離脱。AL32 の 10 年試験は段階学習と直接学習の両方で失敗しました。
+
 ## 太陽光だけの軌道実験 AL9〜14
 
 [単体 HTML](WaveLab-AL/sunlab/LUNA60-Solar.html) ／ [iPhone 用の縦動画](WaveLab-AL/sunlab/LUNA60-Solar-iPhone.mp4) ／ [結果・限界・再現手順](WaveLab-AL/sunlab/README.md) ／ [全 90 件の CSV](WaveLab-AL/sunlab/trials.csv)
@@ -79,14 +87,14 @@ Wave Lab はゲーム全体の名前です。飛行は波動設計の成果を�
 
 ## 再現
 
-Windows、Python 3.12、NumPy、SciPy、Numba、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで6版を再構築し、保存した計算と照合します。
+Windows、Python 3.12、NumPy、SciPy、Numba、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで7版を再構築し、保存した計算と照合します。
 
 ~~~powershell
 python verify.py
 python verify.py --full --ui
 ~~~
 
---full は9例の形状探索、未学習400件、質量変更に加え、AL9〜14 の再学習と保存済み結果の再現を確認します。--ui は Playwright と Chrome または Chromium を使います。標準試験は保存した電磁場を使用します。GPUでの再計算と動画生成は各版の説明を参照してください。厳密な出力比較ではOS、浮動小数点演算や数値ライブラリの差が現れる場合があります。
+--full は9例の形状探索、未学習400件、質量変更に加え、AL9〜32 の再学習と保存済み結果の再現を確認します。--ui は Playwright と Chrome または Chromium を使います。標準試験は保存した電磁場を使用します。GPUでの再計算と動画生成は各版の説明を参照してください。厳密な出力比較ではOS、浮動小数点演算や数値ライブラリの差が現れる場合があります。
 
 Three.js の著作権とライセンスは [LICENSE-Three.txt](WaveLab-Studio/LICENSE-Three.txt) を参照。地球と月のテクスチャは Three.js examples の素材を使用しています。
 

@@ -96,16 +96,16 @@ function select(row){
 }
 // Keep the host flight paused behind the presets dialog and dispose of
 // the large standalone canvas/document when the user returns to flight.
-function openSolarStudy(){
+function openStudy(contents,title){
  const layer=document.createElement('dialog');
  layer.id='prSunModal';
- layer.setAttribute('aria-label','太陽光だけの軌道実験');
+ layer.setAttribute('aria-label',title);
  const close=document.createElement('button');
  close.type='button';close.textContent='‹　飛行プリセットに戻る';
  close.onclick=()=>layer.close();
  const frame=document.createElement('iframe');
- frame.title='太陽光だけの軌道実験 AL9〜14';
- frame.srcdoc=SOLAR_STUDY;
+ frame.title=title;
+ frame.srcdoc=contents;
  layer.append(close,frame);
  layer.onclose=()=>layer.remove();
  document.body.append(layer);layer.showModal()
@@ -121,7 +121,9 @@ function openPresets(filter='all',key=null){
  note(local?(canStore?'このブラウザーに条件と形状を保存します。別の端末に移すには「記録」から JSON を保存してください。':'ブラウザー保存が使えません。新しい記録はこの画面を閉じると消えます。JSON でも保存してください。'):'地球高度 550 km・許容 150 mm。判定時間内の最大偏差と初回離脱を表示します。飛行条件を選ぶと再計算します。');
  if(filter==='all'){
   $('prHead').insertAdjacentHTML('afterbegin',btn('prSunlight','太陽光だけの軌道実験　AL9〜14　↗'));
-  click('prSunlight',openSolarStudy)
+  $('prHead').insertAdjacentHTML('afterbegin',btn('prNursery','物理人工生命の培養実験　AL15〜32　↗'));
+  click('prNursery',()=>openStudy(NURSERY,'培養実験 AL15〜32'));
+  click('prSunlight',()=>openStudy(SOLAR_STUDY,'太陽光だけの軌道実験 AL9〜14'))
  }
  if(local)click('presetSave',keep);
  for(const row of list){

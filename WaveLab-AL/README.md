@@ -4,6 +4,8 @@
 
 追加実験 **[AL9〜14 太陽光だけの軌道実験](sunlab/README.md)** は [LUNA60-Solar.html](sunlab/LUNA60-Solar.html) で再生できます。統合版の「プリセット」からも開けます。
 
+[AL15〜32 物理人工生命の育成](nursery/README.md) は [LUNA60-Nursery.html](nursery/LUNA60-Nursery.html) で再生できます。単純な直進から太陽周回まで、引き継いだ個体が以前の課題に合格するか再試験しています。
+
 ## 最初に開くもの
 
 ZIP 全体を展開して LUNA60-WaveLab-AL.html を WebGL 2 が使えるブラウザーで開く。外部サーバーやライブラリのダウンロードは不要。iPhone のファイルプレビューで JavaScript が無効な場合は動画を使うか、信頼できる自分の Web 環境で HTML を Safari から開く。外部公開はしていない。
