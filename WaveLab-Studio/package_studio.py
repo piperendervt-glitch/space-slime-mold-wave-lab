@@ -28,15 +28,17 @@ with tempfile.TemporaryDirectory(prefix='luna60-check-') as work:
  def test(cmd):
   txt=sp.check_output(cmd,cwd=stage,env={**os.environ,'PYTHONUTF8':'1','PYTHONDONTWRITEBYTECODE':'1'},encoding='utf8')
   log.append(cmd[-1]+' '+txt.splitlines()[-1]);print(log[-1],flush=True)
- for js in ['physics-world-tests.cjs','studio-core-tests.cjs','studio-experiments.cjs','screen.cjs','mass.cjs']:
+ for js in ['physics-world-tests.cjs','studio-core-tests.cjs','studio-experiments.cjs','screen.cjs','mass.cjs','motion-core.test.cjs','motion-forecast.test.cjs','wave-flow-core.test.cjs']:
   test(['node',js])
+ test(['node','motion-586.cjs','--check'])
  for k in ['studio-trials.json','studio-benchmark.csv','studio-trace.csv','studio-random.csv','studio-mass.csv']:
   assert digest(stage/'checks'/k)==digest(root/'checks'/k),k
   log.append('byte match '+k)
  test([sys.executable,'build.py'])
  assert digest(stage/names[0])==digest(root/names[0])
  log.append('rebuild matches '+digest(stage/names[0]))
- test([sys.executable,'vectors_qa.py'])
+ for qa in ['vectors_qa.py','motion_qa.py','wave_flow_qa.py']:
+  test([sys.executable,qa])
  log.append('separate movie '+digest(root/names[1]))
  (stage/'checks/rebuild.txt').write_text('\n'.join(log)+'\n',encoding='utf-8')
  (stage/'SHA256SUMS.txt').write_text(''.join(digest(p)+'  '+p.relative_to(stage).as_posix()+'\n' for p in sorted(stage.rglob('*')) if p.is_file()),encoding='utf-8')

@@ -48,6 +48,7 @@ function draw(){
  let first=predicted?(predicted[1]?'再進入':'離脱')+'予測 '+fmt(predicted[0],1)+' s':last.alt<=0&&band[1]>=last.t?'衝突 '+fmt(last.t,1)+' s':'予測 '+fmt(band[1],0)+' s まで';
  $('mapNote').textContent=['','実縮尺・重なる軌道は「偏差を拡大」で確認','目標と共に回る座標系・青い球の内側が許容範囲','縦軸は同時刻の目標位置からの距離'][mode]+'\n'+(done?'判定 '+c.duration+' s　':'条件継続時　')+first;
  if(window.flight?.studio)flight.studio.hud(v,done);
+ if(window.flight?.motion)flight.motion.hud(v);
  scene(v);drawMap();strip()
 }
 function step(now){

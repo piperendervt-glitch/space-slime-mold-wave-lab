@@ -7,6 +7,7 @@ const vectorHUD=(()=>{
   sum:['光＋電波','#ff785b','nN',1e9,null],
   force:['全外力','#ff8866','nN',1e9,'F'],
   torque:['トルク','#c7a1ff','pN·m',1e12,'tau',true],
+  actual:['公転速度','#85c2ff','m/s',1,null],
   velocity:['速度差','#68ebff','mm/s',1000,'v'],
   position:['位置差','#73f6bd','mm',1000,'d'],
   spin:['角速度','#ffabc6','°/s',180/Math.PI,'w',true]
@@ -19,6 +20,7 @@ const vectorHUD=(()=>{
   beam:'外部送信機からの人工波が機体に及ぼす力です。照射の方向とは異なる場合があります。',
   force:'光圧、人工波、気体抵抗の合力です。天体の中心重力は含みません。',
   torque:'重心まわりの合トルクです。有効な外力トルクと重力勾配トルクを含みます。姿勢固定時は運動に反映しません。',
+  actual:'中心天体から見た機体の慣性速度です。目標もほぼ同じ速さで公転するため、ずれを見るには「目標との速度差」を選びます。',
   velocity:'機体の慣性速度から、同時刻の目標点の慣性速度を引いた値です。回転座標での位置差の時間微分とは異なります。',
   position:'目標点から機体への変位を、矢印の始点を重心に移して表示します。',
   spin:'慣性空間に対する機体の角速度です。右ねじの進む方向がベクトルの向きです。'
@@ -44,7 +46,7 @@ const vectorHUD=(()=>{
  // d, v and the forces are inertial. tau and w are body components.
  // Convert using the attitude or orbital angle at *each* sample first.
  function component(r,k,frame){
-  const [,,,factor,key,bodyFixed]=fields[k],p=key?V().fromArray(r[key]):V(...r.Fsolar).add(V(...r.Fbeam));
+  const [,,,factor,key,bodyFixed]=fields[k],p=k==='actual'?V(env.n*r.R[2],0,-env.n*r.R[0]).add(V(...r.v)):key?V().fromArray(r[key]):V(...r.Fsolar).add(V(...r.Fbeam));
   if(frame==='body'){
    if(!bodyFixed)p.applyQuaternion(Q().fromArray(r.q).invert())
   }else{
@@ -189,7 +191,7 @@ const vectorHUD=(()=>{
   status={...config,t,unit,current,peak,scale,past,future,before,after};
   lines.forEach((line,i)=>line(data[i]||[],before,scale,fields[keys[i]]?.[1]||'#ffffff'));
   const span=n=>fmt(n,n<1&&n>0?2:c.dt<1?1:0)+' s';
-  legend.innerHTML='<b>先端の軌跡 <small>'+frames[config.frame]+' · '+unit+'</small></b>'+
+  legend.innerHTML='<b>'+({light:'力の軌跡',actual:'公転速度',velocity:'速度差',position:'位置差',spin:'角速度',torque:'トルク'}[config.kind]||'力の軌跡')+' <small>'+frames[config.frame]+' · '+unit+'</small></b>'+
    current.map(({key,magnitude})=>'<span style="color:'+fields[key][1]+'"><i></i>'+fields[key][0]+(key==='solar'&&r.shade?'（食）':'')+'<strong>'+numeric(magnitude)+'</strong></span>').join('')+
    '<small><i></i>過去 '+span(past)+(forecast?'　<i class="prediction"></i>予測 '+span(future):'')+'</small>';
   return true
@@ -201,8 +203,8 @@ const vectorHUD=(()=>{
   start('ベクトルの軌跡');
   const r=rows[at(time)];
   const options=(items,value)=>Object.entries(items).map(([k,n])=>'<option value="'+k+'" '+(k===value?'selected':'')+'>'+n+'</option>').join('');
-  const kinds={light:'太陽光・人工波・合力',sum:'光と電波の合力',solar:'太陽光の力',beam:'人工波の力',force:'全外力（中心重力を除く）',torque:'合トルク',velocity:'目標との速度差',position:'目標との位置差',spin:'角速度'};
-  body.innerHTML='<div class="sfGrid" id="vectorSettings">'+
+  const kinds={light:'太陽光・人工波・合力',sum:'光と電波の合力',solar:'太陽光の力',beam:'人工波の力',force:'全外力（中心重力を除く）',torque:'合トルク',actual:'機体の公転速度',velocity:'目標との速度差',position:'目標との位置差',spin:'角速度'};
+  body.innerHTML=btn('motionVector','移動ベクトルを読む　›','moEntry')+'<div class="sfGrid" id="vectorSettings">'+
    '<label class="sfField">物理量<select id="vectorKind">'+options(kinds,config.kind)+'</select></label>'+
    '<label class="sfField">座標系<select id="vectorFrame">'+options(frames,config.frame)+'</select></label>'+
    '<label class="sfField">片側の長さ（秒）<input type="number" id="vectorSeconds" min="'+c.dt+'" max="86400" step="any" value="'+Math.max(c.dt,config.seconds)+'"></label>'+
@@ -210,6 +212,7 @@ const vectorHUD=(()=>{
    '<label class="sfField">XYZ 軸を表示<input type="checkbox" id="vectorAxes" '+(config.axes?'checked':'')+'></label></div>'+
    '<div id="vectorReadout"></div><p>重心からの矢印が現在値です。先端を結んだ実線は過去、破線は同じ条件で計算した予測です。どちらも保存中の計算範囲内を表示し、長い区間は片側最大 600 分割に間引きます。急な変化も計算点を直線で結びます。</p>'+
    '<p>表示区間内の最大値を基準に、すべての矢印と線を同じ倍率で拡大します。XYZ 軸は各軸の正方向にその基準長だけ伸びます。ゼロの矢印は表示しません。「波・推力」で波の重ね描きを切り替えられます。</p>';
+  click('motionVector',()=>flight.motion.open());
   function refresh(){
    const k=$('vectorKind').value,f=$('vectorFrame').value,keys=list(k),unit=fields[keys[0]][2];
    $('vectorReadout').innerHTML='<h3>'+fmt(r.t,2)+' s　·　'+frames[f]+'　（'+unit+'）</h3>'+

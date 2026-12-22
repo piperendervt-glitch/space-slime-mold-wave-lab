@@ -106,7 +106,7 @@ function fluxPanel(){
  body.innerHTML='<p>'+env.planet.name+'周回　'+fmt(v.t,2)+' s　·　'+shadowName(v)+'　·　太陽距離 '+fmt(v.au,4)+' au</p><div class="sfBoxes">'+
  cell('太陽光 · 広帯域',v.sun,outSun,sol,amber,fmt(v.irradiance,2)+' W/m²')+
  cell('人工波 · '+c.ghz+' GHz',v.beam,sum,rf,'#78e8f9',c.beam?('波長 '+fmt(299.792458/c.ghz,2)+' mm'):'送信 OFF')+
- '</div><h3 style="color:'+coral+'">光と電波の合力　'+fmt(total.length(),4)+' nN</h3>'+
+ '</div>'+btn('motionFlux','この力でどう動く？　›','moEntry')+'<h3 style="color:'+coral+'">光と電波の合力　'+fmt(total.length(),4)+' nN</h3>'+
  '<table><tr><th>慣性系 nN</th><th>X</th><th>Y</th><th>Z</th></tr>'+arr.map(([name,v])=>'<tr><td>'+name+'</td>'+v.map(x=>'<td>'+fmt(x*1e9,3)+'</td>').join('')+'</tr>').join('')+'</table>'+
  '<p>¹ 天体重力を除いた力。各波の力は入射運動量流と出射運動量流の差です。無指向に散った成分の正味の運動量をゼロと仮定しています。</p>'+
  '<h3>人工波の出射方向と電力</h3><div id="orders">'+(a.rays.filter(m=>m.power>1e-14).sort((x,y)=>y.power-x.power).map(m=>'<div><span>'+app(m)+'</span><i><i style="width:'+100*m.power/v.beam+'%"></i></i><span>'+fmt(m.power*1e3,2)+' mW</span></div>').join('')||'機体に入射する人工波はありません。')+'</div>'+
@@ -114,7 +114,7 @@ function fluxPanel(){
  '<h3>収支の確認</h3><p>吸収 '+fmt(v.abs,5)+' W　未解像散乱 '+fmt(v.scattered,5)+' W<br>エネルギー収支残差 '+Math.abs(energy).toExponential(2)+' W<br>運動量流の残差 '+balance.length().toExponential(2)+' nN</p>'+
  '<p>3D では太陽光を金、人工波の正負の位相を赤と青で示します。回折・反射・直進のうち入射の 1.2% 超の上位 5 方向を表示。位相は低速化し、波の幅・明るさ・矢印の長さを視認用に調整しています。色は電場強度の測定値ではありません。</p>';
  foot.innerHTML=btn('sunEdit','太陽光設定')+btn('beamEdit','外部照射')+btn('seeField','電場断面 · FDTD','primary');
- click('sunEdit',()=>{settings();section(1)});click('beamEdit',()=>{settings();section(2)});click('seeField',()=>fieldPanel('after'));body.scrollTop=0;
+ click('motionFlux',()=>flight.motion.open(1));click('sunEdit',()=>{settings();section(1)});click('beamEdit',()=>{settings();section(2)});click('seeField',()=>fieldPanel('after'));body.scrollTop=0;
  return {energy,impulse:balance.length(),sum}
 }
 flight.waves=(n,ph=null)=>{visualPhase=ph;waveSelect(n);draw()};

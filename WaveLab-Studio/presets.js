@@ -83,6 +83,10 @@ function select(row){
   const reason=s.impact?'天体に衝突':s.ok?'許容条件を満たしました':d.strict?'許容範囲を超過':!candidate.res.rows.at(-1).valid?'終了時に範囲外':'滞在率が不足';
   const mismatch=s.ok!==row.stats.ok||Math.abs(s.max-row.stats.max)>.001||s.first!==row.stats.first;
   $('prStats').innerHTML='<div><span>記録値</span>'+readout(row.stats)+'</div><div><span>再計算</span>'+readout(s)+'</div><small>'+(mismatch?'記録との差あり　':'')+reason+'　滞在 '+fmt(s.stay,1)+'%'+(s.back?'・再進入 '+s.back+' 回':'')+'</small>';
+  if(row.key==='after'&&!row.custom){
+   $('prActions').insertAdjacentHTML('afterbegin',btn('presetWave','586秒の波','sel'));
+   click('presetWave',()=>{loadSim(candidate,true,false,586);choose(0);draw();flight.motion.open(4)})
+  }
   click('presetRun',()=>{loadSim(candidate,true,true);closePanel()});
   click('presetCompare',()=>{loadSim(candidate,true,false);comparison()})
  }catch(e){

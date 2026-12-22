@@ -14,9 +14,10 @@
   <div id="stBox"><b id="sfState"></b><span id="sfTiny"></span></div>
   <div id="sfDist"></div>
   <div class="miniLine"><div id="sfMeter"></div></div>
-  <span id="sfTol"></span><div id="sfNow"></div><button id="studioReturn" hidden></button>
+  <span id="sfTol"></span><div id="sfNow"></div>
+  <button id="motionOpen" title="移動ベクトルと力の関係を詳しく見る"><span id="moTrend"></span><span>なぜ？ ›</span></button><button id="studioReturn" hidden></button>
  </div>
- <div id="viewTools"><button id="vectorOpen">ベクトル</button><button id="waveToggle">波・推力</button><button id="fluxOpen">内訳</button><button id="mapToggle"><i data-g="orbit"></i><span>全体マップ</span></button><button id="homeCam" title="視点を戻す"><i data-g="focus"></i></button><button id="clean" title="表示を隠す"><i data-g="eye"></i></button></div>
+ <div id="viewTools"><button id="flowOpen" title="電磁波が速度を変えるしくみ">波の流れ</button><button id="vectorOpen">ベクトル</button><button id="waveToggle">波・推力</button><button id="fluxOpen">内訳</button><button id="mapToggle"><i data-g="orbit"></i><span>全体マップ</span></button><button id="homeCam" title="視点を戻す"><i data-g="focus"></i></button><button id="clean" title="表示を隠す"><i data-g="eye"></i></button></div>
  <button id="sfMini" title="全体マップを開く"><canvas id="miniOrbit" width="510" height="270"></canvas><canvas id="miniPlot" width="510" height="278"></canvas></button>
  <div id="sfPanels">
   <div id="mapLegend"><span>目標軌道</span><span>飛行済み</span><span>移動予測</span><span>離脱</span><span>再進入</span></div>
@@ -37,7 +38,7 @@
  <div id="sfToast" hidden></div>
  <button id="sRestore">表示を戻す</button>
 </section>
-<dialog id="flightDialog">
+<dialog id="flightDialog" aria-labelledby="sfDialogName">
  <div id="dialogTop"><b id="sfDialogName"></b><button id="sfClose" aria-label="閉じる">✕</button></div>
  <div id="sfTabs"></div>
  <div id="sfBody"></div>

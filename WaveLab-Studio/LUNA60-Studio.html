@@ -229,6 +229,7 @@ body.design #al{display:none}#toAL{color:var(--accent)}
  #flightDialog #prStats{font-size:11px}
  #flightDialog #prStats small{font-size:10.5px}
  #flightDialog #prActions button:not(#presetDelete){flex:1}
+ #flightDialog #prActions:has(#presetWave) button{font-size:11px;padding-inline:3px}
  #flightDialog #pr_all,#flightDialog #pr_pass,#flightDialog #pr_fail,#flightDialog #pr_mine{font-size:11px;padding-inline:4px}
  #flightDialog #prName{font-size:16px}
 }
@@ -494,6 +495,154 @@ body.design #al{display:none}#toAL{color:var(--accent)}
 #space.map.studioTrial #mapDemo{display:none}
 @media(max-width:740px){#space.map.studioTrial #studioReturn{position:fixed;top:calc(146px + env(safe-area-inset-top));right:12px;margin:0;z-index:4}#space.map.studioTrial #mapModes{pointer-events:none}#space.map.studioTrial #mapModes button{pointer-events:auto}}
 @media(max-width:740px) and (max-height:540px) and (orientation:landscape){#space.map.studioTrial #studioReturn{top:154px}}
+#space #motionOpen{
+ pointer-events:auto; color:#d1edff; border:1px solid #99d6ea4a; border-radius:9px;
+ background:linear-gradient(115deg,#091828e8,#102638cd);backdrop-filter:blur(8px);
+ min-height:35px;margin-top:10px;gap:11px;font-size:12px;padding:7px 10px;
+}
+#moTrend{font-weight:650;border-right:1px solid #b2cce338;padding-right:10px}
+#space #motionOpen:hover{border-color:#83e1d0}
+#flightDialog button.moEntry{color:#8cead8;border:1px solid #67e9d55e;background:#123535;margin:10px 0}
+#flightDialog:has(#moShell){width:min(865px,96vw);background:linear-gradient(145deg,#102334,#0a1522 66%)}
+#flightDialog:has(#moShell) #sfTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-bottom:0;border-color:#44627977}
+#flightDialog:has(#moShell) #sfTabs button{white-space:nowrap;background:none;color:#abc5d9;border:0;border-bottom:2px solid transparent;border-radius:0;min-height:40px;font-weight:600;font-size:14px}
+#flightDialog:has(#moShell) #sfTabs button.sel{color:var(--cyan);border-color:var(--cyan);background:linear-gradient(0deg,#3cc7bd16,transparent)}
+#flightDialog:has(#moShell) :is(#sfFoot,#dialogTop){flex-shrink:0}
+#flightDialog:has(#moShell) button:disabled{opacity:.4;cursor:default}
+#flightDialog:has(#moShell) button:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+#moShell{font:500 13px/1.5 "Segoe UI","Yu Gothic UI","Meiryo",sans-serif;font-variant-numeric:tabular-nums}
+#moShell .moMeta,.moLegend,.moActions,.moClock,.moNav,.moSelect,.moChoices{display:flex;align-items:center;gap:6px}
+#moShell .moMeta{justify-content:space-between;flex-wrap:wrap;font-size:12px;letter-spacing:.04em;color:#a5c0d6;margin:0 0 14px}
+#moShell .moMeta span:first-child{font-weight:650;color:#cde2ef}
+.moSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:22px;align-items:center}
+#moShell .moSketch{position:relative;border:1px solid #334e64;border-radius:14px;background:radial-gradient(ellipse at 50% 50%,#0f2b40,#071523 75%);overflow:hidden}
+#moShell .moSketch svg{display:block;width:100%;height:auto;font:500 11px "Segoe UI","Yu Gothic UI",sans-serif}
+.moLegend{justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.moTag{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-size:12px;font-weight:600}
+.moTag:before{content:'';width:7px;height:7px;border-radius:100%;background:currentColor;flex:none}
+.moSelect{justify-content:center;gap:0;border-top:1px solid #b0cdff24}
+#flightDialog .moSelect button{flex:1;color:#9fbed6;border:0;min-height:32px;letter-spacing:.1em;border-radius:0;background:#0c1a2b;padding:5px 12px;font:600 12px "Segoe UI",sans-serif}
+#flightDialog .moSelect button.sel{color:var(--cyan);background:#2db9b61e}
+#sfBody #moShell h3{font-size:clamp(17px,2.6vw,21px);letter-spacing:.015em;margin:0 0 8px;color:#eff8ff;line-height:1.38}
+#sfBody #moShell p{font-size:13px;line-height:1.65;color:#b4ccde}
+#sfBody #moShell .moLead{font-size:14px;color:#e5f4ff}
+#sfBody #moShell .moHint{margin:14px 0 4px;font-size:12px;color:#a2bbd1}
+.moStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:15px 0;padding:12px 0;border-block:1px solid #acd4f02a}
+.moStats small,.moHow small{color:#a5bed2;display:block;font-size:12px}
+.moStats b{display:block;font-size:clamp(14px,2vw,18px);font-weight:600;line-height:1.35;margin-top:4px;overflow-wrap:anywhere}
+#moShell .moActions{margin-top:14px}
+#moShell .moActions button,#moShell .moChoices button{padding:8px;flex:1;min-width:0}
+#moShell details{margin-top:11px;border-top:1px solid #aecfea22}
+#moShell summary{padding:12px 0 4px;color:#96ebdf;cursor:pointer}
+#moShell tbody{font-family:Consolas,monospace}
+#flightDialog:has(#moShell) #sfFoot{align-items:center;display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px 20px;gap:16px}
+.moClock input[type=range]{appearance:auto;cursor:pointer;accent-color:var(--cyan);padding:0!important;min-width:40px;min-height:34px!important;width:100%;flex:1;margin:0 5px;border:none!important;background:transparent!important;touch-action:pan-y}
+#flightDialog .moClock button{min-width:35px;padding:5px;font-size:17px}
+#flightDialog .moClock output{min-width:66px;text-align:right;color:var(--cyan);font-size:13px}
+#flightDialog .moNav button{white-space:nowrap}
+.moChoices{gap:6px;margin:8px auto;max-width:550px}
+#moCard .moChoices+.moSplit{margin-top:18px}
+.moAsk,.moInsight{border-radius:14px;border:1px solid #6ccdc440;background:#0b1a29;padding:18px 20px;margin-top:16px}
+.moAsk{text-align:center}
+#moShell .moAsk small,.moAnswer{font-size:13px;color:var(--cyan);display:block;margin-bottom:6px}
+.moAsk .moChoices{margin:14px auto 3px}
+#flightDialog .moLink{border:0;background:transparent;color:#8ceadb;padding-inline:2px}
+.moHow{display:grid;grid-template-columns:36px auto;gap:10px;padding:12px 0 5px;border-top:1px solid #9ecceb2b}
+.moHow i{background:#163338;color:#7cf1df;border-radius:50%;height:32px;width:32px;display:grid;place-items:center;font:600 15px "Segoe UI",sans-serif}
+.moHow b,.moInsight b{font-size:15px;font-weight:600}
+.moInsight{margin-top:6px;padding:12px 15px}
+#sfBody #moShell .moInsight p{margin:4px 0}
+@media(max-width:740px){
+ #space #motionOpen{margin-top:5px;min-height:30px;padding:6px 8px;font-size:11px;gap:7px}
+ #moTrend{padding-right:7px}
+ #space.map #motionOpen{display:none}
+ #flightDialog:has(#moShell) #sfFoot{display:flex;gap:6px;padding:8px 13px}
+ #flightDialog:has(#moShell) #sfTabs{padding:0 10px;gap:0}
+ #flightDialog:has(#moShell) #sfTabs button{font-size:12px;padding:7px 3px;min-height:36px}
+ #flightDialog .moNav,#flightDialog .moClock{width:100%}
+ #flightDialog .moNav button{flex:1;padding:8px 4px}
+ #flightDialog .moNav .primary{flex:1.2}
+ .moSplit{grid-template-columns:minmax(0,1fr);gap:12px}
+ .moVisual{width:100%;max-width:428px;margin:0 auto}
+ #moShell .moMeta{font-size:11px;letter-spacing:0;margin-bottom:8px}
+ #moShell .moLegend{margin-top:7px;gap:11px}
+ #moShell .moStats{margin:8px 0;padding:8px 0;gap:7px}
+ #sfBody #moShell p,#moShell .moTag{font-size:12px}
+ #sfBody #moShell .moLead{font-size:13px}
+ #sfBody #moShell h3{margin-bottom:4px}
+ #moShell .moActions{margin-top:9px}
+ .moAsk{padding:15px 9px}
+ #moShell .moChoices button{padding:8px 2px}
+ #sfBody #moShell .moHint{margin-top:9px;font-size:11px}
+}
+@media(max-width:375px){
+ #space #motionOpen{font-size:10px;margin-top:4px;padding:5px 6px}
+ #flightDialog:has(#moShell) #sfTabs button{font-size:11px;padding:5px 1px}
+ #flightDialog .moNav button,.moHow small,.moStats small,#moShell .moChoices button{font-size:11px}
+ #moShell .moMeta{font-size:10px}
+ .moHow{grid-template-columns:28px auto}
+ .moHow i{width:26px;height:26px}
+ #sfBody #moShell table{font-size:10px}
+}
+@media(max-height:600px) and (orientation:landscape){
+ #flightDialog:has(#moShell) #sfFoot{display:grid;gap:8px;padding:5px 10px}
+ .moNav button{font-size:11px!important;flex:none!important}
+ #flightDialog:has(#moShell) #dialogTop{padding:3px 10px}
+ #flightDialog:has(#moShell) #sfTabs button{min-height:29px;font-size:12px}
+ #space #motionOpen{margin-top:2px;min-height:27px;padding:4px 7px}
+ .moSplit{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ #space.vectorMode:not(.map):not(.minimal) #vectorKey,#space.radiation:not(.map):not(.minimal) #radiationKey{right:12px;left:auto;bottom:68px}
+ #space #sfTol{display:none}
+ #space #viewTools #flowOpen{order:2}
+ #space:not(.map) #viewTools{max-width:calc(100vw - 212px);flex-wrap:wrap;justify-content:flex-end}
+}
+#space #viewTools #flowOpen{border-color:#64ede578;background:#10333de6;color:#8ff8ec;order:7}
+#space.map #viewTools #flowOpen{display:none}
+@media(min-width:741px) and (max-width:920px){
+ #space:not(.map) #viewTools{max-width:calc(100vw - 268px);flex-wrap:wrap;justify-content:flex-end}
+}
+@media(min-height:581px) and (max-height:690px) and (min-width:741px){
+ #space #sfTol{display:none}
+ #space #flightInfo{top:82px;transform-origin:top left;transform:scale(.85)}
+ #space #motionOpen{margin-top:4px}
+}
+@media(max-height:390px) and (max-width:655px) and (orientation:landscape){
+ #space:not(.map) #viewTools{max-width:calc(100vw - 170px)}
+ #space #viewTools button{min-height:28px;font-size:11px;padding:5px}
+ #space #sfNow{display:none}
+}
+
+#flightDialog:has(#flowStage){width:min(1010px,96vw)}
+#flowStage{position:relative;isolation:isolate;aspect-ratio:1.38;touch-action:none;cursor:grab;background:radial-gradient(ellipse at center,#0c1a2e,#030814 72%);outline-color:#80e7f3}
+#flowStage:active{cursor:grabbing}
+#flowStage small{position:absolute;inset:8px auto auto 9px;color:#b4d3ec;pointer-events:none;background:#071521c4;border-radius:5px;padding:2px 5px;font:500 10px/1.5 "Yu Gothic UI",sans-serif}
+#flowStage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+#flowSplit{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.flowTools,.flowLabels{display:flex;gap:5px;justify-content:space-between}
+.flowTools{margin-bottom:14px}
+#flowSplit .flowTools button{flex:1;font-size:12px;min-height:33px;padding:7px 4px}
+#flowSplit .moLegend{margin:7px auto 0}
+#flowSplit .moStats{margin:8px 0}
+#flowSplit #flowSamples{display:block;width:100%;margin:12px 0 3px}
+.flowLabels{font-size:11px;color:#aed4e6}
+#flightDialog #flowSplit .moSelect button{font-family:inherit}
+@media(max-width:740px) and (orientation:portrait), (max-width:560px){
+ #flowSplit{grid-template-columns:minmax(0,1fr);gap:9px}
+ #flowSplit .flowTools{margin-bottom:10px}
+ #flowSplit .moStats{padding:6px 0}
+ #sfBody #flowSplit p{margin:4px 0}
+ #flowSplit .moActions{margin-top:7px}
+ #flowSplit .moLegend{margin-top:5px}
+ #flowSplit .flowTools{margin-bottom:6px}
+ #flowSplit .moStats{padding:5px 0;margin:6px 0}
+ #flowSplit .flowView{width:100%;max-width:440px;margin:auto}
+ #flowStage{aspect-ratio:1.45}
+}
+@media(max-height:600px) and (orientation:landscape) and (min-width:561px){
+ #flowSplit{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start}
+ #flowSplit .flowView{position:sticky;top:0}
+ #flowSplit #flowStage{max-height:55vh}
+}
 </style></head>
 <body class="inFlight">
 <header><button id="toAL">実験へ</button>
@@ -6205,9 +6354,10 @@ const initialMode=Math.max(0,Math.min(10,(parseInt(location.hash.slice(1),10)||1
   <div id="stBox"><b id="sfState"></b><span id="sfTiny"></span></div>
   <div id="sfDist"></div>
   <div class="miniLine"><div id="sfMeter"></div></div>
-  <span id="sfTol"></span><div id="sfNow"></div><button id="studioReturn" hidden></button>
+  <span id="sfTol"></span><div id="sfNow"></div>
+  <button id="motionOpen" title="移動ベクトルと力の関係を詳しく見る"><span id="moTrend"></span><span>なぜ？ ›</span></button><button id="studioReturn" hidden></button>
  </div>
- <div id="viewTools"><button id="vectorOpen">ベクトル</button><button id="waveToggle">波・推力</button><button id="fluxOpen">内訳</button><button id="mapToggle"><i data-g="orbit"></i><span>全体マップ</span></button><button id="homeCam" title="視点を戻す"><i data-g="focus"></i></button><button id="clean" title="表示を隠す"><i data-g="eye"></i></button></div>
+ <div id="viewTools"><button id="flowOpen" title="電磁波が速度を変えるしくみ">波の流れ</button><button id="vectorOpen">ベクトル</button><button id="waveToggle">波・推力</button><button id="fluxOpen">内訳</button><button id="mapToggle"><i data-g="orbit"></i><span>全体マップ</span></button><button id="homeCam" title="視点を戻す"><i data-g="focus"></i></button><button id="clean" title="表示を隠す"><i data-g="eye"></i></button></div>
  <button id="sfMini" title="全体マップを開く"><canvas id="miniOrbit" width="510" height="270"></canvas><canvas id="miniPlot" width="510" height="278"></canvas></button>
  <div id="sfPanels">
   <div id="mapLegend"><span>目標軌道</span><span>飛行済み</span><span>移動予測</span><span>離脱</span><span>再進入</span></div>
@@ -6228,7 +6378,7 @@ const initialMode=Math.max(0,Math.min(10,(parseInt(location.hash.slice(1),10)||1
  <div id="sfToast" hidden></div>
  <button id="sRestore">表示を戻す</button>
 </section>
-<dialog id="flightDialog">
+<dialog id="flightDialog" aria-labelledby="sfDialogName">
  <div id="dialogTop"><b id="sfDialogName"></b><button id="sfClose" aria-label="閉じる">✕</button></div>
  <div id="sfTabs"></div>
  <div id="sfBody"></div>
@@ -7108,6 +7258,7 @@ function draw(){
  let first=predicted?(predicted[1]?'再進入':'離脱')+'予測 '+fmt(predicted[0],1)+' s':last.alt<=0&&band[1]>=last.t?'衝突 '+fmt(last.t,1)+' s':'予測 '+fmt(band[1],0)+' s まで';
  $('mapNote').textContent=['','実縮尺・重なる軌道は「偏差を拡大」で確認','目標と共に回る座標系・青い球の内側が許容範囲','縦軸は同時刻の目標位置からの距離'][mode]+'\n'+(done?'判定 '+c.duration+' s　':'条件継続時　')+first;
  if(window.flight?.studio)flight.studio.hud(v,done);
+ if(window.flight?.motion)flight.motion.hud(v);
  scene(v);drawMap();strip()
 }
 function step(now){
@@ -7527,6 +7678,10 @@ function select(row){
   const reason=s.impact?'天体に衝突':s.ok?'許容条件を満たしました':d.strict?'許容範囲を超過':!candidate.res.rows.at(-1).valid?'終了時に範囲外':'滞在率が不足';
   const mismatch=s.ok!==row.stats.ok||Math.abs(s.max-row.stats.max)>.001||s.first!==row.stats.first;
   $('prStats').innerHTML='<div><span>記録値</span>'+readout(row.stats)+'</div><div><span>再計算</span>'+readout(s)+'</div><small>'+(mismatch?'記録との差あり　':'')+reason+'　滞在 '+fmt(s.stay,1)+'%'+(s.back?'・再進入 '+s.back+' 回':'')+'</small>';
+  if(row.key==='after'&&!row.custom){
+   $('prActions').insertAdjacentHTML('afterbegin',btn('presetWave','586秒の波','sel'));
+   click('presetWave',()=>{loadSim(candidate,true,false,586);choose(0);draw();flight.motion.open(4)})
+  }
   click('presetRun',()=>{loadSim(candidate,true,true);closePanel()});
   click('presetCompare',()=>{loadSim(candidate,true,false);comparison()})
  }catch(e){
@@ -7671,7 +7826,7 @@ function fluxPanel(){
  body.innerHTML='<p>'+env.planet.name+'周回　'+fmt(v.t,2)+' s　·　'+shadowName(v)+'　·　太陽距離 '+fmt(v.au,4)+' au</p><div class="sfBoxes">'+
  cell('太陽光 · 広帯域',v.sun,outSun,sol,amber,fmt(v.irradiance,2)+' W/m²')+
  cell('人工波 · '+c.ghz+' GHz',v.beam,sum,rf,'#78e8f9',c.beam?('波長 '+fmt(299.792458/c.ghz,2)+' mm'):'送信 OFF')+
- '</div><h3 style="color:'+coral+'">光と電波の合力　'+fmt(total.length(),4)+' nN</h3>'+
+ '</div>'+btn('motionFlux','この力でどう動く？　›','moEntry')+'<h3 style="color:'+coral+'">光と電波の合力　'+fmt(total.length(),4)+' nN</h3>'+
  '<table><tr><th>慣性系 nN</th><th>X</th><th>Y</th><th>Z</th></tr>'+arr.map(([name,v])=>'<tr><td>'+name+'</td>'+v.map(x=>'<td>'+fmt(x*1e9,3)+'</td>').join('')+'</tr>').join('')+'</table>'+
  '<p>¹ 天体重力を除いた力。各波の力は入射運動量流と出射運動量流の差です。無指向に散った成分の正味の運動量をゼロと仮定しています。</p>'+
  '<h3>人工波の出射方向と電力</h3><div id="orders">'+(a.rays.filter(m=>m.power>1e-14).sort((x,y)=>y.power-x.power).map(m=>'<div><span>'+app(m)+'</span><i><i style="width:'+100*m.power/v.beam+'%"></i></i><span>'+fmt(m.power*1e3,2)+' mW</span></div>').join('')||'機体に入射する人工波はありません。')+'</div>'+
@@ -7679,7 +7834,7 @@ function fluxPanel(){
  '<h3>収支の確認</h3><p>吸収 '+fmt(v.abs,5)+' W　未解像散乱 '+fmt(v.scattered,5)+' W<br>エネルギー収支残差 '+Math.abs(energy).toExponential(2)+' W<br>運動量流の残差 '+balance.length().toExponential(2)+' nN</p>'+
  '<p>3D では太陽光を金、人工波の正負の位相を赤と青で示します。回折・反射・直進のうち入射の 1.2% 超の上位 5 方向を表示。位相は低速化し、波の幅・明るさ・矢印の長さを視認用に調整しています。色は電場強度の測定値ではありません。</p>';
  foot.innerHTML=btn('sunEdit','太陽光設定')+btn('beamEdit','外部照射')+btn('seeField','電場断面 · FDTD','primary');
- click('sunEdit',()=>{settings();section(1)});click('beamEdit',()=>{settings();section(2)});click('seeField',()=>fieldPanel('after'));body.scrollTop=0;
+ click('motionFlux',()=>flight.motion.open(1));click('sunEdit',()=>{settings();section(1)});click('beamEdit',()=>{settings();section(2)});click('seeField',()=>fieldPanel('after'));body.scrollTop=0;
  return {energy,impulse:balance.length(),sum}
 }
 flight.waves=(n,ph=null)=>{visualPhase=ph;waveSelect(n);draw()};
@@ -7909,6 +8064,7 @@ const vectorHUD=(()=>{
   sum:['光＋電波','#ff785b','nN',1e9,null],
   force:['全外力','#ff8866','nN',1e9,'F'],
   torque:['トルク','#c7a1ff','pN·m',1e12,'tau',true],
+  actual:['公転速度','#85c2ff','m/s',1,null],
   velocity:['速度差','#68ebff','mm/s',1000,'v'],
   position:['位置差','#73f6bd','mm',1000,'d'],
   spin:['角速度','#ffabc6','°/s',180/Math.PI,'w',true]
@@ -7921,6 +8077,7 @@ const vectorHUD=(()=>{
   beam:'外部送信機からの人工波が機体に及ぼす力です。照射の方向とは異なる場合があります。',
   force:'光圧、人工波、気体抵抗の合力です。天体の中心重力は含みません。',
   torque:'重心まわりの合トルクです。有効な外力トルクと重力勾配トルクを含みます。姿勢固定時は運動に反映しません。',
+  actual:'中心天体から見た機体の慣性速度です。目標もほぼ同じ速さで公転するため、ずれを見るには「目標との速度差」を選びます。',
   velocity:'機体の慣性速度から、同時刻の目標点の慣性速度を引いた値です。回転座標での位置差の時間微分とは異なります。',
   position:'目標点から機体への変位を、矢印の始点を重心に移して表示します。',
   spin:'慣性空間に対する機体の角速度です。右ねじの進む方向がベクトルの向きです。'
@@ -7946,7 +8103,7 @@ const vectorHUD=(()=>{
  // d, v and the forces are inertial. tau and w are body components.
  // Convert using the attitude or orbital angle at *each* sample first.
  function component(r,k,frame){
-  const [,,,factor,key,bodyFixed]=fields[k],p=key?V().fromArray(r[key]):V(...r.Fsolar).add(V(...r.Fbeam));
+  const [,,,factor,key,bodyFixed]=fields[k],p=k==='actual'?V(env.n*r.R[2],0,-env.n*r.R[0]).add(V(...r.v)):key?V().fromArray(r[key]):V(...r.Fsolar).add(V(...r.Fbeam));
   if(frame==='body'){
    if(!bodyFixed)p.applyQuaternion(Q().fromArray(r.q).invert())
   }else{
@@ -8091,7 +8248,7 @@ const vectorHUD=(()=>{
   status={...config,t,unit,current,peak,scale,past,future,before,after};
   lines.forEach((line,i)=>line(data[i]||[],before,scale,fields[keys[i]]?.[1]||'#ffffff'));
   const span=n=>fmt(n,n<1&&n>0?2:c.dt<1?1:0)+' s';
-  legend.innerHTML='<b>先端の軌跡 <small>'+frames[config.frame]+' · '+unit+'</small></b>'+
+  legend.innerHTML='<b>'+({light:'力の軌跡',actual:'公転速度',velocity:'速度差',position:'位置差',spin:'角速度',torque:'トルク'}[config.kind]||'力の軌跡')+' <small>'+frames[config.frame]+' · '+unit+'</small></b>'+
    current.map(({key,magnitude})=>'<span style="color:'+fields[key][1]+'"><i></i>'+fields[key][0]+(key==='solar'&&r.shade?'（食）':'')+'<strong>'+numeric(magnitude)+'</strong></span>').join('')+
    '<small><i></i>過去 '+span(past)+(forecast?'　<i class="prediction"></i>予測 '+span(future):'')+'</small>';
   return true
@@ -8103,8 +8260,8 @@ const vectorHUD=(()=>{
   start('ベクトルの軌跡');
   const r=rows[at(time)];
   const options=(items,value)=>Object.entries(items).map(([k,n])=>'<option value="'+k+'" '+(k===value?'selected':'')+'>'+n+'</option>').join('');
-  const kinds={light:'太陽光・人工波・合力',sum:'光と電波の合力',solar:'太陽光の力',beam:'人工波の力',force:'全外力（中心重力を除く）',torque:'合トルク',velocity:'目標との速度差',position:'目標との位置差',spin:'角速度'};
-  body.innerHTML='<div class="sfGrid" id="vectorSettings">'+
+  const kinds={light:'太陽光・人工波・合力',sum:'光と電波の合力',solar:'太陽光の力',beam:'人工波の力',force:'全外力（中心重力を除く）',torque:'合トルク',actual:'機体の公転速度',velocity:'目標との速度差',position:'目標との位置差',spin:'角速度'};
+  body.innerHTML=btn('motionVector','移動ベクトルを読む　›','moEntry')+'<div class="sfGrid" id="vectorSettings">'+
    '<label class="sfField">物理量<select id="vectorKind">'+options(kinds,config.kind)+'</select></label>'+
    '<label class="sfField">座標系<select id="vectorFrame">'+options(frames,config.frame)+'</select></label>'+
    '<label class="sfField">片側の長さ（秒）<input type="number" id="vectorSeconds" min="'+c.dt+'" max="86400" step="any" value="'+Math.max(c.dt,config.seconds)+'"></label>'+
@@ -8112,6 +8269,7 @@ const vectorHUD=(()=>{
    '<label class="sfField">XYZ 軸を表示<input type="checkbox" id="vectorAxes" '+(config.axes?'checked':'')+'></label></div>'+
    '<div id="vectorReadout"></div><p>重心からの矢印が現在値です。先端を結んだ実線は過去、破線は同じ条件で計算した予測です。どちらも保存中の計算範囲内を表示し、長い区間は片側最大 600 分割に間引きます。急な変化も計算点を直線で結びます。</p>'+
    '<p>表示区間内の最大値を基準に、すべての矢印と線を同じ倍率で拡大します。XYZ 軸は各軸の正方向にその基準長だけ伸びます。ゼロの矢印は表示しません。「波・推力」で波の重ね描きを切り替えられます。</p>';
+  click('motionVector',()=>flight.motion.open());
   function refresh(){
    const k=$('vectorKind').value,f=$('vectorFrame').value,keys=list(k),unit=fields[keys[0]][2];
    $('vectorReadout').innerHTML='<h3>'+fmt(r.t,2)+' s　·　'+frames[f]+'　（'+unit+'）</h3>'+
@@ -8933,6 +9091,758 @@ $('sdFile').onchange=async e=>{
  }catch(err){msg('読み込み失敗　'+err.message,true)}finally{e.target.value=''}
 };
 flight.studio={open:openStudio,hud,clearRun(){active=null;$('space').classList.remove('studioTrial');$('studioReturn').hidden=true},status:()=>copy({project,tabID,level,selected,cell,book,trial,running:!!job,row:calc?.row,orders:calc?.orders}),phase:x=>bench?.phase(x)};
+})();
+
+/* Instantaneous flight readout. Project inertial vectors onto the current
+   reference orbit's along-track, normal, and outward radial axes. */
+const MotionCore=(()=>{
+'use strict';
+const P=typeof FlightPhysics!=='undefined'?FlightPhysics:require('./physics.js');
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function angleDeg(a,b){
+ const x=Math.hypot(...a),y=Math.hypot(...b);
+ if(!x||!y)return null;
+ const u=a.map(v=>v/x),v=b.map(w=>w/y);
+ return Math.atan2(P.len(P.cross(u,v)),dot(u,v))*180/Math.PI
+}
+function sample(env,row){
+ const {c,n,r,planet}=env,{t,d,v,q,w}=row;
+ const cos=Math.cos(n*t),sin=Math.sin(n*t);
+ function orbit([x,y,z],scale){
+  return [(cos*x-sin*z)*scale,y*scale,(sin*x+cos*z)*scale]
+ }
+ // Retain small differences directly, even for millimetres at one au.
+ // These are projected inertial velocities, not derivatives in a rotating frame.
+ const offset=orbit(d,1000),relative=orbit(v,1000); // mm, mm/s
+ const reference=[n*r,0,0],actual=reference.map((u,i)=>u+relative[i]/1000); // m/s
+ const distance=P.len(offset),speed=P.len(actual),relativeSpeed=P.len(relative);
+ const rate=distance?dot(offset,relative)/distance:null; // mm/s, positive when separating
+ const solar=orbit(row.Fsolar,1e9),beam=orbit(row.Fbeam,1e9);
+ const drag=orbit(row.Fdrag,1e9),force=orbit(row.F,1e9); // nN, excludes central gravity
+ const angle=angleDeg(solar,beam);
+
+ // Ask the same solver for gravity alone. It computes the small tidal term
+ // without subtracting rounded planetary accelerations at large radii.
+ // Disabling gravity on the craft leaves the reference on its circular orbit.
+ const gravityOnly={...env,c:{...c,solar:false,beam:false,drag:false,gg:false}};
+ const gravity=orbit(P.loads(gravityOnly,t,d,v,q,w).a,1e6); // µm/s² relative to reference
+ const accel=gravity.map((g,i)=>g+force[i]/c.mass); // nN / g = µm/s²
+ const position=orbit(d,1);position[2]+=r;
+ const radius=P.len(position);
+ const gravityActual=c.gravity&&c.gravScale&&radius
+  ?position.map(x=>-planet.mu*c.gravScale*x*1e6/(radius**3)):[0,0,0]; // µm/s²
+ return {offset,relative,actual,reference,force,solar,beam,drag,gravity,accel,
+  rate,distance,speed,relativeSpeed,angle,gravityActual}
+}
+return {sample}
+})();
+if(typeof module!=='undefined')module.exports=MotionCore;
+
+/* Branch from a sampled flight state. The simulation clock, attitude,
+   velocity, external impulse flag and distance from the target all carry over. */
+const MotionForecast=(()=>{
+ 'use strict';
+ const P=typeof FlightPhysics!=='undefined'?FlightPhysics:require('./physics.js');
+ const maxSteps=40000,chunk=1024,eps=1e-8;
+ const tooLong=()=>new RangeError('予測が4万ステップを超えます。予測時間を短くしてください。');
+
+ // R points from the central body to the reference point at this sample.
+ // Resolve the inertial difference on along-track, normal and radial axes.
+ function sample(r){
+  const [x,y,z]=r.d, radius=Math.hypot(r.R[0],r.R[2]);
+  const sin=r.R[0]/radius,cos=r.R[2]/radius;
+  const d=[1000*(cos*x-sin*z),1000*y,1000*(sin*x+cos*z)];
+  if(!Number.isFinite(r.dist+r.spin+r.speed+r.t)||!d.every(Number.isFinite))
+   throw new RangeError('予測計算が発散しました。時間刻みを確認してください。');
+  return {t:r.t,dist:r.dist,d,valid:r.valid}
+ }
+
+ function branch(c,h,row,stop){
+  const rows=[];
+  let state=row,impact=false;
+  // Chunk by actual integration steps, never by changing dt. This bounds
+  // temporary telemetry storage, even for long horizons or fast pulses.
+  do{
+   const left=maxSteps-Math.max(0,rows.length-1);
+   if(!left)throw tooLong();
+   // Match the main timeline's exact stop and restart at the assessment
+   // boundary. The solver handles recovery windows, pulses and kicks.
+   const end=state.t<c.duration-eps?Math.min(c.duration,stop):stop;
+   const segmentSteps=end<=state.t?0:Math.min(chunk,left);
+   const sim=P.simulate(c,h,{state,end,segmentSteps});
+   for(let i=rows.length?1:0;i<sim.rows.length;i++)rows.push(sample(sim.rows[i]));
+   const last=sim.rows.at(-1);
+   impact=sim.stats.impact;
+   if(!impact&&last.t<stop-eps&&last.t<=state.t)throw new RangeError('予測時刻を進められません。');
+   state=last
+  }while(!impact&&state.t<stop-eps);
+  return {rows,impact,end:rows.at(-1)}
+ }
+
+ function run(c,h,row,seconds){
+  const stop=row.t+seconds;
+  if(!Number.isFinite(seconds)||seconds<0||!Number.isFinite(row.t)||row.t<0||
+     !Number.isFinite(stop)||!Number.isFinite(c.dt)||c.dt<=0)
+   throw new RangeError('予測時間と時間刻みを確認してください。');
+  if(seconds>maxSteps*c.dt+eps)throw tooLong();
+  // Each call starts from the same immutable input. Turning off the beam
+  // can remove pulse boundaries, so compare branches by time, not index.
+  const simulate=off=>branch({...c,...off},h,row,stop);
+  return {current:simulate({}),noBeam:simulate({beam:false}),
+   noSun:simulate({solar:false}),dark:simulate({beam:false,solar:false})}
+ }
+ return {run,maxSteps}
+})();
+if(typeof module!=='undefined')module.exports=MotionForecast;
+
+/* Intermediate samples of FlightPhysics.spectrum's scalar tile model.
+   Each tile has its own unit input and phase origin. The screens have no
+   mutual coherence between tiles and no absolute electric-field calibration. */
+const WaveFlowCore=(()=>{
+'use strict';
+const P=typeof FlightPhysics!=='undefined'?FlightPhysics:require('./physics.js');
+const tau=2*Math.PI;
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const add=(u,v)=>u.map((x,i)=>x+v[i]);
+const scale=(u,k)=>u.map(x=>x*k);
+
+// Unitary 4×4 DFT, interleaved real and imaginary components.
+const basis=Array.from({length:256},(_,i)=>{
+ const j=i>>4,k=i%16,phase=Math.PI/2*((j%4)*(k%4)+(j>>2)*(k>>2));
+ return [.25*Math.cos(phase),.25*Math.sin(phase)]
+});
+function transform(src,sign){
+ const dst=Array(32).fill(0);
+ for(let j=0;j<16;j++)for(let k=0;k<16;k++){
+  const factor=basis[16*j+k],x=factor[0],y=sign*factor[1];
+  dst[2*j]+=x*src[2*k]-y*src[2*k+1];
+  dst[2*j+1]+=x*src[2*k+1]+y*src[2*k]
+ }
+ return dst
+}
+function advance(field,k,phase){
+ const i=2*k,x=field[i],y=field[i+1],c=Math.cos(phase),s=Math.sin(phase);
+ field[i]=x*c-y*s;field[i+1]=x*s+y*c
+}
+function samples({c,opt},h,side){
+ const wavelength=299.792458/c.ghz,phi=tau*(c.n-1)*c.depth/wavelength;
+ // The flight model uses normal incidence in the gap. It applies the
+ // incidence angle to the outgoing orders only, in FlightPhysics.loads.
+ const gate=opt.dx.map((x,k)=>{
+  const y=opt.dy[k],z=1-x*x-y*y;
+  return z>0?tau*c.gap*Math.sqrt(z)/wavelength:null
+ });
+ return Array.from({length:16},(_,i)=>{
+  const first=side*256+i*16,second=(1-side)*256+i*16;
+  const afterFirst=Array(32).fill(0);
+  for(let k=0;k<16;k++){
+   afterFirst[2*k]=.25;
+   advance(afterFirst,k,h[first+k]*phi)
+  }
+  const modes=transform(afterFirst,-1);
+  for(let k=0;k<16;k++){
+   if(gate[k]===null)modes[2*k]=modes[2*k+1]=0;
+   else advance(modes,k,gate[k])
+  }
+  const beforeSecond=transform(modes,1),afterSecond=beforeSecond.slice();
+  for(let k=0;k<16;k++)advance(afterSecond,k,h[second+k]*phi);
+  return [afterFirst,beforeSecond,afterSecond]
+ })
+}
+// loads() exposes total power, centroid and outgoing orders. Reconstruct
+// its individual Gaussian weights with the same cap and per-tile cutoff.
+function illumination({c,l,opt},row,loads,u){
+ if(!loads.B)return Array(16).fill(0);
+ const from=P.rot(row.q,add(row.d,scale(loads.center,-1)),true),sigma=c.sigma*.001;
+ const area=Math.abs(u[2])*l*l/(16*tau*sigma*sigma),inv=.5/(sigma*sigma);
+ const weights=opt.nodes.map(node=>{
+  const pos=add(from,node),along=dot(pos,u);
+  return Math.exp(-Math.max(0,dot(pos,pos)-along*along)*inv)*area
+ });
+ const cap=Math.max(1,weights.reduce((s,x)=>s+x,0));
+ return weights.map(x=>{
+  const power=c.watts*x/cap;
+  return power<1e-16?0:power
+ })
+}
+function positive(rays){
+ return rays.filter(ray=>ray.power>0).sort((a,b)=>b.power-a.power)
+}
+function sample(env,h,row){
+ const {c}=env,{t,d,v,q,w}=row,a=P.loads(env,t,d,v,q,w,true);
+ const beamIn=P.rot(q,a.beamDir,true),solarIn=P.rot(q,scale(a.sunDir,-1),true);
+ const powers=illumination(env,row,a,beamIn);
+ // +Z traverses plate 0 then plate 1. Reversing Z swaps the screens
+ // without mirroring their body-fixed XY indices. Multiply these unit
+ // responses by sqrt(power) for incident-weighted amplitudes.
+ const tiles=samples(env,h,beamIn[2]>0?0:1).map((phases,i)=>({power:powers[i],phases}));
+ // k=0 includes the undiffracted beam and its zeroth order. k=16 is
+ // the specular reflection. Do not truncate orders for the momentum sum.
+ // Near grazing incidence rounding can close order 0 (dir=[0,0,0]) while
+ // its undiffracted share still goes straight through in the force law.
+ const straight=a.rays[0];
+ if(straight?.power>0&&!P.len(straight.dir))straight.dir=beamIn.slice();
+ const paths={beam:positive(a.rays),solar:positive([
+  {dir:solarIn.slice(),power:a.S*(1-c.reflect-c.sAbs),k:0},
+  {dir:[solarIn[0],solarIn[1],-solarIn[2]],power:a.S*c.reflect,k:16}
+ ])};
+ // The model assigns zero net momentum to unresolved scattering. Compare
+ // only radiation forces, excluding drag, even when the latter is enabled.
+ const flux=add(scale(beamIn,a.B),scale(solarIn,a.S));
+ for(const {power,dir} of [...paths.beam,...paths.solar]){
+  for(let i=0;i<3;i++)flux[i]-=power*dir[i]
+ }
+ const force=row.Fbeam&&row.Fsolar?P.rot(q,add(row.Fbeam,row.Fsolar),true):add(a.beamForce,a.solarForce);
+ const residual=P.len(flux.map((x,i)=>(x/299792458-force[i])*1e9));
+ return {tiles,beamIn,solarIn,paths,residual}
+}
+return {sample}
+})();
+if(typeof module!=='undefined')module.exports=WaveFlowCore;
+
+// Local body-frame view. Only the display clock advances here. A single WebGL
+// context is reused, including when the inspection time or source changes.
+const FlowView=(()=>{
+ let gl,scene,eye,plate,field,shafts,phase,clock=0,ticking=0,paused=false;
+ let az=.98,el=.48,zoom=1,spread=false,source='beam',data,group,rf,sol;
+ let angle=0,playingFrame=0,manual=false,previous,anchors=[];
+ const ui=id=>document.getElementById(id);
+ const waveColors=['#ff675c','#628dff'],thrust='#ff9165',velocity='#73f4fc';
+ function makeScene(){
+  gl=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+  gl.setClearColor(0x020a13,0);
+  scene=new T.Scene();eye=new T.OrthographicCamera(-60,60,42,-42,.01,600);eye.up.set(0,0,1);
+  const grid=new T.GridHelper(320,64,0x44627a,0x2b465e);
+  grid.rotation.x=Math.PI/2;grid.position.z=-16;grid.material.transparent=true;grid.material.opacity=.23;
+  scene.add(grid);
+  phase={value:0};
+  const geom=new T.BoxGeometry(1,1,1);
+  field=new T.InstancedBufferAttribute(new Float32Array(512*2),2);
+  geom.setAttribute('wave',field);
+  const shader=new T.ShaderMaterial({
+   uniforms:{phase},
+   vertexShader:`
+   attribute vec2 wave;
+   varying vec2 uvw,samplePair;
+   varying vec3 side;
+   void main(){
+    uvw=uv;samplePair=wave;side=normal;
+    gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);
+   }`,
+   fragmentShader:`
+   varying vec2 uvw,samplePair;
+   varying vec3 side;
+   uniform float phase;
+   void main(){
+    vec2 rim=abs(2.*uvw-1.);
+    float edge=smoothstep(.81,.99,max(rim.x,rim.y));
+    float e=dot(samplePair,vec2(cos(phase),sin(phase)));
+    float light=.5+.32*abs(side.z)+.14*side.x-.10*side.y;
+    vec3 metal=vec3(.18,.28,.36)*light+edge*vec3(.23,.29,.31);
+    vec3 field=mix(vec3(.14,.39,1.),vec3(1.,.18,.19),smoothstep(-.03,.03,e));
+    gl_FragColor=vec4(metal+field*clamp(1.5*abs(e),0.,1.)*light,.84);
+   }`,transparent:true,side:T.DoubleSide
+  });
+  plate=new T.InstancedMesh(geom,shader,512);plate.frustumCulled=false;plate.renderOrder=2;scene.add(plate);
+  group=new T.Group();scene.add(group);
+  const rect=new T.PlaneGeometry(1,1);
+  shafts=Array.from({length:9},()=>{
+   const mat=new T.ShaderMaterial({
+    uniforms:{phase,waves:{value:8},gain:{value:1},sun:{value:0},toward:{value:0}},
+    vertexShader:`
+     varying vec2 p;
+     void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
+    `,
+    fragmentShader:`
+     varying vec2 p;
+     uniform float waves,phase,gain,sun,toward;
+     void main(){
+      float x=p.x*2.-1.,u=mix(p.y,1.-p.y,toward);
+      float a=6.2831853*(p.y-toward)*waves-phase;
+      float f=cos(a);
+      float env=exp(-3.5*x*x)*smoothstep(0.,.12,u)*(1.-smoothstep(.67,1.,u));
+      float rim=pow(max(0.,1.-abs(abs(x)-.81)),100.);
+      vec3 col=mix(vec3(.12,.32,1.),vec3(1.,.145,.17),smoothstep(-.28,.28,f));
+      float bright=.10+.84*pow(abs(f),1.55);
+      if(sun>.5){
+       col=vec3(1.,.68,.20);
+       bright=.17+.42*pow(.5+.5*cos(49.*x),11.)+.31*pow(.5+.5*cos(a),3.);
+      }
+      gl_FragColor=vec4(col,gain*(env*bright+.17*rim*(1.-u)));
+     }`,
+    depthWrite:false,depthTest:false,transparent:true,blending:T.AdditiveBlending,side:T.DoubleSide
+   });
+   const mesh=new T.Mesh(rect,mat);mesh.renderOrder=3;group.add(mesh);return mesh
+  });
+ }
+ function updateShape(){
+  const {sample:s,config:cfg,bits,env:e}=data;
+  const top=s.beamIn[2]>0?0:1,scale=40/cfg.side;
+  const mat=new T.Matrix4(),peak=Math.max(1e-12,...s.tiles.map(x=>x.power));
+  for(let i=0;i<512;i++){
+   const layer=i>>8,tile=(i>>4)%16,k=i%16,t=s.tiles[tile];
+   const size=.46+bits[i]*Math.min(4,cfg.depth*scale);
+   const x=(tile%4*4+k%4-7.5)*2.5,y=((tile>>2)*4+(k>>2)-7.5)*2.5;
+   const z=(layer?1:-1)*((spread?10:clamp(cfg.gap*scale/2,1.5,5))+size*.5);
+   mat.makeScale(2.34,2.34,size);mat.setPosition(x,y,z);plate.setMatrixAt(i,mat);
+   const f=t.phases[layer===top?0:2],gain=rf?2.8*Math.sqrt(t.power/peak):0;
+   field.setXY(i,gain*f[2*k],gain*f[2*k+1])
+  }
+  field.needsUpdate=plate.instanceMatrix.needsUpdate=true;
+  anchors=[];
+  shafts.forEach(m=>m.visible=false);
+  const spot=V();s.tiles.forEach((v,i)=>spot.addScaledVector(V(...e.opt.nodes[i]),v.power));
+  if(data.r.beam>0)spot.multiplyScalar(1000*scale/data.r.beam);
+  spot.add(V(cfg.comX,cfg.comY,cfg.comZ).multiplyScalar(scale));
+  function beam(slot,origin,dir,L,width,strength,sun,incoming,mark){
+   const D=V(...dir).normalize(),obj=shafts[slot],u=obj.material.uniforms;
+   obj.visible=true;obj.userData.direction=D;
+   obj.position.copy(origin).addScaledVector(D,L*(incoming?-.5:.5));
+   obj.scale.set(width,L,1);u.gain.value=strength;u.toward.value=+incoming;u.sun.value=+sun;
+   u.waves.value=sun?5:clamp(L*cfg.ghz/(scale*299.792458),1,18);
+   if(mark)anchors.push({o:origin,d:D,enter:incoming});
+  }
+  if(rf&&data.r.beam>0){
+   const brightness=Math.min(1,Math.sqrt(data.r.beam/.05));
+   beam(0,spot,s.beamIn,54,clamp(2*cfg.sigma*scale,12,38),brightness,false,true,true);
+   s.paths.beam.slice(0,5).forEach((m,i)=>{
+    const f=Math.sqrt(m.power/data.r.beam);
+    beam(i+1,spot,m.dir,57,8+28*f,brightness*Math.min(1,1.7*f),false,false,!i)
+   })
+  }
+  if(sol&&data.r.sun>0){
+   const strength=Math.min(1,Math.sqrt(data.r.sun/.5))*(rf?.64:1),mark=!anchors.length;
+   beam(6,V(),s.solarIn,58,34,strength,true,true,mark);
+   s.paths.solar.forEach((m,i)=>beam(i+7,V(),m.dir,56,25,strength*Math.sqrt(m.power/data.r.sun),true,false,mark&&!i))
+  }
+  group.visible=!spread
+ }
+ function direction3D(){
+  const a=eye.position.clone().normalize();
+  for(let mesh of shafts)if(mesh.visible){
+   const y=mesh.userData.direction,x=V().crossVectors(y,a);
+   if(x.lengthSq()<1e-7)x.crossVectors(y,Math.abs(y.z)>.95?Y:Z);
+   x.normalize();
+   mesh.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,V().crossVectors(x,y)))
+  }
+ }
+ function draw(){
+  const wrap=ui('flowStage');if(!wrap||!gl)return;
+  const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;
+  const dpr=Math.min(2,devicePixelRatio),W=Math.round(w*dpr),H=Math.round(h*dpr);
+  const canvas=ui('flowInk'),ctx=canvas.getContext('2d');
+  if(gl.domElement.width!==W||gl.domElement.height!==H||canvas.width!==W||canvas.height!==H){
+   gl.setSize(W,H,false);canvas.width=W;canvas.height=H
+  }
+  eye.position.set(Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el)).multiplyScalar(160);
+  eye.lookAt(0,0,0);eye.rotateZ(.22);
+  const half=(spread?34:43)/zoom;
+  eye.top=half;eye.bottom=-half;eye.right=half*w/h;eye.left=-eye.right;eye.updateProjectionMatrix();
+  direction3D();phase.value=angle;
+  gl.render(scene,eye);
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  function point(p){let q=p.clone().project(eye);return [(q.x+1)*w/2,(1-q.y)*h/2]}
+  function badge([x,y],t,col){
+   ctx.font='600 11px "Segoe UI","Yu Gothic UI",sans-serif';ctx.textAlign='center';
+   let len=ctx.measureText(t).width+12;
+   x=clamp(x,len/2+5,w-len/2-5);y=clamp(y,14,h-14);
+   ctx.fillStyle='#041121de';ctx.beginPath();ctx.roundRect(x-len/2,y-10,len,20,5);ctx.fill();
+   ctx.fillStyle=col;ctx.fillText(t,x,y+4)
+  }
+  if(!spread){
+   const com=V(data.config.comX,data.config.comY,data.config.comZ).multiplyScalar(40/data.config.side);
+   const [ox,oy]=point(com);
+   for(const a of anchors){
+    let [x,y]=point(a.o.clone().addScaledVector(a.d,a.enter?-36:36));
+    let [u,v]=point(a.o);
+    if(Math.hypot(u-x,v-y)<23)continue;
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(y-v,x-u)+(a.enter?Math.PI:0));ctx.lineWidth=2;
+    ctx.strokeStyle='#eef7ff';ctx.beginPath();ctx.moveTo(-5,-4);ctx.lineTo(0,0);ctx.lineTo(-5,4);ctx.stroke();ctx.restore();
+    badge([x+(x>w/2?23:-23),y],a.enter?'入射':'出射','#fff')
+   }
+   function arrow(dir,length,col){
+    const vec=V(...dir);if(!vec.length())return;
+    let [x,y]=point(com.clone().addScaledVector(vec.normalize(),length)),l=Math.hypot(x-ox,y-oy);
+    if(l<3)return;
+    ctx.save();ctx.translate(ox,oy);ctx.rotate(Math.atan2(y-oy,x-ox));ctx.beginPath();
+    const tip=Math.min(12,l*.43);
+    ctx.moveTo(0,-1.9);ctx.lineTo(l-tip,-1.9);ctx.lineTo(l-tip,-5.5);ctx.lineTo(l,0);
+    ctx.lineTo(l-tip,5.5);ctx.lineTo(l-tip,1.9);ctx.lineTo(0,1.9);ctx.closePath();
+    ctx.lineWidth=2.6;ctx.strokeStyle='#071628';ctx.stroke();ctx.fillStyle=col;ctx.fill();ctx.restore()
+   }
+   arrow(data.relative,32,velocity);arrow(data.push,28,thrust);
+   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ox,oy,3.1,0,TAU);ctx.fill()
+  }else{
+   const first=data.sample.beamIn[2]>0?-1:1;
+   for(let i=0;i<2;i++)badge(point(V(-19,-16,first*(i?-11:11))),i?'第2板の直後':'第1板の直後','#eaf5ff')
+  }
+  if(ui('flowSamples'))drawSamples()
+ }
+ function drawSamples(){
+  const canvas=ui('flowSamples'),ctx=canvas.getContext('2d'),tiles=data.sample.tiles;
+  const peak=Math.max(1e-12,...tiles.map(q=>q.power));
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let j=0;j<3;j++)for(let t=0;t<16;t++){
+   const f=tiles[t].phases[j],scale=Math.sqrt(tiles[t].power/peak);
+   for(let k=0;k<16;k++){
+    const val=scale*(f[k*2]*Math.cos(angle)+f[k*2+1]*Math.sin(angle));
+    const x=j*232+(t%4*4+k%4)*12,y=(15-(t>>2)*4-(k>>2))*12;
+    ctx.globalAlpha=.95;ctx.fillStyle='#0b2034';ctx.fillRect(x,y,11,11);
+    ctx.globalAlpha=clamp(Math.abs(val)*3.8,0,1);ctx.fillStyle=waveColors[+(val<0)];ctx.fillRect(x,y,11,11)
+   }
+  }
+  ctx.globalAlpha=1
+ }
+ function bind(stage){
+  if(!gl)makeScene();
+  stage.prepend(gl.domElement);
+  let points=new Map(),distance=()=>{let [a,b]=points.values();return Math.hypot(a.x-b.x,a.y-b.y)};
+  stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);points.set(e.pointerId,e)};
+  stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=e=>points.delete(e.pointerId);
+  stage.onpointermove=e=>{
+   let prev=points.get(e.pointerId);if(!prev)return;
+   let old=points.size===2?distance():0;points.set(e.pointerId,e);
+   if(old)zoom=clamp(zoom*distance()/old,.55,2.8);
+   else if(points.size===1){az-=.011*(e.x-prev.x);el=clamp(el+.009*(e.y-prev.y),-1.5,1.5)}
+   draw()
+  };
+  stage.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.55,2.8);draw()};
+  stage.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key))return;
+   e.preventDefault();az+=.16*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));
+   el=clamp(el+.11*((e.key==='ArrowUp')-(e.key==='ArrowDown')),-1.5,1.5);
+   zoom=clamp(zoom*1.1**((e.key==='+')-(e.key==='-')),.55,2.8);draw()
+  };
+ }
+ function resetCamera(){az=.98;el=.48;zoom=1}
+ function reset(r){
+  resetCamera();spread=false;manual=false;paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  source=r.beam>0?'beam':r.sun>0?'solar':'both';playingFrame=0;angle=0
+ }
+ function stop(){cancelAnimationFrame(ticking);ticking=0;playingFrame=0}
+ function loop(now){
+  ticking=0;if(!ui('flowStage')||!dialog.open)return;
+  const dt=Math.min(.12,Math.max(0,now-clock)*.001);clock=now;
+  if(!paused&&!manual)angle=(angle+dt*4.9)%TAU;
+  if(playingFrame&&now-previous>60){
+   playingFrame=Math.min(last.t,playingFrame+(now-previous)*.03);previous=now;
+   const i=at(playingFrame);
+   if(i===rows.length-1||playingFrame>=last.t)playingFrame=0;
+   if(i!==data.cursor){data.jump(i);return}
+  }
+  if(!manual&&!paused)draw();
+  if(playingFrame||(!paused&&!manual))ticking=requestAnimationFrame(loop)
+ }
+ function startLoop(){
+  draw();
+  if(!ticking){if(!playingFrame)clock=performance.now();ticking=requestAnimationFrame(loop)}
+ }
+ function expose(ph,view){
+  manual=ph!==null;
+  if(manual)angle=ph;
+  if(view)[az,el,zoom]=view;
+  startLoop()
+ }
+ function compose({r,m,cursor,jump,compare,top,tag,box,stat,num,btn,pill}){
+  const sample=WaveFlowCore.sample(env,h,r);
+  rf=source!=='solar';sol=source!=='beam';
+  const force=r.Fbeam.map((x,i)=>(rf?x:0)+(sol?r.Fsolar[i]:0));
+  const push=P.rot(r.q,force,true),relative=P.rot(r.q,r.v,true);
+  data={r,sample,push,relative,config:c,bits:h,env,cursor,jump};
+  const f=norm(push)*1e9,accel=f/c.mass,power=(rf?r.beam:0)+(sol?r.sun:0);
+  const move=norm(relative),proj=move?relative.reduce((s,v,i)=>s+v*push[i],0)*1e9/(c.mass*move):0;
+  const turn=move?norm(P.cross(relative,push))*1e9/(move*c.mass):0;
+  const rads=move&&f?Math.atan2(turn,proj)*360/TAU:null;
+  const fmt=(v,d=3)=>num(v,d);
+  const what=source==='both'?'光と電波':rf?'人工波':'太陽光';
+  const variants=['beam','solar','both'],names=[c.ghz+' GHz','太陽光','両方'];
+  const title=!power?'機体に波が届いていません':!f?'正味の力はゼロです':!move?'速度差が生まれる向き':turn<accel*1e-6?(proj<0?'速度差を小さくする力':'速度差を大きくする力'):'速度差の向きを変える力';
+  const meaning=!power?(source==='solar'&&r.shade?'今は天体の影にいます。':'光源と時刻を変えてみましょう。'):'入射 '+fmt(power)+' W。'+(f?'波の運動量の差が橙の力を生みます。':'入射と出射の運動量が釣り合います。');
+  const note=rads===null?(f?'速度差がゼロなので、角度はまだ定まりません。':'この光源による速度変化はありません。'):
+   '力と速度差の角度は '+num(rads,1)+'°。'+(turn>accel*1e-6?'この力は速度差を'+(Math.abs(proj)<accel*1e-6?'ほぼ保ち':proj<0?'小さくし':'大きくし')+'ながら、向きを変えます。':'この力で速度差が'+(proj<0?'縮みます。':'広がります。'));
+  const keys=variants.map((k,i)=>pill('flow_'+k,names[i],k===source)).join('');
+  const run=playingFrame?'時間を停止':'時刻を進める';
+  const stage='<div class="flowView"><div class="moSketch"><div id="flowStage" tabindex="0" aria-label="機体に対する波の流れ。ドラッグで回転、ピンチで拡大"><canvas id="flowInk"></canvas><small>低速 · 模式</small></div>'+
+   '<div class="moSelect">'+keys+'</div></div>'+
+   '<div class="moLegend">'+(spread?tag(waveColors[0],'正')+tag(waveColors[1],'負')+'<small>人工波の振幅</small>':tag(thrust,'波の力 →')+tag(velocity,'速度差 →'))+'</div></div>';
+  const samples='<canvas id="flowSamples" width="656" height="192" aria-label="人工波の複素振幅から計算した3断面"></canvas><div class="flowLabels"><span>第1板の直後</span><span>第2板の直前</span><span>第2板の直後</span></div>';
+  const insight=spread?'<h3>2枚の格子で波がどう変わる？</h3>'+samples+'<p>'+(r.beam?'左から順に、各板で位相がずれ、板の間で回折と干渉が起こります。赤と青は振幅の正負です。':'この時刻は人工波の入射がありません。')+'</p>':
+    '<h3>'+title+'</h3><p>'+meaning+'</p>'+
+    box(stat(what+'の力',fmt(f)+' nN',thrust),stat('速度差の大きさ',fmt(m.relativeSpeed)+' mm/s',velocity))+
+    '<p>'+note+'</p>';
+  const orders=sample.paths.beam.filter(m=>m.k!==0&&m.k!==16),dif=orders.reduce((a,b)=>a+b.power,0);
+  const description='波の速度を落とし、各矢印を方向が分かる長さに拡大。白い印は波の進行方向です。灰色の格子は今の設計です。'+
+    '人工波の赤と青は位相による正負、金色は太陽光。帯は入射と強い出射の上位5方向を示す模式図です。'+
+    '3断面は飛行用2層モデルの複素振幅を区画ごとに入射電力の平方根で重み付けし、表示ごとに明るさを正規化しています。区画間で絶対位相を比較できません。全波解析や実測ではありません。';
+  // Keep the canvas, focus and pointer capture while the clock is running.
+  const existing=ui('flowStage');
+  if(!existing){
+   $('moCard').innerHTML=top(m)+'<div id="flowSplit" class="moSplit">'+stage+
+    '<div class="moRead"><div class="flowTools">'+btn('flowSpread','層を開く')+btn('flowPause',paused?'波を再生':'波を停止')+btn('flowCenter','視点を戻す')+'</div><div id="flowInsight"></div>'+
+    '<div class="moActions">'+btn('flowRun',run)+btn('flowTest','切って比較 ›','sel')+'</div></div></div>';
+   bind(ui('flowStage'))
+  }else{
+   $('moCard').firstElementChild.outerHTML=top(m);
+   const legend=$('flowSplit').querySelector('.moLegend');
+   if(legend.dataset.spread!==String(spread)){
+    legend.innerHTML=spread?tag(waveColors[0],'正')+tag(waveColors[1],'負')+'<small>人工波の振幅</small>':tag(thrust,'波の力 →')+tag(velocity,'速度差 →');
+    legend.dataset.spread=String(spread)
+   }
+   variants.forEach(k=>{const el=ui('flow_'+k);el.classList.toggle('sel',source===k);el.setAttribute('aria-pressed',String(source===k))})
+  }
+  ui('flowSpread').textContent=spread?'波と力に戻る':'層を開く';
+  ui('flowRun').textContent=run;
+  ui('flowInsight').innerHTML=insight;
+  const showBudget=$('moExtra').querySelector('details')?.open;
+  $('moExtra').innerHTML='<p class="moHint">ドラッグで回転・ピンチで拡大。'+(spread?'層の間隔と凹凸を拡大しています。':'波は低速の模式表示。矢印の長さは別々に拡大。')+'光源の切替は表示だけに反映します。</p>'+
+    '<details><summary>運動量の収支と表示の見方</summary><p>機体に働く力 ＝ 入ってくる運動量流 − 出ていく運動量流。電力を光速で割り、各波の向きに沿って足し引きします。吸収分は機体へ渡り、未解像散乱の正味の運動量はゼロと仮定します。</p>'+
+    '<p>人工波の斜め回折 '+fmt(dif*1000,2)+' mW（'+orders.length+' 方向）。全光源・全出射方向で再計算した力と飛行計算の差は '+sample.residual.toExponential(2)+' nN です。</p>'+
+    '<p>選んだ波による加速度 '+fmt(accel)+' µm/s²。'+(move?'速度差に対して平行方向 '+fmt(proj)+' µm/s²、直角方向 '+fmt(turn)+' µm/s²。':'')+'実際の軌道には他の外力や重力も働きます。水色は機体と目標の慣性速度の差です。</p><p>'+description+'</p></details>';
+  if(showBudget)$('moExtra').querySelector('details').open=true;
+  const refresh=()=>jump(cursor);
+  variants.forEach(k=>click('flow_'+k,()=>{source=k;if(k==='solar')spread=false;refresh()}));
+  click('flowCenter',()=>{resetCamera();draw()});
+  click('flowSpread',()=>{spread=!spread;if(spread)source='beam';refresh()});
+  click('flowPause',()=>{paused=!paused;manual=false;ui('flowPause').textContent=paused?'波を再生':'波を停止';startLoop()});
+  click('flowRun',()=>{
+   if(playingFrame)playingFrame=0;
+   else{previous=performance.now();playingFrame=r.t||1e-9;if(r.t===last.t){playingFrame=rows[0].t||1e-9;jump(0);return}}
+   ui('flowRun').textContent=playingFrame?'時間を停止':'時刻を進める';startLoop()
+  });
+  click('flowTest',()=>compare(source==='beam'?'noBeam':source==='solar'?'noSun':'dark'));
+  updateShape();startLoop()
+ }
+ addEventListener('resize',()=>{if(dialog.open&&ui('flowStage'))draw()});
+ dialog.addEventListener('close',stop);
+ return {compose,reset,stop,expose}
+})();
+
+// A read-only snapshot inspector. Scrubbing is local until the user chooses a 3D or playback action.
+flight.motion=(()=>{
+ const sky='#80ceff',gold='#ffcd75',cyan='#69f3ff',pink='#c2a4ff',red='#ff886b',green='#75f2cf',grey='#90a9c2';
+ const names=['進む向き','力の内訳','予測実験','計算方法','波の流れ'], dims=['X 進行','Y 面外','Z 外向き'], planes=[[0,2],[0,1],[1,2]];
+ const num=(n,p=2)=>Math.abs(n)>=1e5||(Math.abs(n)>0&&Math.abs(n)<10**-p)?n.toExponential(2):Number(n.toFixed(p)).toFixed(p);
+ const sign=(n,p=3)=>(n>0?'+':'')+num(n,p);
+ const sec=t=>Number(t.toFixed(3))+' 秒';
+ const mm=x=>Math.abs(x)>=1e6?num(x/1e6,2)+' km':Math.abs(x)>=1e4?num(x/1000,2)+' m':num(x,2)+' mm';
+ const speed=v=>Math.abs(v)>=1e3?num(v/1000,3)+' m/s':num(v,3)+' mm/s';
+ const mag=v=>Math.hypot(...v);
+ const plus=(u,v)=>u.map((x,i)=>x+v[i]);
+ const dot=(u,v)=>u.reduce((s,x,i)=>s+x*v[i],0);
+ const state=r=>r===null?'目標と一致':Math.abs(r)<1e-8?'距離は一定の瞬間':r<0?'接近中':'離れています';
+ const color=r=>r===null||Math.abs(r)<1e-8?sky:r<0?green:gold;
+ const tag=(col,text)=>'<span class="moTag" style="--ink:'+col+'">'+text+'</span>';
+ const stat=(label,value,col='#eef8ff')=>'<div><small>'+label+'</small><b style="color:'+col+'">'+value+'</b></div>';
+ const box=(a,b)=>'<div class="moStats">'+a+b+'</div>';
+ const pill=(id,label,on)=>'<button id="'+id+'" aria-pressed="'+!!on+'" class="'+(on?'sel':'')+'">'+label+'</button>';
+ const line=(a,b,col,w=1,dash='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+ const circle=(p,r,col,fill='none',w=1,style='')=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+fill+'" stroke="'+col+'" stroke-width="'+w+'" '+style+'/>';
+ const label=(x,y,txt,col=grey,align='start')=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" text-anchor="'+align+'">'+txt+'</text>';
+ const arrow=(a,b,col,width=2.6)=>{
+  const d=[b[0]-a[0],b[1]-a[1]],l=mag(d);
+  if(l<.5)return '';
+  const angle=Math.atan2(d[1],d[0])*180/Math.PI,tip=Math.min(10,l*.48);
+  return '<g transform="translate('+a.join(' ')+') rotate('+angle+')">'+line([0,0],[l-.6*tip,0],col,width)+
+   '<path transform="translate('+l+' 0) scale('+tip+')" d="M0 0L-1 -.46L-.8 0L-1 .46Z" fill="'+col+'"/></g>'
+ };
+ const graphic=(markup,alt)=>'<svg viewBox="0 0 348 198" role="img" aria-label="'+alt+'">'+markup+'</svg>';
+ let page=0,cursor=0,initial=0,plane=0,range=120,variant='noBeam',forecast=null,response=null;
+ const row=()=>rows[cursor];
+ function hud(v){
+  const rate=v.dist>0?dot(v.d,v.v)*1e6/v.dist:null;
+  const el=$('moTrend'),text=rate===null?'目標と一致':Math.abs(rate)<1e-8?'距離変化 0':rate<0?'↘ 接近中':'↗ 離れる';
+  if(el.textContent!==text){el.textContent=text;el.style.color=color(rate)}
+  $('motionOpen').title='移動の理由を調べる　'+(rate===null?'目標と一致':'距離の変化 '+sign(rate)+' mm/s')
+ }
+ function open(onPage=0){
+  page=onPage;cursor=initial=at(time);forecast=null;response=null;
+  const m=MotionCore.sample(env,row());
+  const weights=[0,1,2].map(i=>[m.relative,m.offset,m.force].reduce((s,q)=>s+Math.abs(q[i])/(mag(q)||1),0));
+  plane=[1,2,0].indexOf(weights.indexOf(Math.min(...weights)));
+  variant=c.beam?'noBeam':c.solar?'noSun':'dark';
+  FlowView.stop();FlowView.reset(row());
+  start('移動ベクトルを読む');
+  tabs.innerHTML=[4,0,1,2,3].map(i=>pill('moPage'+i,names[i],page===i)).join('');
+  names.forEach((v,i)=>click('moPage'+i,()=>show(i)));
+  body.innerHTML='<section id="moShell"><div id="moCard"></div><div id="moExtra"></div></section>';
+  foot.innerHTML='<div class="moClock">'+btn('moBack','−')+'<input id="moSeek" type="range" step="1" min="0" max="'+(rows.length-1)+'" value="'+cursor+'" aria-label="調べる時刻">'+btn('moAhead','＋')+'<output id="moTime"></output></div>'+
+    '<div class="moNav">'+btn('moReset','元の時刻')+btn('moEvent','次の変化')+btn('moPlay','ここから再生','primary')+'</div>';
+  for(let [id,d] of [['moBack',-1],['moAhead',1]]){
+   $(id).ariaLabel=d<0?'1ステップ前':'1ステップ先';click(id,()=>move(cursor+d))
+  }
+  $('moSeek').oninput=e=>move(+e.target.value);
+  click('moReset',()=>move(initial));
+  click('moPlay',()=>{const v=row();seek(v.t,true);closePanel()});
+  show(page);
+ }
+ function move(i,stream=false){
+  if(!stream)FlowView.stop();
+  cursor=clamp(i,0,rows.length-1);forecast=null;response=null;render();
+ }
+ function show(i){
+  FlowView.stop();
+  page=i;
+  names.forEach((_,j)=>{let b=$('moPage'+j);b.classList.toggle('sel',page===j);b.setAttribute('aria-pressed',String(page===j))});
+  render();body.scrollTop=0
+ }
+ function to3D(kind){
+  let t=row().t;
+  seek(t,false);flight.vectors({kind,frame:kind==='actual'?'inertial':'orbit',axes:true});closePanel();
+  toast((kind==='actual'?'公転速度 · 慣性系':kind==='velocity'?'目標との速度差 · 軌道系':'太陽光と人工波の力 · 軌道系')+'　｜　再生で続行')
+ }
+ function top(m){
+  const sun=row().shade?'食の中':row().sun>0?'日照あり':'日射なし';
+  return '<div class="moMeta"><span>'+env.planet.name+'周回　/　'+sec(row().t)+'</span><span>'+sun+'　·　'+(row().beam>0?'人工波あり':'人工波なし')+'</span></div>'
+ }
+ function render(){
+  const v=row(),m=MotionCore.sample(env,v);
+  $('moTime').textContent=sec(v.t);$('moSeek').value=cursor;$('moSeek').setAttribute('aria-valuetext',sec(v.t));
+  $('moBack').disabled=!cursor;$('moAhead').disabled=cursor===rows.length-1;
+  $('moReset').disabled=cursor===initial;
+  const ev=events.find(x=>x[0]>v.t+1e-7&&x[0]<=last.t);
+  let eventAt=ev?.[0],what=ev?(ev[1]?'再進入':'離脱'):'';
+  if(c.kick&&c.kickTime>v.t&&c.kickTime<=last.t&&(!ev||c.kickTime<eventAt)){eventAt=c.kickTime;what='外乱'}
+  if(!what&&v.t<c.duration&&c.duration<=last.t){eventAt=c.duration;what='判定'}
+  $('moEvent').disabled=!what;$('moEvent').textContent=what?what+'へ':'次の変化なし';
+  click('moEvent',()=>{if(what)move(at(eventAt))});
+  $('moPlay').disabled=v.alt<=0||cursor===rows.length-1&&held();
+  if(page!==4)$('moExtra').innerHTML='';
+  if(page<2)diagram(m);
+  if(page===2)compare(m);
+  if(page===3)explain(m);
+  if(page===4)FlowView.compose({r:v,m,cursor,jump:i=>move(i,true),compare:k=>{variant=k;response=null;show(2)},top,tag,box,stat,num,btn,pill});
+ }
+ function details(title,content){
+  return '<details><summary>'+title+'</summary>'+content+'</details>'
+ }
+ function components(arr,unit){
+  return '<table class="moTable"><thead><tr><th>'+unit+'</th><th>X 進行</th><th>Y 面外</th><th>Z 外向き</th></tr></thead><tbody>'+arr.map(([n,a])=>'<tr><td>'+n+'</td>'+a.map(x=>'<td>'+sign(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+ }
+ function diagram(m){
+  const force=page===1,[i,j]=planes[plane],O=[174,99],g=green;
+  const proj=(a,k)=>[a[i]*k,-a[j]*k];
+  let svg='';
+  for(const r of [26,52,78])svg+=circle(O,r,'#294157');
+  svg+=line([16,99],[330,99],'#3d556a',1,'4 4')+line([174,10],[174,188],'#3d556a',1,'4 4')+
+   label(336,91,'+'+dims[i],grey,'end')+label(181,16,'+'+dims[j]);
+  let caption,heading,note,stats,tables,lead;
+  if(!force){
+   const r=Math.max(.000001,m.distance),length=76/Math.max(1.4*r,Math.min(c.tol,r*3.2)),rad=c.tol*length;
+   const q=plus(O,proj(m.offset,length)),tip=plus(q,proj(m.relative,36/(m.relativeSpeed||1)));
+   const t=m.rate;
+   if(rad>=1&&rad<94)svg+=circle(O,rad,'#739cb9','#70a4ff0a',1.2,'stroke-dasharray="3 4"');
+   svg+=line(O,q,green,1.6,'3 3')+circle(O,7,green,'#082428',1.4)+circle(O,2,green,green)+
+    arrow(q,tip,cyan,2.9)+circle(q,6,'#071825',sky,2)+circle(q,9,sky,'none',1);
+   caption=tag(g,'目標点')+tag(sky,'機体')+tag(cyan,'速度差 →');
+   heading=t===null?'目標と同じ位置です':Math.abs(t)<1e-8?'今の距離変化はゼロです':t<0?'目標に近づいています':'目標から離れています';
+   lead=t===null?'この瞬間は距離がゼロです。速度差が残っていれば、この先で位置がずれます。':
+    '目標まで '+mm(m.distance)+'。'+(Math.abs(t)<1e-8?'今の速度差は距離を変えません。':'今は '+speed(Math.abs(t))+(t<0?' で縮んでいます。':' で広がっています。'));
+   stats=box(stat('公転速度',num(m.speed/1000,5)+' km/s',sky),stat('目標との速度差',speed(m.relativeSpeed),cyan));
+   note='水色の矢印は機体の速度から目標の速度を引いた向きです。初速と力から計算しています。'+
+    (mag(proj(m.relative,1))<.1*m.relativeSpeed?'この面には速度差がほとんど映りません。別の面を選んでください。':'');
+   tables=details('位置と速度を3方向に分ける',components([['位置差',m.offset]],'mm')+components([['速度差',m.relative]],'mm/s')+
+    '<p>3次元の距離変化 ＝ 位置差と速度差の内積 ÷ 距離。'+(t===null?'一致時は向きが定まらないため計算しません。':'現在 '+sign(t)+' mm/s。')+' 回転する目標に対して、慣性速度同士の差を今の軸に投影します。</p>');
+  }else{
+   const s=80/Math.max(mag(m.solar),mag(m.beam),mag(m.force),mag(m.drag),1e-14);
+   const sun=plus(O,proj(m.solar,s)),beam=plus(O,proj(m.beam,s)),sum=plus(O,proj(m.force,s)),light=plus(sun,proj(m.beam,s));
+   svg+=line(sun,light,cyan,1.2,'3 3')+line(beam,light,gold,1.2,'3 3')+
+    arrow(O,sun,gold,2.4)+arrow(O,beam,cyan,2.4)+arrow(light,sum,pink,2.2)+arrow(O,sum,red,2.6)+circle(O,3,'#eef6ff','#eef6ff');
+   caption=tag(gold,'太陽光')+tag(cyan,'人工波')+(c.drag?tag(pink,'抵抗'):'')+tag(red,'合力');
+   const k=m.angle,illum=mag(plus(m.solar,m.beam));
+   heading=k===null?mag(m.force)<1e-14?'光・電波・抵抗の合力はゼロ':mag(m.beam)?'人工波が機体を押しています':mag(m.solar)?'太陽光が機体を押しています':'気体抵抗が働いています':
+    k>90?'二つの力は一部を打ち消します':k<90?'二つの力は強め合います':'二つの力は直角です';
+   lead=(k===null?'':('なす角 '+num(k,1)+'°。'))+'太陽光 '+num(mag(m.solar),3)+' nN と人工波 '+num(mag(m.beam),3)+' nN の合力は '+num(illum,3)+' nN。';
+   stats=box(stat('合力（中心重力を除く）',num(mag(m.force),3)+' nN',red),stat('合力 ÷ '+num(c.mass,2)+' g',num(mag(m.force)/c.mass,3)+' µm/s²',pink));
+   note='波が格子を通るとき、波の運動量の変化と逆向きに機体が力を受けます。赤い矢印は速度を変える力です。'+(c.drag?'気体抵抗を含みます。':'');
+   tables=details('重力も含めて加速度を確かめる',components([['太陽光',m.solar],['人工波',m.beam],['気体抵抗',m.drag],['合力',m.force]],'nN')+
+    components([['合力 ÷ 質量',m.force.map(x=>x/c.mass)],['重力差',m.gravity],['加速度差',m.accel]],'µm/s²')+'<p>目標の重力加速度を差し引いて表示。機体が受ける中心重力の大きさは '+num(mag(m.gravityActual)*1e-6,5)+' m/s² です。</p>');
+  }
+  const controls='<div class="moSelect">'+planes.map(([a,b],ix)=>pill('moPlane'+ix,'XYZ'[a]+'–'+'XYZ'[b],plane===ix)).join('')+'</div>';
+  $('moCard').innerHTML=top(m)+'<div class="moSplit"><div class="moVisual"><div class="moSketch">'+graphic(svg,'軌道座標での'+names[page]+'の投影図')+controls+'</div><div class="moLegend">'+caption+'</div></div>'+
+    '<div class="moRead"><h3>'+heading+'</h3><p class="moLead">'+lead+'</p>'+stats+'<p>'+note+'</p>'+
+    '<div class="moActions">'+(force?btn('moForce3','力を3Dで見る')+btn('moToTest','照射を切って比較 ›','sel'):btn('moOrbit3','公転速度を3Dで')+btn('moRel3','速度差を3Dで','sel'))+'</div></div></div>';
+  $('moExtra').innerHTML='<p class="moHint">軌道系の平面図。'+(force?'矢印は同じ倍率で、重なる場合があります。':'矢印は方向用に拡大。位置と速度は別の縮尺です。')+'数値は3次元です。</p>'+tables;
+  planes.forEach((_,ix)=>click('moPlane'+ix,()=>{plane=ix;render();$('moPlane'+ix).focus({preventScroll:true})}));
+  if(force){click('moForce3',()=>to3D('light'));click('moToTest',()=>show(2))}
+  else{click('moOrbit3',()=>to3D('actual'));click('moRel3',()=>to3D('velocity'))}
+ }
+ function plot(a,b,t0){
+  const left=16,right=332,base=167,max=Math.max(.000001,...[a,b].map(s=>s.rows.reduce((p,q)=>Math.max(p,q.dist),0)));
+  const limit=c.tol<=max*1.3?Math.max(c.tol,max)*1.1:max*1.09;
+  const X=t=>left+(right-left)*(t-t0)/range,Y=d=>base-135*d/limit;
+  function series(s,col,dashed){
+   let n=s.rows.length-1,stride=Math.max(1,Math.ceil(n/540));
+   let pts=[];
+   for(let i=0;i<n;i+=stride){const p=s.rows[i];pts.push(X(p.t)+','+Y(p.dist))}
+   pts.push(X(s.end.t)+','+Y(s.end.dist));
+   return '<polyline points="'+pts.join(' ')+'" stroke="'+col+'" stroke-width="2.5" fill="none" stroke-dasharray="'+(dashed?'6 4':'')+'"/>'+
+    circle([X(s.end.t),Y(s.end.dist)],dashed?4:3,col,dashed?'#081521':col,1.8);
+  }
+  let grid='';
+  for(let i=0;i<=4;i++){
+   const x=left+(right-left)*i/4,y=base-i*135/4;
+   grid+=line([x,32],[x,base],'#21374b')+line([left,y],[right,y],'#21374b')
+  }
+  const tol=c.tol<=limit?line([left,Y(c.tol)],[right,Y(c.tol)],'#f09c8c',1.3,'3 4'):'';
+  return graphic(grid+label(left,19,'偏差　0 〜 '+mm(limit))+label(right,19,'許容 '+mm(c.tol)+(tol?'':' ↑'),red,'end')+
+    tol+series(a,green,false)+series(b,gold,true)+label(left,186,sec(t0))+label(right,186,sec(t0+range),grey,'end'),
+    '時間ごとの目標点との距離。実線は現在の条件、破線は選択した条件です。')
+ }
+ function compare(m){
+  const t=row().t,variants={noBeam:'人工波を切る',noSun:'日射を切る',dark:'両方を切る'};
+  const question='今から'+variants[variant]+'と、'+range+'秒後の偏差は？';
+  const toggles='<div class="moChoices">'+Object.entries(variants).map(([k,s])=>pill('mo_'+k,s,k===variant)).join('')+'</div>'+
+   '<div class="moChoices">'+[30,120,450].map(d=>pill('moH'+d,d+' 秒後',range===d)).join('')+'</div>';
+  let result;
+  if(row().alt<=0){
+   $('moCard').innerHTML=top(m)+'<h3>天体に衝突しました</h3><p>下のスライダーで衝突より前の時刻に戻ると、別の条件を試せます。</p>';return
+  }
+  if(response===null){
+   result='<div class="moAsk"><small>予想してみよう</small><h3>'+question+'</h3><p>元の設定を続けた場合と比べます。現在の偏差は '+mm(m.distance)+' です。</p>'+
+    '<div class="moChoices">'+btn('moNear','小さくなる')+btn('moEven','ほぼ同じ')+btn('moFar','大きくなる')+'</div>'+btn('moSkip','予想せずに結果を見る ›','moLink')+'</div>'
+  }else{
+   try{
+    forecast??=MotionForecast.run(c,h,row(),range);
+    const a=forecast.current,b=forecast[variant],x=a.end,y=b.end,delta=y.dist-x.dist;
+    const crash=a.impact||b.impact,answer=Math.abs(delta)<.01?0:Math.sign(delta);
+    const resultTitle=crash?'衝突で比較を終了':answer===0?'偏差はほぼ同じ':mm(Math.abs(delta))+(answer<0?' 小さくなります':' 大きくなります');
+    const mark=crash||response===9?'':response===answer?'正解　·　':'予想と違いました　·　';
+    const event=s=>{
+     const z=s.rows.find(q=>q.valid!==s.rows[0].valid);
+     return s.impact?'衝突 '+sec(s.end.t):z?(z.valid?'範囲に入る ':'離脱 ')+sec(z.t):s.end.valid?'範囲内を維持':'範囲外のまま'
+    };
+    const key=variant==='noBeam'?'人工波 OFF':variant==='noSun'?'日射 OFF':'両方 OFF';
+    const summary=(s,col,name)=>'<div>'+tag(col,name)+'<b>'+mm(s.end.dist)+'</b><small>'+event(s)+'</small></div>';
+    result='<div class="moSplit"><div class="moVisual"><div class="moSketch">'+plot(a,b,t)+'</div><div class="moLegend">'+tag(green,'実線　元の条件')+tag(gold,'破線　'+key)+'</div></div>'+
+     '<div class="moRead"><small class="moAnswer">'+mark+(crash?'各計算の終了時':sec(x.t)+' の偏差')+'</small><h3>'+resultTitle+'</h3><div class="moStats">'+summary(a,green,'元の条件')+summary(b,gold,key)+'</div>'+
+     '<p>'+(crash?'衝突の時刻で各曲線を打ち切ります。':answer===0?'差は 0.01 mm 未満です。照射がすでに切れている場合や、光が届かない場合もあります。':'ここまでに得た速度と姿勢は残ります。照射を切る時刻を変えて、違いを確かめましょう。')+'</p>'+btn('moAgain','もう一度予想する','moLink')+'</div></div>';
+   }catch(e){response=null;result='<p class="warn">予測を続けられません。予測時間を短くするか、積分の時間刻みを見直してください。</p>'}
+  }
+  $('moCard').innerHTML=top(m)+toggles+result;
+  $('moExtra').innerHTML='<p class="moHint">今の位置・速度・姿勢から再計算します。元の飛行や合否には影響しません。差が 0.01 mm 未満なら「ほぼ同じ」です。</p>';
+  for(const k in variants)click('mo_'+k,()=>{variant=k;response=null;render()});
+  for(let d of [30,120,450])click('moH'+d,()=>{range=d;response=null;forecast=null;render()});
+  for(const [id,k] of [['moNear',-1],['moEven',0],['moFar',1],['moSkip',9],['moAgain',null]])if($(id))click(id,()=>{response=k;render();body.scrollTop=0})
+ }
+ function explain(m){
+  const v=row(),prev=cursor>0?rows[cursor-1]:null;
+  const step=prev?v.t-prev.t:0;
+  const diff=prev?v.v.map((x,k)=>(x-prev.v[k])*1000):null;
+  const kick=prev&&v.hit&&!prev.hit;
+  const info=(ix,title,main,description)=>'<div class="moHow"><i>'+ix+'</i><div><small>'+title+'</small><b>'+main+'</b><p>'+description+'</p></div></div>';
+  const change=prev?'直前の '+sec(step)+' で速度差ベクトルが変わった量は '+speed(mag(diff))+'。'+(kick?'この区間には指定した外乱も含みます。':''):
+    'この時刻より前の記録がありません。＋で次の計算点へ進めます。';
+  $('moCard').innerHTML=top(m)+'<h3>なぜ移動の向きが分かる？</h3>'+
+   '<p class="moLead">画面の矢印はシミュレーターの計算値です。機体が自分の位置や速度を測るセンサーは、このモデルにはありません。</p>'+
+   info('1','最初の速度を決める','目標の公転速度　'+num(env.n*env.r/1000,5)+' km/s','中心天体の重力と軌道半径から円軌道の速さを求め、開始時の速度差を加えます。初期の速度差は '+speed(Math.hypot(c.vx,c.vy,c.vz))+' です。')+
+   info('2','力で速度が変わる','加速度の差　'+num(mag(m.accel),3)+' µm/s²','外力を質量で割り、機体と目標に働く重力の差を加えます。区間の中点で加速度を計算し、経過時間を掛けて速度差を更新します。'+change)+
+   info('3','同じ時刻の目標と比べる','速度差　'+speed(m.relativeSpeed),'公転速度は天体から見た機体の速度。速度差はその速度から目標の速度を引いたベクトルです。目標との距離は '+mm(m.distance)+' です。')+
+   '<div class="moInsight"><b>機体は何に反応する？</b><p>波の当たる場所や角度が変わると、格子での回折や散乱も変わり、力とトルクが生じます。'+(c.beam?'この試験では外部送信機が目標点を追います。':'人工波は停止中です。工房の凹凸はこのモデルの太陽光圧には影響しません。')+'目標との距離を機体へ制御信号として渡していません。</p></div>';
+  $('moExtra').innerHTML=details('速度の引き算を数値で見る',components([['機体',m.actual],['目標',m.reference]],'m/s')+components([['速度差',m.relative]],'mm/s')+'<p>どちらも同じ時刻の軌道系に投影しています。表示を丸める前の値で速度差を計算します。</p>')
+ }
+ click('motionOpen',()=>open());
+ click('flowOpen',()=>open(4));
+ return {open,hud,phase:FlowView.expose}
 })();
 
 

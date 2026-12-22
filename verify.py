@@ -29,8 +29,9 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         folder = w/('WaveLab-'+name)
         assert digest(folder/'base.html') == digest(ROOT/'WaveLab-AL/LUNA60-WaveLab-AL.html')
         check(folder,'LUNA60-'+name+'.html')
-    for test in ['physics-world-tests.cjs','orbits.cjs','studio-core-tests.cjs']:
+    for test in ['physics-world-tests.cjs','orbits.cjs','studio-core-tests.cjs','motion-core.test.cjs','motion-forecast.test.cjs','wave-flow-core.test.cjs']:
         call(studio, 'node', test)
+    call(studio,'node','motion-586.cjs','--check')
     assert digest(studio/'checks/solar-optics.json') == digest(al/'results/optical.json')
     for test in ('earth-586','natural-controls','sunlight-orbit'):
         out = call(studio,'node', test+'.cjs')
@@ -42,6 +43,6 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
             rel = Path('WaveLab-Studio/checks') / ('studio-'+fn)
             assert digest(w/rel) == digest(ROOT/rel), fn
     if '--ui' in sys.argv:
-        for test in ('vectors_qa.py','studio_qa.py'):
+        for test in ('vectors_qa.py','studio_qa.py','motion_qa.py','wave_flow_qa.py'):
             call(studio,sys.executable,test)
     print('PASS five builds, dynamics, conservation, and natural-light comparisons')

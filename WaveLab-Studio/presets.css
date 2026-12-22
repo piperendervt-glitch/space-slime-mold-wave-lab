@@ -31,6 +31,7 @@
  #flightDialog #prStats{font-size:11px}
  #flightDialog #prStats small{font-size:10.5px}
  #flightDialog #prActions button:not(#presetDelete){flex:1}
+ #flightDialog #prActions:has(#presetWave) button{font-size:11px;padding-inline:3px}
  #flightDialog #pr_all,#flightDialog #pr_pass,#flightDialog #pr_fail,#flightDialog #pr_mine{font-size:11px;padding-inline:4px}
  #flightDialog #prName{font-size:16px}
 }

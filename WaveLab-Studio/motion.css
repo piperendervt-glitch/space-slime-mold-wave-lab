@@ -1,0 +1,148 @@
+#space #motionOpen{
+ pointer-events:auto; color:#d1edff; border:1px solid #99d6ea4a; border-radius:9px;
+ background:linear-gradient(115deg,#091828e8,#102638cd);backdrop-filter:blur(8px);
+ min-height:35px;margin-top:10px;gap:11px;font-size:12px;padding:7px 10px;
+}
+#moTrend{font-weight:650;border-right:1px solid #b2cce338;padding-right:10px}
+#space #motionOpen:hover{border-color:#83e1d0}
+#flightDialog button.moEntry{color:#8cead8;border:1px solid #67e9d55e;background:#123535;margin:10px 0}
+#flightDialog:has(#moShell){width:min(865px,96vw);background:linear-gradient(145deg,#102334,#0a1522 66%)}
+#flightDialog:has(#moShell) #sfTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-bottom:0;border-color:#44627977}
+#flightDialog:has(#moShell) #sfTabs button{white-space:nowrap;background:none;color:#abc5d9;border:0;border-bottom:2px solid transparent;border-radius:0;min-height:40px;font-weight:600;font-size:14px}
+#flightDialog:has(#moShell) #sfTabs button.sel{color:var(--cyan);border-color:var(--cyan);background:linear-gradient(0deg,#3cc7bd16,transparent)}
+#flightDialog:has(#moShell) :is(#sfFoot,#dialogTop){flex-shrink:0}
+#flightDialog:has(#moShell) button:disabled{opacity:.4;cursor:default}
+#flightDialog:has(#moShell) button:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+#moShell{font:500 13px/1.5 "Segoe UI","Yu Gothic UI","Meiryo",sans-serif;font-variant-numeric:tabular-nums}
+#moShell .moMeta,.moLegend,.moActions,.moClock,.moNav,.moSelect,.moChoices{display:flex;align-items:center;gap:6px}
+#moShell .moMeta{justify-content:space-between;flex-wrap:wrap;font-size:12px;letter-spacing:.04em;color:#a5c0d6;margin:0 0 14px}
+#moShell .moMeta span:first-child{font-weight:650;color:#cde2ef}
+.moSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:22px;align-items:center}
+#moShell .moSketch{position:relative;border:1px solid #334e64;border-radius:14px;background:radial-gradient(ellipse at 50% 50%,#0f2b40,#071523 75%);overflow:hidden}
+#moShell .moSketch svg{display:block;width:100%;height:auto;font:500 11px "Segoe UI","Yu Gothic UI",sans-serif}
+.moLegend{justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.moTag{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-size:12px;font-weight:600}
+.moTag:before{content:'';width:7px;height:7px;border-radius:100%;background:currentColor;flex:none}
+.moSelect{justify-content:center;gap:0;border-top:1px solid #b0cdff24}
+#flightDialog .moSelect button{flex:1;color:#9fbed6;border:0;min-height:32px;letter-spacing:.1em;border-radius:0;background:#0c1a2b;padding:5px 12px;font:600 12px "Segoe UI",sans-serif}
+#flightDialog .moSelect button.sel{color:var(--cyan);background:#2db9b61e}
+#sfBody #moShell h3{font-size:clamp(17px,2.6vw,21px);letter-spacing:.015em;margin:0 0 8px;color:#eff8ff;line-height:1.38}
+#sfBody #moShell p{font-size:13px;line-height:1.65;color:#b4ccde}
+#sfBody #moShell .moLead{font-size:14px;color:#e5f4ff}
+#sfBody #moShell .moHint{margin:14px 0 4px;font-size:12px;color:#a2bbd1}
+.moStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:15px 0;padding:12px 0;border-block:1px solid #acd4f02a}
+.moStats small,.moHow small{color:#a5bed2;display:block;font-size:12px}
+.moStats b{display:block;font-size:clamp(14px,2vw,18px);font-weight:600;line-height:1.35;margin-top:4px;overflow-wrap:anywhere}
+#moShell .moActions{margin-top:14px}
+#moShell .moActions button,#moShell .moChoices button{padding:8px;flex:1;min-width:0}
+#moShell details{margin-top:11px;border-top:1px solid #aecfea22}
+#moShell summary{padding:12px 0 4px;color:#96ebdf;cursor:pointer}
+#moShell tbody{font-family:Consolas,monospace}
+#flightDialog:has(#moShell) #sfFoot{align-items:center;display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px 20px;gap:16px}
+.moClock input[type=range]{appearance:auto;cursor:pointer;accent-color:var(--cyan);padding:0!important;min-width:40px;min-height:34px!important;width:100%;flex:1;margin:0 5px;border:none!important;background:transparent!important;touch-action:pan-y}
+#flightDialog .moClock button{min-width:35px;padding:5px;font-size:17px}
+#flightDialog .moClock output{min-width:66px;text-align:right;color:var(--cyan);font-size:13px}
+#flightDialog .moNav button{white-space:nowrap}
+.moChoices{gap:6px;margin:8px auto;max-width:550px}
+#moCard .moChoices+.moSplit{margin-top:18px}
+.moAsk,.moInsight{border-radius:14px;border:1px solid #6ccdc440;background:#0b1a29;padding:18px 20px;margin-top:16px}
+.moAsk{text-align:center}
+#moShell .moAsk small,.moAnswer{font-size:13px;color:var(--cyan);display:block;margin-bottom:6px}
+.moAsk .moChoices{margin:14px auto 3px}
+#flightDialog .moLink{border:0;background:transparent;color:#8ceadb;padding-inline:2px}
+.moHow{display:grid;grid-template-columns:36px auto;gap:10px;padding:12px 0 5px;border-top:1px solid #9ecceb2b}
+.moHow i{background:#163338;color:#7cf1df;border-radius:50%;height:32px;width:32px;display:grid;place-items:center;font:600 15px "Segoe UI",sans-serif}
+.moHow b,.moInsight b{font-size:15px;font-weight:600}
+.moInsight{margin-top:6px;padding:12px 15px}
+#sfBody #moShell .moInsight p{margin:4px 0}
+@media(max-width:740px){
+ #space #motionOpen{margin-top:5px;min-height:30px;padding:6px 8px;font-size:11px;gap:7px}
+ #moTrend{padding-right:7px}
+ #space.map #motionOpen{display:none}
+ #flightDialog:has(#moShell) #sfFoot{display:flex;gap:6px;padding:8px 13px}
+ #flightDialog:has(#moShell) #sfTabs{padding:0 10px;gap:0}
+ #flightDialog:has(#moShell) #sfTabs button{font-size:12px;padding:7px 3px;min-height:36px}
+ #flightDialog .moNav,#flightDialog .moClock{width:100%}
+ #flightDialog .moNav button{flex:1;padding:8px 4px}
+ #flightDialog .moNav .primary{flex:1.2}
+ .moSplit{grid-template-columns:minmax(0,1fr);gap:12px}
+ .moVisual{width:100%;max-width:428px;margin:0 auto}
+ #moShell .moMeta{font-size:11px;letter-spacing:0;margin-bottom:8px}
+ #moShell .moLegend{margin-top:7px;gap:11px}
+ #moShell .moStats{margin:8px 0;padding:8px 0;gap:7px}
+ #sfBody #moShell p,#moShell .moTag{font-size:12px}
+ #sfBody #moShell .moLead{font-size:13px}
+ #sfBody #moShell h3{margin-bottom:4px}
+ #moShell .moActions{margin-top:9px}
+ .moAsk{padding:15px 9px}
+ #moShell .moChoices button{padding:8px 2px}
+ #sfBody #moShell .moHint{margin-top:9px;font-size:11px}
+}
+@media(max-width:375px){
+ #space #motionOpen{font-size:10px;margin-top:4px;padding:5px 6px}
+ #flightDialog:has(#moShell) #sfTabs button{font-size:11px;padding:5px 1px}
+ #flightDialog .moNav button,.moHow small,.moStats small,#moShell .moChoices button{font-size:11px}
+ #moShell .moMeta{font-size:10px}
+ .moHow{grid-template-columns:28px auto}
+ .moHow i{width:26px;height:26px}
+ #sfBody #moShell table{font-size:10px}
+}
+@media(max-height:600px) and (orientation:landscape){
+ #flightDialog:has(#moShell) #sfFoot{display:grid;gap:8px;padding:5px 10px}
+ .moNav button{font-size:11px!important;flex:none!important}
+ #flightDialog:has(#moShell) #dialogTop{padding:3px 10px}
+ #flightDialog:has(#moShell) #sfTabs button{min-height:29px;font-size:12px}
+ #space #motionOpen{margin-top:2px;min-height:27px;padding:4px 7px}
+ .moSplit{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ #space.vectorMode:not(.map):not(.minimal) #vectorKey,#space.radiation:not(.map):not(.minimal) #radiationKey{right:12px;left:auto;bottom:68px}
+ #space #sfTol{display:none}
+ #space #viewTools #flowOpen{order:2}
+ #space:not(.map) #viewTools{max-width:calc(100vw - 212px);flex-wrap:wrap;justify-content:flex-end}
+}
+#space #viewTools #flowOpen{border-color:#64ede578;background:#10333de6;color:#8ff8ec;order:7}
+#space.map #viewTools #flowOpen{display:none}
+@media(min-width:741px) and (max-width:920px){
+ #space:not(.map) #viewTools{max-width:calc(100vw - 268px);flex-wrap:wrap;justify-content:flex-end}
+}
+@media(min-height:581px) and (max-height:690px) and (min-width:741px){
+ #space #sfTol{display:none}
+ #space #flightInfo{top:82px;transform-origin:top left;transform:scale(.85)}
+ #space #motionOpen{margin-top:4px}
+}
+@media(max-height:390px) and (max-width:655px) and (orientation:landscape){
+ #space:not(.map) #viewTools{max-width:calc(100vw - 170px)}
+ #space #viewTools button{min-height:28px;font-size:11px;padding:5px}
+ #space #sfNow{display:none}
+}
+
+#flightDialog:has(#flowStage){width:min(1010px,96vw)}
+#flowStage{position:relative;isolation:isolate;aspect-ratio:1.38;touch-action:none;cursor:grab;background:radial-gradient(ellipse at center,#0c1a2e,#030814 72%);outline-color:#80e7f3}
+#flowStage:active{cursor:grabbing}
+#flowStage small{position:absolute;inset:8px auto auto 9px;color:#b4d3ec;pointer-events:none;background:#071521c4;border-radius:5px;padding:2px 5px;font:500 10px/1.5 "Yu Gothic UI",sans-serif}
+#flowStage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+#flowSplit{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.flowTools,.flowLabels{display:flex;gap:5px;justify-content:space-between}
+.flowTools{margin-bottom:14px}
+#flowSplit .flowTools button{flex:1;font-size:12px;min-height:33px;padding:7px 4px}
+#flowSplit .moLegend{margin:7px auto 0}
+#flowSplit .moStats{margin:8px 0}
+#flowSplit #flowSamples{display:block;width:100%;margin:12px 0 3px}
+.flowLabels{font-size:11px;color:#aed4e6}
+#flightDialog #flowSplit .moSelect button{font-family:inherit}
+@media(max-width:740px) and (orientation:portrait), (max-width:560px){
+ #flowSplit{grid-template-columns:minmax(0,1fr);gap:9px}
+ #flowSplit .flowTools{margin-bottom:10px}
+ #flowSplit .moStats{padding:6px 0}
+ #sfBody #flowSplit p{margin:4px 0}
+ #flowSplit .moActions{margin-top:7px}
+ #flowSplit .moLegend{margin-top:5px}
+ #flowSplit .flowTools{margin-bottom:6px}
+ #flowSplit .moStats{padding:5px 0;margin:6px 0}
+ #flowSplit .flowView{width:100%;max-width:440px;margin:auto}
+ #flowStage{aspect-ratio:1.45}
+}
+@media(max-height:600px) and (orientation:landscape) and (min-width:561px){
+ #flowSplit{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start}
+ #flowSplit .flowView{position:sticky;top:0}
+ #flowSplit #flowStage{max-height:55vh}
+}
