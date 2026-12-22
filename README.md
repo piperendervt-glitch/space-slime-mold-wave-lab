@@ -6,6 +6,14 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 太陽光だけの軌道実験 AL9〜14
+
+[単体 HTML](WaveLab-AL/sunlab/LUNA60-Solar.html) ／ [iPhone 用の縦動画](WaveLab-AL/sunlab/LUNA60-Solar-iPhone.mp4) ／ [結果・限界・再現手順](WaveLab-AL/sunlab/README.md) ／ [全 90 件の CSV](WaveLab-AL/sunlab/trials.csv)
+
+統合版の「プリセット」→「太陽光だけの軌道実験 AL9〜14」で再生できます。初期条件を選び、「6件を比較」で反射板、線形 NN、非線形 NN、熱記憶、姿勢と軌道の同時最適化、世代進化を見比べます。50 mm 角・10 g の機体が太陽光を直接受け、独立したグレーティングカプラと人工照射は使いません。
+
+進行方向 ＋0.7 mm/s の例では、姿勢固定と仮想的な温度応答を使った AL11・12 が 2 年間は許容 100 km 圏内に残りました。10 年まで延長すると両方とも離脱しています。自律的な長期復帰は未確認です。
+
 ## 自由に描いた格子を外部照射で試す
 
 [外部照射実験室](WaveLab-AL/legacy/WaveLab/LUNA60-External.html) ／ [360°照射と組合せ実験の動画](WaveLab-Studio/LUNA60-Bench-iPhone.mp4) ／ [初期版の動画](WaveLab-Studio/LUNA60-External-iPhone.mp4) ／ [全42条件の数値](WaveLab-AL/legacy/WaveLab/external-results.csv) ／ [計算方法と注意点](WaveLab-AL/legacy/WaveLab/README.md#外部照射実験室)
@@ -71,14 +79,14 @@ Wave Lab はゲーム全体の名前です。飛行は波動設計の成果を�
 
 ## 再現
 
-Windows、Python 3.12、NumPy、SciPy、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで5版を再構築し、保存した計算と照合します。
+Windows、Python 3.12、NumPy、SciPy、Numba、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで6版を再構築し、保存した計算と照合します。
 
 ~~~powershell
 python verify.py
 python verify.py --full --ui
 ~~~
 
---full は9例の形状探索、未学習400件、質量変更を追加します。--ui は Playwright と Chrome または Chromium を使います。標準試験は保存した電磁場を使用します。GPUでの再計算と動画生成は各版の説明を参照してください。厳密な出力比較ではOS、浮動小数点演算や数値ライブラリの差が現れる場合があります。
+--full は9例の形状探索、未学習400件、質量変更に加え、AL9〜14 の再学習と保存済み結果の再現を確認します。--ui は Playwright と Chrome または Chromium を使います。標準試験は保存した電磁場を使用します。GPUでの再計算と動画生成は各版の説明を参照してください。厳密な出力比較ではOS、浮動小数点演算や数値ライブラリの差が現れる場合があります。
 
 Three.js の著作権とライセンスは [LICENSE-Three.txt](WaveLab-Studio/LICENSE-Three.txt) を参照。地球と月のテクスチャは Three.js examples の素材を使用しています。
 

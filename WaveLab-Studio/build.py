@@ -18,6 +18,9 @@ from field import pack
 worker=read('physics.js')+'\nonmessage=e=>{const {c,h,locks}=e.data,train=FlightPhysics.trainer(c,h,locks);for(let i=0;i<c.iterations;i++)postMessage(train())}'
 code='\n;(()=>{\n"use strict";\n'+read('physics.js')+'\nconst STUDIO_EXAMPLES='+read('checks/studio-trials.json')+',MEDIA='+json.dumps(assets)+',TRAINCODE='+json.dumps(worker,ensure_ascii=False)+',PRETRAIN='+json.dumps({k:bench[k] for k in ['best','history']})+',BENCH='+json.dumps(bench)+',FIELD='+json.dumps(pack(home))+';\n'
 for f in ['render','map','timeline','flight','panels','presets','waves','worldsUI','field','vectors','studio-core','benchview','studio','motion-core','motion-forecast','wave-flow-core','wave-flow','motion']:code+=read(f+'.js')+'\n'
+# Keep the solar experiment accessible when the Studio HTML is copied alone.
+sun=(home.parent/'WaveLab-AL/sunlab/LUNA60-Solar.html').read_text(encoding='utf8')
+code='const SOLAR_STUDY='+json.dumps(sun,ensure_ascii=False).replace('<',r'\u003c')+';\n'+code
 assert '</script>' not in code
 sub('</body>',read('flight.in')+read('studio.in')+'<script>'+code+'\n})();</script></body>')
 out=home/'LUNA60-Studio.html'

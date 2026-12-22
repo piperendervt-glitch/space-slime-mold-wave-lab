@@ -2,6 +2,8 @@
 
 2026-12-22 初回統合版。数値実験と実測準備用。実験の結論、文献、失敗例は LUNA60-AL-Report.md にまとめた。
 
+追加実験 **[AL9〜14 太陽光だけの軌道実験](sunlab/README.md)** は [LUNA60-Solar.html](sunlab/LUNA60-Solar.html) で再生できます。統合版の「プリセット」からも開けます。
+
 ## 最初に開くもの
 
 ZIP 全体を展開して LUNA60-WaveLab-AL.html を WebGL 2 が使えるブラウザーで開く。外部サーバーやライブラリのダウンロードは不要。iPhone のファイルプレビューで JavaScript が無効な場合は動画を使うか、信頼できる自分の Web 環境で HTML を Safari から開く。外部公開はしていない。

@@ -94,6 +94,22 @@ function select(row){
   $('presetRun').disabled=$('presetCompare').disabled=true
  }
 }
+// Keep the host flight paused behind the presets dialog and dispose of
+// the large standalone canvas/document when the user returns to flight.
+function openSolarStudy(){
+ const layer=document.createElement('dialog');
+ layer.id='prSunModal';
+ layer.setAttribute('aria-label','太陽光だけの軌道実験');
+ const close=document.createElement('button');
+ close.type='button';close.textContent='‹　飛行プリセットに戻る';
+ close.onclick=()=>layer.close();
+ const frame=document.createElement('iframe');
+ frame.title='太陽光だけの軌道実験 AL9〜14';
+ frame.srcdoc=SOLAR_STUDY;
+ layer.append(close,frame);
+ layer.onclose=()=>layer.remove();
+ document.body.append(layer);layer.showModal()
+}
 function openPresets(filter='all',key=null){
  start('飛行プリセット');
  const filters={all:['全試験',archive],pass:['成功',archive.filter(r=>r.stats.ok)],fail:['失敗',archive.filter(r=>!r.stats.ok)],mine:['保存分',mine]};
@@ -103,6 +119,10 @@ function openPresets(filter='all',key=null){
  body.innerHTML='<div id="prHead">'+(local?'<div class="prSave"><input type="text" maxlength="28" id="prName" placeholder="記録名" aria-label="記録名">'+btn('presetSave','今の飛行を保存')+'</div>':'')+
   '<p id="prHint"></p></div><div class="prList" id="prList"></div>';
  note(local?(canStore?'このブラウザーに条件と形状を保存します。別の端末に移すには「記録」から JSON を保存してください。':'ブラウザー保存が使えません。新しい記録はこの画面を閉じると消えます。JSON でも保存してください。'):'地球高度 550 km・許容 150 mm。判定時間内の最大偏差と初回離脱を表示します。飛行条件を選ぶと再計算します。');
+ if(filter==='all'){
+  $('prHead').insertAdjacentHTML('afterbegin',btn('prSunlight','太陽光だけの軌道実験　AL9〜14　↗'));
+  click('prSunlight',openSolarStudy)
+ }
  if(local)click('presetSave',keep);
  for(const row of list){
   const b=document.createElement('button'),s=row.stats,d=row.cfg.c;

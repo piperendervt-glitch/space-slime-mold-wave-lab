@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>太陽周回実験 ｜ LUNA 60 Wave Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.45 system-ui,"Yu Gothic UI",Meiryo,sans-serif;color:#e8f3fe;background:#060c15;--rim:#213240;--text:#a5b9cc;--ice:#69e9d5;--sun:#ffbf77;--blue:#88bafe;--panel:#0a1420;font-variant-numeric:tabular-nums}
+body,p,h1,h2,h3,dl,dd{margin:0}
+h1{font-size:17px;letter-spacing:.05em}
+button,select,input{font:inherit;color:inherit;accent-color:var(--ice);-webkit-tap-highlight-color:transparent}
+button,select{border:1px solid #2a3b4c;background:#111d2b;border-radius:8px;padding:8px 12px;cursor:pointer;white-space:nowrap;font-size:13px;min-height:36px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-offset:1px}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true]{color:var(--ice);background:#0f3235;border-color:#316b69}
+@media(hover:hover){button:hover,select:hover{border-color:#59958f;background:#193438;color:#89fce0}}
+#app{height:100vh;height:100dvh;min-height:615px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:2200px;margin:auto}
+header,nav,footer,.flex,.brand,.bar,.legend,.readout,.controls,.key,.summary,.pair,.split,.copy{display:flex;align-items:center;gap:10px}
+header,nav,footer{background:#0a131e;border-bottom:1px solid var(--rim);padding:10px clamp(16px,2vw,32px)}
+header{gap:16px}
+.brand{letter-spacing:.16em;font-size:12px;color:var(--ice);font-weight:650;border-right:1px solid var(--rim);padding-right:20px}
+.brand svg{width:35px}
+.spacer{flex:1}
+#source{display:flex;align-items:center;gap:8px;color:var(--sun);font-size:12px;font-weight:550}
+#source:before{content:"";width:8px;height:8px;border-radius:50%;background:#ffbc66;box-shadow:0 0 14px #f49338ad}
+nav{background:var(--panel);gap:20px}
+#stage{display:flex;gap:4px;margin:0;padding:3px;border:1px solid var(--rim);background:#060d16;border-radius:11px;flex:auto;max-width:1200px}
+#stage button{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;background:none;flex:1;padding:6px 4px;color:var(--text)}
+#stage button[aria-pressed=true]{color:#e4fff9;border-color:#326e69;background:#123535}
+#stage button[aria-pressed=true] b{color:var(--ice)}
+#stage b,.cap{font:650 11px/1.3 system-ui,sans-serif;letter-spacing:.08em;color:#889eb5}
+#stage button:hover{color:#d7fff7}
+.bar{min-width:0;margin-left:auto}
+#case{width:min(22vw,325px);text-overflow:ellipsis}
+.bar label{color:var(--text);font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,29%);min-height:0}
+#space{position:relative;overflow:hidden;isolation:isolate}
+#sky{display:block;width:100%;height:100%;touch-action:none;cursor:grab;position:absolute;inset:0;z-index:-1}
+#sky:active{cursor:grabbing}
+.viewtop,.viewbottom{position:absolute;left:clamp(14px,2vw,32px);right:clamp(14px,2vw,32px);display:flex;justify-content:space-between;gap:8px;align-items:flex-start;pointer-events:none;text-shadow:0 1px 7px #040c17}
+.viewtop{top:22px}
+.viewbottom{bottom:18px;align-items:center}
+.controls{gap:5px;pointer-events:auto}
+.controls button,#scale{min-height:32px;font-size:12px;padding:6px 10px;pointer-events:auto;background:#0a1421e0}
+#scale[aria-pressed=true]{color:#83f1df;background:#0b2d31e8}
+#name{font-size:20px;font-weight:650;letter-spacing:.02em;margin-top:5px}
+.cap{font-size:11px;color:#69e9d5;letter-spacing:.12em}
+#hint{color:#a2b5ca;font-size:12px;margin-top:6px}
+.legend,.key{font-size:12px;color:#b7c9d9}
+.key{gap:6px;white-space:nowrap}
+.key:before{content:"";width:16px;height:0;border-bottom:2px solid var(--ice)}
+.key.ideal:before{border-bottom:2px dashed var(--blue)}
+.key.limit:before{border-bottom:1px dashed var(--sun)}
+#legendNote{color:var(--text);font-size:11px}
+aside{min-height:0;overflow:auto;background:linear-gradient(165deg,#0e1a28,var(--panel) 45%);border-left:1px solid var(--rim);display:flex;flex-direction:column}
+#track,.body{padding:clamp(16px,2.5vh,30px) clamp(17px,1.7vw,32px)}
+#track{flex:1;display:flex;flex-direction:column;gap:clamp(10px,1.9vh,24px)}
+.readout{justify-content:space-between}
+.metric{color:var(--text);font-size:12px}
+.big{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+#distance{font-weight:500;font-size:clamp(26px,2.55vw,48px);letter-spacing:-.04em;line-height:1.2}
+.unit{font-size:14px;color:var(--text)}
+#live,#result,#split{font-size:12px;font-weight:600;color:var(--ice)}
+#live{padding:5px 9px;border-radius:6px;border:1px solid #28665f;background:#0c2b2c;white-space:nowrap}
+#live.over{color:#ffac8f;border-color:#6b433c;background:#302325}
+#result.over,.bad{color:#ffac8f}
+#result{font-size:15px}
+#split{color:var(--blue);background:#132439;border-radius:5px;padding:3px 7px}
+.plot{position:relative;flex:1;min-height:104px;max-height:31vh}
+#chart{position:absolute;display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.summary{display:grid;grid-template-columns:1.15fr 1.15fr auto;gap:8px;padding-top:14px;border-top:1px solid var(--rim)}
+dt{font-size:12px;color:#9bb2c7;margin-bottom:5px}
+dd{font-size:15px;font-weight:550}
+.actions{display:flex;gap:8px}
+.actions button{flex:auto}
+.body{border-top:1px solid var(--rim);padding-bottom:20px}
+.body h3{font-size:14px;letter-spacing:.03em}
+.headrow{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#free{color:var(--text);font-size:12px}
+#craft{width:40%;height:clamp(96px,15vh,178px)}
+.pair{margin-top:10px;gap:14px}
+.pair dl{flex:1}
+.pair div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #1d2e3c;padding:6px 0}
+.pair dd,.pair dt{font-size:12px;margin:0}
+.pair dd{font-weight:500}
+#fr,#ft{color:var(--sun)}
+footer{border-top:1px solid var(--rim);border-bottom:0;gap:14px}
+footer button{font-weight:600;font-size:15px;padding:5px;width:40px;min-height:39px}
+#play{background:var(--ice);color:#0b2731;border-color:var(--ice);display:grid;place-items:center}
+#clock{width:115px;text-align:center;font-size:14px}
+#scrub{width:0;flex:1;cursor:pointer;min-height:32px;margin:0}
+#speed{padding-left:8px}
+#span{font-size:12px;color:var(--text)}
+dialog{color:#e6f3ff;background:#0c1622;border:1px solid #314961;width:min(94vw,660px);padding:20px 24px;border-radius:16px;max-height:88dvh;overflow:auto}
+dialog::backdrop{background:#01060cc9;backdrop-filter:blur(4px)}
+dialog h2{font-size:18px}
+dialog h3{margin:16px 0 4px;color:var(--ice);font-size:14px}
+dialog p{font-size:13px;color:#c3d4e4;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}
+dialog .headrow{margin-bottom:12px}
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:12px;text-align:right}
+td,th{border-bottom:1px solid var(--rim);padding:9px 5px}
+th{color:var(--text);font-weight:500}
+td:first-child,th:first-child{text-align:left}
+td button{font-size:12px;padding:5px 9px}
+@media(max-width:1120px){
+nav{gap:12px}#stage button{gap:4px;font-size:12px;flex-direction:column;padding:3px;line-height:1.1}
+.bar label,#legendNote{display:none}#case{width:25vw}#source{font-size:11px}
+}
+@media(max-width:960px){
+header{gap:12px}.brand span{display:none}.brand{padding-right:10px}#name{font-size:16px}.controls button,#scale{font-size:11px;padding:5px 8px}.legend{gap:8px}
+#hint{display:none}main{grid-template-columns:minmax(0,1fr) 330px}
+}
+@media(max-width:745px),(max-width:950px) and (min-height:950px){
+:root{font-size:13px}
+#app{min-height:710px}
+header{padding:6px 12px;gap:9px}.brand{border:0;padding:0}.brand svg{width:27px}
+h1{font-size:15px;white-space:nowrap}#source{font-size:10px;gap:5px}
+header button{font-size:11px;padding:5px 8px;min-height:32px}
+nav{display:grid;grid-template-columns:minmax(0,1fr);padding:0 9px 7px;gap:5px}
+#stage{gap:1px;padding:2px;border-color:transparent}
+#stage button{font-size:11px;padding:4px 0;gap:2px;min-width:0;line-height:1.25;letter-spacing:-.025em}
+#stage b{font-size:10px}
+.bar{margin:0;gap:7px}.bar label{display:block;white-space:nowrap;font-size:11px}#split{font-size:11px;white-space:nowrap}#case{flex:1;width:0;font-size:12px;min-height:32px;padding:4px}
+main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(212px,1fr) auto}
+.viewtop,.viewbottom{left:12px;right:12px}
+.viewtop{top:10px}.viewbottom{bottom:9px}
+#name{margin-top:3px;font-size:15px}.cap{font-size:10px}
+.controls button,#scale{min-height:30px}
+.legend,.key{font-size:11px;gap:5px}.legend{gap:10px}
+aside{background:#0a1420;overflow:visible;display:block;border:0;border-top:1px solid var(--rim)}
+#track{display:grid;grid-template-columns:1fr auto;align-items:center;padding:9px 14px 10px;gap:6px 8px}
+.readout{grid-column:1;grid-row:1;justify-content:flex-start;gap:10px}
+#live{font-size:10px;padding:3px 6px}
+.metric{font-size:11px}.big{gap:4px}#distance{font-size:25px;line-height:1.1}.unit{font-size:12px}
+#plotkey{grid-row:1;grid-column:2;flex-direction:column;align-items:flex-end;gap:2px}
+#plotkey .key{font-size:10px}
+.plot{grid-column:1/-1;height:clamp(76px,11vh,145px);min-height:0}
+.summary{grid-column:1;grid-template-columns:1fr 1fr auto;gap:9px;border:0;padding:0}
+dt{font-size:10px;margin-bottom:2px}dd,#result{font-size:12px}
+.actions{grid-column:2;justify-self:end}
+.actions button{font-size:11px;min-height:32px;padding:5px 9px}
+#csv{display:none}
+.body{display:flex;gap:6px;align-items:center;padding:5px 14px}
+.body .headrow{display:block;min-width:71px}
+.body h3{font-size:12px}
+#free{font-size:10px}
+.pair{flex:1;margin:0;gap:10px}.pair div{padding:1px 0;border:0}
+.pair dd,.pair dt{font-size:11px}
+#craft{height:clamp(75px,10vh,122px);width:35%}
+footer{gap:7px;padding:8px 12px}
+#clock{font-size:12px;width:63px}#span{display:none}
+#speed{font-size:12px;min-height:34px;padding:4px}
+footer button{width:35px;min-height:35px}
+dialog{padding:13px}td,th{padding:7px 2px;font-size:11px}
+}
+@media(max-width:374px){
+#source,.bar label{display:none}#stage button{font-size:10px}#distance{font-size:21px}
+.actions button{padding:5px}.summary{gap:4px}dd,#result{font-size:11px}.pair{gap:3px}
+}
+@media(max-height:760px) and (min-width:746px){
+#track,.body{padding:12px 16px}#track{gap:9px}.summary{padding-top:8px}.pair div{padding:3px 0}.pair{margin-top:4px}
+}
+@media(max-height:775px) and (max-width:745px){
+#track{gap:3px;padding:6px 11px}.plot{height:73px}#craft{height:70px}#app{min-height:685px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="brand"><svg viewBox="0 0 36 34" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="18" cy="17" r="12"/><ellipse cx="18" cy="17" rx="19" ry="6" transform="rotate(-37 18 17)"/><circle cx="30" cy="6" r="2.6" fill="#69e9d5"/></svg><span>LUNA 60</span></div>
+ <h1>太陽周回実験</h1><span class="spacer"></span><span id="source">人工照射 0 W</span><button id="details">実験条件</button>
+</header>
+<nav aria-label="実験を選択">
+ <div id="stage"></div><div class="bar"><label for="case">初期条件</label><span id="split"></span><select id="case" aria-label="初期条件"></select></div>
+</nav>
+<main>
+<section id="space" aria-label="太陽中心の軌道">
+ <canvas id="sky" aria-label="太陽周回の記録。ドラッグで回転、ホイールまたはピンチで拡大。"></canvas>
+ <div class="viewtop"><div><div class="cap" id="tag"></div><h2 id="name"></h2><div id="hint">ドラッグで回転　ホイールで拡大</div></div>
+ <div class="controls"><button id="angle">斜め</button><button id="up">上面</button><button id="reset" title="視点を戻す" aria-label="視点を戻す">⟲</button></div></div>
+ <div class="viewbottom"><div class="legend"><span class="key">機体</span><span class="key ideal">基準</span><span id="legendNote">天体は誇張表示</span></div>
+ <button id="scale" title="機体と基準位置との差だけを拡大"></button></div>
+</section>
+<aside>
+ <section id="track">
+  <div class="readout"><div><p class="metric">目標点からの距離</p><div class="big"><span id="distance">0</span><span class="unit">km</span></div></div><span id="live"></span></div>
+  <div class="legend" id="plotkey"><span class="key limit" id="limit"></span><span class="metric" id="axis"></span></div>
+  <div class="plot"><canvas id="chart" aria-label="基準軌道上の目標点からの距離。選択した日まで時間を移動。"></canvas></div>
+  <dl class="summary"><div><dt>最大 km</dt><dd id="peak"></dd></div><div><dt>終点 km</dt><dd id="end"></dd></div><div><dt>最終判定</dt><dd id="result"></dd></div></dl>
+  <div class="actions"><button id="compare">6件を比較</button><button id="csv">記録 CSV</button></div>
+ </section>
+ <section class="body">
+  <div class="headrow"><h3>光圧と姿勢</h3><span id="free"></span></div>
+  <div class="pair">
+   <canvas id="craft" aria-label="機体を側面から見た模式図。右が太陽から外向き、上が軌道の進行方向、橙色の矢印が光圧の合力。"></canvas>
+   <dl><div><dt>外向き</dt><dd id="fr"></dd></div><div><dt>進行方向</dt><dd id="ft"></dd></div><div><dt>姿勢角</dt><dd id="yaw"></dd></div><div><dt>温度</dt><dd id="temp"></dd></div></dl>
+  </div>
+ </section>
+</aside>
+</main>
+<footer>
+ <button id="play" aria-label="再生"></button><button id="again" aria-label="最初に戻る" title="最初に戻る">↺</button>
+ <output id="clock" for="scrub"></output><input id="scrub" type="range" min="0" max="10000" aria-label="再生位置" value="0"><span id="span"></span>
+ <select id="speed" aria-label="再生速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</footer>
+</div>
+<dialog id="info">
+ <div class="headrow"><h2 id="infoTitle"></h2><button id="close">閉じる</button></div>
+ <p id="desc"></p>
+ <h3>構造と条件</h3><p id="design"></p>
+ <h3>判定の読み方</h3><p id="rules"></p>
+ <h3>表示と操作</h3><p>ドラッグで視点を回転、ピンチやホイールで拡大します。「偏差」は基準位置からのずれだけを強調する切替です。太陽と機体の大きさは模式的です。グラフを押すとその時刻へ移動します。破線は未再生の計算記録です。標準速度は全期間を約24秒で再生します。</p>
+ <p>光圧の模式図で右は太陽から外向き、上は公転方向。橙色は光圧による力で、重力を含みません。機体は記録点の姿勢から描いた概略です。回転周期が記録間隔より短いと向きの変化を追えません。</p>
+ <h3>モデルの限界</h3><p id="limits"></p>
+ <p><button id="save">この条件の記録を CSV 保存</button></p>
+</dialog>
+<dialog id="all"><div class="headrow"><h2>6つの実験を比較</h2><button id="closeAll">閉じる</button></div><p id="condition"></p>
+ <table><thead><tr><th>実験を開く</th><th>最大 km</th><th>終点 km</th><th>最終判定</th></tr></thead><tbody id="comparison"></tbody></table>
+ <p>各設計に対応する基準円軌道上の目標点からの距離です。数字は全期間の計算結果です。選択すると同じ初期条件で実験を切り替えます。</p>
+</dialog>
+<script id="records" type="application/json">__SOLAR_DATA__</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const data=JSON.parse(el('records').textContent), sky=el('sky'), chart=el('chart'), craft=el('craft');
+const {sin,cos,PI,hypot,min,max,abs}=Math, TAU=2*PI, rad=PI/180;
+const mint='#69efda', blue='#86baff', gold='#ffbd70', text='#acc0d5';
+const clamp=(v,a,b)=>min(b,max(a,v));
+const fmt=(n,d=2)=>n.toLocaleString('en-US',{maximumFractionDigits:d});
+const km=n=>fmt(n,n<1?3:n<100?2:n<1000?1:0);
+const signed=n=>n===0?'0':(n>0?'+':'−')+(abs(n)<.0001?abs(n).toExponential(1):fmt(abs(n),abs(n)<.01?6:3));
+const err=row=>hypot(row[4],row[5]);
+const finalDay=c=>c.samples.at(-1)[0];
+let stage,trial,caseIndex,days,mag,fraction=0,playing=false,yaw=-24,tilt=39,zoom=1,enhance=true;
+let last=0,pose,base,projection;
+const at=(arr,t)=>{
+ let i=0,j=arr.length-1;
+ while(j-i>1){const mid=(i+j)>>1;if(arr[mid][0]<=t)i=mid;else j=mid}
+ const a=arr[i],b=arr[j],p=clamp((t-a[0])/(b[0]-a[0]),0,1);
+ const row=a.map((v,k)=>{
+  if(v==null||b[k]==null)return null;
+  let dv=b[k]-v;
+  if(k===3)dv=Math.atan2(sin(dv),cos(dv));
+  // Use sampled yaw; a fast-spinning body cannot be reliably unwrapped here.
+  if(k===6)return p<.5?v:b[k];
+  return v+dv*p
+ });
+ return {row,i}
+};
+function canvas(node){
+ const w=node.clientWidth,h=node.clientHeight,dpr=min(devicePixelRatio||1,2.5);
+ const W=Math.round(w*dpr),H=Math.round(h*dpr);
+ if(node.width!==W||node.height!==H){node.width=W;node.height=H}
+ const c=node.getContext('2d');
+ c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);return {c,w,h,dpr}
+}
+function line(c,x,y,X,Y,color,width=1,dash=[]){
+ c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function dot(c,x,y,r,fill,stroke,width=1){
+ c.beginPath();c.arc(x,y,r,0,TAU);
+ if(fill){c.fillStyle=fill;c.fill()}
+ if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke()}
+}
+function arrow(c,x,y,dx,dy,color,sz=5){
+ if(hypot(dx,dy)<1)return;
+ line(c,x,y,x+dx,y+dy,color,1.8);
+ c.save();c.translate(x+dx,y+dy);c.rotate(Math.atan2(dy,dx));c.beginPath();
+ c.moveTo(2,0);c.lineTo(-sz,sz*.58);c.lineTo(-sz*.65,0);c.lineTo(-sz,-sz*.58);
+ c.closePath();c.fillStyle=color;c.fill();c.restore()
+}
+function label(c,str,x,y,color=text,size=11,align='left'){
+ c.font='500 '+size+'px system-ui,sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(str,x,y)
+}
+function random(seed){let a=seed;return ()=>((a=Math.imul(a,1664525)+1013904223>>>0)/4294967296)}
+// Procedural photosphere with limb darkening. The Sun is a visual marker, not to scale.
+function makeSun(){
+ const d=480,r=d/2,s=document.createElement('canvas');s.width=s.height=d;
+ const c=s.getContext('2d'),img=c.createImageData(d,d),rng=random(45);
+ const grid=Float32Array.from({length:65536},()=>rng());
+ const g=(x,y)=>grid[(x&255)+((y&255)<<8)];
+ function noise(x,y){
+  const i=Math.floor(x),j=Math.floor(y);let a=x-i,b=y-j;
+  a=a*a*(3-2*a);b=b*b*(3-2*b);
+  return ((1-a)*g(i,j)+a*g(i+1,j))*(1-b)+((1-a)*g(i,j+1)+a*g(i+1,j+1))*b
+ }
+ for(let y=0;y<d;y++)for(let x=0;x<d;x++){
+  const a=(x-r)/r,b=(y-r)/r,q=a*a+b*b;if(q>1)continue;
+  const z=Math.sqrt(1-q),u=(a+.52*z)*100+135,v=(b+.43*z)*100+123;
+  const n=.38*noise(u*.06,v*.06)+.22*noise(u*.18,v*.18)+.4*noise(u,v)+.15*rng();
+  const p=(y*d+x)*4,t=clamp(.36*z+n-.13,0,1),edge=q>.957?.35:0;
+  img.data[p]=255;img.data[p+1]=95+139*t+edge*105;img.data[p+2]=25+123*t*t+edge*140;img.data[p+3]=255
+ }
+ c.putImageData(img,0,0);return s
+}
+const sun=makeSun();
+function drawStars(c,w,h){
+ const rng=random(8412),count=Math.round(w*h/580),scale=Math.round(w*h/68000)+2;
+ const g=c.createRadialGradient(w*.55,h*.58,0,w*.55,h*.55,max(w,h)*.8);
+ g.addColorStop(0,'#0e1b2e');g.addColorStop(.56,'#070f1d');g.addColorStop(1,'#030913');
+ c.fillStyle=g;c.fillRect(0,0,w,h);
+ for(let i=0;i<scale;i++){
+  const x=rng()*w,y=.1*h+.7*x*h/w+(rng()-.5)*h*.35,r=max(w,h)*(.12+rng()*.27);
+  const fog=c.createRadialGradient(x,y,0,x,y,r);
+  fog.addColorStop(0,i%3?'#24558629':'#25396020');fog.addColorStop(1,'#1b365000');
+  c.fillStyle=fog;c.fillRect(0,0,w,h)
+ }
+ for(let i=0;i<count;i++){
+  const x=rng()*w,y=rng()*h,s=rng()**7;
+  c.globalAlpha=.12+.68*rng();
+  if(s>.86){
+   const halo=c.createRadialGradient(x,y,0,x,y,5);
+   halo.addColorStop(0,'#acdeffae');halo.addColorStop(1,'#47729800');dot(c,x,y,5,halo)
+  }
+  dot(c,x,y,.27+s*.83,i%10?'#d4e8ff':'#ffc690')
+ }
+ c.globalAlpha=1
+}
+function backdrop(w,h,dpr){
+ base=document.createElement('canvas');base.width=sky.width;base.height=sky.height;
+ const c=base.getContext('2d');c.scale(dpr,dpr);drawStars(c,w,h);
+ const X=w*.5,Y=h*.52,sy=sin(rad*tilt);
+ const r=max(12,min(w*.393,(h-(w<500?79:125))*.46/sy))*zoom;
+ const cy=cos(yaw*rad),sn=sin(yaw*rad);
+ const pos=(x,y,z=0)=>[X+r*(cy*x-sn*y),Y-r*(sy*(sn*x+cy*y)+z*cos(rad*tilt))];
+ projection={pos,r,X,Y};
+ function orbit(radius,col,l=1,dash=[]){
+  c.beginPath();c.ellipse(X,Y,r*radius,r*sy*radius,0,0,TAU);c.strokeStyle=col;c.lineWidth=l;c.setLineDash(dash);c.stroke();c.setLineDash([])
+ }
+ for(let i=0;i<24;i++){
+  const a=TAU*i/24,stop=pos(1.26*cos(a),1.26*sin(a));
+  line(c,X,Y,...stop,i%6?'#7aaed119':'#99bad13e')
+ }
+ for(let i=1;i<=5;i++)if(i!==4)orbit(i*.25,i===2?'#8aafce40':'#8bbcee25',.85,i===5?[2,5]:[]);
+ orbit(1,'#639ce634',4);orbit(1,'#8dbef1cf',1.25,[5,5]);
+ for(let i=0;i<72;i++){
+  const a=i*TAU/72,k=i%6===0,s=pos(cos(a),sin(a)),e=pos((k?1.036:1.016)*cos(a),(k?1.036:1.016)*sin(a));
+  line(c,...s,...e,k?'#95c2e8aa':'#6c98bd73',k?1.3:1)
+ }
+ const zero=pos(1,0);
+ dot(c,...zero,2.3,blue);
+ label(c,'1 au',X-r*.83,Y-r*sy*.82,blue,w<500?10:12,'center');
+ // The solar disk and corona are deliberately oversized for readability.
+ const R=clamp(r*.128,13,72),rng=random(90);
+ for(const [k,color] of [[4.9,'#ff681f2a'],[3,'#ef6b2f67'],[1.65,'#ff8b35ef']]){
+  const g=c.createRadialGradient(X,Y,R*.55,X,Y,R*k);g.addColorStop(0,color);g.addColorStop(1,'#ff702000');
+  dot(c,X,Y,R*k,g)
+ }
+ for(let i=0;i<510;i++){
+  const a=rng()*TAU,f=R*(1.02+rng()**4*.48);
+  line(c,X+R*.9*cos(a),Y+R*.9*sin(a),X+f*cos(a),Y+f*sin(a),'#ffbb5914',1)
+ }
+ c.drawImage(sun,X-R,Y-R,2*R,2*R);
+ dot(c,X,Y,R,null,'#fff0b3bb',.8)
+}
+function position(row,scale){
+ const a=row[3],u=row[4]*scale*1000/data.au,v=row[5]*scale*1000/data.au;
+ return projection.pos((1+u)*cos(a)-v*sin(a),(1+u)*sin(a)+v*cos(a))
+}
+function drawOrbit(row,idx){
+ const {c,w,h,dpr}=canvas(sky);
+ if(!base||base.width!==sky.width||base.height!==sky.height)backdrop(w,h,dpr);
+ c.drawImage(base,0,0,w,h);
+ const k=enhance?mag:1;
+ const ref=position(row,0),cur=position(row,k);
+ const arr=trial.samples;
+ // Only plot the elapsed samples, with a brighter recent trail.
+ const first=Math.max(0,idx-Math.max(8,Math.round(arr.length*.16)));
+ function trail(i,col,size,blur){
+  c.beginPath();c.moveTo(...position(arr[i],k));
+  for(let j=i+1;j<=idx;j++)c.lineTo(...position(arr[j],k));
+  c.lineTo(...cur);c.lineWidth=size;c.strokeStyle=col;c.shadowColor=mint;c.shadowBlur=blur;c.stroke();c.shadowBlur=0
+ }
+ trail(0,'#60ebceaa',1.6,0);trail(first,mint,2.25,8);
+ line(c,...ref,...cur,'#a6c8f2',1,[2,3]);dot(c,...ref,5,'#142d4c',blue,1.6);
+ c.shadowColor=mint;c.shadowBlur=12;dot(c,...cur,6,'#53e4c5dd',mint,1);
+ c.shadowBlur=0;dot(c,...cur,3,'#e0fff9');
+ const p=cur[0]<w*.65?1:-1,f=cur[1]>h*.52?-1:1;
+ const tx=cur[0]+p*16,ty=cur[1]+f*17;
+ line(c,...cur,tx,ty,'#87e9d8aa');
+ label(c,'AL'+stage.id,tx+p*4,ty,mint,w<500?11:13,p===1?'left':'right');
+ if(hypot(ref[0]-cur[0],ref[1]-cur[1])>24){
+  const side=ref[0]>cur[0]?1:-1;
+  label(c,'基準',ref[0]+9*side,ref[1],blue,10,side===1?'left':'right')
+ }
+}
+function drawCraft(row){
+ const {c,w,h}=canvas(craft),r=min(w,h)*.415,x=w*.5,y=h*.5;
+ const a=row[6]*rad;
+ dot(c,x,y,r,'#0c1b28','#263949');
+ line(c,x-r,y,x+r,y,'#334858',1,[2,3]);line(c,x,y-r,x,y+r,'#334858',1,[2,3]);
+ for(let t=-1;t<=1;t++)arrow(c,x-r*.97,y+t*r*.28,r*.4,0,'#ffcc815e',3);
+ c.save();c.translate(x,y);c.rotate(-a);
+ c.fillStyle='#173645';c.fillRect(-.11*r,-.64*r,.22*r,1.28*r);
+ for(const dx of (stage.id===9?[0]:[-.1,.1]))line(c,dx*r,-.64*r,dx*r,.64*r,mint,2);
+ dot(c,0,0,2,'#fff');c.restore();
+ const m=hypot(row[7],row[8]);
+ if(m>1e-8)arrow(c,x,y,r*.85*row[7]/m,-r*.85*row[8]/m,gold,r*.16);
+ label(c,'進',x+1,6,text,9,'center');label(c,'外',w-5,y,text,9,'center')
+}
+let chartBox=null;
+function drawChart(row,idx){
+ const {c,w,h}=canvas(chart),left=0,right=w-3,top=10,bottom=h-18;
+ const limit=trial.limit_km,peak=max(limit,trial.peak_km,1e-6)*1.1,log=peak>limit*16&&limit>0;
+ el('axis').textContent=log?'対数目盛（1＋km）':'線形目盛';
+ const val=v=>log?Math.log1p(max(v,0)):v;
+ const X=day=>left+(right-left)*day/days,Y=d=>bottom-(bottom-top)*val(d)/val(peak);
+ chartBox={left,right};const a=trial.samples;
+ for(let j=0;j<=4;j++){
+  const x=X(days*j/4);line(c,x,top,x,bottom,'#233444',.75,[3,3]);
+  if(!j||j===4||w>350||j===2)label(c,fmt(days*j/4,1)+' 日',x,h-6,text,10,!j?'left':j===4?'right':'center')
+ }
+ line(c,0,bottom,right,bottom,'#2b3b4d');
+ line(c,0,Y(limit),right,Y(limit),gold,1,[4,4]);
+ const x=X(row[0]),y=Y(err(row));
+ c.beginPath();c.moveTo(x,y);for(let i=idx+1;i<a.length;i++)c.lineTo(X(a[i][0]),Y(err(a[i])));
+ c.lineWidth=1.5;c.strokeStyle='#69efda88';c.setLineDash([4,3]);c.stroke();c.setLineDash([]);
+ c.beginPath();c.moveTo(0,Y(err(a[0])));for(let i=1;i<=idx;i++)c.lineTo(X(a[i][0]),Y(err(a[i])));
+ c.lineTo(x,y);c.lineWidth=2;c.strokeStyle=mint;c.stroke();
+ c.lineTo(x,bottom);c.lineTo(0,bottom);c.closePath();
+ const g=c.createLinearGradient(0,0,0,bottom);g.addColorStop(0,'#4adcc95e');g.addColorStop(1,'#4adcc906');c.fillStyle=g;c.fill();
+ line(c,x,top-3,x,bottom,'#aed3df9f',1,[2,2]);dot(c,x,y,3,mint,'#fff',1)
+}
+function frame(){
+ pose=at(trial.samples,fraction*days);
+ const s=pose.row,d=fraction===1?trial.end_km:err(s),out=d>trial.limit_km;
+ el('clock').textContent=fmt(s[0],1)+' 日';
+ el('scrub').value=Math.round(fraction*10000);
+ el('distance').textContent=km(d);
+ el('live').textContent=out?'圏外':'圏内';el('live').classList.toggle('over',out);
+ el('fr').textContent=signed(s[7])+' nN';
+ el('ft').textContent=signed(s[8])+' nN';
+ el('yaw').textContent=(abs(s[6])<1e-5?'0':fmt(s[6],abs(s[6])<.1?5:2))+'°';
+ el('temp').textContent=s[9]==null?'—':fmt(s[9],5)+' K';
+ drawOrbit(s,pose.i);drawChart(s,pose.i);drawCraft(s)
+}
+function distanceScale(){
+ const applied=enhance&&mag>1;
+ el('scale').textContent='偏差 ×'+fmt(applied?mag:1,0);
+ el('scale').setAttribute('aria-pressed',String(applied));
+ el('scale').disabled=mag===1;
+}
+function play(v){
+ if(v&&fraction===1)fraction=0;
+ playing=Boolean(v);last=performance.now();
+ el('play').innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="'+
+  (playing?'M3 2h4v12H3zM9 2h4v12H9z':'M4 1 L15 8 L4 15Z')+'"/></svg>';
+ el('play').setAttribute('aria-label',playing?'一時停止':'再生')
+}
+function tick(t){
+ if(playing){
+  fraction=clamp(fraction+max(0,min(t-last,120))*Number(el('speed').value)/24000,0,1);last=t;
+  if(fraction>=1)play(false);frame()
+ }
+ requestAnimationFrame(tick)
+}
+function seek(t){play(false);fraction=clamp(Number(t),0,1);frame()}
+function select(id,index=0){
+ const s=data.stages.find(t=>t.id===Number(id));
+ if(!s||!Number.isInteger(index)||!s.cases[index])throw RangeError('実験または初期条件を確認してください');
+ stage=s;trial=s.cases[index];caseIndex=index;days=finalDay(trial);play(false);
+ const target=min(1e6,.27*data.au/1000/max(1e-5,trial.peak_km));
+ const order=10**Math.floor(Math.log10(target));
+ mag=trial.peak_km===0?1:max(1,Math.floor(target/order)*order);distanceScale();
+ for(const b of el('stage').children)b.setAttribute('aria-pressed',String(+b.dataset.al===stage.id));
+ el('case').value=caseIndex;el('split').textContent=trial.split;
+ el('tag').textContent='AL'+s.id+'  /  SOLAR ORBIT';
+ el('name').textContent=s.name;
+ el('free').textContent=s.free?'姿勢自由・1軸':'太陽に正対';
+ el('limit').textContent='許容 '+km(trial.limit_km)+' km';
+ el('peak').textContent=km(trial.peak_km);el('end').textContent=km(trial.end_km);
+ el('result').textContent=trial.status;el('result').classList.toggle('over',trial.status==='離脱');
+ el('span').textContent=fmt(days,1)+' 日';
+ frame()
+}
+function camera(y,t,z=1){
+ yaw=Number(y);tilt=clamp(Number(t),10,90);zoom=clamp(Number(z),.5,3.5);
+ base=null;
+ el('angle').setAttribute('aria-pressed',String(tilt!==90));
+ el('up').setAttribute('aria-pressed',String(tilt===90));frame()
+}
+function state(){return {stage:stage.id,caseIndex,fraction,playing,yaw,tilt,zoom,caseCount:stage.cases.length}}
+function info(){
+ play(false);
+ el('infoTitle').textContent='AL'+stage.id+'　'+stage.name;
+ el('desc').textContent=stage.description;
+ el('design').textContent='一辺 '+data.side_mm+' mm、質量 '+data.mass_g+' g、太陽距離は基準 1 au。人工照射 0 W。\n'+
+   (typeof stage.design==='object'?JSON.stringify(stage.design):stage.design)+'\n'+trial.split+'　'+trial.name+'　全 '+fmt(days,2)+' 日';
+ el('rules').textContent='設計ごとの基準円軌道を同じ時間だけ進んだ目標点との平面距離で判定します。半径だけの差ではありません。許容は '+km(trial.limit_km)+' km。全期間を許容内で過ごすと「圏内」、一度離れても最後の 25% を連続して許容内で過ごすと「復帰」、終点で圏内に戻っても最後の 25% を維持しなければ「再進入」、終点が圏外なら「離脱」です。グラフは保存時点間の補間で、最大値と最終判定は計算記録に基づきます。';
+ el('limits').textContent='太陽重力と太陽光圧に基づく平面の数値実験です。AL9〜12 は太陽に正対する拘束、AL13・14 は面内の姿勢運動を含みます。AL9〜12 は初期姿勢・回転の乱れを拘束し、AL9〜11 は初期温度差を保持しません。表示中の目標点や距離は評価用です。機体には渡しません。実測や全波電磁場解析、宇宙での自律復帰の実証は含みません。';
+ el('info').showModal()
+}
+function compare(){
+ play(false);
+ el('condition').textContent=trial.split+'　'+trial.name+'　許容 '+km(trial.limit_km)+' km';
+ const tbody=el('comparison');tbody.replaceChildren();
+ for(const s of data.stages){
+  const u=s.cases[caseIndex],tr=tbody.insertRow(),button=document.createElement('button');
+  button.textContent='AL'+s.id+'　'+s.name;
+  button.setAttribute('aria-pressed',String(s.id===stage.id));button.onclick=()=>{el('all').close();select(s.id,caseIndex)};
+  tr.insertCell().appendChild(button);
+  for(const a of [km(u.peak_km),km(u.end_km),u.status])tr.insertCell().textContent=a;
+  tr.lastChild.style.color=u.status==='離脱'?'#ffac8f':mint
+ }
+ el('all').showModal()
+}
+function save(){
+ const lines=['day,x_au,y_au,ref_angle_rad,radial_error_km,along_error_km,yaw_deg,Fr_nN,Ft_nN,temperature_K'];
+ for(const r of trial.samples)lines.push(r.join(','));
+ const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv'}));
+ const a=document.createElement('a');a.href=url;a.download='AL'+stage.id+'-case'+(caseIndex+1)+'.csv';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+for(const s of data.stages){
+ const b=document.createElement('button'),tag=document.createElement('b');
+ tag.textContent='AL'+s.id;b.dataset.al=s.id;b.append(tag,s.name);
+ b.onclick=()=>select(s.id,caseIndex);el('stage').append(b)
+}
+data.stages[0].cases.forEach((u,i)=>el('case').add(new Option(u.name,String(i))));
+el('case').onchange=e=>select(stage.id,+e.target.value);
+el('play').onclick=()=>play(!playing);el('again').onclick=()=>seek(0);
+el('scrub').oninput=e=>seek(+e.target.value/10000);
+el('details').onclick=info;el('close').onclick=()=>el('info').close();
+el('compare').onclick=compare;el('closeAll').onclick=()=>el('all').close();
+el('save').onclick=el('csv').onclick=save;
+el('scale').onclick=()=>{enhance=!enhance;distanceScale();frame()};
+el('angle').onclick=el('reset').onclick=()=>camera(-24,39);
+el('up').onclick=()=>camera(0,90);
+const pointers=new Map();
+function spread(){
+ const [a,b]=[...pointers.values()];
+ return max(5,hypot(a.x-b.x,a.y-b.y))
+}
+sky.onpointerdown=e=>{
+ sky.setPointerCapture(e.pointerId);
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+};
+sky.onpointermove=e=>{
+ const p=pointers.get(e.pointerId);if(!p)return;
+ const d=pointers.size===2?spread():1;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pointers.size===2)camera(yaw,tilt,zoom*spread()/d);
+ else if(pointers.size===1)camera(yaw-(e.clientX-p.x)*.45,tilt+(e.clientY-p.y)*.38,zoom)
+};
+sky.onlostpointercapture=sky.onpointercancel=sky.onpointerup=e=>pointers.delete(e.pointerId);
+sky.addEventListener('wheel',e=>{e.preventDefault();camera(yaw,tilt,zoom*Math.exp(-.0015*e.deltaY))},{passive:false});
+function seekAt(e){seek((e.clientX-chart.getBoundingClientRect().left-chartBox.left)/(chartBox.right-chartBox.left))}
+chart.onpointerdown=e=>{chart.setPointerCapture(e.pointerId);seekAt(e)};
+chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))seekAt(e)};
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('button,input,select')||document.querySelector('dialog[open]'))return;
+ if(e.code==='Space'){e.preventDefault();play(!playing)}
+ if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();seek(fraction+(e.code==='ArrowRight'?1:-1)/days)}
+ if(e.code==='KeyF')camera(-24,39)
+});
+select(11);camera(-24,39);
+new ResizeObserver(()=>{base=null;frame()}).observe(el('app'));
+window.addEventListener('resize',()=>{base=null;frame()});
+window.sunLab=Object.freeze({select,seek,camera,play,state});
+requestAnimationFrame(tick)
+</script>
+</body>
+</html>
