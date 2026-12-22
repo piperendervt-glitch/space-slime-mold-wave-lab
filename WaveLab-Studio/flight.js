@@ -69,7 +69,7 @@ for(let [i,k] of ['globalView','closeView','chartView'].entries())click(k,()=>ch
 click('homeCam',()=>{poses[mode]=homes[mode].slice();dirty=true});
 click('clean',()=>{$('space').classList.add('minimal');if(mode===3)choose(0)});
 click('sRestore',()=>{$('space').classList.remove('minimal');dirty=true});
-click('goLab',()=>{document.body.classList.remove('inFlight');dispatchEvent(new Event('resize'));lab.show(0)});
+click('goLab',async()=>{await alRecords;if(!window.lab)return;document.body.classList.remove('inFlight');dispatchEvent(new Event('resize'));lab.show(0)});
 click('toFlight',()=>{document.body.classList.remove('design');document.body.classList.add('inFlight');resize()});
 addEventListener('keydown',e=>{
  if(!document.body.classList.contains('inFlight')||$('flightDialog').open||$('studio').open||/INPUT|SELECT|BUTTON/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;

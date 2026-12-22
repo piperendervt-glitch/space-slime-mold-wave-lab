@@ -47,6 +47,9 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
     compact = al/'compact'
     check(compact,'LUNA60-Compact.html')
     call(compact,sys.executable,'check.py')
+    adaptive = al/'adaptive'
+    check(adaptive,'LUNA60-Adaptive.html')
+    call(adaptive,sys.executable,'check.py')
     lab = al/'legacy/WaveLab'
     for test in ['physics.test.cjs', 'mesh.test.cjs', 'direction.test.cjs', 'patterns.test.cjs', 'recoil.test.cjs', 'external.test.cjs', 'sketch.test.cjs', 'illumination.test.cjs', 'bench-motion.test.cjs', 'bench-presets.test.cjs']:
         call(lab, 'node', test)
@@ -72,6 +75,7 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         assert out == (studio/'checks'/(test+'.csv')).read_bytes(), test
     if '--full' in sys.argv:
         call(compact,sys.executable,'run.py','--check')
+        call(adaptive,sys.executable,'run.py','--check')
         spatial_repeat = w/'spatial-repeat'
         call(spatial,sys.executable,'run.py','--out',str(spatial_repeat))
         expected = {f.name for f in spatial.glob('*.csv')} | {'records.json','evolve-winner.json','LUNA60-Spatial.html'}
@@ -124,6 +128,8 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
     if '--ui' in sys.argv:
         call(compact,sys.executable,'qa.py')
         call(compact,sys.executable,'studio_qa.py')
+        call(adaptive,sys.executable,'qa.py')
+        call(adaptive,sys.executable,'studio_qa.py')
         call(assembly,sys.executable,'qa.py')
         call(spatial,sys.executable,'qa.py')
         call(spatial,sys.executable,'studio_qa.py')
@@ -139,4 +145,4 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         call(sun,sys.executable,'studio_qa.py')
         for test in ('vectors_qa.py','studio_qa.py','motion_qa.py','wave_flow_qa.py','recoil_qa.py','external_qa.py','bench_qa.py'):
             call(studio,sys.executable,test)
-    print('PASS thirteen builds, compact swarm learning, rigid assemblies, spatial and planar formation, swarm network and transfer, dynamics, conservation, and natural-light comparisons')
+    print('PASS fourteen builds, adaptive swarms, compact swarm learning, rigid assemblies, spatial and planar formation, swarm network and transfer, dynamics, conservation, and natural-light comparisons')

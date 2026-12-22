@@ -20,9 +20,31 @@ code='\n;(()=>{\n"use strict";\n'+read('physics.js')+'\nconst STUDIO_EXAMPLES='+
 for f in ['render','map','timeline','flight','panels','presets','waves','worldsUI','field','vectors','studio-core','benchview','studio','motion-core','motion-forecast','wave-flow-core','wave-flow','motion']:code+=read(f+'.js')+'\n'
 # Keep solar and swarm studies offline. Unpack only the selected experiment.
 import zlib
+# Preserve the original AL data exactly. Only AL startup waits on decompression.
+i=html.index(';const REC=')+len(';const REC=')
+_,length=json.JSONDecoder().raw_decode(html[i:])
+record=html[i:i+length]
+payload=base64.b64encode(zlib.compress(record.encode('utf8'),9)).decode()
+sub(';const REC='+record,""";const alRecords=(async()=>{
+ const bytes=Uint8Array.from(atob('"""+payload+"""'),c=>c.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+ return new Response(stream).json()
+})()""")
+sub(";(()=>{\n'use strict';\nconst $=s=>document.getElementById(s),V=", """;(async()=>{
+'use strict';
+const REC=await alRecords;
+const $=s=>document.getElementById(s),V=""")
+sub("requestAnimationFrame(loop)\n})();\n\n</script></body>", """requestAnimationFrame(loop)
+})().catch(e=>{
+ const b=document.getElementById('goLab');
+ if(b){b.disabled=true;b.title='記録の展開に失敗しました。LUNA60-WaveLab-AL.html を直接開いてください'}
+ console.error(e)
+});
+
+</script></body>""")
 for folder,study in [('sunlab','Solar'),('nursery','Nursery'),('swarm','Swarm'),
                      ('formation','Formation'),('volume','Volume'),('spatial','Spatial'),('assembly','Assembly'),
-                     ('compact','Compact')]:
+                     ('compact','Compact'),('adaptive','Adaptive')]:
     document=home.parent/'WaveLab-AL'/folder/('LUNA60-'+study+'.html')
     payload=zlib.compress(document.read_text(encoding='utf8').encode('utf8'),9)
     packed=base64.b64encode(payload).decode('ascii')

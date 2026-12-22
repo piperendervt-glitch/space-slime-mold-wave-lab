@@ -6,6 +6,12 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 環境に応じて変わる群れ SW37〜44
+
+[3D 実験室](WaveLab-AL/adaptive/LUNA60-Adaptive.html) ／ [縦動画 56 秒](WaveLab-AL/adaptive/LUNA60-Adaptive-iPhone.mp4) ／ [比較結果・失敗例・再現方法](WaveLab-AL/adaptive/README.md) ／ [1,000 体への拡張](WaveLab-AL/adaptive/scale_up.md) ／ [太陽周回](WaveLab-AL/adaptive/orbit.md)
+
+「プリセット」→「環境に応じて変わる群れ」で 53 例を再生。SW38 は左右に分かれて危険域を避け、SW41 は通信網を二つに分けた後に共通の合図で合流する。SW43 は散開した低応答の三軸交差型 8 体で、飛行中の学習により 17/32 から 26/32 に改善した。SW44 は継承した群れがまとまっていても、共通の初速ずれで全 8 例が目標の 100 km 圏を出た。理想的な姿勢拘束と近傍観測を置いたシミュレーション。公転の共通誤差を自律的に修正する能力は未達。
+
 ## 小型機の学習と群れ SW30〜36
 
 [3D 実験室](WaveLab-AL/compact/LUNA60-Compact.html) ／ [縦動画 57 秒](WaveLab-AL/compact/LUNA60-Compact-iPhone.mp4) ／ [条件と再現方法](WaveLab-AL/compact/README.md) ／ [独立検算](WaveLab-AL/compact/audit.md) ／ [太陽周回](WaveLab-AL/compact/heliocentric.md) ／ [60 GHz での集団行動](WaveLab-AL/compact/school.md)
@@ -129,14 +135,14 @@ Wave Lab はゲーム全体の名前です。飛行は波動設計の成果を�
 
 ## 再現
 
-Windows、Python 3.12、NumPy、SciPy、Numba、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで13版を再構築し、保存した計算と照合します。
+Windows、Python 3.12、NumPy、SciPy、Numba、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで14版を再構築し、保存した計算と照合します。
 
 ~~~powershell
 python verify.py
 python verify.py --full --ui
 ~~~
 
---full は9例の形状探索、未学習400件、質量変更に加え、AL9〜32 と SW01〜28 の数値実験の再現、SW20・24 の追加学習と旧版の照合、SW29 の独立した光線追跡、SW30〜36 の学習・姿勢の独立検算・群体運動・太陽周回を確認します。--ui は Playwright と Chrome または Chromium を使います。標準試験は保存した電磁場を使用します。GPUでの再計算と動画生成は各版の説明を参照してください。厳密な出力比較ではOS、浮動小数点演算や数値ライブラリの差が現れる場合があります。
+--full は9例の形状探索、未学習400件、質量変更に加え、AL9〜32 と SW01〜28 の数値実験の再現、SW20・24 の追加学習と旧版の照合、SW29 の独立した光線追跡、SW30〜36 の学習・姿勢の独立検算・群体運動・太陽周回と SW37〜44 の環境適応・継承・3 年間の公転を確認します。--ui は Playwright と Chrome または Chromium を使います。標準試験は保存した電磁場を使用します。GPUでの再計算と動画生成は各版の説明を参照してください。厳密な出力比較ではOS、浮動小数点演算や数値ライブラリの差が現れる場合があります。
 
 Three.js の著作権とライセンスは [LICENSE-Three.txt](WaveLab-Studio/LICENSE-Three.txt) を参照。地球と月のテクスチャは Three.js examples の素材を使用しています。
 
