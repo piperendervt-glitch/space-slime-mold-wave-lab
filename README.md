@@ -6,6 +6,12 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 造形ラボ　手で形を変えて遊ぶ
+
+**[すぐに遊べる単体版](WaveLab-AL/clay/LUNA60-Clay.html)** ／ [43秒の縦動画](WaveLab-AL/clay/LUNA60-Clay-iPhone.mp4) ／ [7つのお題と操作ガイド](WaveLab-AL/clay/README.md) ／ [群れの物理](WaveLab-AL/clay/swarm-validation.md) ／ [個体の物理](WaveLab-AL/clay/plate-validation.md)
+
+「造形ラボ」または「プリセット」→「造形ラボ」。最初は橙の1体をつかんで、緑の仲間のすぐ右まで引いてみてください。手を離すとその配置で24時間分を計算し、間隔・通信・速度差から判定します。個体モードでは2層の位相板をなぞって彫り、入射と出射の運動量から横推力を求めます。群れと個体は別の試験です。自由造形、直近24案の履歴、比較、JSON保存にも対応しています。
+
 ## 環境に応じて変わる群れ SW37〜44
 
 [3D 実験室](WaveLab-AL/adaptive/LUNA60-Adaptive.html) ／ [縦動画 56 秒](WaveLab-AL/adaptive/LUNA60-Adaptive-iPhone.mp4) ／ [比較結果・失敗例・再現方法](WaveLab-AL/adaptive/README.md) ／ [1,000 体への拡張](WaveLab-AL/adaptive/scale_up.md) ／ [太陽周回](WaveLab-AL/adaptive/orbit.md)
@@ -135,14 +141,14 @@ Wave Lab はゲーム全体の名前です。飛行は波動設計の成果を�
 
 ## 再現
 
-Windows、Python 3.12、NumPy、SciPy、Numba、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで14版を再構築し、保存した計算と照合します。
+Windows、Python 3.12、NumPy、SciPy、Numba、Node.js 24 で確認。リポジトリ直下で以下を実行すると、一時フォルダーで15版を再構築し、保存した計算と照合します。
 
 ~~~powershell
 python verify.py
 python verify.py --full --ui
 ~~~
 
---full は9例の形状探索、未学習400件、質量変更に加え、AL9〜32 と SW01〜28 の数値実験の再現、SW20・24 の追加学習と旧版の照合、SW29 の独立した光線追跡、SW30〜36 の学習・姿勢の独立検算・群体運動・太陽周回と SW37〜44 の環境適応・継承・3 年間の公転を確認します。--ui は Playwright と Chrome または Chromium を使います。標準試験は保存した電磁場を使用します。GPUでの再計算と動画生成は各版の説明を参照してください。厳密な出力比較ではOS、浮動小数点演算や数値ライブラリの差が現れる場合があります。
+--full は9例の形状探索、未学習400件、質量変更に加え、AL9〜32 と SW01〜28 の数値実験の再現、SW20・24 の追加学習と旧版の照合、SW29 の独立した光線追跡、SW30〜36 の学習・姿勢の独立検算・群体運動・太陽周回と SW37〜44 の環境適応・継承・3 年間の公転、造形ラボと既存の群れモデルの照合を行います。--ui は Playwright と Chrome または Chromium を使います。標準試験は保存した電磁場を使用します。GPUでの再計算と動画生成は各版の説明を参照してください。厳密な出力比較ではOS、浮動小数点演算や数値ライブラリの差が現れる場合があります。
 
 Three.js の著作権とライセンスは [LICENSE-Three.txt](WaveLab-Studio/LICENSE-Three.txt) を参照。地球と月のテクスチャは Three.js examples の素材を使用しています。
 

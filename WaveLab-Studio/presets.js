@@ -129,7 +129,8 @@ function openPresets(filter='all',key=null){
    ['Spatial',SPATIAL_STUDY,'群体と星の実験室　SW22〜28'],
    ['Assembly',ASSEMBLY_STUDY,'複合個体の光圧実験　SW29'],
    ['Compact',COMPACT_STUDY,'小型機の学習と群れ　SW30〜36'],
-   ['Adaptive',ADAPTIVE_STUDY,'環境に応じて変わる群れ　SW37〜44']
+   ['Adaptive',ADAPTIVE_STUDY,'環境に応じて変わる群れ　SW37〜44'],
+   ['Clay',CLAY_STUDY,'造形ラボ　7つのお題と自由造形']
   ]){
    const id=study==='Solar'?'prSunlight':'pr'+study;
    $('prHead').insertAdjacentHTML('afterbegin',btn(id,title+'　↗'));
@@ -164,5 +165,6 @@ function openPresets(filter='all',key=null){
  else foot.innerHTML='<small>今の飛行を保存すると、ここで呼び出せます。</small>';
  body.scrollTop=0
 }
+click('clayOpen',()=>{openPresets();$('prClay').click()});
 window.flight.openPresets=()=>openPresets();click('presetOpen',window.flight.openPresets);
 })();

@@ -44,7 +44,7 @@ sub("requestAnimationFrame(loop)\n})();\n\n</script></body>", """requestAnimatio
 </script></body>""")
 for folder,study in [('sunlab','Solar'),('nursery','Nursery'),('swarm','Swarm'),
                      ('formation','Formation'),('volume','Volume'),('spatial','Spatial'),('assembly','Assembly'),
-                     ('compact','Compact'),('adaptive','Adaptive')]:
+                     ('compact','Compact'),('adaptive','Adaptive'),('clay','Clay')]:
     document=home.parent/'WaveLab-AL'/folder/('LUNA60-'+study+'.html')
     payload=zlib.compress(document.read_text(encoding='utf8').encode('utf8'),9)
     packed=base64.b64encode(payload).decode('ascii')

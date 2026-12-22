@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>LUNA 60　造形ラボ</title><style>__CSS__</style></head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 40 40"><path d="M4 17Q-1 27 12 30T33 22T30 5T8 13Q-1 24 12 35Q24 41 34 27Q39 14 29 11Q17 8 10 21Q10 32 24 28Q37 17 21 16L15 22"/></svg><b>造形ラボ</b><small>LUNA 60</small></div>
+ <nav class="switch"><button id="swarm" aria-pressed="true">群れ</button><button id="plate">個体</button></nav>
+ <button id="levels" data-i="flag">お題</button><div class="actions"><button id="undo" title="元に戻す Ctrl+Z" aria-label="元に戻す" data-i="undo"></button><button id="redo" title="やり直す Ctrl+Y" aria-label="やり直す" data-i="redo"></button><span></span>
+ <button id="historyOpen" title="履歴・保存" aria-label="履歴・保存" data-i="history"><i>履歴・保存</i></button><button id="settings" title="実験条件" aria-label="実験条件" data-i="tune"><i>実験条件</i></button><button id="help" aria-label="使い方" title="使い方" data-i="help"></button></div>
+</header>
+<main>
+ <section class="stage">
+  <div id="viewport">
+   <canvas id="scene" aria-label="ドラッグで造形、右ドラッグまたは2本指で視点変更"></canvas>
+   <div class="cam strip"><button id="iso" aria-pressed="true">斜め</button><button id="top">上面</button><button id="side">正面</button><button id="fit" title="全体を表示" aria-label="全体を表示" data-i="fit"></button></div>
+   <div id="options" class="strip">
+     <button id="skin" title="群れの分布を半透明で表示">形の目安</button>
+     <button id="link">通信</button><button id="path">軌跡</button>
+     <button id="layer" hidden>表層</button><button id="arrows" hidden>光と力</button>
+   </div>
+   <div id="tools" role="toolbar" aria-label="造形ツール"></div>
+   <div id="objective"><span></span><b></b><div id="goalText"></div></div>
+   <div id="win" hidden><b>達成</b><button id="next">次のお題 →</button></div>
+   <div id="tip"></div><div id="tag"></div><canvas id="axes" width="160" height="160"></canvas>
+   <div id="notice" role="status" hidden></div>
+  </div>
+  <div id="brush"><b id="activeTool"></b><label>半径<input id="radius" type="range" min="1" max="18" step=".5"><output id="radiusVal"></output></label>
+   <label>強さ<input id="strength" type="range" min="5" max="100" step="5"><output id="strengthVal"></output></label>
+   <button id="repeat" hidden>反復</button><button id="mirror" data-i="mirror" hidden>対称</button><button id="depth" title="Z 軸のみに動かす">Z 方向</button></div>
+  <div id="foot"><span>形の素</span><div id="seeds"></div><button id="variation" title="少しだけランダムに変形" data-i="dice">変異</button></div>
+ </section>
+ <aside>
+  <div id="result">
+   <div class="flex"><div id="trialID"></div><span id="cost">準備中</span></div>
+   <div class="flex verdict"><strong id="verdict" aria-live="polite">計算中</strong><span id="reason"></span></div>
+   <div id="stats"></div><div id="goals"></div>
+   <div id="hint"></div>
+  </div>
+  <div id="playback">
+   <div class="flex"><span id="chartName">最近接距離のずれ</span><span id="reading"></span></div>
+   <canvas id="chart"></canvas>
+   <div id="player"><button id="play" aria-label="再生" data-i="play"></button><input type="range" min="0" max="72" step="1" value="0" id="seek" aria-label="時刻"><output id="time">0 h</output><button id="start" title="初期配置に戻る" aria-label="初期配置へ" data-i="start"></button></div>
+   <button id="bake">ここから編集</button>
+  </div>
+  <div id="conditions"><button id="retry" data-i="undo">最初から</button>
+   <div id="summary"></div>
+   <button id="verify" data-i="check">30 秒刻みで再試験</button>
+  </div>
+  <div id="compare">
+   <div class="flex"><button id="pin" data-i="pin">比較元に固定</button><button id="restore" disabled>比較元に戻す</button></div>
+   <div id="delta">今の案を固定すると、次の案との違いを表示します。</div>
+  </div>
+  <div id="auto"></div>
+ </aside>
+</main>
+<dialog id="dialog"><form method="dialog"><div class="flex"><h2></h2><button id="close" aria-label="閉じる" data-i="close"></button></div></form><div id="modal"></div></dialog>
+<input id="loadFile" type="file" accept=".json,application/json" hidden>
+<script>__THREE__</script>
+<script>__PHYSICS__</script>
+<script id="swarm-core">__SWARM__</script>
+<script>__PLATE__</script>
+<script>__BRUSH__</script>
+<script>__RENDER__</script>
+<script>__CONTROLS__</script>
+</body></html>
