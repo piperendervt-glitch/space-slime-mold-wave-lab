@@ -1,0 +1,13 @@
+# Preserve original bytes across platforms, including published benchmark hashes.
+* -text
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.npz binary
+*.npy binary
+*.3mf binary
+*.stl binary
+*.html linguist-generated
+**/checks/** linguist-generated
+**/results/** linguist-generated
+**/three.min.js linguist-vendored
