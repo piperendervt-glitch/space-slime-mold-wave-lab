@@ -39,9 +39,14 @@
 <script>__TRACES__</script>
 <script>__BUNDLE__</script>
 <script>__STRINGS__</script>
-<script>__LOOMMODEL__</script>
+<script id="loomModel">__LOOMMODEL__</script>
 <script id="loomPhysics">__LOOMPHYSICS__</script>
 <script>__LOOMVIEW__</script>
+<script id="loomSearch">__LOOMSEARCH__</script>
+<script>__LOOMJOBS__</script>
+<script>__LOOMGUIDE__</script>
+<script>__LOOMFLEET__</script>
+<script>__LOOMTRIALS__</script>
 <script>__LOOM__</script>
 <script>__FORMATIONSENSE__</script>
 <script>__GAME__</script></body></html>

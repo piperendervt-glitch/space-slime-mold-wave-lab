@@ -489,6 +489,331 @@ p{font-size:13px;color:#bdd0e2;margin:8px 0 14px;line-height:1.72}
 #lm #lmSpeed{padding:6px 1px}
 #lm #lmAttitude{color:var(--sea);margin-top:7px}
 @media(max-width:375px){#lm footer{gap:3px}#lm #lmPlay{min-width:74px}#lm #lmTime{min-width:54px}#lm #lmSpeed{width:44px}}
+
+#lt,#ltFleet{position:absolute;inset:0;background:#07131e;color:#edfbff;z-index:7}
+#ltFleet{z-index:8}
+#lt{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+#lm #lmGuide,#lm #lmTrials{color:var(--sea);border-color:#4af9d46b;background:#0c343b}
+#lm #lmQueueAdd{border-color:#7fbcde73}
+#lm #lmTrials.lmWorking{color:var(--gold)}
+#lt button,#lt select,#lt input,#ltFleet .ltLaunching button{font-size:12px;border-radius:8px;padding:8px 10px}
+#lt select,#lt input:not([type=checkbox]){background:#0b1b2a;border:1px solid #bdd9ff36;color:#e7f7ff;min-width:0}
+#lt header,#lt .ltRow,#lt .ltGroup,#lt .ltActions,#lt .ltName,#lt .ltControls label,.ltLaunching{display:flex;align-items:center;gap:8px}
+#lt header,#ltNote{background:#091825;border-bottom:1px solid var(--stroke,#abd6ff29);padding:12px max(14px,env(safe-area-inset-left))}
+#lt header{padding-top:max(10px,env(safe-area-inset-top))}
+#lt header strong{font-size:17px;letter-spacing:.06em}
+#ltState{color:var(--sea);margin-left:auto}
+#ltNote{border-bottom:none;border-top:1px solid var(--line);color:#a4d6ec;font-size:12px;line-height:1.6;min-height:45px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.ltGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,31vw,440px);min-height:0;background:radial-gradient(ellipse at 25% 40%,#103045,#06131f 79%)}
+.ltList,.ltControls{padding:20px;overflow:auto;scrollbar-width:thin}
+.ltControls{background:#0a1724;border-left:1px solid var(--line)}
+.ltRow strong{margin-right:auto;font-size:14px}
+.ltGroup{margin:12px 0}
+.ltGroup button{flex:1}
+.ltControls .ltRow:not(:first-child){margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+#lt .ltControls label{justify-content:space-between;color:#bfd4e6;font-size:12px;margin:7px 0}
+.ltControls label>*{width:54%}
+.ltControls p{margin:5px 0 10px}
+#ltRule{color:var(--sea)}
+.ltControls small,#ltDetails small{line-height:1.7}
+#ltCards{display:grid;gap:8px;margin:14px 0}
+#ltCards article{display:grid;grid-template-columns:auto minmax(138px,1fr) minmax(110px,1fr) auto;align-items:center;gap:8px;background:#0d2131eb;padding:10px;border-radius:12px;border:1px solid #8ac7ec2e}
+#ltCards article.ltFocus{border-color:#5cede0a6;background:#0e2836}
+#ltCards input{width:17px;height:17px}
+#lt .ltName{background:none;border:0;text-align:left;font-weight:600;min-width:0;padding:0}
+#lt .ltName svg{background:#030e1b99;border-radius:10px;width:52px;height:52px;flex-shrink:0;color:var(--sea)}
+.ltName small{font-weight:450;font-size:11px;margin-top:3px}
+.ltName span{overflow-wrap:anywhere}
+.ltReport{font-size:12px;color:#b1ccdd}
+.ltReport b{display:block;color:var(--sea)}
+.ltWin{color:var(--sea)}.ltMiss{color:var(--gold)}
+#lt .ltActions select,#lt .ltActions button{font-size:11px;padding:6px 7px}
+#lt .ltActions select{max-width:103px}
+.ltActions{justify-content:flex-end}
+#ltCards progress{accent-color:#6df3de;width:100%;height:7px}
+#ltDetails,.ltEmpty{padding:16px;border:1px solid var(--line);border-radius:12px;background:#030c158c;color:#daf5fb;font-size:13px}
+#ltDetails p{margin:6px 0}
+.ltKpi{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;color:var(--muted);font-size:12px}
+.ltKpi b{color:var(--sea);padding-left:4px}
+.ltFit svg{width:100%;height:76px}
+.ltLaunching{height:100%;justify-content:center;flex-direction:column}
+@media(max-width:1110px){#ltCards article{grid-template-columns:auto minmax(0,1fr) auto;gap:4px 7px}.ltActions{grid-column:2/-1}.ltList,.ltControls{padding:12px}}
+@media(max-width:820px) and (orientation:portrait){
+ .ltGrid{display:block;overflow-y:auto}
+ .ltControls,.ltList{overflow:visible;padding:10px}
+ #ltCards{max-height:30vh;overflow:auto;margin:8px 0}
+ #lt .ltRow{gap:4px}#lt button{padding:7px 6px;font-size:11px}
+ #lt .ltRow strong{font-size:12px}#lt .ltName svg{width:38px;height:38px}
+ .ltReport{font-size:10px;max-width:125px}
+ #ltDetails{padding:10px}#ltDetails p{font-size:11px}
+ .ltFit svg{height:45px}
+ #lt header{gap:6px;padding-left:7px;padding-right:7px}
+ #lt header strong{font-size:14px}#ltState{font-size:10px}
+ #ltNote{font-size:11px;padding:7px 10px}
+ .ltGroup{margin:7px 0}
+}
+@media(max-width:610px){
+ #lm header{gap:4px}
+ #lm header strong{font-size:12px}
+ #lm #lmGuide{padding:7px 4px;font-size:10px}
+ #lmStatus{display:none}
+ #lm #lmTrials{margin-left:auto}
+}
+@media(max-width:365px){
+ #lm header strong{display:none}
+ #lt header strong{font-size:12px}#lt .ltRow strong{font-size:10px}
+ #lt .ltRow button{padding:6px 3px}
+ #ltCards article{padding:6px}
+ #lt .ltName svg{width:30px;height:30px}
+ #lt .ltActions select,#lt .ltActions button{padding:4px 6px}
+}
+
+.lfFleet{
+ --lf-line:#91c9f32c;--lf-mint:#65f4d7;--lf-ink:#e9f7ff;--lf-muted:#9bb6cc;
+ position:absolute;inset:0;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ background:#07131f;color:var(--lf-ink);font:14px/1.48 "Segoe UI","Yu Gothic UI","Hiragino Kaku Gothic ProN",sans-serif;
+ font-variant-numeric:tabular-nums;overflow:hidden;
+}
+.lfFleet *{box-sizing:border-box}
+.lfFleet [hidden]{display:none!important}
+.lfFleet button,.lfFleet select{
+ padding:7px 11px;line-height:1.5;font-weight:600;font-family:inherit;font-size:13px;
+ white-space:nowrap;color:#daeaf8;border:1px solid var(--lf-line);border-radius:8px;background:#102131;cursor:pointer
+}
+.lfFleet button:hover,.lfFleet select:hover{color:var(--lf-mint);border-color:#64f4d781;background:#143435}
+.lfFleet select{min-width:0}
+.lfFleet canvas{width:100%;height:100%;touch-action:none;display:block;min-width:0;min-height:0}
+.lfHeader,.lfControls,.lfChooser,.lfState,.lfKey,#lfCount{display:flex;align-items:center;gap:10px}
+.lfHeader,.lfControls{background:#091521;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.lfHeader{border-bottom:1px solid var(--lf-line);padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}
+.lfHeader strong{letter-spacing:.11em;font-size:17px;white-space:nowrap}
+.lfWorld{padding-left:15px;margin-left:4px;border-left:1px solid #b8dafa3b;color:var(--lf-mint);font-weight:600;font-size:14px}
+.lfRun{color:var(--lf-muted);margin-left:auto;font-size:13px}
+.lfBody{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,31%,490px);min-height:0}
+.lfStage,.lfModelBox{position:relative;min-width:0;min-height:0;overflow:hidden}
+#lfOrbit,#lfModel{position:absolute;inset:0;cursor:grab}
+#lfCount,.lfFootnote,#lfScale,#lfMeta{position:absolute;pointer-events:none;text-shadow:0 1px 4px #030610,0 1px 8px #030610}
+#lfCount{top:17px;left:max(18px,env(safe-area-inset-left));font-size:13px;font-weight:600;gap:14px}
+#lfCount b{font-size:20px}
+#lfCount span{color:var(--lf-mint)}
+#lfCount span+span{color:#ff967c}
+#lfCount span+span+span{color:#ffc275}
+#lfFit,#lfHome{position:absolute;top:13px;right:14px;background:#071522bb;padding:4px 10px;font-size:16px}
+.lfFootnote{bottom:13px;left:max(18px,env(safe-area-inset-left));color:#a7bed2;font-size:12px}
+.lfInspector{display:grid;grid-template-rows:auto minmax(190px,1fr) minmax(225px,36%);min-height:0;background:linear-gradient(140deg,#0e202f,#07131f);border-left:1px solid var(--lf-line);overflow:auto;scrollbar-width:thin}
+.lfChooser{padding:12px 14px;gap:6px;border-bottom:1px solid var(--lf-line)}
+#lfPick{flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#lfPrev,#lfNext{font-size:20px;line-height:1;padding:6px 11px}
+#lfEdit{color:var(--lf-mint)}
+#lfScale,#lfMeta{font-size:12px;color:#cce2f2}
+#lfMeta{top:15px;left:16px}
+#lfScale{bottom:12px;right:13px}
+.lfResults{border-top:1px solid var(--lf-line);padding:14px 18px;display:grid;grid-template-rows:auto auto auto minmax(55px,1fr);gap:10px}
+.lfState{justify-content:space-between}
+#lfStatus{font-size:17px;white-space:nowrap}
+#lfReason{font-size:12px;color:#b3cadc;text-align:right}
+.lfNumbers{display:grid;grid-template-columns:1fr 1fr;color:#b9cede;font-size:12px}
+.lfNumbers>div+div{border-left:1px solid var(--lf-line);padding-left:20px}
+.lfNumbers span{display:block;font-size:clamp(18px,1.8vw,26px);font-weight:600;line-height:1.26}
+.lfNumbers small{display:block;font-size:12px;color:var(--lf-muted)}
+.lfKey{font-size:11px;gap:11px;color:#b6cde1;white-space:nowrap}
+.lfKey span:before{content:'';display:inline-block;width:14px;border-top:2px solid #8bbfff;vertical-align:middle;margin-right:5px}
+.lfKey span:nth-child(2):before{border-color:#ffc275}
+.lfKey span:nth-child(3):before{border-top:1px dashed #cbdede}
+#lfChart{cursor:crosshair}
+.lfControls{padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--lf-line);gap:13px}
+#lfPlay{background:var(--lf-mint);border-color:var(--lf-mint);color:#082125;font-size:15px;font-weight:800;width:44px;line-height:1.4}
+#lfReset{font-size:18px;line-height:1.1}
+#lfTime,#lfEnd{font-size:13px;min-width:60px;text-align:center;white-space:nowrap}
+#lfEnd{color:var(--lf-muted)}
+#lfScrub{flex:1;min-width:0;width:0;margin:0;height:23px;cursor:pointer;accent-color:var(--lf-mint)}
+#lfInfo{position:absolute;inset:0;background:#010812aa;display:grid;place-items:center;padding:14px}
+#lfInfo>div{width:min(480px,100%);max-height:100%;overflow:auto;background:#101e2d;border:1px solid var(--lf-line);border-radius:16px;padding:21px}
+#lfInfo strong{font-size:17px}
+#lfInfo p{font-size:13px;color:#b7cfe0;line-height:1.65}
+#lfClose{width:100%;color:var(--lf-mint)}
+@media(max-width:815px) and (orientation:portrait){
+ .lfBody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) min(42dvh,375px)}
+ .lfHeader,.lfControls{gap:7px;padding-left:10px;padding-right:10px}
+ .lfHeader strong{font-size:14px;letter-spacing:.03em}
+ .lfWorld{margin:0 auto 0 2px;padding-left:8px;font-size:12px}
+ .lfRun,#lfEnd{display:none}
+ .lfFleet button,.lfFleet select{padding:7px;font-size:12px}
+ #lfCount{top:8px;left:12px;gap:9px;font-size:12px}
+ #lfCount b{font-size:15px}
+ #lfHome,#lfFit{top:7px;right:8px;font-size:15px;padding:4px 8px}
+ .lfFootnote{left:10px;bottom:5px;font-size:10px}
+ .lfInspector{grid-template-columns:minmax(0,1fr) minmax(164px,44%);grid-template-rows:auto minmax(190px,1fr);border-top:1px solid var(--lf-line);border-left:0}
+ .lfChooser{grid-column:1/-1;padding:6px 8px}
+ #lfMeta{top:9px;left:7px;font-size:10px}
+ #lfScale{bottom:7px;right:6px;font-size:10px}
+ .lfResults{border:0;border-left:1px solid var(--lf-line);padding:8px 9px;gap:5px;grid-template-rows:auto auto auto minmax(42px,1fr)}
+ .lfState,.lfNumbers{display:block}
+ #lfStatus{font-size:14px}
+ #lfReason{display:block;text-align:left;font-size:10px}
+ .lfNumbers>div,.lfNumbers>div+div{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 4px;justify-content:space-between;font-size:10px;margin:0;padding:0;border:0}
+ .lfNumbers>div+div{margin-top:3px}
+ .lfNumbers span{font-size:13px}
+ .lfNumbers small{width:100%;text-align:right;font-size:10px}
+ .lfKey{gap:0 8px;flex-wrap:wrap;font-size:9px}
+ .lfKey span:before{width:8px;margin-right:2px}
+ #lfSpeed{font-size:12px}
+ #lfTime{font-size:11px;min-width:45px}
+ #lfPlay{width:38px}
+}
+@media(max-width:390px) and (orientation:portrait){
+ #lfScale{top:24px;bottom:auto;left:7px}
+ .lfWorld{font-size:11px}
+ .lfHeader{gap:5px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .lfHeader,.lfControls{padding-top:4px;padding-bottom:4px}
+ .lfBody{grid-template-columns:minmax(0,1fr) 292px}
+ .lfChooser{padding:4px 7px}
+ .lfInspector{grid-template-rows:auto 175px 216px}
+ .lfResults{padding:9px}
+ #lfCount{top:8px;left:13px;gap:9px;font-size:12px}
+ #lfCount b{font-size:15px}
+ .lfFootnote{bottom:6px;font-size:10px}
+}
+#lfCount{pointer-events:auto;cursor:pointer;padding:4px 9px;border-radius:9px;background:#081b2bbd;gap:11px}
+#lfCount small{font-size:12px;color:#bde0f2}
+#lfCount:hover{border-color:#76ffd89e}
+.lfInspector{grid-template-columns:minmax(0,1fr)}
+.lfKey{flex-wrap:wrap}
+#lfCompare{position:absolute;inset:0;display:grid;place-items:center;background:#020813bc;padding:12px}
+#lfCompare>div{background:#0a1724;border:1px solid var(--lf-line);width:min(570px,100%);padding:18px;border-radius:14px;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;max-height:100%;grid-template-columns:minmax(0,1fr)}
+#lfCompare strong{font-size:17px}
+#lfCompare p{font-size:12px;color:#abc9dc;margin:9px 0}
+#lfCompare .lfCompareRow{display:grid;grid-template-columns:minmax(0,1fr) 16% 16% 19%;gap:8px;align-items:center;text-align:right;font-size:12px;margin:3px 0;width:100%;padding:8px}
+#lfCompare .lfCompareRow span:first-child{overflow:hidden;text-overflow:ellipsis;text-align:left;white-space:nowrap}
+#lfCompare button[aria-pressed=true]{border-color:#65f4d785;background:#102d34}
+#lfRows{min-height:0;overflow:auto;scrollbar-width:thin}
+@media(max-width:815px) and (orientation:portrait){
+ .lfInspector{grid-template-columns:minmax(0,1fr) minmax(164px,44%)}
+ #lfCount{font-size:11px;gap:7px;left:9px;padding:3px 7px}
+ #lfCount small{font-size:10px}
+ #lfCompare>div{padding:10px}
+ #lfCompare .lfCompareRow{font-size:10px;padding:7px 3px;gap:4px;grid-template-columns:minmax(0,1fr) 18% 18% 22%}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #lfCount{font-size:11px;gap:8px;padding:3px 7px}
+ .lfKey{gap:4px 8px;font-size:10px}
+ .lfResults{gap:5px}
+ #lfHome{top:7px;right:8px}
+}
+
+#lfCompare,#lfInfo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#lfCompare>div{overflow:hidden;min-height:0}
+#lfRows,#lfInfo>div{overscroll-behavior:contain}
+#lfCompare .lfState{display:flex;justify-content:space-between}
+
+/* The editor and the trial room share this overlay. All controls stay visible
+   while the lesson itself scrolls on a shallow viewport. */
+.lgRoot{
+ position:fixed;inset:0;z-index:16;display:grid;place-items:center;
+ padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+ background:#020811ca;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+ grid-template:minmax(0,1fr)/minmax(0,1fr)
+}
+#lgShell{
+ display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+ width:min(100%,800px);max-height:100%;background:linear-gradient(126deg,#102738,#0b1928 40%,#081521);
+ border:1px solid #85c6ee43;box-shadow:0 22px 92px #010611c9;border-radius:20px;
+ overflow:hidden;line-height:1.6;color:#e5f4ff;--lgPad:24px;font-size:14px;letter-spacing:.01em
+}
+#lgShell .lgBar,#lgShell .lgControls,#lgShell .lgChapter,#lgShell .lgChapter span,#lgShell button{
+ display:flex;align-items:center;gap:8px
+}
+#lgShell button{
+ justify-content:center;min-width:0;min-height:40px;padding:7px;border-radius:10px;
+ font-size:13px;font-weight:600;letter-spacing:.01em;cursor:pointer
+}
+#lgShell svg{width:18px;height:18px;fill:none;stroke:none;stroke-width:1;display:block;flex-shrink:0}
+#lgShell .lgBar{padding:13px var(--lgPad) 11px;gap:14px}
+#lgShell .lgBar b{font-size:16px;white-space:nowrap}
+#lgShell .lgBar b span{margin-left:5px;color:#91b4ca;font-weight:500;font-size:14px}
+#lgShell .lgTotal{margin-left:auto;color:#a3c0d5;font-size:12px;white-space:nowrap}
+#lgShell [data-lg=close]{width:40px;background:transparent;border-color:transparent;color:#d5eaf5}
+#lgShell [data-lg=close]:hover{background:#85d7eb16}
+#lgShell [data-lg=close] svg{width:22px;height:22px}
+#lgShell .lgNav{
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;
+ padding:0 var(--lgPad) 16px;border-bottom:1px solid #b7deff20
+}
+#lgShell .lgNav button{font-size:13px;color:#afc6d8;background:#06142361;border-color:#ade2ff23;padding:7px 3px;gap:7px}
+#lgShell .lgNav button:hover{background:#74ced315}
+#lgShell .lgNav button[aria-current]{background:#15423f;color:#9cfff0;border-color:#68efd791}
+#lgShell .lgMark{display:grid;place-content:center;font-size:11px;letter-spacing:.04em;line-height:1.2;color:#8fb0c8}
+#lgShell [aria-current] .lgMark{color:#8ff5e4}
+#lgShell .lgMark.lgDone{background:#71e9d6;color:#0a262a;width:17px;height:17px;border-radius:50%}
+#lgShell .lgDone svg{width:14px;height:14px}
+#lgShell .lgStory{
+ min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;scrollbar-width:thin;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:center;gap:24px;
+ padding:var(--lgPad)
+}
+#lgShell .lgDiagram{
+ background:radial-gradient(ellipse at 52% 52%,#14455a6b,#06142238 67%),
+ linear-gradient(#9ed9ff0a 1px,transparent 1px) center/23px 23px,
+ linear-gradient(90deg,#9ed9ff0a 1px,transparent 1px) center/23px 23px,#040c18;
+ border:1px solid #9ccbec24;border-radius:14px;overflow:hidden;display:grid;place-items:center;
+ width:100%;align-self:stretch
+}
+#lgShell svg.lgArt{width:100%;height:auto;max-height:285px}
+#lgShell .lgChapter{
+ color:#71e9d6;letter-spacing:.16em;font-size:11px;line-height:18px;font-weight:700;
+ font-family:"Segoe UI",sans-serif
+}
+#lgShell .lgChapter span{font-size:11px;letter-spacing:.03em;margin-left:auto;gap:3px}
+#lgShell .lgLesson h2{margin:5px 0 10px;line-height:1.4;letter-spacing:.015em;font-size:clamp(19px,2.5vw,24px)}
+#lgShell .lgLesson p{margin:0;font-size:14px;line-height:1.8;color:#d1e1ef}
+#lgShell .lgLesson b{color:#f0faff}
+#lgShell .lgTip{font-size:12.5px;line-height:1.75;color:#acc5db;margin-top:14px;padding-left:13px;border-left:2px solid #80a7c66e}
+#lgShell .lgControls{padding:14px var(--lgPad);border-top:1px solid #b7deff20;background:#0613219c}
+#lgShell .lgControls button{min-height:44px;min-width:44px}
+#lgShell [data-lg=go]{margin-left:auto;min-width:210px;font-size:14px;padding-inline:16px}
+#lgShell [data-lg=go] svg{margin-left:auto}
+@media(max-width:720px) and (orientation:portrait){
+ #lgShell{width:min(100%,465px);--lgPad:16px;border-radius:16px}
+ #lgShell .lgBar{gap:5px;padding:8px 8px 8px var(--lgPad)}
+ #lgShell .lgBar b{font-size:14px}
+ #lgShell .lgBar b span{font-size:12px}
+ #lgShell .lgTotal{font-size:11px}
+ #lgShell .lgNav{gap:4px;padding:0 12px 12px}
+ #lgShell .lgNav button{display:grid;align-content:center;justify-items:center;gap:3px;grid-template-rows:16px auto;font-size:11px;padding:6px 2px;line-height:1.3;border-radius:7px}
+ #lgShell .lgStory{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:14px;padding-block:14px}
+ #lgShell svg.lgArt{max-height:clamp(138px,24dvh,230px)}
+ #lgShell .lgLesson h2{font-size:20px;margin:3px 0 6px}
+ #lgShell .lgLesson p{line-height:1.72}
+ #lgShell .lgTip{margin-top:10px;font-size:12px}
+ #lgShell .lgControls{gap:5px;padding:11px 12px}
+ #lgShell [data-lg=go]{flex:1;min-width:0;padding-inline:12px;font-size:13px}
+}
+@media(max-width:370px){
+ .lgRoot{padding-inline:6px}
+ #lgShell{--lgPad:12px}
+ #lgShell .lgBar b span{font-size:11px;margin-left:1px}
+ #lgShell .lgNav{padding-inline:9px}
+ #lgShell .lgLesson h2{font-size:18px}
+ #lgShell .lgControls{padding-inline:9px}
+ #lgShell [data-lg=go]{font-size:12px;padding-inline:7px}
+ #lgShell .lgLesson p{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:580px){
+ .lgRoot{padding-block:4px}
+ #lgShell{--lgPad:12px;width:min(100%,790px);border-radius:12px}
+ #lgShell .lgBar{padding:2px var(--lgPad)}
+ #lgShell .lgBar b{font-size:14px}
+ #lgShell .lgNav{padding-bottom:5px}
+ #lgShell .lgNav button{font-size:11px;min-height:32px;padding:3px}
+ #lgShell .lgStory{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;padding-block:8px}
+ #lgShell .lgLesson h2{margin:1px 0 5px;font-size:17px}
+ #lgShell .lgLesson p,#lgShell .lgTip{font-size:12px;line-height:1.55}
+ #lgShell .lgTip{margin-top:6px}
+ #lgShell .lgControls{padding-block:5px}
+ #lgShell .lgControls button{min-height:36px}
+}
 </style></head>
 <body>
 <canvas id="space" aria-label="無重力の3D実験場。背景をドラッグで回転、ホイールで拡大。右クリックか長押しで操作。"></canvas>
@@ -7897,7 +8222,7 @@ function mountStrings(root,world,design){
  return ()=>{stop();ob.disconnect()};
 }
 </script>
-<script>/* Design coordinates use the orbit frame, in grid units. R is relative to the
+<script id="loomModel">/* Design coordinates use the orbit frame, in grid units. R is relative to the
    original XZ design plane. The camera is never part of a saved design. */
 const LoomModel=(()=>{
  'use strict';
@@ -8620,6 +8945,1126 @@ function loomView(canvas,callbacks){
  return {update,project,view,dispose};
 }
 </script>
+<script id="loomSearch">/* Offline search for the editor. One step == one complete, synchronous
+   LoomPhysics.run. This module needs no DOM or worker globals. */
+const LoomSearch=(()=>{
+'use strict';
+const M=typeof LoomModel==='undefined'?require('./loomModel.js'):LoomModel;
+const L=typeof LoomPhysics==='undefined'?require('./loomPhysics.js'):LoomPhysics;
+const settings={
+ basic:{position:.15,strain:.10,angle:.5},
+ earth:{position:.10,strain:.05,angle:2},
+ sun:{position:.05,strain:.01,angle:2}
+};
+function limits(stage){
+ if(!Object.hasOwn(settings,stage))throw Error('実験段階を確認してください。');
+ return {...settings[stage]};
+}
+function random(seed){
+ let s=seed>>>0;
+ return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296};
+}
+const copy=d=>({...d,points:d.points.map(p=>p.slice()),edges:d.edges.map(e=>e.slice()),angles:d.angles.slice()});
+const dist=(a,b)=>Math.sqrt((a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2);
+const stay={axis:[1,0,0],angle:0};
+function launch(rnd,angle){
+ const z=2*rnd()-1,t=rnd()*2*Math.PI,r=Math.sqrt(Math.max(0,1-z*z));
+ return {axis:[r*Math.cos(t),r*Math.sin(t),z],angle:rnd()*angle};
+}
+// Rigid launch error about the centre. Targets are not rotated with it.
+function perturb(points,{axis,angle}){
+ const [a,b,c]=axis,t=angle*Math.PI/180,s=Math.sin(t),c0=Math.cos(t);
+ const origin=M.centre(points);
+ return points.map(p=>{
+  const x=p[0]-origin[0],y=p[1]-origin[1],z=p[2]-origin[2];
+  const k=(a*x+b*y+c*z)*(1-c0);
+  return [x*c0+(b*z-c*y)*s+a*k+origin[0],
+          y*c0+(c*x-a*z)*s+b*k+origin[1],
+          z*c0+(a*y-b*x)*s+c*k+origin[2]];
+ });
+}
+function score(run,points,stage,initialRadius=Infinity){
+ const lim=limits(stage),c=M.centre(points);
+ // An enlarged design must not buy a larger tolerance.
+ const radius=Math.min(initialRadius,Math.max(...points.map(p=>dist(p,c))));
+ if(!(radius>0)||points.length!==run.frames[0].points.length)throw Error('目標位置を確認してください。');
+ const limit=lim.position*radius;
+ let maxError=0,bead=0,time=0;
+ for(const sample of run.frames)for(let i=0;i<points.length;i++){
+  const error=dist(points[i],sample.points[i]);
+  if(error>maxError){maxError=error;bead=i;time=sample.time}
+ }
+ const {maxStrain}=run,positionRatio=maxError/radius;
+ const ratio=Math.max(maxError/limit,maxStrain/lim.strain);
+ const valid=run.minAltitude>0&&run.extentRatio<=.01&&run.energyDrift<=1e-4&&!run.fastSpring;
+ return {ratio,passed:valid&&ratio<=1,maxError,positionRatio,maxStrain,radius,limit,valid,bead,time};
+}
+function prepare(design,stage){
+ M.validate(design);limits(stage);
+ if(design.points.length<2)throw Error('探索には 2 体以上の個体が必要です。');
+ const d=copy(design);
+ d.world=stage==='sun'?'sun':'earth';
+ if(stage==='sun')d.stiffness=1e-10;
+ return d;
+}
+function trial(design,stage,launchCase,referenceRadius){
+ const init=M.physical(design),planned=init.points;
+ if(launchCase.angle)init.points=perturb(planned,launchCase);
+ const test=score(L.run(init),planned,stage,referenceRadius);
+ if(!test.valid)throw Error('近似範囲または数値精度を超えました。設計の大きさや接続を確認してください。');
+ return {axis:launchCase.axis.slice(),angle:launchCase.angle,...test};
+}
+function aggregate(cases){
+ const worstCase=cases.reduce((a,b)=>a.ratio>=b.ratio?a:b);
+ return {passed:cases.filter(x=>x.passed).length,total:cases.length,
+   worst:worstCase.ratio,worstCase,maxError:Math.max(...cases.map(x=>x.maxError)),
+   maxStrain:Math.max(...cases.map(x=>x.maxStrain)),cases};
+}
+// A bounded nudge in the current frame. Restore the centroid and wire budget.
+// Compare every pair with the input, not just with the immediate parent.
+function morph(d,initial,info,rnd){
+ if(!info.total)return false;
+ const trial=d.points.map(p=>p.slice()),i=Math.floor(rnd()*trial.length);
+ let nearest=Infinity;
+ for(let j=0;j<trial.length;j++)if(j!==i)nearest=Math.min(nearest,dist(trial[i],trial[j]));
+ const step=Math.min(info.radius*.025,nearest*.04)*(.2+.8*rnd()),axis=launch(rnd,0).axis;
+ trial[i]=trial[i].map((x,k)=>x+axis[k]*step);
+ const centre=M.centre(trial);
+ const total=d.edges.reduce((s,[a,b])=>s+dist(trial[a],trial[b]),0);
+ const scale=info.total/total*(1+1e-12);
+ let r=0;
+ for(let a=0;a<trial.length;a++){
+  const p=trial[a].map((v,k)=>info.origin[k]+(v-centre[k])*scale);
+  trial[a]=p;r=Math.max(r,dist(p,info.origin));
+  if(r>info.radius*1.03)return false;
+  for(let b=0;b<a;b++){
+   const ratio=dist(p,trial[b])/dist(initial.points[a],initial.points[b]);
+   if(ratio<.95||ratio>1.05)return false;
+  }
+ }
+ if(r<.97*info.radius)return false;
+ d.points=trial;d.name='custom';return true;
+}
+function create({design,stage='basic',seed=603,trials=60,holdout=16,deform=false}){
+ const initial=prepare(design,stage),info=M.inspect(initial),lim=limits(stage);
+ if(!Number.isSafeInteger(seed)||!Number.isSafeInteger(trials)||trials<1||
+    !Number.isSafeInteger(holdout)||holdout<1||holdout>10000)
+  throw Error('シード・試行数・検証数を確認してください。');
+ const radius=info.radius*initial.scale;
+ const rnd=random(seed^0x6a12c448),trainRnd=random(seed^0xa417be53),checkRnd=random(seed^0x9111f608);
+ const train=[stay,launch(trainRnd,lim.angle),launch(trainRnd,lim.angle)].slice(0,trials);
+ const checks=Array.from({length:holdout},()=>launch(checkRnd,lim.angle));
+ const groups=Math.floor(trials/train.length),searchRuns=groups*train.length,total=trials+2*holdout;
+ const elite=[],trail=[],originalCases=[],winnerCases=[],extra=[],axes=Object.keys(M.poses);
+ let completed=0,active=null,originalTraining=null,best=Infinity,updates=0;
+ const seen=new Set();
+ // Preserve the user's topology and physical scale. Keep up to five parents
+ // by the worst normalised score, then mean score as a tie breaker.
+ function proposal(index){
+  if(index===0)return copy(initial);
+  for(let k=0;k<32;k++){
+   let d;
+   if(axes.length){
+    d=copy(initial);M.align(d,axes.shift());
+   }else{
+    const parent=elite[rnd()<.65?0:Math.floor(rnd()*elite.length)].design;
+    d=copy(parent);
+    const global=rnd()<.18;
+    const edited=deform&&rnd()<.7&&morph(d,initial,info,rnd);
+    if(!edited||global||rnd()<.55){
+     const span=Math.max(2,Math.round((rnd()<.25?60:22)*(1-index/groups)));
+     const dim=Math.floor(rnd()*3);
+     const next=d.angles.map((v,i)=>global?Math.floor(rnd()*360):
+        i===dim||rnd()<.24?(v+360+Math.round((2*rnd()-1)*span))%360:v);
+     M.orient(d,next);
+    }
+   }
+   // Repeated candidates can arise from exact line/plane symmetries.
+   const key=d.points.map(p=>p.map(v=>Math.round(v*1e7)).join(',')).join('/');
+   if(!seen.has(key)){
+    try{M.validate(d)}catch{continue}
+    seen.add(key);return d;
+   }
+  }
+  throw Error('異なる候補を作れません。設計の縮尺を確認してください。');
+ }
+ seen.add(initial.points.map(p=>p.map(v=>Math.round(v*1e7)).join(',')).join('/'));
+ function finish(){
+  const stats=aggregate(active.cases);
+  const record={design:active.design,stats,mean:stats.cases.reduce((s,c)=>s+c.ratio,0)/stats.total};
+  if(!elite.length)originalTraining=stats;
+  elite.push(record);
+  elite.sort((a,b)=>a.stats.worst-b.stats.worst||a.mean-b.mean);
+  if(elite.length>5)elite.pop();
+  const improved=best>elite[0].stats.worst;
+  if(improved&&completed>train.length)updates++;
+  best=elite[0].stats.worst;
+  trail.push({completed,best,ratio:stats.worst,improved});
+  active=null;
+ }
+ function step(){
+  if(completed<searchRuns){
+   if(!active)active={design:proposal(Math.floor(completed/train.length)),cases:[]};
+   active.cases.push(trial(active.design,stage,train[completed%train.length],radius));
+   completed++;
+   if(active.cases.length===train.length)finish();
+  }else if(completed<trials){
+   // Exact budgeting for nonmultiples of three. An extra stress check on
+   // the winner is never ranked against a different number of launches.
+   extra.push(trial(elite[0].design,stage,launch(trainRnd,lim.angle),radius));
+   completed++;
+  }else if(completed<total){
+   const q=completed-trials,after=q%2===1;
+   const c=trial(after?elite[0].design:initial,stage,checks[q>>1],radius);
+   (after?winnerCases:originalCases).push(c);completed++;
+  }
+  return {done:completed===total,completed,total,best:Number.isFinite(best)?best:
+    Math.max(...active.cases.map(x=>x.ratio)),phase:completed<trials?'train':'holdout'};
+ }
+ function result(){
+  if(completed!==total)throw Error('探索と再試験の終了後に結果を取得してください。');
+  return {stage,seed,trials,holdout,radius,deform:!!deform,total,limits:lim,updates,trail,extra,
+   beforeDesign:copy(initial),design:copy(elite[0].design),
+   before:aggregate(originalCases),after:aggregate(winnerCases),
+   trainBefore:originalTraining,trainAfter:elite[0].stats};
+ }
+ return {step,result,total};
+}
+return {limits,score,perturb,create};
+})();
+if(typeof module!=='undefined')module.exports=LoomSearch;
+</script>
+<script>/* One pool per Arena document. Changing editors doesn't cancel active jobs.
+   The solver never receives UI objects or a mutable reference to a saved draft. */
+const LoomJobs=(()=>{
+ 'use strict';
+ const key='luna60-loom-trials-v1',copy=o=>JSON.parse(JSON.stringify(o));
+ const listeners=new Set(),workers=new Map();
+ let designs=[],serial=0,progress=[false,false,false,false,false,false],paused=false,volatile=false;
+ const capacity=Math.min(2,Math.max(1,(navigator.hardwareConcurrency||2)-1));
+ const current=item=>item.version===0?item.original:item.runs[item.version-1].design;
+ function load(){
+  try{
+   const raw=JSON.parse(localStorage.getItem(key));
+   if(!raw)return;
+   const rows=raw.designs;
+   if(!Array.isArray(rows)||rows.length>64||!Number.isInteger(raw.serial)||!Array.isArray(raw.progress))return;
+   rows.forEach(item=>{
+    LoomModel.validate(item.original);item.runs.forEach(run=>LoomModel.validate(run.design));
+    if(!Number.isInteger(item.id)||!Number.isInteger(item.version)||!current(item))throw Error();
+    if(item.job){item.job.state='queued';item.job.completed=0;item.job.best=null;paused=true}
+   });
+   progress=raw.progress.map(Boolean);serial=raw.serial;designs=rows;
+  }catch(e){volatile=true}
+ }
+ function notify(save=true){
+  if(save){
+   try{localStorage.setItem(key,JSON.stringify({designs,progress,serial}));volatile=false}
+   catch(e){volatile=true}
+  }
+  for(const fn of listeners)fn();
+ }
+ function mark(i){if(!progress[i]){progress[i]=true;notify()}}
+ function validate(design,world=design.world){
+  LoomModel.validate(design);
+  if(design.points.length<2||!design.edges.length)throw Error('2体以上を紐で結んでください');
+  const size=LoomModel.inspect(design).radius*design.scale;
+  if(size>.01*(world==='sun'?149597870700:6921000))throw Error('局所近似の範囲を超えます。1目盛を短くしてください');
+ }
+ function add(design,name){
+  validate(design);
+  if(designs.length>=64)throw Error('保存は64案までです。不要な案を整理してください');
+  const id=++serial;
+  const item={id,name:(name||LoomModel.presets[design.name]||'自由形状').slice(0,26)+' #'+id,
+   original:copy(design),version:0,runs:[],job:null,selected:true,error:'',results:{}};
+  designs.push(item);progress[2]=true;notify();return item;
+ }
+ function worker(){
+  const source=['physics','loomModel','loomPhysics','loomSearch'].map(id=>document.getElementById(id).textContent).join('\n');
+  const code=`
+  let session,paused=false,timer;
+  const fail=e=>postMessage({error:e.message||'試験に失敗しました'});
+  function step(){
+   if(paused)return;
+   try{
+    const start=performance.now();let p;
+    do{p=session.step()}while(!p.done&&performance.now()-start<50);
+    if(p.done)postMessage({result:session.result()});
+    else{postMessage({progress:p});timer=setTimeout(step,0)}
+   }catch(e){fail(e)}
+  }
+  onmessage=e=>{
+   try{
+    const data=e.data;
+    if(data.launch){
+     const {world,design}=data.launch;
+     const props=LoomModel.physical(design),result=LoomPhysics.run(props);
+     const score=LoomSearch.score(result,props.points,world);
+     // Fleet uses the saved positions, not an interpolated force model.
+     for(const f of result.frames){f.peakStrain=f.peakTensions.reduce((m,v,k)=>Math.max(m,v/(result.stiffness*result.restLengths[k])),0);delete f.velocities;delete f.peakTensions}
+     postMessage({result,score});return;
+    }
+    if(data.start){session=LoomSearch.create(data.start);step();return}
+    if(data.pause!==undefined){paused=data.pause;clearTimeout(timer);if(!paused)step()}
+   }catch(e){fail(e)}
+  };`;
+  const url=URL.createObjectURL(new Blob([source,'\n',code],{type:'text/javascript'}));
+  try{return new Worker(url)}finally{URL.revokeObjectURL(url)}
+ }
+ function execute(item){
+  const job=item.job;
+  function finish(error,data){
+   workers.get(item.id)?.terminate();workers.delete(item.id);
+   if(data){
+    const history=data.trail;
+    if(history.length>128)data.trail=history.filter((r,i)=>i===history.length-1||i%Math.ceil(history.length/127)===0);
+    data.parent=job.parent;
+    item.runs.push(data);item.version=item.runs.length;
+    item.results={};progress[3]=true;
+   }
+   item.job=null;item.error=error||'';if(!designs.some(r=>r.job))paused=false;notify();setTimeout(pump,0);
+  }
+  try{
+   const thread=worker();workers.set(item.id,thread);job.state='active';
+   thread.onmessage=({data})=>{
+    if(item.job!==job)return;
+    if(data.error||data.result){finish(data.error,data.result);return}
+    const {completed,total,best}=data.progress;
+    job.completed=completed;job.total=total;job.best=Number.isFinite(best)?best:null;
+    notify(false);
+   };
+   thread.onerror=e=>{e.preventDefault();if(item.job===job)finish(e.message||'ワーカーを起動できません')};
+   thread.postMessage({start:{...job.settings,design:current(item)}});
+  }catch(e){finish(e.message)}
+ }
+ function pump(){
+  if(paused)return;
+  for(const item of designs){
+   if(workers.size>=capacity)break;
+   if(item.job?.state==='queued')execute(item);
+  }
+  notify(false);
+ }
+ function enqueue(items,settings){
+  const rows=items.filter(i=>!i.job);
+  if(!rows.length)throw Error('未実行の設計を選択してください');
+  for(const item of rows)validate(current(item),settings.stage==='sun'?'sun':'earth');
+  for(const item of rows){
+   item.error='';
+   item.job={parent:item.version,settings:copy(settings),state:'queued',completed:0,total:settings.trials+settings.holdout*2,best:null};
+  }
+  notify();pump();
+ }
+ function pause(){
+  paused=!paused;
+  workers.forEach(w=>w.postMessage({pause:paused}));notify(false);pump();
+ }
+ function cancel(item){
+  workers.get(item.id)?.terminate();workers.delete(item.id);item.job=null;
+  if(!designs.some(r=>r.job))paused=false;
+  notify();pump();
+ }
+ function remove(item){
+  if(item.job)return;
+  designs=designs.filter(i=>i!==item);notify();
+ }
+ function launch(items,world,update,finish){
+  if(!items.length||items.length>32)throw Error('投入は1〜32案を選択してください');
+  const todo=items.map(item=>{
+   const design=copy(current(item));
+   validate(design,world);design.world=world;
+   if(world==='sun')design.stiffness=1e-10;
+   return {id:item.id,name:item.name,design,version:item.version};
+  });
+  const out=[],w=worker();let ended=false;
+  function stop(){ended=true;w.terminate()}
+  function send(){update(out.length,todo.length);w.postMessage({launch:{world,design:todo[out.length].design}})}
+  function fail(msg){stop();finish(msg)}
+  w.onmessage=({data})=>{
+   if(ended)return;
+   if(data.error){fail(data.error);return}
+   const entry={...todo[out.length],result:data.result,score:data.score};
+   out.push(entry);
+   if(out.length<todo.length){send();return}
+   stop();
+   for(const test of out){
+    const row=designs.find(a=>a.id===test.id);
+    if(row&&row.version===test.version)row.results[world]={passed:test.score.passed,ratio:test.score.ratio,valid:test.score.valid};
+   }
+   progress[world==='earth'?4:5]=true;notify();finish(null,out);
+  };
+  w.onerror=e=>{e.preventDefault();fail(e.message||'軌道計算を開始できません')};
+  send();return stop;
+ }
+ load();
+ return {mark,add,enqueue,remove,cancel,launch,current,notify,pause,
+  subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)},
+  get state(){return {designs,progress,paused,capacity,volatile}}};
+})();
+</script>
+<script>/* Six hands-on steps. Only the caller records actions in the actual experiment. */
+function mountLoomGuide(root,options){
+ 'use strict';
+ const {step=0,progress=[],go,close}=options;
+ const lessons=[
+  { tab:'設計',title:'紐の形と向きを決める',cta:'設計画面へ',
+    body:'まずは<b>「直線」</b>を選び、「全体の姿勢」の<b>回転 −Y</b>を 30° に。紫の点と辺を目印に、向きの違いを見てみましょう。',
+    tip:'自分で描くには「白紙」を選び、順に点を置きます。始点に戻ると輪になります。背景のドラッグでは視点だけが変わります。',
+    alt:'軌道面を正面から見る。X は進行方向、Z は天体から外向き、Y は軌道面に垂直。直線を X から Z へ30度回した例。'},
+  { tab:'飛行',title:'学習前の動きを見る',cta:'地球で周回実験を始める',
+    body:'地球の高度 550 km で、今の形をそのまま飛ばします。<b>「一時停止」</b>を押し、時刻を動かして橙色の紐を探しましょう。',
+    tip:'円軌道と一緒に回る座標で、初速ゼロから 1 周の 1/12 を計算します。近くの個体同士の相対運動を扱うヒル近似です。',
+    alt:'伸びた紐は両端を互いに引き、たるんだ紐には張力が働かない。地球の試験時間は約478秒。'},
+  { tab:'登録',title:'比べたい案を並べる',cta:'今の設計を試験に追加',
+    body:'<b>「試験に追加」</b>で今の設計を登録します。編集に戻り、同じ直線を<b>「進行と平行」</b>にして、もう一度追加しましょう。',
+    tip:'最初は形も紐の長さもそろえ、向きだけを変えると、結果が変わった理由を絞り込めます。',
+    alt:'同じ7体の直線を30度傾けた案と進行方向にそろえた案を比較する例。'},
+  { tab:'学習',title:'学習で変わった点を探す',cta:'基礎の試験室へ',
+    body:'試験室で<b>「基礎」</b>を選び、まずは 60 試行で<b>「学習開始」</b>。学習に使っていない条件（標準 16 件）で、前後の成功数を比べましょう。',
+    tip:'初期設定では姿勢を変え、良い候補を次世代に残します。「姿勢＋形状」で点の配置も試せます。通信やニューラルネットの学習は行いません。',
+    alt:'元の案から姿勢や点の配置を変えた候補を作り、良い候補を次の世代へ残す。'},
+  { tab:'地球',title:'地球で配置を保てるか',cta:'地球の試験室へ',
+    body:'「地球」で試したい案を選び、<b>「地球へ投入」</b>。各個体が、軌道と一緒に回る目標位置の近くにとどまるか確かめます。',
+    tip:'1 周の 1/12 の間、全個体のずれと全区間の伸び率が両方とも基準内なら成功です。投入時は設計どおりの姿勢で始めます。',
+    alt:'地球の高度550キロメートル。各個体のずれは初期半径の10%以内、紐の伸び率は5%以内。'},
+  { tab:'太陽',title:'太陽でも同じ案を試す',cta:'太陽の試験室へ',
+    body:'「太陽」で地球と同じ案を選んで<b>「太陽へ投入」</b>。今度は約 30.4 日間です。ずれと伸び率のどちらが先に限界を超えるか見てみましょう。',
+    tip:'判定は地球より厳しくなります。失敗したら太陽の条件で学習し直して再投入を。ここでの成功は長期の軌道維持を保証しません。',
+    alt:'太陽から1天文単位。各個体のずれは初期半径の5%以内、紐の伸び率は1%以内。'}
+ ];
+ const done=lessons.map((_,i)=>!!progress[i]),total=done.filter(Boolean).length;
+ const previous=document.activeElement;
+ let current=lessons[step]?Number(step):0,contact=null;
+ const $=key=>root.querySelector('[data-lg="'+key+'"]');
+ const sea='#6cebd9',ice='#8fc5ec',pale='#dceefd',iris='#bd9dff',gold='#ffbf6c';
+ const label=(x,y,txt,color=pale,size=12)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-weight="600" text-anchor="middle">'+txt+'</text>';
+ const circle=(x,y,r,fill,extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+extra+'/>';
+ const line=(path,color=ice,width=1.5,extra='')=>'<path d="'+path+'" stroke="'+color+'" fill="none" stroke-width="'+width+'" '+extra+'/>';
+ const arrow=(x,y,angle,color)=>'<path transform="translate('+x+' '+y+') rotate('+angle+')" d="M0 0L-8 -4L-6 0L-8 4Z" fill="'+color+'"/>';
+ const bead=(x,y,r=5,ink=sea)=>circle(x,y,r*2.4,ink,'opacity=".085"')+
+    circle(x,y,r,ink,'stroke="#d2ffff" stroke-width=".8"')+circle(x-1,y-1.2,r*.36,'#fff','opacity=".7"');
+ function thread(x,y,theta,spacing,r=4,offsets=[]){
+  const points=Array.from({length:7},(_,i)=>[(i-3)*spacing,offsets[i]||0]);
+  return '<g transform="translate('+x+' '+y+') rotate('+theta+')">'+
+   line('M'+points.join('L'),ice,2)+line('M'+points[0]+'L'+points[1],iris,2)+
+   points.map(([a,b],i)=>bead(a,b,r,i===0?iris:sea)).join('')+'</g>';
+ }
+ function planet(solar){
+  const glow=solar?'#fa962b':'#409fe5',face=solar?'#ffe0a2':'#70daff',base=solar?'#e54c16':'#0c2750';
+  const skin=solar?Array.from({length:10},(_,i)=>line('M17 '+(55+i*10)+'q18 -17 37 0t40 0t28 0','#ffe177',2,'opacity=".3"')).join(''):
+   '<path fill="#6ebfc6" opacity=".6" d="M27 54L67 43L60 70L77 78L62 86L42 80L37 91L52 100L55 126L37 117L22 84ZM100 69L115 80L113 117L85 141L91 121L73 106L79 90Z"/>'+
+   line('M10 102H114M15 82Q61 67 110 82M15 120Q61 134 110 120M62 50C22 63 22 139 62 152M62 50C102 63 102 139 62 152M62 50V152','#a6d6ff',.9,'opacity=".36"');
+  return '<defs><radialGradient id="lgFace" cx="80%" cy="29%" r="83%"><stop stop-color="'+face+'"/><stop offset="1" stop-color="'+base+'"/></radialGradient>'+
+   '<clipPath id="lgGlobe">'+circle(62,101,50,'#fff')+'</clipPath></defs>'+
+   [56,63,70,77,84].map(r=>circle(62,101,r,glow,'opacity=".055"')).join('')+
+   circle(62,101,51,'url(#lgFace)','stroke="'+face+'" stroke-width="1.6"')+
+   '<g clip-path="url(#lgGlobe)">'+skin+'</g>'+
+   line('M127.4 23A102 102 0 0 1 127.4 179',ice,1,'opacity=".5" stroke-dasharray="3 4"')+
+   line('M160.53 127.4A102 102 0 0 0 160.53 74.6',sea,2.5)+arrow(160.53,74.6,-105,sea)+
+   line('M62 101L160.53 74.6M62 101L160.53 127.4',pale,1,'opacity=".57" stroke-dasharray="2 3"')+
+   bead(160.53,127.4,4,iris)+thread(164,101,-90,5.3,1.8)+
+   label(66,28,solar?'太陽  1 au':'地球  550 km',pale,13)+label(90,188,solar?'1/12 周  ≈ 30.4 日':'1/12 周  ≈ 478 秒',pale,12)+
+   line('M194 31V171','#85b0d644',1)+label(255,48,'位置のずれ',pale,12)+label(255,76,solar?'≤ 5 %':'≤ 10 %',sea,21)+
+   label(255,96,'初期半径に対して',ice,10.5)+label(255,132,'紐の伸び率',pale,12)+label(255,160,solar?'≤ 1 %':'≤ 5 %',gold,21);
+ }
+ function scene(i){
+  switch(i){
+   case 0:return line('M22 96H298',sea)+arrow(298,96,0,sea)+label(275,82,'X 進行',sea)+
+    line('M152 14V183',gold)+arrow(152,183,90,gold)+label(115,181,'Z 外側',gold)+
+    circle(28,28,6,'none','stroke="'+iris+'" stroke-width="1.5"')+circle(28,28,2,iris)+label(74,32,'Y 面の法線',iris,11)+
+    line('M220 96A68 68 0 0 1 210.9 130',pale,1.5)+arrow(210.9,130,120,pale)+label(247,124,'30°',pale,15)+
+    thread(152,96,30,36,5)+label(265,184,'回転 −Y',pale);
+   case 1:return label(160,26,'伸びると引き合う',gold,13)+
+    line('M47 57H273',gold,2.7)+bead(47,57,6)+bead(273,57,6)+
+    line('M60 46H103M260 46H217',gold,2)+arrow(103,46,0,gold)+arrow(217,46,180,gold)+
+    line('M85 73V135M235 73V135',ice,1,'stroke-dasharray="2 4" opacity=".64"')+
+    label(160,97,'自然長',ice,11)+line('M85 93H133M187 93H235',ice,1)+
+    line('M107 116Q160 186 213 116',ice,2,'opacity=".73"')+bead(107,116,6)+bead(213,116,6)+label(160,181,'たるむと張力はゼロ',ice,13);
+   case 2:return label(82,28,'案 A',iris,13)+label(238,28,'案 B',iris,13)+
+    line('M160 25V177','#768ebb55',1)+line('M13 99H147M173 99H307',ice,1,'stroke-dasharray="2 3"')+
+    thread(80,99,30,19)+thread(240,99,0,19)+
+    line('M114 99A34 34 0 0 1 109.4 116',pale,1.5)+
+    label(80,177,'回転 −Y   30°',pale,12)+label(240,177,'進行と平行   0°',pale,12);
+   case 3:return label(71,36,'元の案',pale,13)+thread(69,102,30,18)+
+    line('M117 102H143V49H167M143 102V151H167',ice,1.4)+arrow(167,49,0,ice)+arrow(167,151,0,ice)+
+    thread(238,49,12,17,3.6)+label(238,88,'向きを調整',sea,12)+
+    thread(238,145,24,17,3.6,[0,7,-7,3,-6,4,0])+label(238,188,'配置を調整',sea,12)+
+    label(73,181,'候補を比較',gold,12);
+   default:return planet(i===5);
+  }
+ }
+ function diagram(i){
+  return '<svg viewBox="0 0 320 202" class="lgArt" role="img" aria-label="'+lessons[i].alt+'" stroke-linecap="round" stroke-linejoin="round">'+scene(i)+'</svg>';
+ }
+ const icon=(d,size=18)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true">'+line(d,'currentColor',1.8,'stroke-linecap="round" stroke-linejoin="round"')+'</svg>';
+ const check=icon('M5 12l4.6 4.6L19 7',16);
+ const nav=lessons.map(({tab},i)=>'<button type="button" data-lg-tab="'+i+'" aria-label="手順 '+(i+1)+' '+tab+(done[i]?' 実践済み':'')+'">'+
+    '<span class="lgMark'+(done[i]?' lgDone':'')+'">'+(done[i]?check:'0'+(i+1))+'</span>'+tab+'</button>').join('');
+ root.classList.add('lgRoot');
+ root.innerHTML='<div id="lgShell" role="dialog" aria-modal="true" aria-label="紐の設計室 実践ガイド">'+
+  '<div class="lgBar"><b>紐の設計室 <span>実践ガイド</span></b><span class="lgTotal">実践済み '+total+' / 6</span>'+
+  '<button type="button" data-lg="close" aria-label="ガイドを閉じる">'+icon('M6 6L18 18M6 18L18 6',20)+'</button></div>'+
+  '<div class="lgNav" role="group" aria-label="手順を選択">'+nav+'</div>'+
+  '<div class="lgStory" data-lg="story"></div>'+
+  '<div class="lgControls"><button type="button" data-lg="prev" aria-label="前の手順">'+icon('M15 5L8 12L15 19')+'</button>'+
+  '<button type="button" data-lg="next" aria-label="次の手順">'+icon('M9 5L16 12L9 19')+'</button>'+
+  '<button type="button" data-lg="go" class="ok"></button></div></div>';
+ const shell=root.firstElementChild, tabs=Array.from(root.querySelectorAll('[data-lg-tab]'));
+ function show(n){
+  if(n<0||n>=lessons.length)return;
+  current=n;
+  const item=lessons[n],story=$('story');
+  tabs.forEach((el,i)=>i===current?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current'));
+  story.innerHTML='<div class="lgDiagram">'+diagram(n)+'</div><div class="lgLesson">'+
+   '<div class="lgChapter">STEP 0'+(n+1)+' / 06'+(done[n]?'<span>'+check+'実践済み</span>':'')+'</div>'+
+   '<h2 aria-live="polite">'+item.title+'</h2><p>'+item.body+'</p><div class="lgTip">'+item.tip+'</div></div>';
+  $('prev').disabled=!n;$('next').disabled=n===lessons.length-1;
+  $('go').innerHTML=item.cta+icon('M4 12H20M14 6L20 12L14 18');
+  story.scrollTop=0;
+ }
+ tabs.forEach((tab,i)=>tab.onclick=()=>show(i));
+ $('prev').onclick=()=>{show(current-1);if(!current)tabs[current].focus()};
+ $('next').onclick=()=>{show(current+1);if(current===lessons.length-1)tabs[current].focus()};
+ $('go').onclick=()=>go(current);
+ $('close').onclick=close;
+ const story=$('story');
+ story.onpointerdown=e=>{contact=e.isPrimary?[e.clientX,e.clientY]:null};
+ story.onpointercancel=()=>{contact=null};
+ story.onpointerup=e=>{
+  if(!contact||!e.isPrimary)return;
+  const dx=e.clientX-contact[0],dy=e.clientY-contact[1];
+  contact=null;
+  if(Math.abs(dx)>52&&Math.abs(dx)>1.7*Math.abs(dy))show(current+(dx>0?-1:1));
+ };
+ function key(e){
+  if(e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return}
+  if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+   e.preventDefault();
+   const edge=e.key==='Home'?0:e.key==='End'?lessons.length-1:null;
+   show(edge??current+(e.key==='ArrowLeft'?-1:1));tabs[current].focus();
+  }
+  if(e.key==='Tab'){
+   const buttons=Array.from(shell.querySelectorAll('button:enabled')),first=buttons[0],last=buttons[buttons.length-1];
+   if(!shell.contains(document.activeElement)||document.activeElement===(e.shiftKey?first:last)){
+    e.preventDefault();(e.shiftKey?last:first).focus();
+   }
+  }
+ }
+ shell.addEventListener('keydown',key);
+ show(current);tabs[current].focus({preventScroll:true});
+ return ()=>{
+  shell.removeEventListener('keydown',key);
+  shell.remove();root.classList.remove('lgRoot');
+  if(previous?.isConnected)previous.focus({preventScroll:true});
+ };
+}
+</script>
+<script>/* Compare independent LoomPhysics runs on the same reference circle.
+   Only the overview inserts evenly spaced phases to avoid overlap. */
+function mountLoomFleet(root,input){
+ 'use strict';
+ const {world,entries,back,edit}=input;
+ const sun=world==='sun',n=entries.length,limit=LoomSearch.limits(world);
+ const sample=entries[0].result,end=sample.frames.length-1;
+ const tau=Math.PI*2,mint='#65f4d7',blue='#8bbfff',gold='#ffc275',bad='#ff896e';
+ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+ const label=v=>String(v+1).padStart(2,'0');
+ const compact=v=>+v.toPrecision(3);
+ const length=v=>v>=1000?compact(v/1000)+' km':v>=1||!v?compact(v)+' m':compact(v*1000)+' mm';
+ const pct=v=>v>1&&compact(v*100)===100?'>100%':compact(100*v)+'%';
+ const time=t=>sun?(t/86400).toFixed(2)+' 日':t.toFixed(1)+' 秒';
+ // The displacement score is sampled at output frames. Peak tensions
+ // include the numerical substeps since the previous output frame.
+ const curves=entries.map(({result:r,score})=>{
+  const start=r.frames[0].points;
+  const radius=Math.max(...start.map(p=>Math.hypot(...p)));
+  const tolerance=score.limit??(limit.position*radius);
+  let worst=0,strain=0,failedAt=Infinity;
+  const series=r.frames.map((f,j)=>{
+   let delta=0;
+   for(let i=0;i<f.points.length;i++)delta=Math.max(delta,LoomModel.distance(f.points[i],start[i]));
+   worst=Math.max(worst,delta);
+   if(f.peakStrain!=null)strain=Math.max(strain,f.peakStrain);
+   else for(let k=0;k<r.restLengths.length;k++){
+    strain=Math.max(strain,(f.peakTensions||f.tensions)[k]/(r.stiffness*r.restLengths[k]));
+   }
+   if(j===end)strain=r.maxStrain;
+   if(score.valid!==false&&!score.passed&&(worst>tolerance||strain>limit.strain||j===end))failedAt=Math.min(j,failedAt);
+   return {delta,worst,strain,positionRatio:tolerance?delta/tolerance:0,strainRatio:strain/limit.strain};
+  });
+  return {valid:score.valid!==false,series,failedAt,tolerance,radius,span:Math.max(r.maxRadius*2.27,1e-6)};
+ });
+ root.innerHTML='<section class="lfFleet">'+
+  '<div class="lfHeader"><button id="lfBack">‹ 戻る</button><strong>一斉周回</strong><span class="lfWorld">'+(sun?'太陽　1 au':'地球　高度 550 km')+'</span>'+
+   '<span class="lfRun">独立試験　1/12 周</span><button id="lfHelp" aria-expanded="false">判定条件</button></div>'+
+  '<div class="lfBody"><div class="lfStage">'+
+   '<canvas id="lfOrbit" aria-label="周回中の設計を選択。ドラッグで視点変更"></canvas>'+
+   '<button id="lfCount" aria-haspopup="dialog" aria-controls="lfCompare"></button><button id="lfHome" aria-label="全体図の視点を戻す">⟲</button>'+
+   '<div class="lfFootnote">配置角を等間隔にずらして表示　<span>機体・天体は別縮尺</span></div></div>'+
+   '<div class="lfInspector">'+
+    '<div class="lfChooser"><button id="lfPrev" aria-label="前の設計">‹</button><select id="lfPick" aria-label="周回設計"></select>'+
+    '<button id="lfNext" aria-label="次の設計">›</button><button id="lfEdit">編集へ</button></div>'+
+    '<div class="lfModelBox"><canvas id="lfModel" aria-label="選択中の設計の3D表示"></canvas>'+
+     '<div id="lfMeta"></div><button id="lfFit" aria-label="機体の視点を戻す">⟲</button><div id="lfScale"></div></div>'+
+    '<div class="lfResults"><div class="lfState"><b id="lfStatus"></b><span id="lfReason"></span></div>'+
+     '<div class="lfNumbers"><div>最大位置ずれ<span id="lfPosition"></span><small id="lfBound"></small></div>'+
+     '<div>最大伸び率<span id="lfStrain"></span><small id="lfStretch"></small></div></div>'+
+     '<div class="lfKey"><span>現在の位置ずれ</span><span>最大伸び率</span><span>許容値</span></div>'+
+     '<canvas id="lfChart" aria-label="許容値を100%とした位置ずれと最大伸び率の推移"></canvas></div></div></div>'+
+  '<div class="lfControls"><button id="lfPlay"></button><button id="lfReset" aria-label="最初に戻す">↶</button>'+
+   '<span id="lfTime"></span><input type="range" min="0" max="'+end+'" value="0" step="1" aria-label="周回時刻" id="lfScrub">'+
+   '<span id="lfEnd">'+time(sample.duration)+'</span><select id="lfSpeed" aria-label="再生倍率"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>'+
+  '<div id="lfCompare" role="dialog" aria-label="設計の比較" hidden><div><div class="lfState"><strong>全案を比べる</strong><button id="lfDone">閉じる</button></div>'+
+   '<p id="lfAt"></p><div class="lfCompareRow"><span>設計</span><span>位置ずれ</span><span>伸び率</span><span>判定</span></div><div id="lfRows"></div>'+
+   '<p>表示は各案の許容値に対する最大値です。100% を超えると失敗します。行を押すとその設計を表示します。</p></div></div>'+
+  '<div id="lfInfo" role="dialog" aria-label="判定条件" hidden><div><strong>何を比べる？</strong><p>設計した姿勢で投入し、全設計を同じ時刻で再生します。軌道と一緒に回る座標で、全個体が初期の位置をどの程度保つかを比べます。</p>'+
+   '<p>① 最大位置ずれが初期半径の '+pct(limit.position)+' 以下<br>② 紐の最大伸び率が '+pct(limit.strain)+' 以下</p>'+
+   '<p>両方を '+time(sample.duration)+'（1/12 周）保てば成功です。位置は '+(end+1)+' 時点、伸び率は積分の各ステップで調べます。失敗時刻は最初の超過を含む保存時点です。違反後も再生は続きます。近似範囲・高度・数値精度の検査に通らない案は「計算条件外」とし、成功や失敗に数えません。</p>'+
+   '<p>軌道の全体図では機体を拡大し、開始角を '+compact(360/n)+'° ずつずらします。形状は軌道面に投影したものです。機体同士の力や衝突は計算しません。</p>'+
+   '<p>円軌道の近くでの Hill 近似。重心の初期位置と速度は基準軌道上にそろえます。姿勢誤差や光圧は加えません。軌道そのものの修正能力は判定しません。</p>'+
+   '<p>3D 表示の橙色はその時点で相対的に強い張力を示します。背景のドラッグで視点を回転できます。1× で全区間を 20 秒間再生します。</p>'+
+   '<button id="lfClose">閉じる</button></div></div></section>';
+ const excluded=curves.filter(c=>!c.valid).length;
+ const $=id=>root.querySelector('#lf'+id),map=$('Orbit'),chart=$('Chart'),pick=$('Pick');
+ const dom=root.firstElementChild;
+ const viewer=loomView($('Model'),{});
+ const camera={yaw:0,tilt:.81};
+ let index=0,frame=0,playhead=0,playing=true,disposed=false,raf=0,then=0,held=null;
+ const spots=[],stage=document.createElement('canvas');
+ const globe=makeGlobe();
+ let width=0,height=0,ratio=1,cx,cy,rx,ry,zoom=1;
+ for(const [i,e] of entries.entries())pick.add(new Option(label(i)+'　'+e.name,i));
+ $('Prev').disabled=$('Next').disabled=n<2;
+ $('Stretch').textContent='許容 '+pct(limit.strain);
+ function status(i){return !curves[i].valid?'計算条件外':curves[i].failedAt<=frame?'失敗':frame===end?'成功':'判定中'}
+ function paint(){
+  if(disposed)return;
+  const e=entries[index],c=curves[index],f=e.result.frames[frame],s=c.series[frame],state=status(index);
+  const failed=curves.filter(v=>v.failedAt<=frame).length,passed=frame===end?n-failed-excluded:0;
+  Object.assign(map.dataset,{frame,selected:index,failed,passed,excluded});
+  const key=[failed,passed,frame===end].join(',');
+  if($('Count').dataset.key!==key){
+   $('Count').dataset.key=key;
+   $('Count').innerHTML='<b>'+n+' 案</b><span>'+ (frame===end?'成功 '+passed:'判定中 '+(n-failed-excluded))+'</span><span>失敗 '+failed+'</span>'+(excluded?'<span>条件外 '+excluded+'</span>':'')+'<small>比較 ↗</small>';
+   for(const [i,e] of entries.entries())pick.options[i].text=label(i)+'　'+e.name+'　'+status(i);
+  }
+  $('Time').textContent=time(f.time);
+  $('Scrub').value=frame;
+  $('Scrub').setAttribute('aria-valuetext',time(f.time));
+  $('Status').textContent=state;
+  $('Status').style.color=!c.valid?gold:state==='失敗'?bad:mint;
+  $('Reason').textContent=!c.valid?'近似範囲・軌道・数値精度を確認':state==='失敗'?(s.worst>c.tolerance?s.strain>limit.strain?'位置・伸び率超過':'位置ずれ超過':'伸び率超過')+'　'+time(e.result.frames[c.failedAt].time)+' 時点':
+    frame===end?'両条件を維持':'現在 '+length(s.delta)+' のずれ';
+  $('Position').textContent=length(s.worst);
+  $('Position').style.color=s.worst>c.tolerance?bad:blue;
+  $('Strain').textContent=pct(s.strain);
+  $('Strain').style.color=s.strain>limit.strain?bad:gold;
+  $('Bound').textContent='許容 '+length(c.tolerance);
+  $('Meta').textContent=label(index)+'　'+f.points.length+' 体　'+e.design.edges.length+' 区間';
+  $('Scale').textContent='1 目盛 '+length(e.design.scale);
+  viewer.update({points:f.points,edges:e.design.edges,playback:true,tool:'orbit',plane:'xz',grid:e.design.scale,span:c.span,tensions:f.tensions});
+  paintMap();paintChart();
+ }
+ function choose(i){
+  index=(n+i)%n;pick.value=index;
+  viewer.view('reset');paint();
+ }
+ function refresh(){
+  $('Play').textContent=playing?'Ⅱ':'▶';
+  $('Play').setAttribute('aria-label',playing?'一時停止':'再生');
+  cancelAnimationFrame(raf);then=0;
+  if(playing)raf=requestAnimationFrame(tick);
+ }
+ function tick(now){
+  if(disposed||!playing)return;
+  if(then)playhead=Math.min(end,playhead+(now-then)*end*Number($('Speed').value)/20000);
+  then=now;
+  const f=Math.floor(playhead);
+  if(f!==frame){frame=f;paint()}
+  if(frame===end){playing=false;refresh()}else raf=requestAnimationFrame(tick);
+ }
+ function seek(i){
+  playing=false;playhead=frame=clamp(i,0,end);refresh();paint();
+ }
+ function play(){
+  if(!playing&&frame===end)seek(0);
+  playing=!playing;refresh();
+ }
+ $('Prev').onclick=()=>choose(index-1);$('Next').onclick=()=>choose(index+1);
+ pick.onchange=()=>choose(+pick.value);
+ $('Edit').onclick=()=>edit(entries[index]);$('Back').onclick=()=>back();
+ $('Fit').onclick=()=>viewer.view('reset');
+ $('Home').onclick=()=>{camera.yaw=0;camera.tilt=.81;layout()};
+ $('Play').onclick=play;$('Reset').onclick=()=>seek(0);
+ $('Scrub').oninput=e=>seek(+e.target.value);
+ function compare(){
+  $('At').textContent=time(sample.frames[frame].time)+' までの最大値　／　許容値を 100% として比較';
+  const rows=$('Rows');rows.replaceChildren();
+  for(const [i,e] of entries.entries()){
+   const c=curves[i],s=c.series[frame];
+   const row=document.createElement('button');row.className='lfCompareRow';
+   row.setAttribute('aria-pressed',String(i===index));
+   const values=[label(i)+'　'+e.name,pct(s.worst/c.tolerance),pct(s.strainRatio),status(i)];
+   for(const [j,v] of values.entries()){
+    const cell=document.createElement('span');cell.textContent=v;row.append(cell);
+    if(j===1||j===2){
+     cell.style.color=(j===1?s.worst>c.tolerance:s.strainRatio>1)?bad:j===1?blue:gold;
+    }else if(j===3)cell.style.color=!c.valid?gold:c.failedAt<=frame?bad:mint;
+   }
+   row.onclick=()=>{choose(i);help(false,'Compare')};rows.append(row);
+  }
+  help(true,'Compare');rows.scrollTop=0;
+ }
+ $('Count').onclick=compare;
+ $('Done').onclick=()=>help(false,'Compare');
+ $('Compare').onclick=e=>{if(e.target===$('Compare'))help(false,'Compare')};
+ let resume=false;
+ function help(show,pane='Info'){
+  if(show){resume=playing;playing=false;refresh()}
+  $(pane).hidden=!show;
+  for(const child of dom.children)if(child!==$(pane))child.inert=show;
+  const opener=pane==='Info'?$('Help'):$('Count');
+  opener.setAttribute('aria-expanded',String(show));
+  if(show)$(pane==='Info'?'Close':'Done').focus();
+  else{opener.focus();if(resume){playing=true;refresh()}}
+ }
+ $('Help').onclick=()=>help(true);$('Close').onclick=()=>help(false);
+ $('Info').onclick=e=>{if(e.target===$('Info'))help(false)};
+ dom.onkeydown=e=>{
+  if(e.key==='Escape')for(const key of ['Info','Compare'])if(!$(key).hidden){e.preventDefault();e.stopPropagation();help(false,key)}
+ };
+ function cursor(e,canvas){
+  const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];
+ }
+ map.onpointerdown=e=>{
+  if(e.button!==0||held)return;
+  const [x,y]=cursor(e,map);
+  held={id:e.pointerId,x,y,...camera,drag:false};
+  map.setPointerCapture(e.pointerId);
+ };
+ function nearest(x,y){
+  let found=-1,best=clamp(zoom*1.36,16,36);
+  for(const [i,pos] of spots.entries()){
+   const d=Math.hypot(pos[0]-x,pos[1]-y);
+   if(d<best){found=i;best=d}
+  }
+  return found;
+ }
+ map.onpointermove=e=>{
+  const [x,y]=cursor(e,map);
+  if(!held){map.style.cursor=nearest(x,y)>=0?'pointer':'grab';return}
+  if(e.pointerId!==held.id)return;
+  const dx=x-held.x,dy=y-held.y;
+  if(!held.drag&&Math.hypot(dx,dy)<5)return;
+  held.drag=true;map.style.cursor='grabbing';
+  camera.yaw=held.yaw+dx*.008;camera.tilt=clamp(held.tilt+dy*.004,.46,1);
+  paintMap();
+ };
+ map.onpointerup=e=>{
+  if(held?.id!==e.pointerId)return;
+  if(!held.drag){
+   const target=nearest(...cursor(e,map));if(target>=0)choose(target);
+  }
+  held=null;map.style.cursor='grab';
+ };
+ map.onpointercancel=map.onlostpointercapture=e=>{if(held?.id===e.pointerId)held=null};
+ chart.onpointerdown=e=>{
+  chart.setPointerCapture(e.pointerId);
+  chart.onpointermove=v=>seek(Math.round(end*clamp((cursor(v,chart)[0]-5)/(chart.clientWidth-10),0,1)));
+  chart.onpointermove(e);
+ };
+ chart.onlostpointercapture=()=>{chart.onpointermove=null};
+
+ function fitCanvas(cv,w,h){
+  cv.width=Math.max(1,Math.round(w*ratio));cv.height=Math.max(1,Math.round(h*ratio));
+  const c=cv.getContext('2d');c.setTransform(ratio,0,0,ratio,0,0);return c;
+ }
+ function layout(){
+  if(disposed)return;
+  width=map.clientWidth;height=map.clientHeight;
+  if(!width||!height)return;
+  ratio=Math.min(2,devicePixelRatio||1,Math.sqrt(2400000/(width*height)));
+  fitCanvas(map,width,height);
+  fitCanvas(chart,chart.clientWidth,chart.clientHeight);
+  const c=fitCanvas(stage,width,height);
+  cx=width/2;cy=height/2+5;
+  const pad=clamp(Math.min(width,height)*.085,18,64);
+  const maxY=Math.max(22,height*.5-pad-24),maxX=Math.max(22,width*.5-pad);
+  rx=Math.min(maxX,maxY/.81);
+  const radial=c.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(cx,cy));
+  radial.addColorStop(0,sun?'#2d2020':'#102c47');radial.addColorStop(.53,'#07162a');radial.addColorStop(1,'#030914');
+  c.fillStyle=radial;c.fillRect(0,0,width,height);
+  let rng=89741;
+  const rnd=()=>((rng=(Math.imul(1664525,rng)+1013904223)>>>0)/4294967296);
+  for(let k=0;k<width*height/410;k++){
+   const x=rnd()*width,y=rnd()*height,f=rnd()**4;
+   c.fillStyle='rgba(186,216,255,'+(.1+.7*f)+')';c.fillRect(x,y,.8+f,.8+f);
+   if(f>.94){c.fillStyle='#8fbfff36';c.fillRect(x-1,y,4,1);c.fillRect(x,y-1,1,4)}
+  }
+  paintMap();paintChart();
+ }
+ function paintMap(){
+  if(!width||!height)return;
+  const c=map.getContext('2d');
+  c.drawImage(stage,0,0,width,height);
+  const maxY=Math.max(22,height*.5-clamp(Math.min(width,height)*.085,18,64)-24);
+  ry=Math.min(rx*camera.tilt,maxY);
+  const a=Math.min(rx,maxY/camera.tilt),b=ry;
+  zoom=clamp(Math.min(a*.088,b*2.34/n),4.4,29);
+  const phase=sample.frames[frame].time*sample.n,start=.21+camera.yaw;
+  function arc(s,lo,hi,color,w=1,dash=[]){
+   c.beginPath();c.ellipse(cx,cy,a*s,b*s,0,-hi,-lo);
+   c.strokeStyle=color;c.lineWidth=w;c.setLineDash(dash);c.stroke();c.setLineDash([]);
+  }
+  for(const v of [.42,.64,.82,1.16,1.38])arc(v,0,tau,'#7db2e219',1,[2,4]);
+  for(let i=0;i<72;i++){
+   const t=i*tau/72,x=a*Math.cos(t),y=-b*Math.sin(t);
+   c.beginPath();c.moveTo(cx+x*.974,cy+y*.974);
+   c.lineTo(cx+x*(i%6?1.025:1.052),cy+y*(i%6?1.025:1.052));
+   c.strokeStyle=i%6?'#80ade642':'#8ecff8a1';c.lineWidth=1;c.stroke();
+  }
+  arc(1,0,tau,'#80b7f073',1.2);
+  const size=Math.min(a,b)*.76;
+  c.drawImage(globe,cx-size,cy-size,2*size,2*size);
+  // This is a view of the rotating Hill basis, not a perturbed central
+  // orbit. The center of mass of each independent design starts at zero.
+  for(let k=0;k<=n;k++){
+   const i=k===n?index:k;if(k===index)continue;
+   const selected=i===index,t=start+tau*i/n+phase;
+   const x=Math.cos(t),y=Math.sin(t),px=cx+a*x,py=cy-b*y;
+   const color=!curves[i].valid?gold:status(i)==='失敗'?bad:frame===end?mint:selected?mint:blue;
+   spots[i]=[px,py];
+   c.globalAlpha=selected?1:.63;
+   arc(1,t-Math.min(phase,.85*tau/n),t,color,selected?3:1.7);
+   c.globalAlpha=1;
+   if(selected){
+    arc(1,start+tau*i/n,t,color,1.1,[3,4]);
+    c.save();c.fillStyle=color;c.globalAlpha=.1;
+    c.beginPath();c.arc(px,py,zoom*1.67,0,tau);c.fill();c.restore();
+   }
+   const r=zoom*(selected?1.14:1);
+   c.fillStyle='#071523';c.beginPath();c.arc(px,py,r*1.14,0,tau);
+   c.fill();c.strokeStyle=color;c.lineWidth=selected?2:1.1;c.stroke();
+   const {design:d,result}=entries[i],pts=result.frames[frame].points;
+   const mag=r*.89/Math.max(.000001,result.maxRadius);
+   // Orthographic projection onto XZ, foreshortened vertically by tilt.
+   const proj=pts.map(([u,v,w])=>[px+mag*(-u*y+w*x),py-mag*(u*x+w*y)*b/a]);
+   c.beginPath();
+   for(const [j,h] of d.edges){c.moveTo(...proj[j]);c.lineTo(...proj[h])}
+   c.lineWidth=selected?1.45:1;c.strokeStyle=color;c.stroke();
+   c.fillStyle=selected?'#ecfffd':color;
+   const bead=clamp(r*.125,.85,2.45);
+   c.beginPath();
+   for(const [u,v] of proj){c.moveTo(u+bead,v);c.arc(u,v,bead,0,tau)}
+   c.fill();
+   const gap=clamp(r*1.34+11,18,56);
+   if(selected||n<=7||b*tau/n>51){
+    let lx=clamp(px+x*gap,11,width-11),ly=clamp(py-y*gap,14,height-15);
+    if(Math.hypot(lx-px,ly-py)<r*1.14+9){lx=px-x*gap;ly=py+y*gap}
+    c.font=(selected?'bold 13':'600 11')+'px Segoe UI,sans-serif';c.textAlign='center';c.textBaseline='middle';
+    c.lineWidth=4;c.strokeStyle='#061523';c.strokeText(label(i),lx,ly);c.fillStyle=color;c.fillText(label(i),lx,ly);
+   }
+  }
+ }
+ function paintChart(){
+  const ctx=chart.getContext('2d'),w=chart.clientWidth,h=chart.clientHeight;
+  if(!w||!h)return;
+  const series=curves[index].series;
+  const peak=Math.max(1.24,...series.map(s=>Math.max(s.positionRatio,s.strainRatio)))*1.1;
+  const x=i=>5+(w-10)*i/end,y=v=>h-6-(h-12)*v/peak;
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='#55d7b00d';ctx.fillRect(5,y(1),w-10,h-6-y(1));
+  ctx.strokeStyle='#cbdede80';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(5,y(1));ctx.lineTo(w-5,y(1));ctx.stroke();ctx.setLineDash([]);
+  for(const [key,color] of [['positionRatio',blue],['strainRatio',gold]]){
+   const draw=(lo,hi,alpha)=>{
+    ctx.globalAlpha=alpha;ctx.beginPath();
+    for(let j=lo;j<=hi;j++)ctx.lineTo(x(j),y(series[j][key]));
+    ctx.lineWidth=1.9;ctx.strokeStyle=color;ctx.stroke();
+   };
+   draw(0,frame,1);draw(frame,end,.28);ctx.globalAlpha=1;
+   ctx.fillStyle=color;ctx.beginPath();ctx.arc(x(frame),y(series[frame][key]),3.4,0,tau);ctx.fill();
+  }
+  ctx.beginPath();ctx.moveTo(x(frame),0);ctx.lineTo(x(frame),h);ctx.lineWidth=1;ctx.strokeStyle='#d5ffff99';ctx.stroke();
+ }
+ // A static, schematic sphere and emissive atmosphere generated offline,
+ // independent from the simulation. Coastlines are approximate.
+ function makeGlobe(){
+  const cv=document.createElement('canvas');cv.width=cv.height=640;
+  const c=cv.getContext('2d'),g=c.createRadialGradient(320,320,160,320,320,320);
+  for(const [i,color] of (sun?['#fff8b3','#ff9b33a0','#ff701228','#ff630000']:['#c1f5ff','#4596ff5b','#3d7fff11','#308aff00']).entries())g.addColorStop([0,.1,.46,1][i],color);
+  c.fillStyle=g;c.fillRect(0,0,640,640);
+  const r=170,img=c.getImageData(150,150,340,340);
+  const coords=[[-17,15,-9,30,12,37,31,31,44,11,51,12,40,-4,33,-24,19,-35,13,-18,8,4,-9,4],[-10,36,-8,44,8,54,21,69,41,67,69,73,90,72,111,77,146,70,155,64,136,49,128,36,106,20,103,9,94,24,76,8,68,24,55,24,45,35,30,42,20,39,1,44],[112,-22,119,-17,138,-13,143,-11,155,-24,145,-38,118,-34],[45,30,56,24,48,15,43,14,36,29],[131,32,139,40,142,43,144,38,135,33],[95,5,116,-5,128,-9,111,-9]];
+  const land=document.createElement('canvas');land.width=720;land.height=360;
+  const l=land.getContext('2d');l.setTransform(2,0,0,-2,360,180);
+  for(const xy of coords){l.beginPath();for(let j=0;j<xy.length;j+=2)l.lineTo(xy[j],xy[j+1]);l.fill()}
+  const mask=l.getImageData(0,0,720,360).data,noise=new Float32Array(65536);
+  let seed=733;
+  for(let j=0;j<noise.length;j++)noise[j]=((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  function cloud(x,y){
+   const i=Math.floor(x),k=Math.floor(y);
+   let p=x-i,q=y-k;p=p*p*(3-2*p);q=q*q*(3-2*q);
+   const a=(k&255)*256,b=((k+1)&255)*256,u=i&255,v=(i+1)&255;
+   return (1-q)*((1-p)*noise[a+u]+p*noise[a+v])+q*((1-p)*noise[b+u]+p*noise[b+v]);
+  }
+  for(let j=0;j<340;j++)for(let i=0;i<340;i++){
+   const x=(i-r)/r,y=(j-r)/r,z2=1-x*x-y*y;
+   if(z2<0)continue;
+   const z=Math.sqrt(z2),p=Math.atan2(x,z),q=Math.asin(y);
+   const a=cloud(11*p,11*q),b=cloud(p*43+2*a,q*48+a),d=cloud(p*144+b,q*137),e=cloud(p*297,q*281);
+   const limb=(1-z)**3;
+   let col;
+   if(sun){
+    const fire=.23*a+.29*b+.31*d+.17*e;
+    col=[252+10*d,47+248*fire+65*limb,12+156*fire**2+71*limb];
+   }else{
+    const u=clamp(Math.floor(505+114.6*p+(a+b-1)*8),0,719);
+    const v=clamp(Math.floor(155+114.6*q+(b+d-1)*7),0,359);
+    const ground=mask[4*(u+v*720)+3]>100;
+    const day=clamp(.44*z-.65*x-.42*y+.18,0,1),f=.12+.88*day;
+    const cover=clamp((.24*a+.44*b+.19*d+.13*e-.43)*2.8,0,.99);
+    const base=ground?[45+95*b,91+72*d,77+46*a]:[9+16*d,44+42*b,94+67*b];
+    col=base.map((k,h)=>((k*(1-cover)+235*cover)*f+[5,14,27][h]+[105,174,242][h]*limb*(.48+.52*day)));
+   }
+   img.data.set([...col,255],(340*j+i)*4);
+  }
+  c.putImageData(img,150,150);return cv;
+ }
+ const observer=new ResizeObserver(layout);
+ observer.observe(map);observer.observe(chart);
+ layout();paint();refresh();
+ return ()=>{
+  if(disposed)return;
+  disposed=true;cancelAnimationFrame(raf);observer.disconnect();
+  dom.remove();viewer.dispose();
+ };
+}
+</script>
+<script>/* Experiment queue and tutorial. Saved versions form a branchable design history. */
+function loomTrials(root,api){
+ 'use strict';
+ const jobs=LoomJobs,esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fmt=x=>Number.isFinite(x)?Number(x.toPrecision(3)).toLocaleString('ja',{maximumFractionDigits:5}):'—';
+ const area=document.createElement('section'),overlay=document.createElement('div'),fleet=document.createElement('section');
+ root.after(area,fleet,overlay);
+ area.id='lt';fleet.id='ltFleet';area.hidden=overlay.hidden=fleet.hidden=true;
+ const el=id=>area.querySelector('#'+id);
+ const stages={basic:'基礎',earth:'地球',sun:'太陽'};
+ const selected=()=>jobs.state.designs.filter(i=>i.selected);
+ let stage='basic',offGuide=null,offFleet=null,cancelLaunch=null,focus=null,lastLayout='',question=null,closed=false;
+ const get=id=>jobs.state.designs.find(i=>i.id===+id);
+ const button=(attr,id,text)=>'<button '+attr+'="'+id+'">'+text+'</button>';
+ const toggle=(id,t)=>{el(id).textContent=t};
+ const status=message=>{el('ltNote').textContent=message};
+ const title=(design,version)=>version?'第 '+version+' 版':'初期形状';
+ function thumb(d){
+  const c=LoomModel.centre(d.points);
+  const points=d.points.map(([x,y,z])=>[(x-c[0])*.86+(y-c[1])*.5,(-z+c[2])*.86+(x-c[0])*.25-(y-c[1])*.43]);
+  const f=23/Math.max(.000001,...points.map(p=>Math.hypot(...p)));
+  const xy=points.map(p=>p.map(v=>+(v*f).toFixed(2)));
+  return '<svg viewBox="-28 -28 56 56" aria-hidden="true"><path stroke="currentColor" stroke-width="1.25" fill="none" d="'+
+    d.edges.map(([i,j])=>'M'+xy[i].join(' ')+'L'+xy[j].join(' ')).join('')+'"/>'+
+    xy.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="'+(d.points.length>40?1.15:1.95)+'" fill="#b6fff2"/>').join('')+'</svg>';
+ }
+ function history(item){
+  return '<select aria-label="投入する版" data-version="'+item.id+'" '+(item.job?'disabled':'')+'>'+
+   [null,...item.runs].map((r,i)=>'<option value="'+i+'" '+(i===item.version?'selected':'')+'>'+(!r?'初期形状':'第'+i+'版・'+stages[r.stage])+'</option>').join('')+'</select>';
+ }
+ function results(item){
+  const r=item.runs[item.version-1];
+  if(item.job)return '<div class="ltProgress" id="ltStat'+item.id+'"></div><progress max="1" value="0" id="ltBar'+item.id+'"></progress>';
+  if(item.error)return '<span class="ltMiss">'+esc(item.error)+'</span>';
+  const marks=Object.entries(item.results).map(([world,v])=>'<span class="'+(v.passed?'ltWin':'ltMiss')+'">'+stages[world]+' '+(v.valid===false?'計算条件外':v.passed?'成功':'失敗')+'</span>');
+  return (r?'<b>検証　'+r.before.passed+' → '+r.after.passed+' / '+r.after.total+'</b>':'未学習')+' '+marks.join('　');
+ }
+ function drawRows(force=false){
+  const {designs,capacity,paused,volatile}=jobs.state;
+  const token=JSON.stringify(designs.map(x=>[x.id,x.version,x.runs.length,!!x.job,x.selected,x.results,x.error]));
+  if(force||lastLayout!==token){
+   lastLayout=token;
+   if(!get(focus))focus=designs.at(-1)?.id;
+   el('ltCards').innerHTML=designs.slice().reverse().map(item=>{
+    const d=jobs.current(item);
+    return '<article class="'+(item.id===focus?'ltFocus':'')+'" data-row="'+item.id+'"><input type="checkbox" aria-label="選択 '+esc(item.name)+'" data-select="'+item.id+'" '+(item.selected?'checked':'')+'>'+
+     '<button class="ltName" data-detail="'+item.id+'">'+thumb(d)+'<span>'+esc(item.name)+'<small>'+d.points.length+' 体 ・ '+d.edges.length+' 区間</small></span></button>'+
+     '<div class="ltReport">'+results(item)+'</div><div class="ltActions">'+history(item)+
+     button('data-edit',item.id,'編集')+(item.job?button('data-cancel',item.id,'中止'):button('data-remove',item.id,question===item.id?'削除する':'削除'))+'</div></article>';
+   }).join('')||'<div class="ltEmpty">設計がまだありません。<br>「現在の形を追加」で始められます。</div>';
+   detail();
+  }
+  let active=0,waiting=0;
+  for(const d of designs)if(d.job){
+   const j=d.job;
+   if(j.state==='active')active++;else waiting++;
+   toggle('ltStat'+d.id,(paused?'停止中':j.state==='queued'?'順番待ち':j.completed>=j.settings.trials?'検証中':'探索中')+
+    '　'+j.completed+' / '+j.total+(j.best!=null?'　最良 '+fmt(j.best):''));
+   el('ltBar'+d.id).value=j.completed/j.total;
+  }
+  toggle('ltCount',selected().length+' / '+designs.length+' 案を選択');
+  toggle('ltState',volatile?'端末保存ができません。記録を書き出してください':paused?'一時停止中':active||waiting?'処理中 '+active+'　待ち '+waiting:'自動保存済み');
+  toggle('ltPause',paused?'再開':'一時停止');
+  el('ltPause').disabled=!active&&!waiting;
+  el('ltTrain').disabled=!selected().some(r=>!r.job);
+  el('ltEarth').disabled=el('ltSun').disabled=!selected().length||selected().some(r=>r.job);
+  toggle('ltRoomCount',capacity+' 並列まで');
+ }
+ function detail(){
+  const item=get(focus),r=item?.runs[item.version-1];
+  el('ltDetails').innerHTML=!r?'<strong>どの設計から始める？</strong><p>まず「直線」を半径方向に置き、基礎で姿勢を60回探索します。学習後は「検証」の通過数を見てください。</p>':(
+   '<strong>'+esc(item.name)+'　'+title(item,item.version)+'</strong><small>'+stages[r.stage]+' ・ '+(r.deform?'姿勢＋形状':'姿勢のみ')+' ・ '+r.trials+' 回 ・ seed '+r.seed+' ・ 元 '+r.parent+' 版</small>'+
+   '<div class="ltKpi"><span>独立検証 <b>'+r.before.passed+' → '+r.after.passed+' / '+r.after.total+'</b></span><span>最悪の比率 <b>'+fmt(r.before.worst)+' → '+fmt(r.after.worst)+'</b></span></div>'+
+   '<small>初期姿勢（X / −Y / Z）　'+r.beforeDesign.angles.map(a=>fmt(a)+'°').join(' / ')+'　→　'+r.design.angles.map(a=>fmt(a)+'°').join(' / ')+'</small>'+
+   '<div class="ltFit">'+spark(r.trail)+'</div><small>探索中の最良比率。小さいほど良く、1以下で両方の基準を満たします。検証で失敗する場合もあります。</small>'+
+   '<p>検証中の最大偏差 '+fmt(r.after.maxError)+' m　最大伸び '+fmt(100*r.after.maxStrain)+'%</p>'+
+   '<small>'+advice(r)+'</small>');
+ }
+ function advice(r){
+  if(r.after.passed===r.after.total)return r.stage==='sun'?'「太陽へ投入」で設計どおりの姿勢も確かめましょう。':'次は「'+(r.stage==='basic'?'地球':'太陽')+'」を選び、同じ版をより厳しい条件で試しましょう。';
+  const w=r.after.worstCase;
+  const reason=(w.maxError>w.limit?'個体 #'+(w.bead+1)+' の位置ずれ':'')+
+     (w.maxStrain>r.limits.strain?(w.maxError>w.limit?'と':'')+'紐の伸び':'');
+  return '最も厳しい検証で'+reason+'が超過。'+(r.deform?'「編集」で接続や向きを変え、別案として比較しましょう。':'「姿勢＋形状」で点の配置も探索できます。');
+ }
+ function spark(history){
+  const data=history.map(k=>k.best).filter(Number.isFinite);
+  if(!data.length)return '';
+  const hi=Math.max(...data,1,.01)*1.08,y=n=>(53-48*n/hi).toFixed(2);
+  const line=data.map((v,i)=>(i?'L':'M')+(5+270*i/Math.max(1,data.length-1)).toFixed(2)+' '+y(v)).join(' ');
+  return '<svg viewBox="0 0 280 58" role="img" aria-label="学習中の最良値"><path d="M4 '+y(1)+'H276" stroke="#e7b468" stroke-dasharray="4 4"/><path d="'+line+'" stroke="#76fadd" fill="none" stroke-width="2"/></svg>';
+ }
+ function stageUI(key){
+  stage=key;
+  for(const b of area.querySelectorAll('[data-stage]'))b.setAttribute('aria-pressed',b.dataset.stage===key);
+  const l=LoomSearch.limits(key);
+  toggle('ltRule',(key==='sun'?'太陽 1 au':'地球 550 km')+'　姿勢の乱れ ±'+l.angle+'° 以内');
+  toggle('ltTarget','全個体の位置偏差を設計半径の '+fmt(l.position*100)+'% 以内、紐の伸びを '+fmt(l.strain*100)+'% 以内に保つ。');
+ }
+ function update(){
+  const {designs,progress,paused}=jobs.state;
+  const count=designs.filter(x=>x.job).length;
+  const badge=root.querySelector('#lmTrials');
+  badge.textContent='試験室 '+(count?(paused?'Ⅱ ':'▶ ')+count:designs.length);
+  badge.classList.toggle('lmWorking',!!count);
+  root.querySelector('#lmGuide').textContent='ガイド '+progress.filter(Boolean).length+'/6';
+  if(!area.hidden)drawRows();
+ }
+ function add(openRoom){
+  try{
+   const item=jobs.add(api.get());focus=item.id;question=null;
+   if(openRoom)open('basic');else if(area.hidden)api.hint(item.name+' を追加。別の形を作るか「試験室」へ');else drawRows(true);
+   status(item.name+' を保存しました。');
+  }catch(e){if(area.hidden)api.hint(e.message);else status(e.message)}
+ }
+ function back(){
+  area.hidden=true;root.inert=false;question=null;update();
+ }
+ function closeFleet(){
+  cancelLaunch?.();cancelLaunch=null;
+  offFleet?.();offFleet=null;fleet.replaceChildren();fleet.hidden=true;area.inert=false;drawRows(true);
+ }
+ function deploy(world){
+  try{
+   const list=selected();
+   if(list.some(i=>i.job))throw Error('実行中の案を選択から外すか、完了を待ってください。');
+   fleet.hidden=false;area.inert=true;
+   fleet.innerHTML='<div class="ltLaunching"><strong id="ltWork"></strong><button id="ltAbort">取り消す</button></div>';
+   fleet.querySelector('#ltAbort').onclick=closeFleet;
+   cancelLaunch=jobs.launch(list,world,(n,t)=>fleet.querySelector('#ltWork').textContent=stages[world]+'へ投入中　'+n+' / '+t,(error,entries)=>{
+    cancelLaunch=null;
+    if(error){closeFleet();status(error);return}
+    fleet.replaceChildren();
+    offFleet=mountLoomFleet(fleet,{world,entries,back:closeFleet,edit:entry=>{
+     closeFleet();back();api.edit(entry.design);
+    }});
+   });
+  }catch(e){closeFleet();status(e.message)}
+ }
+ function open(key=stage){
+  root.inert=true;area.hidden=false;
+  stageUI(key);drawRows(true);status(jobs.state.paused?'再開すると保存された設定で未完了の試験を最初から行います。':'選択した全案を処理します。学習中も設計室で次の形を作れます。');
+ }
+ function hideGuide(){
+  offGuide?.();offGuide=null;overlay.replaceChildren();overlay.hidden=true;
+  area.inert=false;root.inert=!area.hidden;
+ }
+ function guide(step){
+  const next=jobs.state.progress.findIndex(v=>!v);
+  overlay.hidden=false;root.inert=area.inert=true;
+  offGuide=mountLoomGuide(overlay,{step:step??(next<0?0:next),progress:jobs.state.progress.slice(),close:hideGuide,go:i=>{
+   hideGuide();back();
+   if(i===0)api.start();
+   if(i===1)api.demo();
+   if(i===2)add(true);
+   if(i>=3)open(['basic','earth','sun'][i-3]);
+  }});
+ }
+ area.innerHTML='<header><button id="ltBack">‹ 設計へ</button><strong>紐の試験室</strong><small id="ltState"></small><button id="ltGuide">ガイド</button></header>'+
+  '<div class="ltGrid"><div class="ltList"><div class="ltRow"><strong id="ltCount"></strong><button id="ltSelect">全選択</button><button id="ltNone">解除</button><button id="ltAdd">現在の形を追加</button></div>'+
+  '<div id="ltCards"></div><div id="ltDetails"></div></div>'+
+  '<div class="ltControls"><div class="ltRow"><strong>01　学習条件</strong><small id="ltRoomCount"></small></div>'+
+  '<div class="ltGroup">'+Object.entries(stages).map(([k,v],i)=>button('data-stage',k,(i+1)+' '+v)).join('')+'</div>'+
+  '<p id="ltRule"></p><p id="ltTarget"></p>'+
+  '<label>探索するもの<select id="ltMethod"><option value="pose">姿勢のみ</option><option value="shape">姿勢＋形状</option></select></label>'+
+  '<label>1案の試行数<select id="ltTrials">'+[60,300,1200,3000].map(v=>'<option value="'+v+'">'+v.toLocaleString('ja')+' 回</option>').join('')+'</select></label>'+
+  '<label>学習前後の検証<select id="ltChecks"><option value="16">各 16 回</option><option value="64">各 64 回</option></select></label>'+
+  '<label>乱数シード<input id="ltSeed" type="number" value="603" min="1" max="2147483647"></label>'+
+  '<div class="ltGroup"><button class="ok" id="ltTrain">学習開始</button><button id="ltPause">一時停止</button></div>'+
+  '<small>試行数に検証分を追加します。進化探索の結果は新しい版に保存し、以前の版からやり直せます。</small>'+
+  '<div class="ltRow"><strong>02　周回のお題</strong></div>'+
+  '<div class="ltGroup"><button id="ltEarth">地球へ投入</button><button id="ltSun">太陽へ投入</button></div>'+
+  '<small>選んだ版を最大32案、姿勢誤差なしで比較。天体ごとに公転の1/12を計算します。太陽では紐の硬さを 0.1 nN/m に設定します。</small>'+
+  '<div class="ltGroup"><button id="ltExport">選択案の学習記録 JSON</button></div></div></div>'+
+  '<div id="ltNote" role="status"></div>';
+ const on=(id,fn)=>el(id).onclick=fn;
+ on('ltBack',back);on('ltGuide',()=>guide());on('ltAdd',()=>add(false));
+ on('ltPause',jobs.pause);on('ltEarth',()=>deploy('earth'));on('ltSun',()=>deploy('sun'));
+ on('ltTrain',()=>{
+  const seed=+el('ltSeed').value;
+  if(!Number.isInteger(seed)||seed<1||seed>2147483647){status('シードは 1 から 2147483647 までの整数です');return}
+  try{
+   jobs.enqueue(selected(),{stage,seed,trials:+el('ltTrials').value,holdout:+el('ltChecks').value,deform:el('ltMethod').value==='shape'});
+   if(jobs.state.paused)jobs.pause();
+   status('「設計へ」で次の形を作れます。タブを閉じると未完の試験は次回、同じ条件で最初から再計算します。');
+  }catch(e){status(e.message)}
+ });
+ on('ltExport',()=>{
+  if(!selected().length){status('書き出す案を選んでください');return}
+  api.download(JSON.stringify({schema:'luna60-tether-search-1',designs:selected()},null,2),'application/json','LUNA60-Learning.json');
+ });
+ for(const id of ['ltSelect','ltNone'])on(id,()=>{for(const d of jobs.state.designs)d.selected=id==='ltSelect';jobs.notify()});
+ for(const b of area.querySelectorAll('[data-stage]'))b.onclick=()=>stageUI(b.dataset.stage);
+ el('ltCards').onchange=e=>{
+  const a=e.target.dataset,item=get(a.select||a.version);if(!item)return;
+  if(a.select)item.selected=e.target.checked;
+  if(a.version){item.version=+e.target.value;item.results={}}
+  focus=item.id;question=null;jobs.notify();drawRows(true);
+ };
+ el('ltCards').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const a=b.dataset,item=get(a.detail||a.edit||a.cancel||a.remove);if(!item)return;
+  if(a.remove&&question===item.id){question=null;jobs.remove(item);return}
+  question=a.remove?item.id:null;focus=item.id;
+  if(a.edit){back();api.edit(jobs.current(item));return}
+  if(a.cancel)jobs.cancel(item);
+  drawRows(true);
+ };
+ const unsubscribe=jobs.subscribe(update);
+ root.querySelector('#lmQueueAdd').onclick=()=>add(false);
+ root.querySelector('#lmTrials').onclick=()=>open();
+ root.querySelector('#lmGuide').onclick=()=>guide();
+ update();
+ return {key(e){
+   if(!overlay.hidden){return true}
+   if(area.hidden)return false;
+   if(e.key==='Escape'){e.preventDefault();if(!fleet.hidden)closeFleet();else back()}
+   return true;
+  },dispose(){
+   if(closed)return;closed=true;unsubscribe();cancelLaunch?.();offFleet?.();offGuide?.();
+   overlay.remove();area.remove();fleet.remove();
+  }};
+}
+</script>
 <script>/* A separate design workspace. Editing never changes the running optical experiment. */
 function mountLoom(root,back,initial){
  'use strict';
@@ -8642,7 +10087,7 @@ function mountLoom(root,back,initial){
  const row=(id,label)=>'<label class="lmAngle">'+label+'<input aria-label="'+label+'" id="lm'+id+'" type="range" min="0" max="360" step="1"><input aria-label="'+label+' 度" type="number" id="lm'+id+'N" min="0" max="360" step="1">°</label>';
  const xyz=['X','Y','Z'],axes=['Tilt','Turn','Spin'];
  const select=(id,options)=>'<select id="lm'+id+'">'+Object.entries(options).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select>';
- root.innerHTML='<header><button id="lmExit">‹ 戻る</button><strong>紐の設計室</strong><small id="lmSaved"></small>'+
+ root.innerHTML='<header><button id="lmExit">‹ 戻る</button><strong>紐の設計室</strong><small id="lmSaved"></small><button id="lmGuide">ガイド</button>'+
   select('World',{earth:'地球 550 km',sun:'太陽 1 au'})+'<button id="lmFile">保存・読込</button></header>'+
   '<main><section id="lmStage"><canvas id="loomCanvas" aria-label="紐と個体をつなぐ3D設計画面"></canvas>'+
   '<div class="lmViews"><div>'+['iso','xz','xy','yz'].map((v,i)=>'<button data-camera="'+v+'">'+['斜め','XZ','XY','YZ'][i]+'</button>').join('')+'<button data-camera="reset" aria-label="視点を戻す">⟲</button></div>'+
@@ -8665,7 +10110,7 @@ function mountLoom(root,back,initial){
   '<label><input id="lmForces" type="checkbox"> 初期の相対加速度を表示</label><small id="lmConditions"></small>'+
   '<small>円軌道に沿って回る座標で静止から開始。1体10 g。紐は質量ゼロで伸びたときだけ引きます。光圧・衝突・切断・姿勢制御は含みません。</small></div></section>'+
   '<section id="lmResult" hidden><strong>自由に飛ばした結果</strong><div id="lmStats"></div><small id="lmWarning"></small><button id="lmCsv">軌跡・張力 CSV</button></section></aside></main>'+
-  '<footer><button class="ok" id="lmPlay">▶ 周回実験</button><button id="lmStop" hidden>編集へ</button><span id="lmStatus"></span><select id="lmSpeed" aria-label="再生倍率" hidden><option value="0.25">¼×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><input aria-label="時刻" type="range" min="0" max="1000" id="lmScrub" hidden><span id="lmTime"></span></footer>'+
+  '<footer><button class="ok" id="lmPlay">▶ 周回実験</button><button id="lmStop" hidden>編集へ</button><button id="lmQueueAdd">試験に追加</button><button id="lmTrials">試験室</button><span id="lmStatus"></span><select id="lmSpeed" aria-label="再生倍率" hidden><option value="0.25">¼×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><input aria-label="時刻" type="range" min="0" max="1000" id="lmScrub" hidden><span id="lmTime"></span></footer>'+
   '<section id="lmLibrary" hidden><div><strong>設計の保存</strong><p>形状・接続・姿勢・実験条件をこのブラウザーに自動保存します。複数の案を残したり、別の端末で使う場合は JSON に書き出せます。</p>'+
   '<div class="lmActions"><button id="lmOut">JSON 書出</button><button id="lmIn">JSON 読込</button><button id="lmDone">閉じる</button></div><input id="lmInput" type="file" accept=".json,application/json" hidden><small id="lmMsg"></small></div></section>';
  let d=M.shape(),tool='move',selected=-1,anchor=-1,panel='angles',plane='xz',slice=0;
@@ -8689,7 +10134,7 @@ function mountLoom(root,back,initial){
  function guide(){
   const prefix=anchor<0?'':'#'+(anchor+1)+' → ';
   $('lmInfo').textContent=temporary||(live?(run?'背景をドラッグして視点を回転':'軌道を計算中…'):({
-   move:'個体をドラッグして移動　背景で視点を回転',
+   move:LoomJobs.state.progress[0]?'個体をドラッグして移動　背景で視点を回転':'初めてなら「ガイド」へ　個体をドラッグで移動',
    add:prefix+'配置面を押して描く　始点で閉じる',link:prefix+(anchor<0?'結ぶ個体を2つ選択':'次の個体を選択'),
    cut:'線を押して切断　個体を押して削除',orbit:'ドラッグで視点を回転　ピンチ・ホイールで拡大'
   })[tool]);
@@ -8743,7 +10188,7 @@ function mountLoom(root,back,initial){
  }
  function commit(old){
   if(JSON.stringify(old)===JSON.stringify(d))return;
-  hist.push(old);if(hist.length>60)hist.shift();future=[];storage();
+  hist.push(old);if(hist.length>60)hist.shift();future=[];storage();LoomJobs.mark(0);
  }
  function edit(change,custom=true){
   const old=copy(d),selection=[selected,anchor];
@@ -8789,20 +10234,34 @@ function mountLoom(root,back,initial){
    drag=null;panel='nodes';sync();
   }else draw();
  }
+ // Recompute every angle from the same unrotated edit, including across axes.
+ // Rotating the last preview back and forth introduces rounding differences
+ // that can break ties between symmetric designs during selection.
+ let angleBase=null,reference=null,preview=null;
+ const poseKey=()=>JSON.stringify([d.points,d.angles]);
  function turnControl(values){
-  M.orient(d,values);sync();
+  if(preview!==poseKey()){
+   reference=copy(d);
+   if(Object.hasOwn(M.presets,d.name)){
+    const base=M.shape(d.name),rotated=copy(base);
+    M.orient(rotated,d.angles);
+    if(JSON.stringify(rotated.points)===JSON.stringify(d.points))reference=base;
+   }
+  }
+  const target=copy(reference);
+  if(values.some((v,i)=>v!==target.angles[i]))M.orient(target,values);
+  d.points=target.points;d.angles=target.angles;preview=poseKey();
  }
- let angleBase=null;
  axes.forEach((a,i)=>{
   const range=$('lm'+a),field=$('lm'+a+'N');
   range.oninput=()=>{
    if(!angleBase)angleBase=copy(d);
    const angles=d.angles.slice();angles[i]=+range.value;
-   d=copy(angleBase);turnControl(angles);
+   turnControl(angles);sync();
   };
   range.onchange=()=>{if(angleBase){commit(angleBase);angleBase=null;sync()}};
   field.onchange=()=>edit(()=>{
-   const angles=d.angles.slice();angles[i]=Math.min(360,Math.max(0,Math.round(+field.value)));M.orient(d,angles);
+   const angles=d.angles.slice();angles[i]=Math.min(360,Math.max(0,Math.round(+field.value)));turnControl(angles);
   },false);
  });
  function pose(name){
@@ -8833,7 +10292,7 @@ function mountLoom(root,back,initial){
   view.view('reset');
  });
  all('[data-align]').forEach(b=>b.onclick=()=>pose(b.dataset.align));
- click('lmZero',()=>edit(()=>M.orient(d,[0,0,0]),false));click('lmUndo',()=>restore(hist,future));click('lmRedo',()=>restore(future,hist));
+ click('lmZero',()=>edit(()=>turnControl([0,0,0]),false));click('lmUndo',()=>restore(hist,future));click('lmRedo',()=>restore(future,hist));
  click('lmBreak',()=>{anchor=-1;sync()});click('lmDelete',()=>{if(selected>=0)drop(selected)});
  click('lmSplit',()=>edit(()=>{M.split(d);resetSelection()}));
  const inputPoint=()=>xyz.map(a=>+$('lm'+a).value);
@@ -8870,6 +10329,7 @@ function mountLoom(root,back,initial){
  const stat=(title,v)=>'<div class="def"><span>'+title+'</span><b>'+v+'</b></div>';
  function layout(){
   for(const id of ['lmEditor','lmTools','lmUndoTools'])$(id).hidden=live;
+  $('lmQueueAdd').hidden=$('lmTrials').hidden=$('lmGuide').hidden=live;
   $('lmFile').disabled=$('lmWorld').disabled=live;
   $('lmStatus').hidden=live;$('lmTime').hidden=!live;
   $('lmStop').hidden=$('lmResult').hidden=!live;
@@ -8925,7 +10385,7 @@ function mountLoom(root,back,initial){
    if(closed||!live)return;
    if(worker)worker.terminate();worker=null;
    if(data.error){fail(data.error);return}
-   run=data;index=0;
+   run=data;index=0;LoomJobs.mark(1);
    $('lmWarning').textContent=(run.extentRatio>.01?'範囲が広いため近似誤差に注意。':'')+
     '橙はその時刻に張力が強い紐、青灰は弱い紐。圧縮時は力が働きません。接触・破断は省略。最大値は計算刻み内の標本値です。';
    seek(0);toggle();
@@ -8951,6 +10411,7 @@ function mountLoom(root,back,initial){
   download(lines.join('\r\n')+'\r\n','text/csv','LUNA60-Tether-Run.csv');
  });
  function key(e){
+  if(trials.key(e))return;
   if(e.key==='Escape'){
    e.preventDefault();
    if(!$('lmLibrary').hidden)file(false);else if(live)stop();else if(anchor>=0){anchor=-1;sync()}else back();return;
@@ -8964,9 +10425,22 @@ function mountLoom(root,back,initial){
  view=loomView(cv,{node,edge,add,move,hint});
  cv.snapshot=()=>copy({...d,selected,anchor,tool,live,index,frame:run?.frames[index]});
  cv.project=p=>view.project(p);
+ const trials=loomTrials(root,{
+  get:()=>copy(d),hint,download,
+  start:()=>{panel='angles';changeTool('move');hint('形を選ぶか「白紙」から描いてください')},
+  demo:()=>{
+   if(d.points.length<2||!d.edges.length){hint('形を選んで2体以上を結んでください');return}
+   if(d.world!=='earth')edit(()=>{d.world='earth';d.stiffness=0},false);
+   experiment();
+  },
+  edit:shape=>{
+   edit(()=>{d=copy(shape);resetSelection();setSpan();tool='move';panel='angles';plane='xz';slice=0},false);
+   view.view('reset');hint('選んだ版を複製しました。元の記録は試験室に残ります');
+  }
+ });
  document.addEventListener('keydown',key,true);
  setSpan();sync();storage();
- return ()=>{closed=true;clearTimeout(timer);document.removeEventListener('keydown',key,true);pause();worker?.terminate();view.dispose()};
+ return ()=>{closed=true;clearTimeout(timer);document.removeEventListener('keydown',key,true);pause();worker?.terminate();trials.dispose();view.dispose()};
 }
 </script>
 <script>/* Instrument concepts for observing a displacement shared by the entire group.

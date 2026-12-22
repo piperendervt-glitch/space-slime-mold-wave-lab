@@ -4,6 +4,12 @@
 
 HTMLをダウンロードし、WebGL 2 対応ブラウザーで開く。ネット接続は不要。統合版では「光の実験場」、幅が狭いときは「プリセット」→「光の実験場」で入る。最初に表示される環境選択から始める。
 
+## 紐の試験室
+
+[設計から周回までのガイド](training.md) ／ [学習操作の縦動画](LUNA60-Training-iPhone.mp4) ／ [3段階の計算条件](loomSearch.md) ／ [24件の探索結果](loomSearch.csv) ／ [32案の投入結果](fleet32.csv)
+
+「紐の設計室」→「ガイド」で実験を始める。「試験に追加」で設計のコピーを残し、「試験室」から複数案をまとめて学習する。初回は「基礎」で姿勢を60回探索し、学習前後の検証を比較する。「地球へ投入」「太陽へ投入」で実際の周回条件に切り替え、独立した試験を同じ時刻で見比べる。
+
 ## 紐の設計室
 
 [設計・編集と実験の手順](loom.md) ／ [縦画面の操作動画](LUNA60-Loom-iPhone.mp4) ／ [運動方程式と52条件の記録](loomPhysics.md)
@@ -77,7 +83,11 @@ python WaveLab-Studio/build.py
 node WaveLab-AL/arena/model.test.cjs
 node WaveLab-AL/arena/loomModel.test.cjs
 node WaveLab-AL/arena/loomPhysics.test.cjs --check
+node WaveLab-AL/arena/loomSearch.test.cjs --check
 python WaveLab-AL/arena/qa_loom.py
+python WaveLab-AL/arena/qa_trials.py
+python WaveLab-AL/arena/qa_fleet.py
+python WaveLab-AL/arena/training_film.py
 python WaveLab-AL/arena/loom_film.py
 node WaveLab-AL/arena/experiments.cjs --check
 node WaveLab-AL/arena/school.test.cjs --check

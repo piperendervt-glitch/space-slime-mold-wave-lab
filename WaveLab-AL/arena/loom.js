@@ -20,7 +20,7 @@ function mountLoom(root,back,initial){
  const row=(id,label)=>'<label class="lmAngle">'+label+'<input aria-label="'+label+'" id="lm'+id+'" type="range" min="0" max="360" step="1"><input aria-label="'+label+' 度" type="number" id="lm'+id+'N" min="0" max="360" step="1">°</label>';
  const xyz=['X','Y','Z'],axes=['Tilt','Turn','Spin'];
  const select=(id,options)=>'<select id="lm'+id+'">'+Object.entries(options).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select>';
- root.innerHTML='<header><button id="lmExit">‹ 戻る</button><strong>紐の設計室</strong><small id="lmSaved"></small>'+
+ root.innerHTML='<header><button id="lmExit">‹ 戻る</button><strong>紐の設計室</strong><small id="lmSaved"></small><button id="lmGuide">ガイド</button>'+
   select('World',{earth:'地球 550 km',sun:'太陽 1 au'})+'<button id="lmFile">保存・読込</button></header>'+
   '<main><section id="lmStage"><canvas id="loomCanvas" aria-label="紐と個体をつなぐ3D設計画面"></canvas>'+
   '<div class="lmViews"><div>'+['iso','xz','xy','yz'].map((v,i)=>'<button data-camera="'+v+'">'+['斜め','XZ','XY','YZ'][i]+'</button>').join('')+'<button data-camera="reset" aria-label="視点を戻す">⟲</button></div>'+
@@ -43,7 +43,7 @@ function mountLoom(root,back,initial){
   '<label><input id="lmForces" type="checkbox"> 初期の相対加速度を表示</label><small id="lmConditions"></small>'+
   '<small>円軌道に沿って回る座標で静止から開始。1体10 g。紐は質量ゼロで伸びたときだけ引きます。光圧・衝突・切断・姿勢制御は含みません。</small></div></section>'+
   '<section id="lmResult" hidden><strong>自由に飛ばした結果</strong><div id="lmStats"></div><small id="lmWarning"></small><button id="lmCsv">軌跡・張力 CSV</button></section></aside></main>'+
-  '<footer><button class="ok" id="lmPlay">▶ 周回実験</button><button id="lmStop" hidden>編集へ</button><span id="lmStatus"></span><select id="lmSpeed" aria-label="再生倍率" hidden><option value="0.25">¼×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><input aria-label="時刻" type="range" min="0" max="1000" id="lmScrub" hidden><span id="lmTime"></span></footer>'+
+  '<footer><button class="ok" id="lmPlay">▶ 周回実験</button><button id="lmStop" hidden>編集へ</button><button id="lmQueueAdd">試験に追加</button><button id="lmTrials">試験室</button><span id="lmStatus"></span><select id="lmSpeed" aria-label="再生倍率" hidden><option value="0.25">¼×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><input aria-label="時刻" type="range" min="0" max="1000" id="lmScrub" hidden><span id="lmTime"></span></footer>'+
   '<section id="lmLibrary" hidden><div><strong>設計の保存</strong><p>形状・接続・姿勢・実験条件をこのブラウザーに自動保存します。複数の案を残したり、別の端末で使う場合は JSON に書き出せます。</p>'+
   '<div class="lmActions"><button id="lmOut">JSON 書出</button><button id="lmIn">JSON 読込</button><button id="lmDone">閉じる</button></div><input id="lmInput" type="file" accept=".json,application/json" hidden><small id="lmMsg"></small></div></section>';
  let d=M.shape(),tool='move',selected=-1,anchor=-1,panel='angles',plane='xz',slice=0;
@@ -67,7 +67,7 @@ function mountLoom(root,back,initial){
  function guide(){
   const prefix=anchor<0?'':'#'+(anchor+1)+' → ';
   $('lmInfo').textContent=temporary||(live?(run?'背景をドラッグして視点を回転':'軌道を計算中…'):({
-   move:'個体をドラッグして移動　背景で視点を回転',
+   move:LoomJobs.state.progress[0]?'個体をドラッグして移動　背景で視点を回転':'初めてなら「ガイド」へ　個体をドラッグで移動',
    add:prefix+'配置面を押して描く　始点で閉じる',link:prefix+(anchor<0?'結ぶ個体を2つ選択':'次の個体を選択'),
    cut:'線を押して切断　個体を押して削除',orbit:'ドラッグで視点を回転　ピンチ・ホイールで拡大'
   })[tool]);
@@ -121,7 +121,7 @@ function mountLoom(root,back,initial){
  }
  function commit(old){
   if(JSON.stringify(old)===JSON.stringify(d))return;
-  hist.push(old);if(hist.length>60)hist.shift();future=[];storage();
+  hist.push(old);if(hist.length>60)hist.shift();future=[];storage();LoomJobs.mark(0);
  }
  function edit(change,custom=true){
   const old=copy(d),selection=[selected,anchor];
@@ -167,20 +167,34 @@ function mountLoom(root,back,initial){
    drag=null;panel='nodes';sync();
   }else draw();
  }
+ // Recompute every angle from the same unrotated edit, including across axes.
+ // Rotating the last preview back and forth introduces rounding differences
+ // that can break ties between symmetric designs during selection.
+ let angleBase=null,reference=null,preview=null;
+ const poseKey=()=>JSON.stringify([d.points,d.angles]);
  function turnControl(values){
-  M.orient(d,values);sync();
+  if(preview!==poseKey()){
+   reference=copy(d);
+   if(Object.hasOwn(M.presets,d.name)){
+    const base=M.shape(d.name),rotated=copy(base);
+    M.orient(rotated,d.angles);
+    if(JSON.stringify(rotated.points)===JSON.stringify(d.points))reference=base;
+   }
+  }
+  const target=copy(reference);
+  if(values.some((v,i)=>v!==target.angles[i]))M.orient(target,values);
+  d.points=target.points;d.angles=target.angles;preview=poseKey();
  }
- let angleBase=null;
  axes.forEach((a,i)=>{
   const range=$('lm'+a),field=$('lm'+a+'N');
   range.oninput=()=>{
    if(!angleBase)angleBase=copy(d);
    const angles=d.angles.slice();angles[i]=+range.value;
-   d=copy(angleBase);turnControl(angles);
+   turnControl(angles);sync();
   };
   range.onchange=()=>{if(angleBase){commit(angleBase);angleBase=null;sync()}};
   field.onchange=()=>edit(()=>{
-   const angles=d.angles.slice();angles[i]=Math.min(360,Math.max(0,Math.round(+field.value)));M.orient(d,angles);
+   const angles=d.angles.slice();angles[i]=Math.min(360,Math.max(0,Math.round(+field.value)));turnControl(angles);
   },false);
  });
  function pose(name){
@@ -211,7 +225,7 @@ function mountLoom(root,back,initial){
   view.view('reset');
  });
  all('[data-align]').forEach(b=>b.onclick=()=>pose(b.dataset.align));
- click('lmZero',()=>edit(()=>M.orient(d,[0,0,0]),false));click('lmUndo',()=>restore(hist,future));click('lmRedo',()=>restore(future,hist));
+ click('lmZero',()=>edit(()=>turnControl([0,0,0]),false));click('lmUndo',()=>restore(hist,future));click('lmRedo',()=>restore(future,hist));
  click('lmBreak',()=>{anchor=-1;sync()});click('lmDelete',()=>{if(selected>=0)drop(selected)});
  click('lmSplit',()=>edit(()=>{M.split(d);resetSelection()}));
  const inputPoint=()=>xyz.map(a=>+$('lm'+a).value);
@@ -248,6 +262,7 @@ function mountLoom(root,back,initial){
  const stat=(title,v)=>'<div class="def"><span>'+title+'</span><b>'+v+'</b></div>';
  function layout(){
   for(const id of ['lmEditor','lmTools','lmUndoTools'])$(id).hidden=live;
+  $('lmQueueAdd').hidden=$('lmTrials').hidden=$('lmGuide').hidden=live;
   $('lmFile').disabled=$('lmWorld').disabled=live;
   $('lmStatus').hidden=live;$('lmTime').hidden=!live;
   $('lmStop').hidden=$('lmResult').hidden=!live;
@@ -303,7 +318,7 @@ function mountLoom(root,back,initial){
    if(closed||!live)return;
    if(worker)worker.terminate();worker=null;
    if(data.error){fail(data.error);return}
-   run=data;index=0;
+   run=data;index=0;LoomJobs.mark(1);
    $('lmWarning').textContent=(run.extentRatio>.01?'範囲が広いため近似誤差に注意。':'')+
     '橙はその時刻に張力が強い紐、青灰は弱い紐。圧縮時は力が働きません。接触・破断は省略。最大値は計算刻み内の標本値です。';
    seek(0);toggle();
@@ -329,6 +344,7 @@ function mountLoom(root,back,initial){
   download(lines.join('\r\n')+'\r\n','text/csv','LUNA60-Tether-Run.csv');
  });
  function key(e){
+  if(trials.key(e))return;
   if(e.key==='Escape'){
    e.preventDefault();
    if(!$('lmLibrary').hidden)file(false);else if(live)stop();else if(anchor>=0){anchor=-1;sync()}else back();return;
@@ -342,7 +358,20 @@ function mountLoom(root,back,initial){
  view=loomView(cv,{node,edge,add,move,hint});
  cv.snapshot=()=>copy({...d,selected,anchor,tool,live,index,frame:run?.frames[index]});
  cv.project=p=>view.project(p);
+ const trials=loomTrials(root,{
+  get:()=>copy(d),hint,download,
+  start:()=>{panel='angles';changeTool('move');hint('形を選ぶか「白紙」から描いてください')},
+  demo:()=>{
+   if(d.points.length<2||!d.edges.length){hint('形を選んで2体以上を結んでください');return}
+   if(d.world!=='earth')edit(()=>{d.world='earth';d.stiffness=0},false);
+   experiment();
+  },
+  edit:shape=>{
+   edit(()=>{d=copy(shape);resetSelection();setSpan();tool='move';panel='angles';plane='xz';slice=0},false);
+   view.view('reset');hint('選んだ版を複製しました。元の記録は試験室に残ります');
+  }
+ });
  document.addEventListener('keydown',key,true);
  setSpan();sync();storage();
- return ()=>{closed=true;clearTimeout(timer);document.removeEventListener('keydown',key,true);pause();worker?.terminate();view.dispose()};
+ return ()=>{closed=true;clearTimeout(timer);document.removeEventListener('keydown',key,true);pause();worker?.terminate();trials.dispose();view.dispose()};
 }

@@ -6,6 +6,12 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 紐の試験室　複数の設計を学習し、地球と太陽で比較する
+
+[ゲーム単体版](WaveLab-AL/arena/LUNA60-Arena.html) ／ [6段階のガイド](WaveLab-AL/arena/training.md) ／ [約78秒の操作動画](WaveLab-AL/arena/LUNA60-Training-iPhone.mp4) ／ [計算条件と失敗例](WaveLab-AL/arena/loomSearch.md)
+
+「紐の設計室」→「ガイド」から始めます。「試験に追加」で案を並べ、試験室で1案あたり60〜3,000回の探索を実行。学習結果を版ごとに残し、最大32案を一斉に再生できます。学習対象は初期姿勢と個体の配置です。周回中に配置がどこまで保たれるかを各案で独立に計算します。
+
 ## 紐の設計室　3Dでつないで、軌道上で飛ばす
 
 [ゲーム単体版](WaveLab-AL/arena/LUNA60-Arena.html) ／ [約75秒の縦動画](WaveLab-AL/arena/LUNA60-Loom-iPhone.mp4) ／ [設計室の操作](WaveLab-AL/arena/loom.md) ／ [運動方程式・失敗例](WaveLab-AL/arena/loomPhysics.md)

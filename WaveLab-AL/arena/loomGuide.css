@@ -1,0 +1,106 @@
+/* The editor and the trial room share this overlay. All controls stay visible
+   while the lesson itself scrolls on a shallow viewport. */
+.lgRoot{
+ position:fixed;inset:0;z-index:16;display:grid;place-items:center;
+ padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+ background:#020811ca;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+ grid-template:minmax(0,1fr)/minmax(0,1fr)
+}
+#lgShell{
+ display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+ width:min(100%,800px);max-height:100%;background:linear-gradient(126deg,#102738,#0b1928 40%,#081521);
+ border:1px solid #85c6ee43;box-shadow:0 22px 92px #010611c9;border-radius:20px;
+ overflow:hidden;line-height:1.6;color:#e5f4ff;--lgPad:24px;font-size:14px;letter-spacing:.01em
+}
+#lgShell .lgBar,#lgShell .lgControls,#lgShell .lgChapter,#lgShell .lgChapter span,#lgShell button{
+ display:flex;align-items:center;gap:8px
+}
+#lgShell button{
+ justify-content:center;min-width:0;min-height:40px;padding:7px;border-radius:10px;
+ font-size:13px;font-weight:600;letter-spacing:.01em;cursor:pointer
+}
+#lgShell svg{width:18px;height:18px;fill:none;stroke:none;stroke-width:1;display:block;flex-shrink:0}
+#lgShell .lgBar{padding:13px var(--lgPad) 11px;gap:14px}
+#lgShell .lgBar b{font-size:16px;white-space:nowrap}
+#lgShell .lgBar b span{margin-left:5px;color:#91b4ca;font-weight:500;font-size:14px}
+#lgShell .lgTotal{margin-left:auto;color:#a3c0d5;font-size:12px;white-space:nowrap}
+#lgShell [data-lg=close]{width:40px;background:transparent;border-color:transparent;color:#d5eaf5}
+#lgShell [data-lg=close]:hover{background:#85d7eb16}
+#lgShell [data-lg=close] svg{width:22px;height:22px}
+#lgShell .lgNav{
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;
+ padding:0 var(--lgPad) 16px;border-bottom:1px solid #b7deff20
+}
+#lgShell .lgNav button{font-size:13px;color:#afc6d8;background:#06142361;border-color:#ade2ff23;padding:7px 3px;gap:7px}
+#lgShell .lgNav button:hover{background:#74ced315}
+#lgShell .lgNav button[aria-current]{background:#15423f;color:#9cfff0;border-color:#68efd791}
+#lgShell .lgMark{display:grid;place-content:center;font-size:11px;letter-spacing:.04em;line-height:1.2;color:#8fb0c8}
+#lgShell [aria-current] .lgMark{color:#8ff5e4}
+#lgShell .lgMark.lgDone{background:#71e9d6;color:#0a262a;width:17px;height:17px;border-radius:50%}
+#lgShell .lgDone svg{width:14px;height:14px}
+#lgShell .lgStory{
+ min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;scrollbar-width:thin;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:center;gap:24px;
+ padding:var(--lgPad)
+}
+#lgShell .lgDiagram{
+ background:radial-gradient(ellipse at 52% 52%,#14455a6b,#06142238 67%),
+ linear-gradient(#9ed9ff0a 1px,transparent 1px) center/23px 23px,
+ linear-gradient(90deg,#9ed9ff0a 1px,transparent 1px) center/23px 23px,#040c18;
+ border:1px solid #9ccbec24;border-radius:14px;overflow:hidden;display:grid;place-items:center;
+ width:100%;align-self:stretch
+}
+#lgShell svg.lgArt{width:100%;height:auto;max-height:285px}
+#lgShell .lgChapter{
+ color:#71e9d6;letter-spacing:.16em;font-size:11px;line-height:18px;font-weight:700;
+ font-family:"Segoe UI",sans-serif
+}
+#lgShell .lgChapter span{font-size:11px;letter-spacing:.03em;margin-left:auto;gap:3px}
+#lgShell .lgLesson h2{margin:5px 0 10px;line-height:1.4;letter-spacing:.015em;font-size:clamp(19px,2.5vw,24px)}
+#lgShell .lgLesson p{margin:0;font-size:14px;line-height:1.8;color:#d1e1ef}
+#lgShell .lgLesson b{color:#f0faff}
+#lgShell .lgTip{font-size:12.5px;line-height:1.75;color:#acc5db;margin-top:14px;padding-left:13px;border-left:2px solid #80a7c66e}
+#lgShell .lgControls{padding:14px var(--lgPad);border-top:1px solid #b7deff20;background:#0613219c}
+#lgShell .lgControls button{min-height:44px;min-width:44px}
+#lgShell [data-lg=go]{margin-left:auto;min-width:210px;font-size:14px;padding-inline:16px}
+#lgShell [data-lg=go] svg{margin-left:auto}
+@media(max-width:720px) and (orientation:portrait){
+ #lgShell{width:min(100%,465px);--lgPad:16px;border-radius:16px}
+ #lgShell .lgBar{gap:5px;padding:8px 8px 8px var(--lgPad)}
+ #lgShell .lgBar b{font-size:14px}
+ #lgShell .lgBar b span{font-size:12px}
+ #lgShell .lgTotal{font-size:11px}
+ #lgShell .lgNav{gap:4px;padding:0 12px 12px}
+ #lgShell .lgNav button{display:grid;align-content:center;justify-items:center;gap:3px;grid-template-rows:16px auto;font-size:11px;padding:6px 2px;line-height:1.3;border-radius:7px}
+ #lgShell .lgStory{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:14px;padding-block:14px}
+ #lgShell svg.lgArt{max-height:clamp(138px,24dvh,230px)}
+ #lgShell .lgLesson h2{font-size:20px;margin:3px 0 6px}
+ #lgShell .lgLesson p{line-height:1.72}
+ #lgShell .lgTip{margin-top:10px;font-size:12px}
+ #lgShell .lgControls{gap:5px;padding:11px 12px}
+ #lgShell [data-lg=go]{flex:1;min-width:0;padding-inline:12px;font-size:13px}
+}
+@media(max-width:370px){
+ .lgRoot{padding-inline:6px}
+ #lgShell{--lgPad:12px}
+ #lgShell .lgBar b span{font-size:11px;margin-left:1px}
+ #lgShell .lgNav{padding-inline:9px}
+ #lgShell .lgLesson h2{font-size:18px}
+ #lgShell .lgControls{padding-inline:9px}
+ #lgShell [data-lg=go]{font-size:12px;padding-inline:7px}
+ #lgShell .lgLesson p{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:580px){
+ .lgRoot{padding-block:4px}
+ #lgShell{--lgPad:12px;width:min(100%,790px);border-radius:12px}
+ #lgShell .lgBar{padding:2px var(--lgPad)}
+ #lgShell .lgBar b{font-size:14px}
+ #lgShell .lgNav{padding-bottom:5px}
+ #lgShell .lgNav button{font-size:11px;min-height:32px;padding:3px}
+ #lgShell .lgStory{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;padding-block:8px}
+ #lgShell .lgLesson h2{margin:1px 0 5px;font-size:17px}
+ #lgShell .lgLesson p,#lgShell .lgTip{font-size:12px;line-height:1.55}
+ #lgShell .lgTip{margin-top:6px}
+ #lgShell .lgControls{padding-block:5px}
+ #lgShell .lgControls button{min-height:36px}
+}
