@@ -60,12 +60,13 @@ def scenes(demo):
     def fly(button, expected):
         demo.press(button)
         wait("!!document.querySelector('#lfScrub')")
+        p.click('#lfShort')
         p.locator('#lfSpeed').select_option('4',force=True)
         demo.record(5.25)
         assert p.locator('#lfScrub').input_value()=='120'
         txt=p.locator('#lfStatus').inner_text()
         demo.mark(txt+' '+p.locator('#lfPosition').inner_text())
-        assert txt==expected
+        assert txt==('短期合格' if expected=='成功' else expected)
         demo.record(1.6)
 
     def layer(k, t=1.4):

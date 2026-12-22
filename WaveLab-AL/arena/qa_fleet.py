@@ -31,6 +31,10 @@ def exercise(p):
         p.click('#lt'+world)
         p.wait_for_selector('#lfOrbit')
         p.locator('#lfScrub').press('End')
+        p.wait_for_function("document.getElementById('lfOrbit').dataset.frame==='1440'")
+        assert p.evaluate("LoomJobs.state.designs.every(i=>!!i.results['"+world.lower()+"'].full)")
+        p.click('#lfShort')
+        p.locator('#lfScrub').press('End')
         p.wait_for_function("document.getElementById('lfOrbit').dataset.frame==='120'")
         data=p.locator('#lfOrbit').evaluate('c=>({...c.dataset})')
         assert int(data['passed'])+int(data['failed'])==32

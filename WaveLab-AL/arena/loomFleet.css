@@ -137,3 +137,60 @@
 #lfCompare>div{overflow:hidden;min-height:0}
 #lfRows,#lfInfo>div{overscroll-behavior:contain}
 #lfCompare .lfState{display:flex;justify-content:space-between}
+
+/* Observation horizon and physical events are independent of play speed. */
+.lfLeft{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0}
+.lfTimeline{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;border-top:1px solid var(--lf-line);padding:9px 15px;background:#0b1b29}
+.lfLive,#lfModes,#lfMoments{display:flex;align-items:center}
+.lfLive{flex:auto;gap:14px}
+#lfModes{padding:2px;border:1px solid var(--lf-line);border-radius:9px;background:#05111c}
+#lfModes button,#lfMoments button{font-size:12px;padding:5px 10px;line-height:1.35}
+#lfModes button{border:1px solid transparent;background:transparent;color:#a9c2d8}
+#lfModes button[aria-pressed=true],#lfMoments button[aria-pressed=true]{color:var(--lf-mint);background:#153838;border-color:#4ba69490}
+#lfLive{font-size:13px;font-weight:600}
+.lfPassive{color:#9cb2c8;font-size:11px}
+#lfMoments{gap:5px}
+#lfMoments button{color:#cee2f0}
+#lfMoments #lfBreach{color:#ffa68d}
+#lfMoments #lfReturn{color:#8ef3d2}
+#lfMoments button span{font-weight:400;display:block;font-size:11px;color:#9cbace;letter-spacing:.02em}
+#lfMoments button:hover,#lfModes button:hover{border-color:#6ae5c1}
+.lfKey{gap:4px 8px}
+@media(max-width:1150px){
+ .lfTimeline{padding:6px 10px}
+ #lfMoments{width:100%}
+ #lfMoments button{flex:1}
+}
+@media(max-width:640px),(max-height:530px){
+ .lfTimeline{padding:5px 7px;gap:5px}
+ .lfLive{gap:8px;justify-content:space-between}
+ #lfModes button,#lfMoments button{font-size:11px;padding:4px 7px}
+ #lfMoments{gap:4px}
+ #lfMoments button{padding:4px 2px}
+ #lfMoments button span{font-size:10px}
+ #lfLive{font-size:11px}
+ .lfPassive{font-size:10px}
+ .lfFootnote span{display:none}
+}
+@media(max-width:445px){
+ .lfPassive{display:none}
+ .lfFootnote{font-size:10px;max-width:100%;bottom:4px}
+ .lfFootnote::after{content:' ・ 自動修正なし'}
+ #lfLive{font-size:10.5px;white-space:nowrap}
+ .lfLive{gap:4px}
+ #lfModes button{padding:4px 6px}
+ .lfInspector{grid-template-rows:auto minmax(200px,1fr)}
+}
+@media(max-width:365px){
+ #lfModes button{font-size:10px;padding:4px}
+ #lfMoments button{font-size:10px}
+ #lfLive{font-size:10px}
+ .lfResults{padding:6px 7px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .lfPassive{display:none}
+ .lfFootnote::after{content:' ・ 自動修正なし'}
+ #lfMoments button span{display:none}
+ .lfFootnote{font-size:9px}
+ .lfLeft{min-width:260px}
+}

@@ -2,44 +2,58 @@
    Only the overview inserts evenly spaced phases to avoid overlap. */
 function mountLoomFleet(root,input){
  'use strict';
- const {world,entries,back,edit}=input;
+ const runs=input.entries,canExpand=!!runs[0].checkpoint;
+ let dispose;
+ function open(full,initial={}){
+  dispose?.();
+  const entries=full||!canExpand?runs:runs.map(e=>({...e,score:e.checkpoint.score,
+   result:{...e.checkpoint.meta,frames:e.result.frames.slice(0,121)}}));
+  dispose=renderLoomRange(root,{...input,entries,full,canExpand,initial,switchRange:open});
+ }
+ open(canExpand);
+ return ()=>dispose?.();
+}
+function renderLoomRange(root,input){
+ 'use strict';
+ const {world,entries,back,edit,full,initial}=input;
+ const horizon=full?'1周':'1/12周',playbackMs=full?60000:20000;
  const sun=world==='sun',n=entries.length,limit=LoomSearch.limits(world);
  const sample=entries[0].result,end=sample.frames.length-1;
  const tau=Math.PI*2,mint='#65f4d7',blue='#8bbfff',gold='#ffc275',bad='#ff896e';
  const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
  const label=v=>String(v+1).padStart(2,'0');
  const compact=v=>+v.toPrecision(3);
- const length=v=>v>=1000?compact(v/1000)+' km':v>=1||!v?compact(v)+' m':compact(v*1000)+' mm';
+ const length=v=>v<1e-6?'0 m':v>=1000?compact(v/1000)+' km':v>=1||!v?compact(v)+' m':compact(v*1000)+' mm';
  const pct=v=>v>1&&compact(v*100)===100?'>100%':compact(100*v)+'%';
  const time=t=>sun?(t/86400).toFixed(2)+' 日':t.toFixed(1)+' 秒';
- // The displacement score is sampled at output frames. Peak tensions
- // include the numerical substeps since the previous output frame.
- const curves=entries.map(({result:r,score})=>{
-  const start=r.frames[0].points;
-  const radius=Math.max(...start.map(p=>Math.hypot(...p)));
-  const tolerance=score.limit??(limit.position*radius);
-  let worst=0,strain=0,failedAt=Infinity;
-  const series=r.frames.map((f,j)=>{
-   let delta=0;
-   for(let i=0;i<f.points.length;i++)delta=Math.max(delta,LoomModel.distance(f.points[i],start[i]));
-   worst=Math.max(worst,delta);
-   if(f.peakStrain!=null)strain=Math.max(strain,f.peakStrain);
-   else for(let k=0;k<r.restLengths.length;k++){
-    strain=Math.max(strain,(f.peakTensions||f.tensions)[k]/(r.stiffness*r.restLengths[k]));
-   }
-   if(j===end)strain=r.maxStrain;
-   if(score.valid!==false&&!score.passed&&(worst>tolerance||strain>limit.strain||j===end))failedAt=Math.min(j,failedAt);
-   return {delta,worst,strain,positionRatio:tolerance?delta/tolerance:0,strainRatio:strain/limit.strain};
+ // Share event times with the vector inspector. The orange curve is the
+ // maximum within each saved interval, not a running historical maximum.
+ const curves=entries.map(entry=>{
+  const r=entry.result,report=LoomForces.summary(entry);
+  let worst=0,strain=0;
+  const series=report.events.map((event,j)=>{
+   worst=Math.max(worst,event.distance);
+   strain=j===end?r.maxStrain:Math.max(strain,event.strain);
+   return {delta:event.distance,worst,strain,positionRatio:event.positionRatio,
+    strainRatio:event.strainRatio,inside:event.ratio<=1};
   });
-  return {valid:score.valid!==false,series,failedAt,tolerance,radius,span:Math.max(r.maxRadius*2.27,1e-6)};
+  const peak=Math.max(1.24,...series.map(s=>Math.max(s.positionRatio,s.strainRatio)))*1.1;
+  return {valid:report.valid,series,peak,failedAt:report.first?.frame??Infinity,
+   peakAt:report.peakPosition.frame,returnAt:report.reentry?.frame??Infinity,
+   tolerance:report.limit,span:Math.max(r.maxRadius*2.27,1e-6)};
  });
  root.innerHTML='<section class="lfFleet">'+
   '<div class="lfHeader"><button id="lfBack">'+(input.direct?'‹ 設計へ':'‹ 戻る')+'</button><strong>'+(input.direct?'周回試験':'一斉周回')+'</strong><span class="lfWorld">'+(sun?'太陽　1 au':'地球　高度 550 km')+'</span>'+
-   '<span class="lfRun">独立試験　1/12 周</span><button id="lfDiagnose" aria-haspopup="dialog">力の分析</button><button id="lfHelp" aria-expanded="false">判定条件</button></div>'+
-  '<div class="lfBody"><div class="lfStage">'+
+   '<span class="lfRun">配置の維持　／　'+horizon+'</span><button id="lfDiagnose" aria-haspopup="dialog">力の分析</button><button id="lfHelp" aria-expanded="false">判定条件</button></div>'+
+  '<div class="lfBody"><div class="lfLeft"><div class="lfStage">'+
    '<canvas id="lfOrbit" aria-label="周回中の設計を選択。ドラッグで視点変更"></canvas>'+
    '<button id="lfCount" aria-haspopup="dialog" aria-controls="lfCompare"></button><button id="lfHome" aria-label="全体図の視点を戻す">⟲</button>'+
-   '<div class="lfFootnote">配置角を等間隔にずらして表示　<span>機体・天体は別縮尺</span></div></div>'+
+   '<div class="lfFootnote">基準円軌道　<span>機体を拡大・表示位置を分散</span></div></div>'+
+   '<div class="lfTimeline"><div class="lfLive"><div id="lfModes" role="group" aria-label="判定期間">'+
+    '<button id="lfShort" aria-pressed="'+!full+'">1/12周</button><button id="lfFull" aria-pressed="'+full+'">'+(input.canExpand?'1周':'この案で1周')+'</button></div>'+
+    '<span id="lfLive"></span><span class="lfPassive">自動修正なし</span></div>'+
+    '<div id="lfMoments" aria-label="記録時点へ移動"><button id="lfCheckpoint">短期判定</button>'+
+    '<button id="lfBreach">初超過</button><button id="lfPeak">ずれ最大</button><button id="lfReturn">再進入</button></div></div></div>'+
    '<div class="lfInspector">'+
     '<div class="lfChooser"><button id="lfPrev" aria-label="前の設計">‹</button><select id="lfPick" aria-label="周回設計"></select>'+
     '<button id="lfNext" aria-label="次の設計">›</button><button id="lfEdit">編集へ</button></div>'+
@@ -48,8 +62,8 @@ function mountLoomFleet(root,input){
     '<div class="lfResults"><div class="lfState"><b id="lfStatus"></b><span id="lfReason"></span></div>'+
      '<div class="lfNumbers"><div>最大位置ずれ<span id="lfPosition"></span><small id="lfBound"></small></div>'+
      '<div>最大伸び率<span id="lfStrain"></span><small id="lfStretch"></small></div></div>'+
-     '<div class="lfKey"><span>現在の位置ずれ</span><span>最大伸び率</span><span>許容値</span></div>'+
-     '<canvas id="lfChart" aria-label="許容値を100%とした位置ずれと最大伸び率の推移"></canvas></div></div></div>'+
+     '<div class="lfKey"><span>現在の位置ずれ</span><span>区間伸び率</span><span>許容値</span></div>'+
+     '<canvas id="lfChart" aria-label="許容値を100%とした位置ずれと各記録区間の最大伸び率の推移"></canvas></div></div></div>'+
   '<div class="lfControls"><button id="lfPlay"></button><button id="lfReset" aria-label="最初に戻す">↶</button>'+
    '<span id="lfTime"></span><input type="range" min="0" max="'+end+'" value="0" step="1" aria-label="周回時刻" id="lfScrub">'+
    '<span id="lfEnd">'+time(sample.duration)+'</span><select id="lfSpeed" aria-label="再生倍率"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>'+
@@ -58,22 +72,36 @@ function mountLoomFleet(root,input){
    '<p>表示は各案の許容値に対する最大値です。100% を超えると失敗します。行を押すとその設計を表示します。</p></div></div>'+
   '<div id="lfInfo" role="dialog" aria-label="判定条件" hidden><div><strong>何を比べる？</strong><p>設計した姿勢で投入し、全設計を同じ時刻で再生します。軌道と一緒に回る座標で、全個体が初期の位置をどの程度保つかを比べます。</p>'+
    '<p>① 最大位置ずれが初期半径の '+pct(limit.position)+' 以下<br>② 紐の最大伸び率が '+pct(limit.strain)+' 以下</p>'+
-   '<p>両方を '+time(sample.duration)+'（1/12 周）保てば成功です。位置は '+(end+1)+' 時点、伸び率は積分の各ステップで調べます。失敗時刻は最初の超過を含む保存時点です。違反後も再生は続きます。近似範囲・高度・数値精度の検査に通らない案は「計算条件外」とし、成功や失敗に数えません。</p>'+
+   '<p>両方を '+time(sample.duration)+'（'+horizon+'）保てば成功です。学習で試すのは最初の1/12周です。再進入しても途中の超過は残ります。位置は '+(end+1)+' 時点、伸び率は積分の各ステップで調べます。失敗時刻は最初の超過を含む保存時点です。違反後も再生は続きます。近似範囲・高度・数値精度の検査に通らない案は「計算条件外」とし、成功や失敗に数えません。</p>'+
    '<p>軌道の全体図では機体を拡大し、開始角を '+compact(360/n)+'° ずつずらします。形状は軌道面に投影したものです。機体同士の力や衝突は計算しません。</p>'+
    '<p>円軌道の近くでの Hill 近似。重心の初期位置と速度は基準軌道上にそろえます。姿勢誤差や光圧は加えません。軌道そのものの修正能力は判定しません。</p>'+
-   '<p>3D 表示の橙色はその時点で相対的に強い張力を示します。背景のドラッグで視点を回転できます。1× で全区間を 20 秒間再生します。</p>'+
+   '<p>グラフの青は各時点で最もずれた個体の距離、橙は直前の記録からの最大伸び率です。上の数値は開始からの最大値です。山を越えてずれが減っても、自然な相対運動で起こります。質点同士のすり抜け、紐の絡みや破断は判定に含みません。</p>'+
+   '<p>3D 表示の橙色はその時点で相対的に強い張力を示します。背景のドラッグで視点を回転できます。1× で全区間を '+playbackMs/1000+' 秒間再生します。</p>'+
    '<button id="lfClose">閉じる</button></div></div></section>';
  const excluded=curves.filter(c=>!c.valid).length;
  const $=id=>root.querySelector('#lf'+id),map=$('Orbit'),chart=$('Chart'),pick=$('Pick');
  const dom=root.firstElementChild;
  const viewer=loomView($('Model'),{});
  const camera={yaw:0,tilt:.81};
- let index=0,frame=0,playhead=0,playing=true,disposed=false,raf=0,then=0,held=null;
+ let index=initial.index||0,frame=Math.min(end,initial.frame||0),playhead=frame,
+  playing=initial.playing??true,disposed=false,raf=0,then=0,held=null;
  const spots=[],stage=document.createElement('canvas');
  const globe=makeGlobe();
  let width=0,height=0,ratio=1,cx,cy,rx,ry,zoom=1;
  for(const [i,e] of entries.entries())pick.add(new Option(label(i)+'　'+e.name,i));
+ pick.value=index;
+ $('Speed').value=initial.speed||'1';
  $('Prev').disabled=$('Next').disabled=n<2;
+ function duration(long){
+  if(long===full)return;
+  if(long&&!input.canExpand){input.single(index);return}
+  input.switchRange(long,{frame,index,speed:$('Speed').value,playing:long&&frame===end||playing&&(long||frame<120)});
+ }
+ $('Short').onclick=()=>duration(false);
+ $('Full').onclick=()=>duration(true);
+ const jumps={Checkpoint:()=>120,Breach:c=>c.failedAt,Peak:c=>c.peakAt,Return:c=>c.returnAt};
+ const titles={Checkpoint:'短期判定',Breach:'初超過',Peak:'ずれ最大',Return:'再進入'};
+ for(const [k,locate] of Object.entries(jumps))$(k).onclick=()=>seek(locate(curves[index]));
  $('Stretch').textContent='許容 '+pct(limit.strain);
  function status(i){return !curves[i].valid?'計算条件外':curves[i].failedAt<=frame?'失敗':frame===end?'成功':'判定中'}
  function paint(){
@@ -90,12 +118,30 @@ function mountLoomFleet(root,input){
   $('Time').textContent=time(f.time);
   $('Scrub').value=frame;
   $('Scrub').setAttribute('aria-valuetext',time(f.time));
-  $('Status').textContent=state;
+  $('Status').textContent=state==='成功'?(full?'1周維持':'短期合格'):state==='失敗'&&s.inside?'再進入・失敗':state;
   $('Diagnose').textContent=state==='失敗'?'失敗の原因':'力の分析';
   $('Diagnose').classList.toggle('lfFailed',state==='失敗');
   $('Status').style.color=!c.valid?gold:state==='失敗'?bad:mint;
-  $('Reason').textContent=!c.valid?'近似範囲・軌道・数値精度を確認':state==='失敗'?(s.worst>c.tolerance?s.strain>limit.strain?'位置・伸び率超過':'位置ずれ超過':'伸び率超過')+'　'+time(e.result.frames[c.failedAt].time)+' 時点':
-    frame===end?'両条件を維持':'現在 '+length(s.delta)+' のずれ';
+  const prev=c.series[Math.max(0,frame-1)].delta;
+  const trend=frame===0?'開始':frame===c.peakAt&&frame<end?'ずれ最大':Math.abs(prev-s.delta)<1e-7?'横ばい':prev<s.delta?'↗ 拡大中':'↘ 縮小中';
+  const outcome=!c.valid?'参考値':!s.inside?'許容外':state==='失敗'?'再進入':'許容内';
+  $('Live').textContent='現在 '+length(s.delta)+'　'+outcome+'　'+trend;
+  $('Live').style.color=!c.valid?gold:s.inside?mint:bad;
+  for(const [k,locate] of Object.entries(jumps)){
+   const target=locate(c),button=$(k);
+   button.hidden=!Number.isFinite(target)||k==='Checkpoint'&&!full;
+   if(button.hidden)continue;
+   if(button.dataset.jump!==String(target)||button.dataset.entry!==String(index)){
+    button.dataset.jump=target;button.dataset.entry=index;
+    const verdict=e.checkpoint?.score;
+    const title=k==='Checkpoint'?('1/12周 '+(!verdict?.valid?'条件外':verdict.passed?'合格':'失敗')):titles[k];
+    button.innerHTML=title+'<span>'+time(e.result.frames[target].time)+'</span>';
+   }
+   button.setAttribute('aria-pressed',String(target===frame));
+  }
+  const first=c.series[c.failedAt];
+  $('Reason').textContent=!c.valid?'近似範囲・軌道・数値精度を確認':state==='失敗'?(first.positionRatio>1?first.strainRatio>1?'位置・伸び率超過':'位置ずれ超過':'伸び率超過')+'　'+time(e.result.frames[c.failedAt].time)+' 時点':
+    frame===end?(full?'全区間で配置を維持':'「1周」で続きを再生'):horizon+'　配置の維持';
   $('Position').textContent=length(s.worst);
   $('Position').style.color=s.worst>c.tolerance?bad:blue;
   $('Strain').textContent=pct(s.strain);
@@ -118,7 +164,7 @@ function mountLoomFleet(root,input){
  }
  function tick(now){
   if(disposed||!playing)return;
-  if(then)playhead=Math.min(end,playhead+(now-then)*end*Number($('Speed').value)/20000);
+  if(then)playhead=Math.min(end,playhead+(now-then)*end*Number($('Speed').value)/playbackMs);
   then=now;
   const f=Math.floor(playhead);
   if(f!==frame){frame=f;paint()}
@@ -163,11 +209,11 @@ function mountLoomFleet(root,input){
    const c=curves[i],s=c.series[frame];
    const row=document.createElement('button');row.className='lfCompareRow';
    row.setAttribute('aria-pressed',String(i===index));
-   const values=[label(i)+'　'+e.name,pct(s.worst/c.tolerance),pct(s.strainRatio),status(i)];
+   const values=[label(i)+'　'+e.name,pct(s.worst/c.tolerance),pct(s.strain/limit.strain),status(i)];
    for(const [j,v] of values.entries()){
     const cell=document.createElement('span');cell.textContent=v;row.append(cell);
     if(j===1||j===2){
-     cell.style.color=(j===1?s.worst>c.tolerance:s.strainRatio>1)?bad:j===1?blue:gold;
+     cell.style.color=(j===1?s.worst>c.tolerance:s.strain>limit.strain)?bad:j===1?blue:gold;
     }else if(j===3)cell.style.color=!c.valid?gold:c.failedAt<=frame?bad:mint;
    }
    row.onclick=()=>{choose(i);help(false,'Compare')};rows.append(row);
@@ -328,11 +374,22 @@ function mountLoomFleet(root,input){
  function paintChart(){
   const ctx=chart.getContext('2d'),w=chart.clientWidth,h=chart.clientHeight;
   if(!w||!h)return;
-  const series=curves[index].series;
-  const peak=Math.max(1.24,...series.map(s=>Math.max(s.positionRatio,s.strainRatio)))*1.1;
-  const x=i=>5+(w-10)*i/end,y=v=>h-6-(h-12)*v/peak;
+  const {series,peak,failedAt,returnAt,peakAt}=curves[index];
+  const base=h-(h>54?17:6),x=i=>5+(w-10)*i/end,y=v=>base-(base-6)*v/peak;
   ctx.clearRect(0,0,w,h);
-  ctx.fillStyle='#55d7b00d';ctx.fillRect(5,y(1),w-10,h-6-y(1));
+  ctx.fillStyle='#55d7b00d';ctx.fillRect(5,y(1),w-10,base-y(1));
+  if(h>54){
+   ctx.fillStyle='#9dbbd2';ctx.font='10px Segoe UI,sans-serif';
+   for(const [i,title] of [[0,'0'],[end/2,full?'1/2周':'1/24周'],[end,horizon]]){
+    ctx.textAlign=i===0?'left':i===end?'right':'center';
+    ctx.fillText(title,x(i),h-2);
+   }
+  }
+  for(const [i,color] of [[full?120:Infinity,'#cbdede66'],[failedAt,bad],[returnAt,mint]]){
+   if(!Number.isFinite(i))continue;
+   ctx.beginPath();ctx.moveTo(x(i),3);ctx.lineTo(x(i),base);
+   ctx.strokeStyle=color;ctx.setLineDash([2,4]);ctx.stroke();ctx.setLineDash([]);
+  }
   ctx.strokeStyle='#cbdede80';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(5,y(1));ctx.lineTo(w-5,y(1));ctx.stroke();ctx.setLineDash([]);
   for(const [key,color] of [['positionRatio',blue],['strainRatio',gold]]){
    const draw=(lo,hi,alpha)=>{
@@ -340,10 +397,12 @@ function mountLoomFleet(root,input){
     for(let j=lo;j<=hi;j++)ctx.lineTo(x(j),y(series[j][key]));
     ctx.lineWidth=1.9;ctx.strokeStyle=color;ctx.stroke();
    };
-   draw(0,frame,1);draw(frame,end,.28);ctx.globalAlpha=1;
+   draw(0,frame,1);draw(frame,end,.48);ctx.globalAlpha=1;
    ctx.fillStyle=color;ctx.beginPath();ctx.arc(x(frame),y(series[frame][key]),3.4,0,tau);ctx.fill();
   }
-  ctx.beginPath();ctx.moveTo(x(frame),0);ctx.lineTo(x(frame),h);ctx.lineWidth=1;ctx.strokeStyle='#d5ffff99';ctx.stroke();
+  ctx.beginPath();ctx.arc(x(peakAt),y(series[peakAt].positionRatio),3,0,tau);
+  ctx.strokeStyle=blue;ctx.lineWidth=1.5;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x(frame),0);ctx.lineTo(x(frame),base);ctx.lineWidth=1;ctx.strokeStyle='#d5ffff99';ctx.stroke();
  }
  // A static, schematic sphere and emissive atmosphere generated offline,
  // independent from the simulation. Coastlines are approximate.

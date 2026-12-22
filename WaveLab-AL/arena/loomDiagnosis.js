@@ -4,6 +4,7 @@ function mountLoomDiagnosis(root,input){
  'use strict';
  const {entry,back,edit,learn}=input,{design,result:r}=entry;
  const end=r.frames.length-1,sun=r.world==='sun';
+ const full=r.duration>=r.period*(1-1e-9),playbackMs=full?60000:20000;
  const time=t=>sun?(t/86400).toFixed(2)+' 日':t.toFixed(1)+' 秒';
  const num=x=>+x.toPrecision(4);
  const length=v=>v>=1000?num(v/1000)+' km':v>=1||!v?num(v)+' m':num(v*1000)+' mm';
@@ -24,7 +25,7 @@ function mountLoomDiagnosis(root,input){
  const keys=Object.keys(layers),barKeys=keys.slice(0,4);
  const maxima=Object.fromEntries(keys.map(k=>[k,0]));
  let at=input.frame??0,report=LoomForces.inspect(entry,at),mode='net',running=false;
- const {first,peak,limit,strainLimit,valid}=report,alert=first||peak;
+ const {first,peak,peakPosition,reentry,limit,strainLimit,valid}=report,alert=first||peak;
  let bead=alert.unit,dead=false,raf=0,then=null,playhead=at;
  const wire=alert.kind!=='position'&&alert.edge>=0?alert.edge:-1;
  // Keep physical vector lengths comparable across time without caching all
@@ -41,9 +42,11 @@ function mountLoomDiagnosis(root,input){
   '<div class="ldBody"><section class="ldView"><canvas id="ldCanvas" aria-label="個体を押して力を確認。ドラッグで回転"></canvas><canvas id="ldOverlay" aria-hidden="true"></canvas>'+
    '<div class="ldTools"><select id="ldLayer" aria-label="表示するベクトル"></select><div>'+
    ['iso','xy','xz','yz'].map((cam,i)=>'<button data-ld-camera="'+cam+'">'+['斜め','XY','XZ','YZ'][i]+'</button>').join('')+'</div></div>'+
-   '<div class="ldKey"><b id="ldVector"></b><span>破線は目標位置</span><span id="ldScale"></span></div></section>'+
+   '<div class="ldKey"><b id="ldSpan">'+(full?'1周':'1/12周')+'・自動修正なし</b><b id="ldVector"></b><span>破線は目標位置</span><span id="ldScale"></span></div></section>'+
    '<section class="ldPanel"><div class="ldEvent"><div class="ldRow"><strong id="ldVerdict"></strong><button id="ldJump"></button></div>'+
-    '<p id="ldCause"></p><small id="ldWhy"></small></div>'+
+    '<p id="ldCause"></p><small id="ldWhy"></small>'+
+    '<div id="ldEvents" hidden><button id="ldShort">1/12周</button><button id="ldPeak">最大ずれ</button><button id="ldReturn">再進入</button></div>'+
+    '<div id="ldNow" hidden></div></div>'+
     '<div class="ldMeasurement"><div class="ldRow"><select id="ldBead" aria-label="分析する個体"></select><span id="ldTaut"></span></div>'+
      '<div class="ldStats"><div>位置ずれ<b id="ldDistance"></b></div><div>相対速度<b id="ldVelocity"></b></div></div>'+
      '<div id="ldBars">'+barKeys.map(k=>'<button data-ld-force="'+k+'"><span>'+layers[k][0]+'</span><i><i></i></i><b></b></button>').join('')+'</div>'+
@@ -61,8 +64,9 @@ function mountLoomDiagnosis(root,input){
  }
  for(const k of keys)$('Layer').add(new Option(layers[k][0],k));
  for(let i=0;i<design.points.length;i++)$('Bead').add(new Option('個体 '+unit(i),i));
- for(const v of [.25,.5,1,2,4])$('Speed').add(new Option(v+'×',v));
- $('Speed').value=String(+input.speed||1);
+ // Preserve the fleet selector's fractional values on return, including ¼×.
+ for(const v of ['.25','.5','1','2','4'])$('Speed').add(new Option((+v)+'×',v));
+ $('Speed').value=[...$('Speed').options].find(o=>+o.value===+input.speed)?.value||'1';
  $('Learn').hidden=!learn;$('Edit').hidden=!edit;
  const target=entry.targets??r.frames[0].points;
  const axes=['X','Y','Z'];
@@ -75,7 +79,14 @@ function mountLoomDiagnosis(root,input){
   $('Verdict').style.color=!valid?'#ffbe6f':first?'#ff947c':'#64f4d7';
   $('Cause').textContent=[pos,stretch].filter(Boolean).join('　');
   let why='';
-  if(!valid)why='近似範囲、高度または数値精度が計算条件を外れています。';
+  if(!valid){
+   const issues=[];
+   if(r.minAltitude<=0)issues.push('天体表面に到達');
+   if(r.extentRatio>.01)issues.push('相対距離が軌道半径の1%を超過');
+   if(r.energyDrift>1e-4)issues.push('エネルギー誤差 '+percent(r.energyDrift)+' が許容0.01%を超過');
+   if(r.fastSpring)issues.push('太陽用の紐の硬さを超過');
+   why=(issues.join('、')||'計算条件を超過')+'。運動は参考表示です。';
+  }
   else if(edge)why='赤い区間の両端が自然長より離れました。伸びはこの保存区間内の最大値です。';
   else{
    const k=u.displacement.reduce((best,x,i)=>Math.abs(x)>Math.abs(u.displacement[best])?i:best,0);
@@ -90,7 +101,11 @@ function mountLoomDiagnosis(root,input){
   $('Why').textContent=why;
   $('Jump').textContent=first?'初超過へ':'最大比へ';
   $('Mark').style.left=(100*alert.frame/end)+'%';
-  $('Mark').style.color=first?'#ff947c':'#64f4d7';
+  $('Mark').style.color=!valid?'#ffbe6f':first?'#ff947c':'#64f4d7';
+  $('Events').hidden=$('Now').hidden=!full;
+  $('Return').hidden=!reentry;
+  $('Peak').title='全個体の位置ずれが最大になる記録　'+time(peakPosition.time);
+  if(reentry)$('Return').title='最初の超過後に全体が許容内に戻った記録　'+time(reentry.time);
  }
  function showUnit(i){
   bead=i;paint();
@@ -111,6 +126,12 @@ function mountLoomDiagnosis(root,input){
   $('Distance').textContent=length(u.distance);$('Distance').style.color=u.distance>limit?'#ff927e':'#d9edff';
   $('Velocity').textContent=speed(u.speed);
   $('Taut').textContent='張力あり　'+u.taut+' / '+u.connected+' 本';
+  if(full){
+   const c=report.current,outside=c.ratio>1;
+   const status=!valid?'参考値':outside?'許容外':first&&at>first.frame?'許容内に復帰・試験は失敗':'許容内';
+   $('Now').textContent='現在の最大ずれ '+length(c.distance)+'　'+status;
+   $('Now').style.color=!valid?'#ffbe6f':outside?'#ff947c':'#64f4d7';
+  }
   const largest=Math.max(...barKeys.map(k=>norm(u[k])));
   for(const b of listing){
    const k=b.dataset.ldForce,v=norm(u[k]);
@@ -178,7 +199,7 @@ function mountLoomDiagnosis(root,input){
  }
  function tick(now){
   if(dead||!running)return;
-  if(then!==null)playhead=Math.min(end,playhead+(now-then)*end*Number($('Speed').value)/20000);
+  if(then!==null)playhead=Math.min(end,playhead+(now-then)*end*Number($('Speed').value)/playbackMs);
   then=now;
   if(Math.floor(playhead)!==at){at=Math.floor(playhead);paint()}
   if(at===end){running=false;refresh()}else raf=requestAnimationFrame(tick);
@@ -188,6 +209,9 @@ function mountLoomDiagnosis(root,input){
  $('Scrub').oninput=e=>seek(+e.target.value);
  $('Start').onclick=()=>seek(0);
  $('Jump').onclick=()=>{bead=alert.unit;seek(alert.frame)};
+ $('Short').onclick=()=>seek(Math.round(end*r.period/(12*r.duration)));
+ $('Peak').onclick=()=>{bead=peakPosition.worstUnit;seek(peakPosition.frame)};
+ $('Return').onclick=()=>{if(reentry)seek(reentry.frame)};
  $('Bead').onchange=e=>showUnit(+e.target.value);
  $('Layer').onchange=e=>setMode(e.target.value);
  $('Edit').onclick=edit;$('Learn').onclick=learn;

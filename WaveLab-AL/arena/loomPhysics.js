@@ -3,7 +3,7 @@
 const LoomPhysics=(()=>{
 'use strict';
 const P=typeof FlightPhysics==='undefined'?require('../../WaveLab-Studio/physics.js'):FlightPhysics;
-const mass=.010,framesPerRun=120;
+const mass=.010,framesPerSector=120;
 function orbit(world){
  if(!['earth','sun'].includes(world))throw Error('地球または太陽を指定してください。');
  const radius=world==='earth'?P.planets.earth.R+550000:149597870700;
@@ -16,8 +16,11 @@ function acceleration(world,point){
  const {n}=orbit(world);
  return [0,-n*n*point[1]||0,3*n*n*point[2]||0];
 }
-function run({world='earth',points,edges=[],refine=1,stiffness=world==='earth'?1e-6:1e-10}){
- const {radius,n,period}=orbit(world),duration=period/12;
+function run({world='earth',points,edges=[],refine=1,sectors=1,stiffness=world==='earth'?1e-6:1e-10}){
+ if(!Number.isInteger(sectors)||sectors<1||sectors>12)throw Error('観測区間は1〜12を指定してください。');
+ // Use the original 1/12-orbit cadence even on extended runs. All snapshots
+ // on a shorter run remain bit-identical, without resetting the springs.
+ const {radius,n,period}=orbit(world),sectorTime=period/12,duration=sectorTime*sectors;
  if(!Array.isArray(points)||points.length<1||points.length>256||!points.every(valid)||
     !Array.isArray(edges)||edges.length>512||![1e-6,1e-8,1e-10].includes(stiffness)||![1,2,4,8].includes(refine))
   throw Error('初期位置・接続・計算刻みを確認してください。');
@@ -45,8 +48,8 @@ function run({world='earth',points,edges=[],refine=1,stiffness=world==='earth'?1
  for(const [i,j] of edges)bound=Math.max(bound,degree[i]+degree[j]);
  const K=stiffness/mass,n2=n*n;
  const frequency=3*n+Math.sqrt(K*bound);
- const subdivisions=refine*Math.max(1,Math.ceil(duration*frequency/(framesPerRun*.12)));
- const step=duration/(framesPerRun*subdivisions);
+ const subdivisions=refine*Math.max(1,Math.ceil(sectorTime*frequency/(framesPerSector*.12)));
+ const step=sectorTime/(framesPerSector*subdivisions);
  const frames=[],tensions=new Float64Array(E),peaks=new Float64Array(E);
  let maxTension=0,maxStrain=0,maxRadius=0,minAltitude=Infinity;
  function derivative(q,observe){
@@ -101,16 +104,16 @@ function run({world='earth',points,edges=[],refine=1,stiffness=world==='earth'?1
   if(!frame)initialEnergy=energy;
   energyError=Math.max(energyError,Math.abs(energy-initialEnergy));
   energyScale=Math.max(energyScale,kinetic+springEnergy+c*(y2+3*z2));
-  frames.push({time:duration*frame/framesPerRun,points:pos,velocities:vel,
+  frames.push({time:sectorTime*frame/framesPerSector,points:pos,velocities:vel,
     tensions:Array.from(tensions),peakTensions:Array.from(peaks),energy,kinetic,springEnergy});
   peaks.set(tensions);
  }
  derivative(s,true);save(0);
- for(let frame=1;frame<=framesPerRun;frame++){
+ for(let frame=1;frame<=framesPerSector*sectors;frame++){
   for(let j=0;j<subdivisions;j++)advance();
   save(frame);
  }
- return {world,frames,period,duration,radius,n,step,subdivisions,restLengths,
+ return {world,frames,period,duration,sectors,radius,n,step,subdivisions,restLengths,
    stiffness,mass,maxTension,maxStrain,maxRadius,minAltitude,extentRatio:maxRadius/radius,
    fastSpring:world==='sun'&&E>0&&stiffness>1e-10,
    energyError,energyScale,energyDrift:energyScale?energyError/energyScale:0};

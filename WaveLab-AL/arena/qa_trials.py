@@ -28,6 +28,7 @@ def exercise(page, mobile):
     def fleet(world, n):
         click('#lt' + world.title())
         page.wait_for_selector('#lfOrbit')
+        click('#lfShort')
         assert page.locator('#lfPick option').count() == n
         select('#lfPick', '1')
         page.locator('#lfScrub').press('End')

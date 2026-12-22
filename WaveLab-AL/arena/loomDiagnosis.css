@@ -17,6 +17,10 @@
 #ldLayer{color:var(--ld-vector)}
 .ldKey{position:absolute;bottom:13px;right:14px;color:#c0d3e7;background:#03111ed9;border-radius:8px;padding:7px 10px;font-size:12px;pointer-events:none}
 #ldVector,.ldXYZ .ldRow{color:var(--ld-vector)}
+#ldSpan{color:#ffca82;white-space:nowrap}
+#ldEvents{display:flex;gap:5px;margin:10px 0 6px}
+#ldEvents button{flex:1;padding:5px 7px;font-size:12px}
+#ldNow{font-size:12px;font-weight:600}
 .ldPanel{background:linear-gradient(158deg,#0f2231,#081421 76%);border-left:1px solid var(--ld-line);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .ldEvent,.ldMeasurement{padding:17px}
 .ldEvent{border-bottom:1px solid var(--ld-line)}
@@ -60,6 +64,9 @@
  .ldPanel p{margin:5px 0;font-size:12px}
  .ldPanel small,#ldTaut{font-size:11px}
  #ldVerdict{font-size:14px}
+ #ldEvents{margin:6px 0 4px}
+ #ldEvents button{padding:4px 5px}
+ #ldNow{font-size:11px}
  #ldBead,#ldJump{padding:5px 9px;font-size:12px}
  .ldTools{inset:7px 8px auto;gap:4px}
  .ldTools div{gap:3px}

@@ -10,7 +10,7 @@ const LoomForces=(()=>{
  const distance=(a,b)=>Math.sqrt((a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2);
  const strain=(run,t,k)=>t/(run.stiffness*run.restLengths[k]);
  // Cache only the compact time history for a given completed entry. A fleet
- // with 32 designs does not have to keep 121 copies of every vector.
+ // with 32 designs does not have to keep every vector at every frame.
  function summary(entry){
   if(summaries.has(entry))return summaries.get(entry);
   const {result:r,design}=entry;
@@ -19,7 +19,7 @@ const LoomForces=(()=>{
   const score=entry.score??S.score(r,targets,stage);
   const limit=score.limit,strainLimit=S.limits(stage).strain;
   const valid=score.valid!==false;
-  let maxError=0,first=null,peak=null;
+  let maxError=0,first=null,peak=null,peakPosition=null,reentry=null;
   const events=r.frames.map((f,frame)=>{
    let d=0,unit=0,stretch=0,edge=-1;
    for(let i=0;i<targets.length;i++){
@@ -45,17 +45,20 @@ const LoomForces=(()=>{
    const event={frame,time:f.time,kind,unit:affected,edge,distance:d,strain:stretch,
     worstUnit:unit,ratio:Math.max(pos,wire),positionRatio:pos,strainRatio:wire};
    if(valid&&event.ratio>1&&!first)first=event;
+   // Reentry is local to this sample. It never clears an earlier violation.
+   if(first&&!reentry&&event.ratio<=1)reentry=event;
+   if(!peakPosition||peakPosition.distance<d)peakPosition=event;
    if(!peak||peak.ratio<event.ratio)peak=event;
    return event;
   });
-  const data={targets,limit,strainLimit,valid,first,peak,events,maxError,maxStrain:r.maxStrain};
+  const data={targets,limit,strainLimit,valid,first,peak,peakPosition,reentry,events,maxError,maxStrain:r.maxStrain};
   summaries.set(entry,data);return data;
  }
  function inspect(entry,frame){
   const {result:r,design}=entry;
   if(!Number.isInteger(frame)||frame<0||frame>=r.frames.length)throw RangeError('保存時刻を指定してください。');
   const f=r.frames[frame],{mass:m,n}=r;
-  const {targets,limit,strainLimit,valid,first,peak,events,maxError,maxStrain}=summary(entry);
+  const {targets,limit,strainLimit,valid,first,peak,peakPosition,reentry,events,maxError,maxStrain}=summary(entry);
   const current=events[frame];
   const mn2=m*n*n;
   // Local X along track, Y orbital normal, Z radial. Gravity here is the
@@ -87,9 +90,9 @@ const LoomForces=(()=>{
     strain:strain(r,force,k),peakStrain:strain(r,f.peakTensions[k],k)};
   });
   for(const u of units)u.net=u.tension.map((v,k)=>v+u.tidal[k]+u.coriolis[k]);
-  return {units,edges,frame,time:f.time,limit,strainLimit,valid,first,peak,current,
+  return {units,edges,frame,time:f.time,limit,strainLimit,valid,first,peak,peakPosition,reentry,current,
    maxError,maxStrain,worstUnit:current.worstUnit,worstEdge:current.edge};
  }
- return {inspect};
+ return {inspect,summary};
 })();
 if(typeof module!=='undefined')module.exports=LoomForces;

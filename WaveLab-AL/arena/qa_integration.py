@@ -131,7 +131,7 @@ def main():
             f.click('#ltEarth')
             f.wait_for_selector('#lfOrbit')
             f.locator('#lfScrub').press('End')
-            f.wait_for_function("document.querySelector('#lfOrbit').dataset.frame==='120'")
+            f.wait_for_function("document.querySelector('#lfOrbit').dataset.frame==='1440'")
             f.click('#lfBack')
             f.click('#ltBack')
             f.click('#lmExit')

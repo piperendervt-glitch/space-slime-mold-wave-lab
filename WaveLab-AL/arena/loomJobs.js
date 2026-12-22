@@ -64,10 +64,18 @@ const LoomJobs=(()=>{
    try{
     const data=e.data;
     if(data.launch){
-     const {world,design,replay}=data.launch;
+     const {world,design,replay,sectors}=data.launch;
      const props=LoomModel.physical(design),targets=props.points;
      if(replay)props.points=LoomSearch.perturb(targets,replay.sample);
-     const result=LoomPhysics.run(props);
+     const result=LoomPhysics.run({...props,sectors});
+     // Recheck the training horizon separately. A later violation of the
+     // local approximation must not make the first checkpoint invalid.
+     let checkpoint;
+     if(sectors===12){
+      const short=LoomPhysics.run(props);
+      const {frames,...meta}=short;
+      checkpoint={meta,score:LoomSearch.score(short,targets,world)};
+     }
      const score=LoomSearch.score(result,targets,replay?.stage??world,replay?.radius);
      if(replay&&Math.abs(score.ratio-replay.sample.ratio)>1e-7*Math.max(1,score.ratio))
       throw Error('保存した試験値と再計算が一致しません。学習条件を確認してください。');
@@ -79,7 +87,7 @@ const LoomJobs=(()=>{
        if(ratio>f.peakStrain){f.peakStrain=ratio;f.peakEdge=k}
       }
      }
-     postMessage({result,score,targets:replay?targets:undefined});return;
+     postMessage({result,score,checkpoint,targets:replay?targets:undefined});return;
     }
     if(data.start){session=(data.start.fit?LoomFit:LoomSearch).create(data.start);step();return}
     if(data.pause!==undefined){paused=data.pause;clearTimeout(timer);if(!paused)step()}
@@ -150,7 +158,7 @@ const LoomJobs=(()=>{
   if(item.job)return;
   designs=designs.filter(i=>i!==item);notify();
  }
- function launch(items,world,update,finish,replay=null){
+ function launch(items,world,update,finish,replay=null,sectors=1){
   if(!items.length||items.length>32)throw Error('投入は1〜32案を選択してください');
   const todo=items.map(item=>{
    const design=copy(current(item));
@@ -160,18 +168,23 @@ const LoomJobs=(()=>{
   });
   const out=[],w=worker();let ended=false;
   function stop(){ended=true;w.terminate()}
-  function send(){update(out.length,todo.length);w.postMessage({launch:{world,design:todo[out.length].design,replay}})}
+  function send(){update(out.length,todo.length);w.postMessage({launch:{world,design:todo[out.length].design,replay,sectors}})}
   function fail(msg){stop();finish(msg)}
   w.onmessage=({data})=>{
    if(ended)return;
    if(data.error){fail(data.error);return}
-   const entry={...todo[out.length],result:data.result,score:data.score,targets:data.targets,stage:replay?.stage??world};
+   const entry={...todo[out.length],result:data.result,score:data.score,checkpoint:data.checkpoint,targets:data.targets,stage:replay?.stage??world};
    out.push(entry);
    if(out.length<todo.length){send();return}
    stop();
    for(const test of out){
     const row=designs.find(a=>a.id===test.id);
-    if(row&&row.version===test.version)row.results[world]={passed:test.score.passed,ratio:test.score.ratio,valid:test.score.valid};
+    if(row&&row.version===test.version){
+      const brief=({passed,ratio,valid})=>({passed,ratio,valid});
+      const saved=brief(test.checkpoint?.score??test.score);
+      if(test.checkpoint)saved.full=brief(test.score);
+      row.results[world]=saved;
+     }
    }
    if(!replay)mark(world==='earth'?4:5);
    if(!replay&&items[0].id)notify();

@@ -17,6 +17,7 @@ def exercise(p, mobile):
     def deploy(button='#lmLaunch'):
         click(button)
         p.wait_for_selector('#lfOrbit')
+        click('#lfShort')
         p.locator('#lfScrub').press('End')
         p.wait_for_function("document.getElementById('lfOrbit').dataset.frame==='120'")
         return p.locator('#lfOrbit').evaluate('c=>({...c.dataset})')

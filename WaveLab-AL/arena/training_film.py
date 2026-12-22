@@ -51,6 +51,7 @@ def scenes(demo):
         demo.mark('Launch '+world)
         demo.press(target)
         until('!!document.querySelector("#lfScrub")')
+        p.click('#lfShort')
         scrub=p.locator('#lfScrub')
         press('#lfPlay',.3)
         current=int(scrub.input_value())

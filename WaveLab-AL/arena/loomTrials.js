@@ -32,7 +32,8 @@ function loomTrials(root,api){
   const r=item.runs[item.version-1];
   if(item.job)return '<div class="ltProgress" id="ltStat'+item.id+'"></div><progress max="1" value="0" id="ltBar'+item.id+'"></progress>';
   if(item.error)return '<span class="ltMiss">'+esc(item.error)+'</span>';
-  const marks=Object.entries(item.results).map(([world,v])=>'<span class="'+(v.passed?'ltWin':'ltMiss')+'">'+stages[world]+' '+(v.valid===false?'計算条件外':v.passed?'成功':'失敗')+'</span>');
+  const verdict=(label,v)=>'<span class="'+(v.passed?'ltWin':'ltMiss')+'">'+label+' '+(v.valid===false?'計算条件外':v.passed?'維持':'失敗')+'</span>';
+  const marks=Object.entries(item.results).map(([world,v])=>verdict(stages[world]+' 1/12周',v)+(v.full?'　'+verdict('1周',v.full):''));
   return (r?'<b>検証　'+r.before.passed+' → '+r.after.passed+' / '+r.after.total+'</b>':'未学習')+' '+marks.join('　');
  }
  function drawRows(force=false){
@@ -69,7 +70,7 @@ function loomTrials(root,api){
  function modelInfo(r){
   if(!r.fit)return '';
   const f=r.fit,rows=jobs.rows(r);
-  return '<div class="ltModel"><strong>試験データで姿勢学習</strong>'+
+  return '<div class="ltModel"><strong>試験データで姿勢学習</strong><small>学習の評価は1/12周です。投入後は1周の結果も確認しましょう。</small>'+
    '<div class="ltKpi"><span>今回の試験 <b>'+f.samples.toLocaleString('ja')+' 回</b></span><span>姿勢 <b>'+f.candidates+' 案</b></span><span>予測で選択 <b>'+f.guided+' 案</b></span></div>'+
    '<small>成功 '+f.passed+' 回・失敗 '+(f.samples-f.passed)+' 回を使用。学習済み '+f.priorSamples.toLocaleString('ja')+' 回分を引き継ぎ、累計 '+f.model.samples.toLocaleString('ja')+' 回。独立検証は学習対象外です。</small>'+
    (rows?'<button id="ltSamples">今回の試験データ CSV</button><small>このページを閉じる前に保存してください。モデルは版ごとに自動保存します。</small>':
@@ -168,10 +169,13 @@ function loomTrials(root,api){
   const config={sample,radius:r.radius,stage:r.stage};
   deploy(design.world,design,{name,config});
  }
- function deploy(world,draft=null,review=null){
+ function deploy(world,draft=null,review=null,solo=null){
   const direct=!!draft,report=area.hidden?api.hint:status;
   try{
-   const list=direct?[{id:0,version:0,name:review?.name??'編集中の設計',original:draft}]:selected();
+   const list=direct?[{id:0,version:0,name:review?.name??'編集中の設計',original:draft}]:solo?[solo]:selected();
+   // A full trajectory stores 1,441 snapshots per body. Keep very large
+   // batches on the short comparison, then expand each design on demand.
+   const sectors=review||list.reduce((n,item)=>n+jobs.current(item).points.length,0)>512?1:12;
    if(list.some(i=>i.job))throw Error('実行中の案を選択から外すか、完了を待ってください。');
    fleet.hidden=false;area.inert=root.inert=true;
    fleet.innerHTML='<div class="ltLaunching"><strong id="ltWork"></strong><button id="ltAbort">取り消す</button></div>';
@@ -188,12 +192,14 @@ function loomTrials(root,api){
       back:closeFleet,backLabel:'‹ 試験室へ',edit:()=>{closeFleet();back();api.edit(draft)}});
      return;
     }
-    offFleet=mountLoomFleet(fleet,{world,entries,direct,back:closeFleet,edit:entry=>{
+    offFleet=mountLoomFleet(fleet,{world,entries,direct,back:closeFleet,
+     single:i=>{closeFleet();deploy(world,null,null,list[i])},
+     edit:entry=>{
      closeFleet();if(!direct){back();api.edit(entry.design)}
     },learn:entry=>{
      closeFleet();fitNow(direct?draft:entry.design,direct?null:entry);
     }});
-   },review?.config);
+   },review?.config,sectors);
   }catch(e){closeFleet();report(e.message)}
  }
  function open(key=stage){
@@ -232,7 +238,7 @@ function loomTrials(root,api){
   '<small>検証は試行数に含みません。元の版を残して新しい版に保存します。</small>'+
   '<div class="ltRow"><strong>02　周回のお題</strong></div>'+
   '<div class="ltGroup"><button id="ltEarth">地球へ投入</button><button id="ltSun">太陽へ投入</button></div>'+
-  '<small>選んだ版を最大32案、姿勢誤差なしで比較。天体ごとに公転の1/12を計算します。太陽では紐の硬さを 0.1 nN/m に設定します。</small>'+
+  '<small>選んだ版を最大32案、姿勢誤差なしで比較。1/12周の学習判定に続いて1周まで観察します。合計512体を超える場合は1/12周を比較後、選択案ごとに1周を計算できます。太陽では紐の硬さを 0.1 nN/m に設定します。</small>'+
   '<div class="ltGroup"><button id="ltExport">選択案の学習記録 JSON</button></div></div></div>'+
   '<div id="ltNote" role="status"></div>';
  function methodHint(){
