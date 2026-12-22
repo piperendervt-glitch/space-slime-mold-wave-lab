@@ -22,12 +22,12 @@ def build():
     archive = bench['best']
     transfer = {k:bench[k] for k in ('h','history','start','c')}
     assert len(archive)==512 and all(0<=v<=1 for v in archive)
-    parts = dict(css='\n'.join(read(ROOT/s) for s in ('game.css','voyage.css','inspector.css','loom.css','loomTrials.css','loomFleet.css','loomGuide.css')),
+    parts = dict(css='\n'.join(read(ROOT/s) for s in ('game.css','voyage.css','inspector.css','loom.css','loomTrials.css','loomFleet.css','loomDiagnosis.css','loomGuide.css')),
                  passive=json.dumps(json.loads(read(ROOT/'passive.json')),separators=(',',':')),
                  transfer=json.dumps(transfer,separators=(',',':')), three='/*\n'+read(STUDIO/'LICENSE-Three.txt')+'\n*/\n'+
                  read(ROOT.parent/'legacy/WaveLab/three.min.js'), physics=read(STUDIO/'physics.js'),
                  plate=read(CLAY/'plate.js'), sculpt=payload, legacy=json.dumps(archive,separators=(',',':')))
-    for key in ('model','school','world','deck','orbital','cosmos','inspector','chronicle','voyage','gradient','tether','traces','bundle','strings','loomModel','loomPhysics','loomView','loomSearch','loomJobs','loomGuide','loomFleet','loomTrials','loom','formationSense','game'):
+    for key in ('model','school','world','deck','orbital','cosmos','inspector','chronicle','voyage','gradient','tether','traces','bundle','strings','loomModel','loomPhysics','loomView','loomSearch','loomFit','loomForces','loomJobs','loomGuide','loomDiagnosis','loomFleet','loomTrials','loom','formationSense','game'):
         parts[key] = read(ROOT/(key+'.js'))
     for key, source in parts.items():
         tag = '__'+key.upper()+'__'

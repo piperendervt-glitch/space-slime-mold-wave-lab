@@ -34,8 +34,8 @@ function mountLoomFleet(root,input){
   return {valid:score.valid!==false,series,failedAt,tolerance,radius,span:Math.max(r.maxRadius*2.27,1e-6)};
  });
  root.innerHTML='<section class="lfFleet">'+
-  '<div class="lfHeader"><button id="lfBack">‹ 戻る</button><strong>一斉周回</strong><span class="lfWorld">'+(sun?'太陽　1 au':'地球　高度 550 km')+'</span>'+
-   '<span class="lfRun">独立試験　1/12 周</span><button id="lfHelp" aria-expanded="false">判定条件</button></div>'+
+  '<div class="lfHeader"><button id="lfBack">'+(input.direct?'‹ 設計へ':'‹ 戻る')+'</button><strong>'+(input.direct?'周回試験':'一斉周回')+'</strong><span class="lfWorld">'+(sun?'太陽　1 au':'地球　高度 550 km')+'</span>'+
+   '<span class="lfRun">独立試験　1/12 周</span><button id="lfDiagnose" aria-haspopup="dialog">力の分析</button><button id="lfHelp" aria-expanded="false">判定条件</button></div>'+
   '<div class="lfBody"><div class="lfStage">'+
    '<canvas id="lfOrbit" aria-label="周回中の設計を選択。ドラッグで視点変更"></canvas>'+
    '<button id="lfCount" aria-haspopup="dialog" aria-controls="lfCompare"></button><button id="lfHome" aria-label="全体図の視点を戻す">⟲</button>'+
@@ -91,6 +91,8 @@ function mountLoomFleet(root,input){
   $('Scrub').value=frame;
   $('Scrub').setAttribute('aria-valuetext',time(f.time));
   $('Status').textContent=state;
+  $('Diagnose').textContent=state==='失敗'?'失敗の原因':'力の分析';
+  $('Diagnose').classList.toggle('lfFailed',state==='失敗');
   $('Status').style.color=!c.valid?gold:state==='失敗'?bad:mint;
   $('Reason').textContent=!c.valid?'近似範囲・軌道・数値精度を確認':state==='失敗'?(s.worst>c.tolerance?s.strain>limit.strain?'位置・伸び率超過':'位置ずれ超過':'伸び率超過')+'　'+time(e.result.frames[c.failedAt].time)+' 時点':
     frame===end?'両条件を維持':'現在 '+length(s.delta)+' のずれ';
@@ -136,6 +138,24 @@ function mountLoomFleet(root,input){
  $('Home').onclick=()=>{camera.yaw=0;camera.tilt=.81;layout()};
  $('Play').onclick=play;$('Reset').onclick=()=>seek(0);
  $('Scrub').oninput=e=>seek(+e.target.value);
+ let disposeDetail=null;
+ $('Diagnose').onclick=()=>{
+  if(disposeDetail)return;
+  playing=false;refresh();
+  const container=document.createElement('section');
+  const siblings=Array.from(dom.children);
+  for(const c of siblings)c.inert=true;
+  dom.append(container);
+  disposeDetail=mountLoomDiagnosis(container,{
+   entry:entries[index],frame,speed:$('Speed').value,
+   edit:()=>edit(entries[index]),learn:input.learn?()=>input.learn(entries[index]):null,
+   back:(at,speed)=>{
+    disposeDetail();disposeDetail=null;
+    for(const c of siblings)c.inert=false;
+    $('Speed').value=speed;seek(at);$('Diagnose').focus();
+   }
+  });
+ };
  function compare(){
   $('At').textContent=time(sample.frames[frame].time)+' までの最大値　／　許容値を 100% として比較';
   const rows=$('Rows');rows.replaceChildren();
@@ -375,6 +395,6 @@ function mountLoomFleet(root,input){
  return ()=>{
   if(disposed)return;
   disposed=true;cancelAnimationFrame(raf);observer.disconnect();
-  dom.remove();viewer.dispose();
+  disposeDetail?.();dom.remove();viewer.dispose();
  };
 }

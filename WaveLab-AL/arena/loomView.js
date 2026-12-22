@@ -281,9 +281,9 @@ function loomView(canvas,callbacks){
   for(const [index,[a,b]] of edges.entries()){
    const amount=peak?Math.sqrt(Math.abs(tensions[index])/peak):0;
    const hot=cursor?.edge===index;
-   const color=hot?(tool==='cut'?red:pale):loaded?(tensions[index]<0?purple:muted.clone().lerp(high,amount)):
+   const color=opts.highlight===index?red:hot?(tool==='cut'?red:pale):loaded?(tensions[index]<0?purple:muted.clone().lerp(high,amount)):
     index===0?firstCable:low;
-   const half=(hot?2.4:loaded ? .80+amount*.94 : index===0?1.5:1.12)*px;
+   const half=(opts.highlight===index?2.6:hot?2.4:loaded ? .80+amount*.94 : index===0?1.5:1.12)*px;
    stick(links,index,pts[a],pts[b],half,color);
   }
   for(const [n,p] of pts.entries()){
@@ -294,16 +294,19 @@ function loomView(canvas,callbacks){
   }
   let maximum=0;
   if(accels)for(const f of accels)maximum=Math.max(maximum,Math.hypot(...f));
+  const tone=opts.vectorColor?rgb(opts.vectorColor):amber;
+  const size=opts.vectorColor?Math.min(132,Math.min(width,height)*.17):Math.min(62,height*.15);
+  if(opts.vectorMax>0)maximum=opts.vectorMax;
   const stem=shafts(maximum?pts.length:0),cone=tips(maximum?pts.length:0);
   let arrows=0;
   if(maximum>0)for(const [n,f] of accels.entries()){
    const d=V(...f),mag=d.length();if(!mag||!pts[n])continue;
    d.normalize();
-   const base=pts[n],length=mag/maximum*Math.min(62,height*.15)*px;
+   const base=pts[n],length=mag/maximum*size*px;
    if(length<r+px*2)continue;
-   const tip=Math.min(length*.3,px*7),mid=base.clone().addScaledVector(d,length-tip);
-   stick(stem,arrows,base,mid,px*.95,amber);
-   stick(cone,arrows++,mid,base.clone().addScaledVector(d,length),tip*.42,amber);
+   const tip=Math.min(length*.3,px*(opts.vectorColor?11:7)),mid=base.clone().addScaledVector(d,length-tip);
+   stick(stem,arrows,base,mid,px*(opts.vectorColor?(n===selected?2.3:1.6):.95),tone);
+   stick(cone,arrows++,mid,base.clone().addScaledVector(d,length),tip*.42,tone);
   }
   cone.count=stem.count=arrows;
   let count=0;
@@ -320,7 +323,7 @@ function loomView(canvas,callbacks){
    ring(pts[a].clone().lerp(pts[b],.5),aqua);
   }
   const curr=gesture?.moving?pts[gesture.node]:cursor?.node>=0?pts[cursor.node]:pts[selected];
-  if(curr){
+  if(curr&&!opts.playback){
    const other=curr.clone().setComponent(k,slice*unit);
    if(curr.distanceTo(other)>r)for(let a=0;a<10;a++){
     drop.push(...curr.clone().lerp(other,a/10).toArray(),...curr.clone().lerp(other,a/10+.06).toArray());
@@ -341,6 +344,9 @@ function loomView(canvas,callbacks){
   markers.material.uniforms.size.value=dpi*(radius+6)*3.6;
   markers.visible=count>0;markerGeo.setDrawRange(0,count);markPoints.needsUpdate=markColors.needsUpdate=true;
   renderer.clear();renderer.render(scene,camera);
+  callbacks.overlay?.({width,height,dpi,size,locations:pts.map(screen),
+   point:p=>screen(V(...p).multiplyScalar(unit)),
+   vector:v=>[V(...v).dot(right),-V(...v).dot(up)]});
  }
  function request(){
   if(!raf&&!disconnected)raf=requestAnimationFrame(()=>{raf=0;draw()});
@@ -405,7 +411,8 @@ function loomView(canvas,callbacks){
  listen('pointermove',e=>{
   const p=position(e),[x,y]=p;
   if(!pointers.has(e.pointerId)){
-   if(gesture||pinch||opts.playback||e.pointerType==='touch')return;
+   if(gesture||pinch||e.pointerType==='touch')return;
+   if(opts.playback){if(callbacks.inspect)cursor(hit(x,y).node>=0?'pointer':null);return}
    hover=p;
    const h=hit(x,y);
    cursor(h.node>=0&&opts.tool==='move'?'grab':h.node>=0||h.edge>=0?'pointer':null);
@@ -443,7 +450,11 @@ function loomView(canvas,callbacks){
   if(pinch){pinch=pointers.size>0;return}
   if(!g)return;
   if(g.moving){endMove(g,p,cancelled);return}
-  if(g.dragging||cancelled||opts.playback||g.action==='pan'||g.action==='orbit')return;
+  if(g.dragging||cancelled||g.action==='pan')return;
+  if(opts.playback||g.action==='orbit'){
+   if(g.node>=0)callbacks.inspect?.(g.node);
+   return;
+  }
   if(g.node>=0)callbacks.node?.(g.node);
   else if(g.edge>=0)callbacks.edge?.(g.edge);
   else if(g.action==='add'){

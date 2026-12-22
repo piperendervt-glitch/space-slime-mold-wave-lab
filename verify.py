@@ -60,6 +60,9 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
     call(arena, 'node', 'loomModel.test.cjs')
     call(arena, 'node', 'loomPhysics.test.cjs', '--check')
     call(arena, 'node', 'loomSearch.test.cjs', '--check')
+    call(arena, 'node', 'loomForces.test.cjs')
+    call(arena, 'node', 'loomFit.test.cjs', '--check')
+    call(arena, 'node', 'starHoldout.cjs', '--check')
     call(arena, 'node', 'experiments.cjs', '--check')
     call(arena, 'node', 'school.test.cjs', '--check')
     for test in ('orbital.test.cjs', 'passive.cjs', 'traces.test.cjs', 'gradient.test.cjs',
@@ -152,6 +155,7 @@ with tempfile.TemporaryDirectory(prefix='wave-lab-') as tmp:
         call(arena,sys.executable,'qa_loom.py')
         call(arena,sys.executable,'qa_trials.py')
         call(arena,sys.executable,'qa_fleet.py')
+        call(arena,sys.executable,'qa_diagnosis.py')
         call(adaptive,sys.executable,'qa.py')
         call(adaptive,sys.executable,'studio_qa.py')
         call(assembly,sys.executable,'qa.py')

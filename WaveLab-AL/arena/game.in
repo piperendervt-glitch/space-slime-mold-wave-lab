@@ -43,8 +43,11 @@
 <script id="loomPhysics">__LOOMPHYSICS__</script>
 <script>__LOOMVIEW__</script>
 <script id="loomSearch">__LOOMSEARCH__</script>
+<script id="loomFit">__LOOMFIT__</script>
+<script>__LOOMFORCES__</script>
 <script>__LOOMJOBS__</script>
 <script>__LOOMGUIDE__</script>
+<script>__LOOMDIAGNOSIS__</script>
 <script>__LOOMFLEET__</script>
 <script>__LOOMTRIALS__</script>
 <script>__LOOM__</script>

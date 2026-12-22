@@ -183,6 +183,6 @@ function create({design,stage='basic',seed=603,trials=60,holdout=16,deform=false
  }
  return {step,result,total};
 }
-return {limits,score,perturb,create};
+return {limits,score,perturb,create,prepare,trial,aggregate,random,launch};
 })();
 if(typeof module!=='undefined')module.exports=LoomSearch;

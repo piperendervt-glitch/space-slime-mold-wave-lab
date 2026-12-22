@@ -6,6 +6,12 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 紐の再投入と失敗の分析
+
+「紐の設計室」で形を直したら、左下の「地球へ投入」で編集したままの姿勢を試せます。再学習は不要です。「失敗の原因」で最初の超過と各個体の力を調べ、「この形で学習」から3,000回の飛行データを使って初期姿勢を学習できます。判定対象は1/12周の間の配置と紐の伸びです。
+
+[約74秒の操作動画](WaveLab-AL/arena/LUNA60-Forces-iPhone.mp4)　·　[7体の再現手順](WaveLab-AL/arena/training.md)　·　[力の内訳](WaveLab-AL/arena/loomForces.md)　·　[姿勢の学習](WaveLab-AL/arena/loomFit.md)
+
 ## 紐の試験室　複数の設計を学習し、地球と太陽で比較する
 
 [ゲーム単体版](WaveLab-AL/arena/LUNA60-Arena.html) ／ [6段階のガイド](WaveLab-AL/arena/training.md) ／ [約78秒の操作動画](WaveLab-AL/arena/LUNA60-Training-iPhone.mp4) ／ [計算条件と失敗例](WaveLab-AL/arena/loomSearch.md)
@@ -16,7 +22,7 @@ GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Stud
 
 [ゲーム単体版](WaveLab-AL/arena/LUNA60-Arena.html) ／ [約75秒の縦動画](WaveLab-AL/arena/LUNA60-Loom-iPhone.mp4) ／ [設計室の操作](WaveLab-AL/arena/loom.md) ／ [運動方程式・失敗例](WaveLab-AL/arena/loomPhysics.md)
 
-「光の実験場」→「紐の設計室」。白紙から個体をつなぐか、直線・三角形・四角形・円形・立方体を編集できます。「全体の姿勢」で軌道に対する向きを変え、「周回実験」で張力やたるみを比較します。地球と太陽の基準円軌道に沿う視点で、公転周期の 1/12 を計算します。
+「光の実験場」→「紐の設計室」。白紙から個体をつなぐか、直線・三角形・四角形・円形・立方体を編集できます。「全体の姿勢」で軌道に対する向きを変え、「張力を見る」で張力やたるみを比較します。地球と太陽の基準円軌道に沿う視点で、公転周期の 1/12 を計算します。
 
 ## 紐の群れと軌道のずれ
 

@@ -75,3 +75,31 @@
  #lt .ltName svg{width:30px;height:30px}
  #lt .ltActions select,#lt .ltActions button{padding:4px 6px}
 }
+
+/* Keep the latest geometry and the queued versions as distinct actions. */
+#lm #lmLaunch{font-size:14px;font-weight:700;padding:9px 17px}
+#lm:not(.lmLive) #lmPlay{font-size:12px;min-width:0}
+#lm #lmJudgeLive{margin:14px 0 0 6px}
+#lmTraining{border-top:1px solid var(--stroke);margin-top:16px;padding-top:14px}
+#lm #lmFit{width:100%;border-color:#51dccc6b;background:#1141427a;color:#88ffea}
+#lmTraining small{display:block;margin-top:6px}
+#ltHint{color:#92dacc;line-height:1.55}
+#lt .ltControls #ltMethod{width:64%}
+#lt .ltModel{padding:12px 14px;margin-top:12px;background:#0b2530;border-left:2px solid var(--sea);border-radius:5px 10px 10px 5px}
+#lt .ltModel strong{color:var(--sea)}
+#lt .ltModel button{margin:10px 0 5px;color:var(--sea)}
+#lt .ltModel small{display:block}
+@media(max-width:820px),(max-height:590px){
+ #lm #lmLaunch{font-size:12px;padding:7px 10px}
+ #lm:not(.lmLive) #lmPlay{font-size:11px}
+ #lmTraining{margin-top:6px;padding-top:8px}
+}
+@media(max-width:410px){
+ #lm footer{gap:4px}
+ #lm:not(.lmLive) footer button{font-size:11px;padding:8px 5px;min-width:0}
+ #lm #lmLaunch{padding:8px 7px;font-size:11px}
+}
+@media(max-width:350px){
+ #lm:not(.lmLive) footer button,#lm #lmLaunch,#lm:not(.lmLive) #lmPlay{font-size:10px;padding:8px 3px}
+ #lm footer{gap:3px}
+}

@@ -41,9 +41,10 @@ function mountLoom(root,back,initial){
   '<div id="lmSetup"><label>1目盛の長さ '+select('Unit',{1:'1 m',10:'10 m',100:'100 m',1000:'1 km',10000:'10 km',100000:'100 km',1000000:'1,000 km'})+'</label>'+
   '<label>紐のばね定数 '+select('K',{0:'天体ごとの初期値','1e-6':'1 µN/m','1e-8':'10 nN/m','1e-10':'0.1 nN/m'})+'</label>'+
   '<label><input id="lmForces" type="checkbox"> 初期の相対加速度を表示</label><small id="lmConditions"></small>'+
-  '<small>円軌道に沿って回る座標で静止から開始。1体10 g。紐は質量ゼロで伸びたときだけ引きます。光圧・衝突・切断・姿勢制御は含みません。</small></div></section>'+
-  '<section id="lmResult" hidden><strong>自由に飛ばした結果</strong><div id="lmStats"></div><small id="lmWarning"></small><button id="lmCsv">軌跡・張力 CSV</button></section></aside></main>'+
-  '<footer><button class="ok" id="lmPlay">▶ 周回実験</button><button id="lmStop" hidden>編集へ</button><button id="lmQueueAdd">試験に追加</button><button id="lmTrials">試験室</button><span id="lmStatus"></span><select id="lmSpeed" aria-label="再生倍率" hidden><option value="0.25">¼×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><input aria-label="時刻" type="range" min="0" max="1000" id="lmScrub" hidden><span id="lmTime"></span></footer>'+
+  '<small>円軌道に沿って回る座標で静止から開始。1体10 g。紐は質量ゼロで伸びたときだけ引きます。光圧・衝突・切断・姿勢制御は含みません。</small></div>'+
+  '<section id="lmTraining"><button id="lmFit">この形で学習設定へ　→</button><small>3,000回の試験データから姿勢を学習。今の形をそのまま試すなら、左下から学習なしで投入できます。</small></section></section>'+
+  '<section id="lmResult" hidden><strong>自由に飛ばした結果</strong><div id="lmStats"></div><small id="lmWarning"></small><button id="lmCsv">軌跡・張力 CSV</button><button id="lmJudgeLive" class="ok">この設計で判定・力を分析</button></section></aside></main>'+
+  '<footer><button class="ok" id="lmLaunch" title="現在の設計を学習せずに判定">地球へ投入</button><button id="lmPlay">張力を見る</button><button id="lmStop" hidden>編集へ</button><button id="lmQueueAdd">試験に追加</button><button id="lmTrials">試験室</button><span id="lmStatus"></span><select id="lmSpeed" aria-label="再生倍率" hidden><option value="0.25">¼×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><input aria-label="時刻" type="range" min="0" max="1000" id="lmScrub" hidden><span id="lmTime"></span></footer>'+
   '<section id="lmLibrary" hidden><div><strong>設計の保存</strong><p>形状・接続・姿勢・実験条件をこのブラウザーに自動保存します。複数の案を残したり、別の端末で使う場合は JSON に書き出せます。</p>'+
   '<div class="lmActions"><button id="lmOut">JSON 書出</button><button id="lmIn">JSON 読込</button><button id="lmDone">閉じる</button></div><input id="lmInput" type="file" accept=".json,application/json" hidden><small id="lmMsg"></small></div></section>';
  let d=M.shape(),tool='move',selected=-1,anchor=-1,panel='angles',plane='xz',slice=0;
@@ -99,7 +100,8 @@ function mountLoom(root,back,initial){
   alignButton('face').hidden=line;
   alignButton('radial').hidden=!line;
   $('lmAttitude').textContent=geom.kind==='empty'?'2体以上を置いてください':
-   (line?'直線と進行方向':(geom.kind==='plane'?'配置面':'設計時の基準面 XZ')+'と軌道面')+'の角度　'+angle.toFixed(1)+'°';
+   (line?'直線と進行方向':(geom.kind==='plane'?'配置面':'設計時の基準面 XZ')+'と軌道面')+'の角度　'+angle.toFixed(1)+'°'+
+   (geom.kind!=='plane'?'':match==='upright'?'　XY 面・進行方向を含む':match==='face'?'　YZ 面・進行方向に直角':match==='flat'?'　XZ 面':'');
   for(const k of ['Angles','Nodes','Setup'])$('lm'+k).hidden=k.toLowerCase()!==panel;
   $('lmCounts').textContent=d.points.length+' 体　'+d.edges.length+' 区間';
   $('lmMeters').textContent='紐の全長 '+dist(g.total*d.scale);
@@ -107,6 +109,9 @@ function mountLoom(root,back,initial){
   $('lmStatus').textContent=g.parts+' 組　'+(g.isolated?'未接続 '+g.isolated+' 体':'合計 '+num(d.points.length*10)+' g');
   $('lmUndo').disabled=!hist.length;$('lmRedo').disabled=!future.length;
   $('lmPlay').disabled=d.points.length<2;
+  $('lmLaunch').textContent='▶ '+(d.world==='sun'?'太陽':'地球')+'へ投入';
+  $('lmLaunch').disabled=$('lmFit').disabled=!d.edges.length;
+  $('lmJudgeLive').disabled=!d.edges.length;
   $('lmDelete').disabled=$('lmSet').disabled=selected<0;
   $('lmBreak').disabled=anchor<0;$('lmSplit').disabled=!d.edges.length;
   $('lmSet').textContent=selected<0?'選択点を移動':'#'+(selected+1)+' を移動';
@@ -262,14 +267,14 @@ function mountLoom(root,back,initial){
  const stat=(title,v)=>'<div class="def"><span>'+title+'</span><b>'+v+'</b></div>';
  function layout(){
   for(const id of ['lmEditor','lmTools','lmUndoTools'])$(id).hidden=live;
-  $('lmQueueAdd').hidden=$('lmTrials').hidden=$('lmGuide').hidden=live;
+  $('lmLaunch').hidden=$('lmQueueAdd').hidden=$('lmTrials').hidden=$('lmGuide').hidden=live;
   $('lmFile').disabled=$('lmWorld').disabled=live;
   $('lmStatus').hidden=live;$('lmTime').hidden=!live;
   $('lmStop').hidden=$('lmResult').hidden=!live;
   $('lmScrub').hidden=$('lmSpeed').hidden=!run;
   $('lmCsv').disabled=!run;
   $('lmPlay').disabled=live&&!run;
-  $('lmPlay').textContent=!live?'▶ 周回実験':!run?'計算中…':playing?'Ⅱ 一時停止':'▶ 再生';
+  $('lmPlay').textContent=!live?'張力を見る':!run?'計算中…':playing?'Ⅱ 一時停止':'▶ 再生';
   root.classList.toggle('lmLive',live);
   temporary='';guide();
  }
@@ -334,6 +339,7 @@ function mountLoom(root,back,initial){
  }
  click('lmPlay',()=>{if(run)toggle();else if(!live)experiment()});
  click('lmStop',stop);
+ click('lmJudgeLive',()=>{stop();$('lmLaunch').click()});
  $('lmScrub').oninput=e=>{pause();layout();seek(Math.round(e.target.value*(run.frames.length-1)/1000))};
  click('lmCsv',()=>{
   const lines=['t_s,body,x_m,y_m,z_m,edge_from,edge_to,tension_N'];
@@ -368,7 +374,7 @@ function mountLoom(root,back,initial){
   },
   edit:shape=>{
    edit(()=>{d=copy(shape);resetSelection();setSpan();tool='move';panel='angles';plane='xz';slice=0},false);
-   view.view('reset');hint('選んだ版を複製しました。元の記録は試験室に残ります');
+   view.view('reset');hint('修正後は左下の「'+(d.world==='earth'?'地球':'太陽')+'へ投入」で再試験できます');
   }
  });
  document.addEventListener('keydown',key,true);

@@ -4,6 +4,9 @@ const LoomJobs=(()=>{
  'use strict';
  const key='luna60-loom-trials-v1',copy=o=>JSON.parse(JSON.stringify(o));
  const listeners=new Set(),workers=new Map();
+ // Raw trials are available to export while this page is open. Keep them
+ // separate from version history so the browser's storage quota isn't exhausted.
+ const datasets=new WeakMap();
  let designs=[],serial=0,progress=[false,false,false,false,false,false],paused=false,volatile=false;
  const capacity=Math.min(2,Math.max(1,(navigator.hardwareConcurrency||2)-1));
  const current=item=>item.version===0?item.original:item.runs[item.version-1].design;
@@ -44,7 +47,7 @@ const LoomJobs=(()=>{
   designs.push(item);progress[2]=true;notify();return item;
  }
  function worker(){
-  const source=['physics','loomModel','loomPhysics','loomSearch'].map(id=>document.getElementById(id).textContent).join('\n');
+  const source=['physics','loomModel','loomPhysics','loomSearch','loomFit'].map(id=>document.getElementById(id).textContent).join('\n');
   const code=`
   let session,paused=false,timer;
   const fail=e=>postMessage({error:e.message||'試験に失敗しました'});
@@ -53,7 +56,7 @@ const LoomJobs=(()=>{
    try{
     const start=performance.now();let p;
     do{p=session.step()}while(!p.done&&performance.now()-start<50);
-    if(p.done)postMessage({result:session.result()});
+    if(p.done)postMessage({result:session.result(),rows:session.rows?.()});
     else{postMessage({progress:p});timer=setTimeout(step,0)}
    }catch(e){fail(e)}
   }
@@ -61,14 +64,24 @@ const LoomJobs=(()=>{
    try{
     const data=e.data;
     if(data.launch){
-     const {world,design}=data.launch;
-     const props=LoomModel.physical(design),result=LoomPhysics.run(props);
-     const score=LoomSearch.score(result,props.points,world);
+     const {world,design,replay}=data.launch;
+     const props=LoomModel.physical(design),targets=props.points;
+     if(replay)props.points=LoomSearch.perturb(targets,replay.sample);
+     const result=LoomPhysics.run(props);
+     const score=LoomSearch.score(result,targets,replay?.stage??world,replay?.radius);
+     if(replay&&Math.abs(score.ratio-replay.sample.ratio)>1e-7*Math.max(1,score.ratio))
+      throw Error('保存した試験値と再計算が一致しません。学習条件を確認してください。');
      // Fleet uses the saved positions, not an interpolated force model.
-     for(const f of result.frames){f.peakStrain=f.peakTensions.reduce((m,v,k)=>Math.max(m,v/(result.stiffness*result.restLengths[k])),0);delete f.velocities;delete f.peakTensions}
-     postMessage({result,score});return;
+     for(const f of result.frames){
+      f.peakStrain=0;f.peakEdge=-1;
+      for(let k=0;k<f.peakTensions.length;k++){
+       const ratio=f.peakTensions[k]/(result.stiffness*result.restLengths[k]);
+       if(ratio>f.peakStrain){f.peakStrain=ratio;f.peakEdge=k}
+      }
+     }
+     postMessage({result,score,targets:replay?targets:undefined});return;
     }
-    if(data.start){session=LoomSearch.create(data.start);step();return}
+    if(data.start){session=(data.start.fit?LoomFit:LoomSearch).create(data.start);step();return}
     if(data.pause!==undefined){paused=data.pause;clearTimeout(timer);if(!paused)step()}
    }catch(e){fail(e)}
   };`;
@@ -92,13 +105,18 @@ const LoomJobs=(()=>{
    const thread=worker();workers.set(item.id,thread);job.state='active';
    thread.onmessage=({data})=>{
     if(item.job!==job)return;
-    if(data.error||data.result){finish(data.error,data.result);return}
+    if(data.error||data.result){
+     if(data.result&&data.rows)datasets.set(data.result,data.rows);
+     finish(data.error,data.result);return
+    }
     const {completed,total,best}=data.progress;
     job.completed=completed;job.total=total;job.best=Number.isFinite(best)?best:null;
     notify(false);
    };
    thread.onerror=e=>{e.preventDefault();if(item.job===job)finish(e.message||'ワーカーを起動できません')};
-   thread.postMessage({start:{...job.settings,design:current(item)}});
+   const previous=item.runs[job.parent-1];
+   const prior=job.settings.fit&&previous?.stage===job.settings.stage?previous.fit?.model:undefined;
+   thread.postMessage({start:{...job.settings,design:current(item),prior}});
   }catch(e){finish(e.message)}
  }
  function pump(){
@@ -132,7 +150,7 @@ const LoomJobs=(()=>{
   if(item.job)return;
   designs=designs.filter(i=>i!==item);notify();
  }
- function launch(items,world,update,finish){
+ function launch(items,world,update,finish,replay=null){
   if(!items.length||items.length>32)throw Error('投入は1〜32案を選択してください');
   const todo=items.map(item=>{
    const design=copy(current(item));
@@ -142,12 +160,12 @@ const LoomJobs=(()=>{
   });
   const out=[],w=worker();let ended=false;
   function stop(){ended=true;w.terminate()}
-  function send(){update(out.length,todo.length);w.postMessage({launch:{world,design:todo[out.length].design}})}
+  function send(){update(out.length,todo.length);w.postMessage({launch:{world,design:todo[out.length].design,replay}})}
   function fail(msg){stop();finish(msg)}
   w.onmessage=({data})=>{
    if(ended)return;
    if(data.error){fail(data.error);return}
-   const entry={...todo[out.length],result:data.result,score:data.score};
+   const entry={...todo[out.length],result:data.result,score:data.score,targets:data.targets,stage:replay?.stage??world};
    out.push(entry);
    if(out.length<todo.length){send();return}
    stop();
@@ -155,13 +173,15 @@ const LoomJobs=(()=>{
     const row=designs.find(a=>a.id===test.id);
     if(row&&row.version===test.version)row.results[world]={passed:test.score.passed,ratio:test.score.ratio,valid:test.score.valid};
    }
-   progress[world==='earth'?4:5]=true;notify();finish(null,out);
+   if(!replay)mark(world==='earth'?4:5);
+   if(!replay&&items[0].id)notify();
+   finish(null,out);
   };
   w.onerror=e=>{e.preventDefault();fail(e.message||'軌道計算を開始できません')};
   send();return stop;
  }
  load();
- return {mark,add,enqueue,remove,cancel,launch,current,notify,pause,
+ return {mark,add,enqueue,remove,cancel,launch,current,notify,pause,rows:run=>datasets.get(run),
   subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)},
   get state(){return {designs,progress,paused,capacity,volatile}}};
 })();
