@@ -1,0 +1,337 @@
+[
+ {
+  "id": "s01",
+  "shot": "hero",
+  "en": "Imagine a tiny sail circling the Moon. If something knocks it off balance, could the sail itself feel which way it's leaning, and steady itself?",
+  "ja": "月のまわりを飛ぶ、小さな帆を想像してみてください。何かの拍子に傾いたとき、帆そのものが傾きに気づいて、自分で姿勢を戻せるでしょうか。",
+  "chapter": [
+   "光で姿勢を戻せるか",
+   "Can light steady a sail?"
+  ]
+ },
+ {
+  "id": "s02",
+  "shot": "orbit",
+  "ja": "ここは、月面からおよそ100キロ上空。これから見るのは、コンピューターの中に作った月と、そのまわりを回る実験用の帆です。",
+  "en": "We’re about a hundred kilometers above the lunar surface. The Moon, the orbit, and the experimental sail you see here are all part of a computer simulation."
+ },
+ {
+  "id": "s03",
+  "shot": "body",
+  "ja": "私たちはこの研究を、宇宙モジホコリと呼んでいます。生き物のように、体のつくりそのものが、周りの変化を感じて動く。その仕組みを探しています。",
+  "en": "We call this project Space Slime Mold. We’re exploring an idea inspired by living things. Could the structure of a body sense changes around it and respond through its own movement?",
+  "ja_read": "私たちはこの研究を、うちゅうモジホコリと呼んでいます。生き物のように、体のつくりそのものが、周りの変化を感じて動く。その仕組みを探しています。"
+ },
+ {
+  "id": "s04",
+  "shot": "light",
+  "ja": "そもそも、風の吹かない宇宙で、何が帆を押すのでしょう。答えは光です。光は、物に吸収されると、進んできた向きに、ほんのわずかな力を伝えます。",
+  "en": "Out in space, there’s no breeze to fill a sail. So what gives it a push? Light does. When a surface absorbs light, it receives a tiny push in the direction the light was traveling.",
+  "chapter": [
+   "光が押す場所",
+   "Where light pushes"
+  ]
+ },
+ {
+  "id": "s05",
+  "shot": "door",
+  "ja": "ここで、同じ力でドアを押してみましょう。ちょうつがいのすぐそばでは、ほとんど動きません。ところが、取っ手の近くを押すと、ずっと回りやすくなります。",
+  "en": "Think about opening a door. Push close to the hinges, and the door barely moves. Now push just as hard near the handle. The door swings much more easily."
+ },
+ {
+  "id": "s06",
+  "shot": "balance",
+  "ja": "同じことが、帆にも起きます。右側で多くの光を受ければ、右側が強く押されます。左側で多く受ければ、回ろうとする向きが逆になります。",
+  "en": "The sail works on the same principle. Let the right side absorb more light, and that side gets a stronger push. Move the extra push to the left, and the sail tends to turn the other way."
+ },
+ {
+  "id": "s07",
+  "shot": "explode",
+  "ja": "今回の帆は、一辺がおよそ5センチ。中央には、光を反射する小さな鱗があります。その後ろ、重心から24ミリ離れた場所に、光を受ける網を置きました。",
+  "en": "Our sail is about five centimeters across. In the middle are tiny reflective scales. Behind them, twenty-four millimeters from the center of mass, sits a mesh that catches sunlight.",
+  "chapter": [
+   "受光網の中へ",
+   "Inside the mesh"
+  ]
+ },
+ {
+  "id": "s08",
+  "shot": "mesh",
+  "ja": "注目してほしいのは、網の四つの辺です。それぞれに、光の向きを感じる仕組みがあります。まず、この一か所を拡大してみましょう。",
+  "en": "Look at the four edges of the mesh. Each one carries a device that responds to the direction of incoming light. Let’s zoom in on just one of them."
+ },
+ {
+  "id": "s09",
+  "shot": "unit",
+  "ja": "上にある板には、幅0.3ミリの小さな穴が開いています。その下には、光を吸収して温まる、二つの受光部が並んでいます。",
+  "en": "There’s an opening in the top plate, just three tenths of a millimeter wide. Beneath it sit two patches, side by side. Both warm up when they absorb light."
+ },
+ {
+  "id": "s10",
+  "shot": "split",
+  "ja": "真上から照らすと、光は左右に半分ずつ届きます。ここで光を、ほんの1度だけ傾けます。すると、光の当たる場所が、わずかに右へずれます。",
+  "en": "Shine light straight down, and each patch gets half. Now tilt the beam by just one degree. See how the patch of light slides a little to the right?",
+  "chapter": [
+   "たった1度の差",
+   "A single degree"
+  ],
+  "ja_read": "まうえから照らすと、光は左右に半分ずつ届きます。ここで光を、ほんの1度だけ傾けます。すると、光の当たる場所が、わずかに右へずれます。"
+ },
+ {
+  "id": "s11",
+  "shot": "slit",
+  "ja": "計算では、右側におよそ57パーセント、左側に43パーセントの光が届きました。光の向きの違いが、左右の明るさの違いに変わったのです。",
+  "en": "In the model, the right side now gets about fifty-seven percent of the light, and the left gets forty-three percent. A small change in direction has become a difference in brightness."
+ },
+ {
+  "id": "s12",
+  "shot": "warm",
+  "ja": "そのまま照らし続けると、光を多く吸収した側が、もう一方よりおよそ17度、高くなります。次は、この温度の差を、動きに変えます。",
+  "en": "Keep the light at that angle, and the brighter side eventually gets about seventeen degrees Celsius warmer than its neighbor. Now we need a way to turn that difference into motion."
+ },
+ {
+  "id": "s13",
+  "shot": "bend",
+  "ja": "温めるとよく伸びる材料と、あまり伸びない材料を、薄く貼り合わせます。片方が長くなろうとしても、二つはくっついているので、一緒に曲がります。",
+  "en": "Take two thin layers of material. One expands more than the other as it warms. Bond them together, and the longer layer has to take the outside of a curve. The strip bends.",
+  "chapter": [
+   "熱で動く小さな窓",
+   "A window moved by heat"
+  ]
+ },
+ {
+  "id": "s14",
+  "shot": "gate",
+  "ja": "この細い板を、左右の受光部に1本ずつ取り付けます。2本の曲がり方の差を使って、黒い板をスライドさせ、光が通り抜ける窓を、少しだけ覆います。",
+  "en": "Each patch has its own strip. A linkage responds to the difference in how far they bend. It slides a dark blade across part of a window that would otherwise let light pass through."
+ },
+ {
+  "id": "s15",
+  "shot": "port",
+  "ja": "窓を通り抜ける光は、この模型では、帆を押しません。黒い板に当たった光は吸収されて、帆を押します。向かい側の窓は、反対に開きます。",
+  "en": "In this model, light going straight through the window gives the sail no push. Light absorbed by the blade does. As one window closes a little, the window on the opposite edge opens."
+ },
+ {
+  "id": "s16",
+  "shot": "centroid",
+  "ja": "網全体が受ける力を、一か所にまとめたと考えてください。画面の点は、その力が働く場所です。これを、網の受光中心と呼ぶことにします。",
+  "en": "Imagine gathering all the little pushes on the mesh into one equivalent push. The moving dot shows where that push acts. We’ll call this point the mesh’s center of pressure.",
+  "chapter": [
+   "移動する力の中心",
+   "The moving point of pressure"
+  ]
+ },
+ {
+  "id": "s17",
+  "shot": "travel",
+  "ja": "1度の光を当て続けたとき、黒い板が動く距離は、およそ0.065ミリ。一方、網の受光中心は、およそ0.25ミリ移動しました。",
+  "en": "With the light held at one degree, the blade travels about sixty-five micrometers. That’s less than a tenth of a millimeter. The center of pressure on the mesh shifts by a quarter of a millimeter.",
+  "ja_read": "1度の光を当て続けたとき、黒い板が動く距離は、およそ65マイクロメートル。一方、網の受光中心は、およそれいてんにごミリ移動しました。"
+ },
+ {
+  "id": "s18",
+  "shot": "leverage",
+  "ja": "この差が生まれるのは、網の両端で、同時に光の受け方を変えるからです。網そのものを、横に動かしたわけではありません。",
+  "en": "Why is the second number larger? We’re redistributing the push between two edges a long way apart. The whole mesh stays in place while the balance of forces moves."
+ },
+ {
+  "id": "s19",
+  "shot": "switch",
+  "ja": "では、光を反対側から当てたら、どうなるでしょう。ここからは、網だけを取り出して調べた、3時間の計算を早送りで見てみます。",
+  "en": "What happens if we move the light to the other side? Let’s isolate the mesh and watch a three-hour experiment in fast forward.",
+  "chapter": [
+   "熱は光を覚えているか",
+   "Can heat remember?"
+  ]
+ },
+ {
+  "id": "s20",
+  "shot": "reversal",
+  "ja": "90分が経ちました。ここで、光の角度をプラス1度から、マイナス1度に切り替えます。明るい側は、すぐに入れ替わります。ところが、受光中心はまだ、元の側に残っています。",
+  "en": "Ninety minutes have passed. We switch the light from plus one degree to minus one degree. The brighter side changes immediately. But watch the dot. It’s still on the original side."
+ },
+ {
+  "id": "s21",
+  "shot": "zero",
+  "ja": "さっきまで温められていた側には、まだ熱が残っています。点が中央を通って、反対側へ移るまで、計算上はおよそ9分36秒かかりました。",
+  "en": "The side that was bright a moment ago is still warm. In our calculation, it takes about nine minutes and thirty-six seconds after the switch for the dot to cross the middle."
+ },
+ {
+  "id": "s22",
+  "shot": "memory",
+  "ja": "この網の記憶とは、前に受けた光の影響が、温度としてしばらく残ることです。どれだけ長く残るかは、熱をためる量や、逃がし方で変わります。",
+  "en": "That’s what memory means here. The effect of earlier light lingers in the temperatures of the two patches. How long it lasts depends on how much heat they store, and how quickly they lose it."
+ },
+ {
+  "id": "s23",
+  "shot": "thermal",
+  "ja": "さらに、左右を熱の伝わる細い道でつなぎました。熱い側から冷たい側に、少しずつ熱が流れます。道の太さを変えれば、左右が影響し合う強さも変わります。",
+  "en": "We also connect the two patches with a narrow bridge. Heat flows from the warmer side to the cooler one. Changing the bridge’s thickness changes how strongly the two sides influence each other.",
+  "chapter": [
+   "体の中の計算",
+   "A calculation inside the body"
+  ]
+ },
+ {
+  "id": "s24",
+  "shot": "network",
+  "ja": "網の四辺に2個ずつ、合わせて8個の受光部があります。光の入り方と、今までにたまった熱が、次の動きを決めます。こうして、体の中で簡単な計算ができます。",
+  "en": "Two patches on each of four edges give us eight in total. The incoming light and the heat already stored in those patches determine what the blades do next. That’s a simple calculation carried out by the body."
+ },
+ {
+  "id": "s25",
+  "shot": "fit",
+  "ja": "これは、物理ニューラルネットワークを目指した、小さな試作モデルです。今回は、熱のたまり方と伝わり方を、221通り試しました。飛行中に自分で学ぶ仕組みは、まだありません。",
+  "en": "It’s an early step toward a physical neural network. We tested two hundred and twenty-one combinations of heat storage and heat transfer. Those settings are chosen before flight. The sail doesn’t learn as it flies."
+ },
+ {
+  "id": "s26",
+  "shot": "target",
+  "ja": "そこで選んだのが、設計Cです。光が1度傾いたとき、受光中心が、およそ4分の1ミリ動くこと。そして、急に飛び出さず、ゆっくり反応することを目指しました。",
+  "en": "We chose design C to match a particular response. For a one-degree change in the light, we wanted a shift of about a quarter of a millimeter, with a gradual response that builds over several minutes.",
+  "ja_read": "そこで選んだのが、設計シーです。光が1度傾いたとき、受光中心が、およそ4分の1ミリ動くこと。そして、急に飛び出さず、ゆっくり反応することを目指しました。"
+ },
+ {
+  "id": "s27",
+  "shot": "damping",
+  "ja": "なぜ、わざと反応を遅らせるのでしょうか。ブランコを思い浮かべてください。同じ強さで押しても、タイミングによって、揺れを大きくすることも、小さくすることもできます。",
+  "en": "Why would a delay be useful? Picture a playground swing. A push at the right moment can make the swing go higher. A push against its motion can slow it down. Timing matters.",
+  "chapter": [
+   "揺れを小さくするには",
+   "Why timing matters"
+  ]
+ },
+ {
+  "id": "s28",
+  "shot": "phase",
+  "ja": "この帆では、後ろのメッシュが、傾いた体を元に戻す力を生みます。そこに受光中心の動きが少し遅れて加わると、行き過ぎた揺れを抑えられる場合があります。",
+  "en": "Here, the rear mesh already tends to turn the tilted body back toward alignment. As the center of pressure responds with a delay, it can help keep the sail from swinging too far past the middle."
+ },
+ {
+  "id": "s29",
+  "shot": "flight",
+  "ja": "今度は、月のまわりを80周させてみます。1周はおよそ2時間。出発するときに、目標の位置から2キロずらし、体を1度傾けておきます。",
+  "en": "Now let’s fly eighty orbits around the Moon. Each lap takes just under two hours. We start two kilometers from the target position along the orbit, with the body tilted by one degree.",
+  "chapter": [
+   "月を80周する試験",
+   "Eighty orbits around the Moon"
+  ]
+ },
+ {
+  "id": "s30",
+  "shot": "kick",
+  "ja": "40周を終えたところで、進む速さと、体の回転に、小さな乱れを同時に加えます。画面では、傾きを15倍に拡大しています。",
+  "en": "Just as the sail finishes its fortieth orbit, we give it a small extra push along its path and a tiny twist at the same instant. We’ve magnified the tilt fifteen times so you can see it."
+ },
+ {
+  "id": "s31",
+  "shot": "settle",
+  "ja": "緑の線は、太陽の方向に対する、体の傾きです。乱れを受けた直後に大きくなり、その後は上下に揺れながら、だんだん小さくなっていきます。",
+  "en": "The green line shows how far the sail tilts to either side of the direction of sunlight. After the disturbance, the sail swings one way, then the other. Over time, the swings get smaller."
+ },
+ {
+  "id": "s32",
+  "shot": "timing",
+  "ja": "この例では、外乱からおよそ4周後に、傾きと揺れる速さの両方が、決めておいた範囲に収まりました。外乱の後に受光中心が動いた距離は、最大でおよそ0.086ミリです。",
+  "en": "In this example it takes about four more orbits for both the tilt and the rate of tilting to stay within our limits. After the disturbance, the center of pressure on the mesh moves at most about eighty-six micrometers.",
+  "ja_read": "この例では、外乱からおよそ4周後に、傾きと揺れる速さの両方が、決めておいた範囲に収まりました。外乱の後に受光中心が動いた距離は、最大でおよそ86マイクロメートルです。"
+ },
+ {
+  "id": "s33",
+  "shot": "locked",
+  "ja": "同じ試験で、黒い吸収板だけを固定したら、どうなるでしょう。オレンジの線が、その結果です。最後の80周目まで、揺れが収まりませんでした。",
+  "en": "For comparison, we run the same test with the dark blades locked in place. That’s the orange line. Even at the end of orbit eighty, the sail is still rocking.",
+  "chapter": [
+   "固定した場合との比較",
+   "What if the blades cannot move?"
+  ]
+ },
+ {
+  "id": "s34",
+  "shot": "criteria",
+  "ja": "ただし、向きが戻ることと、狙った場所に戻ることは、別の問題です。最後の10周は、姿勢に加えて、目標からの距離と速度のずれも調べました。",
+  "en": "Pointing the right way and being in the right place are two different challenges. Over the final ten orbits, we also check how far the sail is from its moving target, and how closely its velocity matches."
+ },
+ {
+  "id": "s35",
+  "shot": "results",
+  "ja": "乱れの向きや、加える時刻を変えて、64通りを試しました。姿勢は、64通りすべてで安定しました。位置と速度の条件も満たしたのは、59通りです。",
+  "en": "We varied the direction and timing of the disturbances across sixty-four trials. The sail settled in all sixty-four. In fifty-nine of those, it also passed the position and velocity tests.",
+  "ja_read": "みだれのむきや、加える時刻を変えて、64通りを試しました。姿勢は、64通りすべてで安定しました。位置と速度の条件も満たしたのは、59通りです。"
+ },
+ {
+  "id": "s36",
+  "shot": "failures",
+  "ja": "残る5件も、位置のずれは、許容した1キロ以内でした。問題は速度です。目標との速度の差が、毎秒5センチを超えることがありました。",
+  "en": "The other five still stayed within the one-kilometer position limit during the final ten orbits. The problem was velocity. At times, the mismatch was more than five centimeters per second."
+ },
+ {
+  "id": "s37",
+  "shot": "fabricate",
+  "ja": "もう一つ、大切な試験があります。実際に作るとき、すべての穴を、ぴったり同じ位置に開けることは難しいでしょう。そこで、開口の位置を、最大1マイクロメートルずらしました。",
+  "en": "There’s another question. Can we build every opening in exactly the right spot? To explore small imperfections, we let each opening shift by up to one micrometer. That’s one thousandth of a millimeter.",
+  "chapter": [
+   "作り方の誤差に耐えられるか",
+   "What if the openings are imperfect?"
+  ]
+ },
+ {
+  "id": "s38",
+  "shot": "tolerance",
+  "ja": "さらに、熱で動く量にも、最大5パーセントのばらつきを加えました。左右の熱の通り道を切ると、姿勢が安定したのは、64件のうち28件です。",
+  "en": "We also let the mechanical response vary by up to five percent. With the thermal bridge between the two patches removed, only twenty-eight of the sixty-four sails settled."
+ },
+ {
+  "id": "s39",
+  "shot": "bridge",
+  "ja": "全く同じばらつきのまま、熱の通り道をつなぎ直します。すると、姿勢が安定したのは、64件中、63件に増えました。",
+  "en": "Now we put the bridge back, keeping exactly the same imperfections. This time, sixty-three of the sixty-four sails settled."
+ },
+ {
+  "id": "s40",
+  "shot": "interpret",
+  "ja": "穴がずれると、正面から光が来ても、片側が余分に温まります。熱が隣に逃げることで、その偏りを小さくできます。ただし、熱を伝えすぎると、本当に傾いたときの信号まで弱くなります。",
+  "en": "An off-center opening can warm one side more, even when the light comes straight in. Sharing heat reduces that false signal. But share too much, and the sail becomes less sensitive to a real tilt as well."
+ },
+ {
+  "id": "s41",
+  "shot": "long",
+  "ja": "この仕組みには、限界もあります。先ほどの代表例を160周まで延ばすと、姿勢は安定したままでしたが、終盤の速度のずれが、合格の範囲を超えました。",
+  "en": "There are limits. When we extended our example to a hundred and sixty orbits, the sail still pointed the right way. But the velocity error in the final ten orbits was now above our limit.",
+  "chapter": [
+   "できないことと次の実験",
+   "Limits and the next experiment"
+  ]
+ },
+ {
+  "id": "s42",
+  "shot": "blind",
+  "ja": "また、太陽の光を軸にして、こまのように回っても、この網には向きの変化がわかりません。最初から5度傾けた試験でも、姿勢を戻せませんでした。",
+  "en": "There’s a blind spot, too. Spin the sail around the direction of the sunlight, and the mesh can’t detect that rotation. In a separate trial, the sail also failed to recover from a starting tilt of five degrees."
+ },
+ {
+  "id": "s43",
+  "shot": "clock",
+  "ja": "軌道上の位置を直すためには、今も、月の影に入る時刻や、影から出る時刻などを使っています。正確な時計と位置の推定を仮定していることも、この計算の大切な前提です。",
+  "en": "To correct its position in orbit, the model still relies on timing, including when the sail enters and leaves the Moon’s shadow. It assumes an ideal clock and a way of estimating position."
+ },
+ {
+  "id": "s44",
+  "shot": "test",
+  "ja": "次に試したいのは、左右一対の受光部だけを作る実験です。光の向きを変え、温度の差と、板が動く距離を、同時に測ります。",
+  "en": "The next experiment can start small. Build just one pair of patches. Change the angle of the light, and measure the temperature difference and the motion of the blade at the same time."
+ },
+ {
+  "id": "s45",
+  "shot": "prediction",
+  "ja": "一番見てみたいのは、光を反対側から当てた瞬間です。明るさが変わった後も、熱が残って、板がしばらく元の側にとどまるのか。実物で確かめるのは、これからです。",
+  "en": "The moment to watch is the instant the light switches sides. Will the blade stay on the old side for a while, even after the brightness has changed? That prediction is still waiting for a physical test.",
+  "ja_read": "一番見てみたいのは、光を反対側から当てた瞬間です。明るさが変わった後も、熱が残って、板がしばらくもとのがわにとどまるのか。実物で確かめるのは、これからです。"
+ },
+ {
+  "id": "s46",
+  "shot": "outro",
+  "ja": "光の向きを感じ、熱として覚え、その熱で体を動かす。宇宙モジホコリが目指すのは、こうした小さな仕組みを組み合わせて、自分で姿勢を整えられる体です。",
+  "en": "Sense the direction of light. Hold a trace of it as heat. Then use that heat to move. Our goal for Space Slime Mold is to bring these small physical responses together in a body that can steady itself."
+ }
+]

@@ -1,0 +1,78 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>月周回 ｜ 鱗で位相を戻せるか</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#112537,transparent 64%),#07111c;color:#ebf4fa;font:14px/1.65 'Segoe UI','Yu Gothic UI',sans-serif;font-variant-numeric:tabular-nums;color-scheme:dark}
+main{margin:auto;width:min(1100px,95%);padding:24px 0 48px}small,.muted{color:#a3bacd;font-size:12px}header,nav,.top,.keys,.split{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header span{color:#63e3ca;font-weight:680;font-size:11px;letter-spacing:.14em}h1{font-size:clamp(21px,3vw,30px);margin:3px 0;letter-spacing:.04em}p{margin:6px 0 12px}h2{font-size:16px;margin:0 0 5px}section,details,article{background:#0c1a28;border:1px solid #23394c;border-radius:14px;padding:17px 21px;margin:13px 0}nav{margin:16px 0 6px}select,button{border:1px solid #314758;padding:9px 12px;border-radius:7px;background:#102334;font:inherit;font-size:13px;cursor:pointer;max-width:100%}button[aria-pressed=true]{color:#8bf9dd;border-color:#3c9b8b;background:#123a3c}.stats{display:grid;grid-template-columns:1fr 1fr;gap:13px}article{margin:7px 0 0}.yes,.aa{color:#5be9c8}.no,.bb{color:#ffc06c}.big{font-size:clamp(17px,2.3vw,25px);font-weight:600}.top,.keys{gap:8px}.keys{justify-content:flex-start;font-size:12px}.keys b{font-weight:500}.graph{height:278px;position:relative;margin-top:7px}canvas{display:block;width:100%;height:100%;position:absolute}#note{margin-top:8px;color:#adbfce}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{text-align:right;border-bottom:1px solid #213448;padding:8px 9px}th{color:#a9bccb;font-weight:500}td:first-child,th:first-child{text-align:left}tr.sel{background:#163041}tbody tr{cursor:pointer}tbody tr:hover{background:#1c3343}summary{cursor:pointer;font-weight:600}details p{color:#b6cbdc;margin:12px 0}code{overflow-wrap:anywhere;color:#c4e4f5}a{color:#78dfc9}#choose{min-width:240px}.tag{font-weight:600;font-size:12px;letter-spacing:.06em}#explain{font-size:13px;color:#c1d5e5}#scope{font-size:12px;color:#c8d9e8}#topline{margin-top:16px}
+@media(max-width:670px){section,article,details{padding:11px 13px}.stats{gap:8px}.top{align-items:start}#choose{width:100%}button{padding:7px 9px;font-size:12px}.graph{height:230px}.split{gap:3px}.stats small,.keys{font-size:11px}main{padding-top:14px}td,th{padding:5px 7px;font-size:12px}}
+</style></head>
+<body><main>
+<header><div><span>LUNA 60　/　ORBIT LAB　/　097</span><h1>月の影と光の配分で、前後のずれを戻せるか</h1></div><small>月高度 100 km　·　単体 10 g　·　軌道面内の試算</small></header>
+<p id="explain">同じ円軌道上で目標点より前または後ろから出発します。判定は最後の10周を通して位置差1 km以内、慣性速度の差50 mm/s以内。各方向1試行の計算で、材料やセンサーは未実証です。</p>
+<nav><select id="choose" aria-label="試験条件"></select><span class="muted" id="scope"></span></nav>
+<div class="stats" id="stats"></div>
+<section><div class="top"><h2 id="title"></h2><div id="tabs"><button data-m="1">位置差</button> <button data-m="2">速度差</button> <button data-m="3">Aへの配光</button> <button data-m="4">鱗の角度</button></div></div>
+<div class="keys" id="key"></div>
+<div class="graph"><canvas id="graph" aria-label="各周回での測定値"></canvas></div>
+<div class="split"><label><input type="checkbox" id="zoom"> 最後の10周を拡大</label><small>横軸は経過周回数。判定にはグラフ表示より細かい全積分点を使います。</small></div>
+<div id="note"></div>
+</section>
+<section><h2>条件別の比較</h2><p class="muted">最後の10周の最大値。行を選ぶとグラフを切り替えられます。</p><div class="scroll"><table><thead><tr><th>条件</th><th>前方 m</th><th>前方 mm/s</th><th>後方 m</th><th>後方 mm/s</th><th>合格数</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<details open><summary>何を感知し、どう鱗を動かしたか</summary>
+<p>太陽方向は固定で、目標の周期と開始時刻を個体が記憶していると仮定しました。日中に月中心が反太陽方向を横切る時刻、月の影に入る時刻、出る時刻だけを制御側に渡します。正午の観測がない初回は月影のみを使います。真の位置・速度のずれは採点用です。</p>
+<p>円軌道速度 V で、月影の中央時刻と予定時刻の差を距離に換算した値を S、日中の整列時刻で同様に求めた値を N とします。いずれも −V × 時刻差です。月半径と軌道半径の比を k、c = √(1 − k²)、b = c + 1/c とし、平均位相の距離誤差を e = (2S + bN)/(2 + b) と近似します。円に近い軌道の周期的なずれを一次まで相殺する式で、軌道全体の推定ではありません。</p>
+<p>調整後は影を出るごとに、今回の e と前周との差 Δe を使います。<code>A[%] = 52 − 40 tanh((0.026 e + 0.36 Δe) / 5)</code>、B は残りです。最初の観測では Δe = 0。手で重みを決めた飽和型ニューロンと記憶の数値モデルです。初期制御は 68 − 35 tanh((0.06 e + 0.57 Δe) / 6.3) を0〜100%に制限。固定条件では配分を更新しません。</p>
+<p>網が吸収した光の78%をヒンジ加熱に使い、AとBに32枚ずつある鱗を熱変形させます。熱容量、放射、伝導、角度の遅れと支持網自体の光圧を含みます。固定は光の分配を固定する条件で、温度や角度は変化します。選択した設計は同じ±2 kmの試算を見て調整しました。事前に固定した独立検証ではありません。</p>
+<p>月の点質量と円筒影、太陽に正対する姿勢、完全な幾何学的検出を仮定します。太陽の見かけの大きさ、月面の起伏、三軸姿勢、地球重力、センサーや光分配器の電力は含みません。外部ビーコンは使いませんが、初期同期した時計は必要です。±10 ms の揺れは各時刻に独立の一様誤差を加えた1シードの例です。時計誤差は制御の時刻入力にのみ影響します。</p>
+</details>
+</main>
+<script>
+const cases=/*DATA*/;
+const el=id=>document.getElementById(id), palette=['#5be9c8','#ffbf6c','#a0bfff','#f396bd'];
+let at=0,m=1;
+const num=x=>x.toFixed(2), dir=x=>x.p.offset===0?'初期ずれなし':(x.p.offset>0?'前方 ':'後方 ')+Math.abs(x.p.offset)/1000+' km';
+const note=['','進行方向と半径方向の差を合わせた、同時刻の基準点までの距離です。','位置差が小さくても、速度の差が大きければ再び離れます。','Bへの配分は100%からAの分を引いた値です。月影では配分を保持しても加熱はありません。','実線はA、点線はB。0°では鱗の縁が太陽を向きます。'];
+function show(){
+ const row=cases[at],p=row.data[0].p;
+ el('choose').value=at;
+ el('scope').textContent=p.laps+'周（約'+(p.laps*7067.459813/86400).toFixed(2)+'日）　·　網の吸収面積率 '+p.web+'%';
+ el('stats').innerHTML=row.data.map((r,k)=>'<article><div class="split"><b style="color:'+palette[k]+'">'+dir(r)+'から</b><span class="tag '+(r.ok?'yes':'no')+'">'+(r.ok?'両基準を達成':'未達')+'</span></div><div class="split"><div><small>最大位置差</small><div class="big">'+num(r.peak)+' m</div></div><div><small>最大速度差</small><div class="big">'+num(r.speed)+' mm/s</div></div></div><small>最終10周で判定　·　'+(r.tail===null?'終了時は1 km圏外':r.tail.toFixed(2)+'周以降は1 km圏内')+'</small></article>').join('');
+ el('title').textContent=['','基準点からの距離  /  m','慣性速度の差  /  mm/s','Aへの配光率  /  %','開き角  /  °'][m];
+ el('note').textContent=note[m];
+ el('key').innerHTML=row.data.map((r,k)=>'<b style="color:'+palette[k]+'">━ '+dir(r)+'</b>').join('')+(m<=2?'<span>┄ 判定基準</span>':'');
+ for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.m===m);
+ [...el('rows').children].forEach((tr,i)=>tr.className=at===i?'sel':'');draw();
+}
+function draw(){
+ const cv=el('graph'),w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,window.devicePixelRatio||1);cv.width=w*d;cv.height=h*d;
+ const g=cv.getContext('2d');g.scale(d,d);
+ const data=cases[at].data, end=data[0].p.laps,start=el('zoom').checked?end-10:0;
+ const threshold=[0,1000,50,0,0][m], series=data.map(r=>r.trace.filter(z=>z[0]>=start));
+ let high=m===3?100:m===4?90:0;
+ for(const group of series)for(const v of group)high=Math.max(high,v[m]);
+ if(m<=2)high=Math.ceil(high*1.07/10)*10||1;
+ const X=t=>48+(t-start)*(w-63)/(end-start), Y=v=>12+(h-39)*(1-v/high);
+ g.fillStyle='#102a36';g.fillRect(X(end-10),12,X(end)-X(end-10),h-39);
+ g.font='11px Segoe UI,sans-serif';g.fillStyle='#a6bbcf';g.textAlign='right';
+ for(let i=0;i<=4;i++){let y=Y(high*i/4);g.fillStyle='#243e52';g.fillRect(48,y,w-63,1);g.fillStyle='#a6bbcf';g.fillText(+(high*i/4).toFixed(1),42,y+4)}
+ g.textAlign='center';for(let i=0;i<=5;i++){const x=start+(end-start)*i/5;g.fillText(x,X(x),h-5)}
+ if(threshold>0&&high>=threshold){g.strokeStyle='#bdcfe4';g.lineWidth=1;g.setLineDash([4,4]);g.beginPath();g.moveTo(48,Y(threshold));g.lineTo(w-15,Y(threshold));g.stroke()}
+ series.forEach((trace,k)=>{
+ for(const field of m===4?[4,5]:[m]){
+ g.setLineDash(field===5?[3,3]:[]);g.strokeStyle=palette[k];g.lineWidth=w>600?1.55:1.1;g.beginPath();let last=null;
+ for(const t of trace){if(field===3&&last!==null)g.lineTo(X(t[0]),Y(last));g.lineTo(X(t[0]),Y(t[field]));last=t[field]}
+ g.stroke();
+ }});
+}
+cases.forEach((row,i)=>{
+ el('choose').add(new Option(row.name,i));
+ const tr=el('rows').insertRow();tr.insertCell().textContent=row.name;
+ for(const x of row.data) {tr.insertCell().textContent=num(x.peak);tr.insertCell().textContent=num(x.speed)}
+ if(row.data.length===1){tr.insertCell().textContent='—';tr.insertCell().textContent='—'}
+ const c=tr.insertCell(),ok=row.data.filter(r=>r.ok).length;c.textContent=ok+' / '+row.data.length;c.className=ok===row.data.length?'yes':'no';
+ tr.onclick=()=>{at=i;show();el('choose').scrollIntoView({block:'start'})};
+});
+el('choose').onchange=e=>{at=+e.target.value;show()};el('zoom').onchange=draw;window.onresize=draw;
+el('tabs').onclick=e=>{if(e.target.dataset.m){m=+e.target.dataset.m;show()}};show();
+</script></body></html>

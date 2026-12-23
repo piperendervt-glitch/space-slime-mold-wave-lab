@@ -1,0 +1,913 @@
+{
+  "phase": 101,
+  "periodS": 7067.459813349093,
+  "inertiaKgM2": [
+    0.000004369066666666667,
+    0.0000021845333333333334,
+    0.0000021845333333333334
+  ],
+  "axisThresholdDeg": 10,
+  "rows": [
+    {
+      "id": "lock",
+      "config": {
+        "locked": true,
+        "gravityGradient": true,
+        "pressureTorque": true,
+        "earth": false,
+        "moving": false,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0,
+          0,
+          0
+        ],
+        "spinDegS": [
+          0,
+          0,
+          0
+        ],
+        "normalKickMMs": 0,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 0,
+      "peakGapM": 9.636086002551624,
+      "peakSpeedMMs": 7.011067004488585,
+      "peakNormalM": 0,
+      "peakSpinDegS": 0,
+      "firstOver10s": null,
+      "firstBacks": null,
+      "secondsOver10": 0,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 0,
+        "gapM": 9.636086002551624,
+        "speedMMs": 7.011067004488585,
+        "normalM": 0,
+        "spinDegS": 0
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": null,
+        "peakAxisDeltaDeg": 0,
+        "endAxisDeltaDeg": 0,
+        "peakGapDeltaM": 0.000002095097766385834,
+        "peakSpeedDeltaMMs": 0.0000019067001524319949
+      }
+    },
+    {
+      "id": "pureDrift",
+      "config": {
+        "locked": false,
+        "gravityGradient": false,
+        "pressureTorque": false,
+        "earth": false,
+        "moving": false,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0,
+          0,
+          0
+        ],
+        "spinDegS": [
+          0,
+          0,
+          0
+        ],
+        "normalKickMMs": 0,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 0,
+      "peakGapM": 9.636086002551624,
+      "peakSpeedMMs": 7.011067004488585,
+      "peakNormalM": 0,
+      "peakSpinDegS": 0,
+      "firstOver10s": null,
+      "firstBacks": null,
+      "secondsOver10": 0,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 0,
+        "gapM": 9.636086002551624,
+        "speedMMs": 7.011067004488585,
+        "normalM": 0,
+        "spinDegS": 0
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": null,
+        "peakAxisDeltaDeg": 0,
+        "endAxisDeltaDeg": 0,
+        "peakGapDeltaM": 0.000002095097766385834,
+        "peakSpeedDeltaMMs": 0.0000019067001524319949
+      }
+    },
+    {
+      "id": "lightOnly",
+      "config": {
+        "locked": false,
+        "gravityGradient": false,
+        "pressureTorque": true,
+        "earth": false,
+        "moving": false,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0,
+          0,
+          0
+        ],
+        "spinDegS": [
+          0,
+          0,
+          0
+        ],
+        "normalKickMMs": 0,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 11.848121551998643,
+      "peakGapM": 16.138790363283388,
+      "peakSpeedMMs": 12.61639725920154,
+      "peakNormalM": 0,
+      "peakSpinDegS": 0.035026899678590906,
+      "firstOver10s": 19312.523887241707,
+      "firstBacks": null,
+      "secondsOver10": 1451.8890278696679,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 7.765522580938664,
+        "gapM": 16.138790363283388,
+        "speedMMs": 12.61639725920154,
+        "normalM": 0,
+        "spinDegS": 0.017442768277134004
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": 0,
+        "peakAxisDeltaDeg": 0.00047723431712221043,
+        "endAxisDeltaDeg": 0.010493597950526734,
+        "peakGapDeltaM": 0.0002668691597982331,
+        "peakSpeedDeltaMMs": 0.00010328421635641405
+      }
+    },
+    {
+      "id": "gradientOnly",
+      "config": {
+        "locked": false,
+        "gravityGradient": true,
+        "pressureTorque": false,
+        "earth": false,
+        "moving": false,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0,
+          0,
+          0
+        ],
+        "spinDegS": [
+          0,
+          0,
+          0
+        ],
+        "normalKickMMs": 0,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 179.99339861134231,
+      "peakGapM": 150.32180908482047,
+      "peakSpeedMMs": 117.22079922736539,
+      "peakNormalM": 0,
+      "peakSpinDegS": 0.0509380581876396,
+      "firstOver10s": 809.9380940595311,
+      "firstBacks": 3745.713704132103,
+      "secondsOver10": 40616.89553172842,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 94.56957702801344,
+        "gapM": 93.8276489437607,
+        "speedMMs": 102.14568475118804,
+        "normalM": 0,
+        "spinDegS": 0.050695428615786235
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": 0.999923572913076,
+        "peakAxisDeltaDeg": 0.004162497000606891,
+        "endAxisDeltaDeg": 1.7187176126753911e-9,
+        "peakGapDeltaM": 0.000011990855085741714,
+        "peakSpeedDeltaMMs": 4.37503501871106e-7
+      }
+    },
+    {
+      "id": "free",
+      "config": {
+        "locked": false,
+        "gravityGradient": true,
+        "pressureTorque": true,
+        "earth": false,
+        "moving": false,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0,
+          0,
+          0
+        ],
+        "spinDegS": [
+          0,
+          0,
+          0
+        ],
+        "normalKickMMs": 0,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 179.99663843217462,
+      "peakGapM": 73.23129566710429,
+      "peakSpeedMMs": 52.16871940173991,
+      "peakNormalM": 0,
+      "peakSpinDegS": 0.24864146587648114,
+      "firstOver10s": 2237.8289561792967,
+      "firstBacks": 3799.709577069405,
+      "secondsOver10": 35961.25137625043,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 0.576763922372754,
+        "gapM": 19.853191026474338,
+        "speedMMs": 31.351709716025383,
+        "normalM": 0,
+        "spinDegS": 0.24864146587648114
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": 0.9999235729128486,
+        "peakAxisDeltaDeg": 0.0010752900187753767,
+        "endAxisDeltaDeg": 88.10071307371352,
+        "peakGapDeltaM": 0.1674924171868497,
+        "peakSpeedDeltaMMs": 0.16890677510600227
+      }
+    },
+    {
+      "id": "tilt",
+      "config": {
+        "locked": false,
+        "gravityGradient": true,
+        "pressureTorque": true,
+        "earth": false,
+        "moving": false,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0.1,
+          0.1,
+          0.1
+        ],
+        "spinDegS": [
+          0,
+          0,
+          0
+        ],
+        "normalKickMMs": 0,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 179.84725707150946,
+      "peakGapM": 23.36097914528348,
+      "peakSpeedMMs": 13.326624157112159,
+      "peakNormalM": 0.4168885010344728,
+      "peakSpinDegS": 0.2623281159135431,
+      "firstOver10s": 2229.829567595993,
+      "firstBacks": 3799.709577069405,
+      "secondsOver10": 39456.98418715057,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 39.80721316473223,
+        "gapM": 23.352629993315322,
+        "speedMMs": 13.294654638005623,
+        "normalM": 0.3783439527750674,
+        "spinDegS": 0.2460543345346365
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": 0.9999235729133034,
+        "peakAxisDeltaDeg": 3.0762038250031765e-8,
+        "endAxisDeltaDeg": 0.3042029725459443,
+        "peakGapDeltaM": 0.0007878373984659959,
+        "peakSpeedDeltaMMs": 0.0005223938140090922
+      }
+    },
+    {
+      "id": "tumble",
+      "config": {
+        "locked": false,
+        "gravityGradient": true,
+        "pressureTorque": true,
+        "earth": false,
+        "moving": false,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0,
+          0,
+          0
+        ],
+        "spinDegS": [
+          0.001,
+          -0.001,
+          0.001
+        ],
+        "normalKickMMs": 0,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 179.12271221000313,
+      "peakGapM": 55.76363577140818,
+      "peakSpeedMMs": 41.5899653112303,
+      "peakNormalM": 0.4292591924641209,
+      "peakSpinDegS": 0.25392359732946956,
+      "firstOver10s": 2093.8399616798247,
+      "firstBacks": 3781.710952756971,
+      "secondsOver10": 39882.95162921106,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 175.2681436182049,
+        "gapM": 24.12810044195416,
+        "speedMMs": 29.85732013890348,
+        "normalM": 0.3309274028336605,
+        "spinDegS": 0.23173928312668612
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": 0.9999235729128486,
+        "peakAxisDeltaDeg": 1.9751865920625278e-8,
+        "endAxisDeltaDeg": 0.12879349614274815,
+        "peakGapDeltaM": 0.0017124047625358685,
+        "peakSpeedDeltaMMs": 0.0013734607693791645
+      }
+    },
+    {
+      "id": "normal",
+      "config": {
+        "locked": false,
+        "gravityGradient": true,
+        "pressureTorque": true,
+        "earth": false,
+        "moving": false,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0,
+          0,
+          0
+        ],
+        "spinDegS": [
+          0,
+          0,
+          0
+        ],
+        "normalKickMMs": 10,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 179.9710750171117,
+      "peakGapM": 81.64410819399832,
+      "peakSpeedMMs": 63.67332684615815,
+      "peakNormalM": 11.254221387866505,
+      "peakSpinDegS": 0.2429233617736861,
+      "firstOver10s": 2237.8289561792967,
+      "firstBacks": 3799.709577069405,
+      "secondsOver10": 38689.0428831542,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 29.906371845022157,
+        "gapM": 47.90463348264116,
+        "speedMMs": 53.431669090757445,
+        "normalM": 0.24773067852165206,
+        "spinDegS": 0.16467126370010493
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": 0.9999235729128486,
+        "peakAxisDeltaDeg": 0.01808768425016183,
+        "endAxisDeltaDeg": 4.780674526156702,
+        "peakGapDeltaM": 0.007977691980244117,
+        "peakSpeedDeltaMMs": 0.038011117029846275
+      }
+    },
+    {
+      "id": "normalMinus",
+      "config": {
+        "locked": false,
+        "gravityGradient": true,
+        "pressureTorque": true,
+        "earth": false,
+        "moving": false,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0,
+          0,
+          0
+        ],
+        "spinDegS": [
+          0,
+          0,
+          0
+        ],
+        "normalKickMMs": -10,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 179.9710750171117,
+      "peakGapM": 81.64410819399832,
+      "peakSpeedMMs": 63.67332684615815,
+      "peakNormalM": 11.254221387866505,
+      "peakSpinDegS": 0.2429233617736861,
+      "firstOver10s": 2237.8289561792967,
+      "firstBacks": 3799.709577069405,
+      "secondsOver10": 38689.0428831542,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 29.906371845022157,
+        "gapM": 47.90463348264116,
+        "speedMMs": 53.431669090757445,
+        "normalM": -0.24773067852165206,
+        "spinDegS": 0.16467126370010493
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": 0.9999235729128486,
+        "peakAxisDeltaDeg": 0.01808768425016183,
+        "endAxisDeltaDeg": 4.780674526156702,
+        "peakGapDeltaM": 0.007977691980244117,
+        "peakSpeedDeltaMMs": 0.038011117029846275
+      }
+    },
+    {
+      "id": "earth",
+      "config": {
+        "locked": false,
+        "gravityGradient": true,
+        "pressureTorque": true,
+        "earth": true,
+        "moving": false,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0,
+          0,
+          0
+        ],
+        "spinDegS": [
+          0,
+          0,
+          0
+        ],
+        "normalKickMMs": 0,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 179.99534613851017,
+      "peakGapM": 79.06986504912854,
+      "peakSpeedMMs": 57.832914012136825,
+      "peakNormalM": 0,
+      "peakSpinDegS": 0.31744658862416836,
+      "firstOver10s": 2237.8289561792967,
+      "firstBacks": 3799.709577069405,
+      "secondsOver10": 38285.07375969778,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 114.21164426009538,
+        "gapM": 28.384753310850435,
+        "speedMMs": 39.09229381679774,
+        "normalM": 0,
+        "spinDegS": 0.21628395847424947
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": 0,
+        "peakAxisDeltaDeg": 0.0019267202868888944,
+        "endAxisDeltaDeg": 42.92420518166806,
+        "peakGapDeltaM": 0.044423416826077755,
+        "peakSpeedDeltaMMs": 0.03841444105919578
+      }
+    },
+    {
+      "id": "movingSun",
+      "config": {
+        "locked": false,
+        "gravityGradient": true,
+        "pressureTorque": true,
+        "earth": false,
+        "moving": true,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0,
+          0,
+          0
+        ],
+        "spinDegS": [
+          0,
+          0,
+          0
+        ],
+        "normalKickMMs": 0,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 179.99342706062717,
+      "peakGapM": 67.04704674617733,
+      "peakSpeedMMs": 45.30391083278949,
+      "peakNormalM": 0,
+      "peakSpinDegS": 0.37327300858926304,
+      "firstOver10s": 2239.828803325123,
+      "firstBacks": 3799.709577069405,
+      "secondsOver10": 38261.07559394789,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 131.52374647010782,
+        "gapM": 2.753639234148094,
+        "speedMMs": 17.738757107487654,
+        "normalM": 0,
+        "spinDegS": 0.2749999637312675
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": 0.9999235729128486,
+        "peakAxisDeltaDeg": 0.004490381204959704,
+        "endAxisDeltaDeg": 84.76162036273536,
+        "peakGapDeltaM": 0.15435786862884981,
+        "peakSpeedDeltaMMs": 0.21617372253781753
+      }
+    },
+    {
+      "id": "combined",
+      "config": {
+        "locked": false,
+        "gravityGradient": true,
+        "pressureTorque": true,
+        "earth": true,
+        "moving": true,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0.1,
+          0.1,
+          0.1
+        ],
+        "spinDegS": [
+          0.001,
+          -0.001,
+          0.001
+        ],
+        "normalKickMMs": 10,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 179.28808487422037,
+      "peakGapM": 45.986596335251306,
+      "peakSpeedMMs": 34.82526523582116,
+      "peakNormalM": 11.642001648581049,
+      "peakSpinDegS": 0.2849925417620746,
+      "firstOver10s": 2101.839350263129,
+      "firstBacks": 3785.710647048623,
+      "secondsOver10": 39824.956061982164,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 62.83845433429492,
+        "gapM": 14.511680690648499,
+        "speedMMs": 22.825109374552305,
+        "normalM": -0.31622243807589084,
+        "spinDegS": 0.23964519479112545
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": 0.9999235729133034,
+        "peakAxisDeltaDeg": 1.833185763189249e-7,
+        "endAxisDeltaDeg": 0.04393958854917912,
+        "peakGapDeltaM": 0.007177327670326861,
+        "peakSpeedDeltaMMs": 0.005401479409556487
+      }
+    },
+    {
+      "id": "spinSlow",
+      "config": {
+        "locked": false,
+        "gravityGradient": true,
+        "pressureTorque": true,
+        "earth": false,
+        "moving": false,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0,
+          0,
+          0
+        ],
+        "spinDegS": [
+          0.1,
+          0,
+          0
+        ],
+        "normalKickMMs": 0,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 72.09072940104507,
+      "peakGapM": 30.202355968477672,
+      "peakSpeedMMs": 23.505678364767924,
+      "peakNormalM": 0.16996196622600862,
+      "peakSpinDegS": 0.19216940379428757,
+      "firstOver10s": 971.9257128714372,
+      "firstBacks": null,
+      "secondsOver10": 38539.05434721741,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 60.887141582111155,
+        "gapM": 30.202355968477672,
+        "speedMMs": 23.501846173834803,
+        "normalM": -0.09563602780906043,
+        "spinDegS": 0.1744061761705518
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": 0.9999235729129623,
+        "peakAxisDeltaDeg": 0.0000019021196351332037,
+        "endAxisDeltaDeg": 0.001689255349148766,
+        "peakGapDeltaM": 0.00002659992687625845,
+        "peakSpeedDeltaMMs": 0.000006875894893454415
+      }
+    },
+    {
+      "id": "spinMid",
+      "config": {
+        "locked": false,
+        "gravityGradient": true,
+        "pressureTorque": true,
+        "earth": false,
+        "moving": false,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0,
+          0,
+          0
+        ],
+        "spinDegS": [
+          0.5,
+          0,
+          0
+        ],
+        "normalKickMMs": 0,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 5.489689471672781,
+      "peakGapM": 13.305002691662375,
+      "peakSpeedMMs": 10.229701680099003,
+      "peakNormalM": 0.07767729215247855,
+      "peakSpinDegS": 0.5021548216739853,
+      "firstOver10s": null,
+      "firstBacks": null,
+      "secondsOver10": 0,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 1.1139555321332952,
+        "gapM": 13.305002691662375,
+        "speedMMs": 10.229701680099003,
+        "normalM": -0.007919095914820706,
+        "spinDegS": 0.5002744160204827
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": null,
+        "peakAxisDeltaDeg": 0.0000958062391172021,
+        "endAxisDeltaDeg": 0.0000030271345694554697,
+        "peakGapDeltaM": 2.627089692452955e-7,
+        "peakSpeedDeltaMMs": 2.6288891774584044e-7
+      }
+    },
+    {
+      "id": "spinFast",
+      "config": {
+        "locked": false,
+        "gravityGradient": true,
+        "pressureTorque": true,
+        "earth": false,
+        "moving": false,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0,
+          0,
+          0
+        ],
+        "spinDegS": [
+          1,
+          0,
+          0
+        ],
+        "normalKickMMs": 0,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 2.7118074898467,
+      "peakGapM": 13.451142121900377,
+      "peakSpeedMMs": 10.390623228500417,
+      "peakNormalM": 0.03775019069655396,
+      "peakSpinDegS": 1.0009063539376182,
+      "firstOver10s": null,
+      "firstBacks": null,
+      "secondsOver10": 0,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 0.42037813020544584,
+        "gapM": 13.451142121900377,
+        "speedMMs": 10.390623228500417,
+        "normalM": -0.0063973924228754924,
+        "spinDegS": 1.000063837367106
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": null,
+        "peakAxisDeltaDeg": 0.0000033031049793130762,
+        "endAxisDeltaDeg": 0.0000010379186221598502,
+        "peakGapDeltaM": 0.000003212417640341414,
+        "peakSpeedDeltaMMs": 0.0000027459688389797066
+      }
+    },
+    {
+      "id": "reverse",
+      "config": {
+        "locked": false,
+        "gravityGradient": true,
+        "pressureTorque": true,
+        "earth": false,
+        "moving": false,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0,
+          0,
+          0
+        ],
+        "spinDegS": [
+          -1,
+          0,
+          0
+        ],
+        "normalKickMMs": 0,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 2.7118074898467,
+      "peakGapM": 13.451142121900377,
+      "peakSpeedMMs": 10.390623228500417,
+      "peakNormalM": 0.03775019069655396,
+      "peakSpinDegS": 1.0009063539376182,
+      "firstOver10s": null,
+      "firstBacks": null,
+      "secondsOver10": 0,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 0.42037813020544584,
+        "gapM": 13.451142121900377,
+        "speedMMs": 10.390623228500417,
+        "normalM": 0.0063973924228754924,
+        "spinDegS": 1.000063837367106
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": null,
+        "peakAxisDeltaDeg": 0.0000033031049793130762,
+        "endAxisDeltaDeg": 0.0000010379186221598502,
+        "peakGapDeltaM": 0.000003212417640341414,
+        "peakSpeedDeltaMMs": 0.0000027459688389797066
+      }
+    },
+    {
+      "id": "spinCombined",
+      "config": {
+        "locked": false,
+        "gravityGradient": true,
+        "pressureTorque": true,
+        "earth": true,
+        "moving": true,
+        "route": 52,
+        "web": 0.5,
+        "flux": 1361,
+        "tiltDeg": [
+          0.1,
+          0.1,
+          0.1
+        ],
+        "spinDegS": [
+          1,
+          0,
+          0
+        ],
+        "normalKickMMs": 10,
+        "laps": 6,
+        "step": 2
+      },
+      "dt": 1.9998471458260025,
+      "peakAxisDeg": 2.9839703341834096,
+      "peakGapM": 15.037954035227244,
+      "peakSpeedMMs": 14.339691903744438,
+      "peakNormalM": 11.289043530461388,
+      "peakSpinDegS": 1.0011295246358354,
+      "firstOver10s": null,
+      "firstBacks": null,
+      "secondsOver10": 0,
+      "edges": 12,
+      "end": {
+        "lap": 6,
+        "axisDeg": 0.10448682163947733,
+        "gapM": 13.292170905372158,
+        "speedMMs": 14.339691903744438,
+        "normalM": -0.009494904531944869,
+        "spinDegS": 1.0000131527878056
+      },
+      "check": {
+        "step": 0.9999235729130013,
+        "thresholdAgreement": true,
+        "firstOver10DeltaS": null,
+        "peakAxisDeltaDeg": 0.00022660896591908397,
+        "endAxisDeltaDeg": 0.000001823808655418424,
+        "peakGapDeltaM": 0.000006965703528649669,
+        "peakSpeedDeltaMMs": 0.000006596204244146975
+      }
+    }
+  ]
+}

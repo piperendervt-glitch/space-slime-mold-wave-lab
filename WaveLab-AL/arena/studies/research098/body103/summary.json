@@ -1,0 +1,258 @@
+{
+  "phase103": {
+    "cycles": 8,
+    "configurations": 77,
+    "commands": [
+      92,
+      12
+    ],
+    "count": 154,
+    "cornerRuns": 128,
+    "bounds": {
+      "h": [
+        5.4,
+        6.6
+      ],
+      "alpha": [
+        13.5,
+        16.5
+      ],
+      "capacity": [
+        18,
+        22
+      ],
+      "lag": [
+        7.2,
+        8.8
+      ],
+      "rho": [
+        83,
+        89
+      ],
+      "web": [
+        0.45,
+        0.55
+      ]
+    },
+    "nominal": [
+      {
+        "design": "nominal",
+        "h": 6,
+        "alpha": 15,
+        "capacity": 20,
+        "lag": 8,
+        "rho": 86,
+        "web": 0.5,
+        "cycle": 8,
+        "route": 92,
+        "peakDeg": 31.14020806588847,
+        "darkEndDeg": 3.29578479486886e-140,
+        "rise90_s": 449.9314177081094,
+        "maxTemp_K": 287.4691972590416,
+        "meanX_nN": 0.4563130869330812,
+        "meanY_nN": 0.5424900846537984,
+        "hingeEnergy_J": 59.54430485069394,
+        "absorbed_J": 292.03270775176657,
+        "inferredNetRadiation_J": 292.03436854208667,
+        "maxOpticalResidual_W": 4.440892098500626e-16,
+        "changeFromPrior_nN": -0.0000013855027273246279,
+        "change_pct": 0
+      },
+      {
+        "design": "nominal",
+        "h": 6,
+        "alpha": 15,
+        "capacity": 20,
+        "lag": 8,
+        "rho": 86,
+        "web": 0.5,
+        "cycle": 8,
+        "route": 12,
+        "peakDeg": 29.893830320814086,
+        "darkEndDeg": 2.0022002541691262e-140,
+        "rise90_s": 465.92897922661996,
+        "maxTemp_K": 284.5687452823079,
+        "meanX_nN": 0.41765024493720576,
+        "meanY_nN": -0.5082227354938119,
+        "hingeEnergy_J": 59.54430485069394,
+        "absorbed_J": 283.6268152870622,
+        "inferredNetRadiation_J": 283.62882929015734,
+        "maxOpticalResidual_W": 4.440892098500626e-16,
+        "changeFromPrior_nN": 0.0000016791979781105582,
+        "change_pct": 0
+      }
+    ],
+    "weakest": {
+      "design": "corner_13",
+      "h": 6.6,
+      "alpha": 13.5,
+      "capacity": 22,
+      "lag": 8.8,
+      "rho": 83,
+      "web": 0.45,
+      "cycle": 8,
+      "route": 12,
+      "peakDeg": 21.709261036666952,
+      "darkEndDeg": 1.1889070059668688e-127,
+      "rise90_s": 559.9146531478694,
+      "maxTemp_K": 276.7493459538845,
+      "meanX_nN": 0.2285916704810706,
+      "meanY_nN": -0.282963873110822,
+      "hingeEnergy_J": 53.58987436562273,
+      "absorbed_J": 252.7658905423297,
+      "inferredNetRadiation_J": 252.76971991677186,
+      "maxOpticalResidual_W": 4.440892098500626e-16,
+      "changeFromPrior_nN": 0.000002303545438731014,
+      "change_pct": -44.322862133296404
+    },
+    "strongest": {
+      "design": "corner_50",
+      "h": 5.4,
+      "alpha": 16.5,
+      "capacity": 18,
+      "lag": 7.2,
+      "rho": 89,
+      "web": 0.55,
+      "cycle": 8,
+      "route": 12,
+      "peakDeg": 40.22626634614966,
+      "darkEndDeg": 1.7321858947731398e-156,
+      "rise90_s": 387.940866823881,
+      "maxTemp_K": 291.59283477080146,
+      "meanX_nN": 0.7941079989429534,
+      "meanY_nN": -0.7959287274415509,
+      "hingeEnergy_J": 65.4987353357659,
+      "absorbed_J": 297.76377391093763,
+      "inferredNetRadiation_J": 297.7652674282534,
+      "maxOpticalResidual_W": 4.440892098500626e-16,
+      "changeFromPrior_nN": 0.0000012783287814954747,
+      "change_pct": 56.6102167129912
+    },
+    "ranking": [
+      {
+        "name": "web",
+        "maxDelta_pct": 17.996046510787465
+      },
+      {
+        "name": "h",
+        "maxDelta_pct": 17.683119460645248
+      },
+      {
+        "name": "alpha",
+        "maxDelta_pct": 16.011329978246913
+      },
+      {
+        "name": "rho",
+        "maxDelta_pct": 2.11039969539657
+      },
+      {
+        "name": "capacity",
+        "maxDelta_pct": 0.785527900548022
+      },
+      {
+        "name": "lag",
+        "maxDelta_pct": 0.023404138952065612
+      }
+    ],
+    "worstRise90_s": 569.9131290969385,
+    "opticalResidual_W": 4.440892098500626e-16,
+    "directionChanges": 0,
+    "inputs": "hypothetical; no measured material data; repeated thermal cycles without a fatigue law"
+  },
+  "phase104": {
+    "assumptions": {
+      "initialPairs": 32,
+      "pair_g": 0.1,
+      "frame_g": 6.8,
+      "repair_J": 30,
+      "grow_J": 60,
+      "replacementBudget_J": 300,
+      "maxExtraPairs": 4
+    },
+    "cases": 75,
+    "damaged8": [
+      {
+        "failed": 8,
+        "stock": 0,
+        "policy": "none",
+        "repaired": 0,
+        "grown": 0,
+        "active": 24,
+        "dormant": 0,
+        "dead": 8,
+        "activeArea_cm2": 19.660800000000002,
+        "mass_g": 10,
+        "energy_J": 0,
+        "meanY_nN": 0.4068675634903488,
+        "accel_um_s2": 0.04068675634903488,
+        "accelPctOfOriginal": 75
+      },
+      {
+        "failed": 8,
+        "stock": 8,
+        "policy": "repair",
+        "repaired": 8,
+        "grown": 0,
+        "active": 32,
+        "dormant": 0,
+        "dead": 8,
+        "activeArea_cm2": 26.2144,
+        "mass_g": 10.8,
+        "energy_J": 240,
+        "meanY_nN": 0.5424900846537984,
+        "accel_um_s2": 0.05023056339387022,
+        "accelPctOfOriginal": 92.59259259259258
+      },
+      {
+        "failed": 8,
+        "stock": 12,
+        "policy": "expand",
+        "repaired": 8,
+        "grown": 1,
+        "active": 33,
+        "dormant": 3,
+        "dead": 8,
+        "activeArea_cm2": 27.0336,
+        "mass_g": 11.2,
+        "energy_J": 300,
+        "meanY_nN": 0.5594428997992297,
+        "accel_um_s2": 0.04995025891064551,
+        "accelPctOfOriginal": 92.07589285714286
+      }
+    ],
+    "inputs": "pair swaps and extra area from carried stock; deployment energy supplied by a separate assumed store"
+  },
+  "phase105": {
+    "assumptions": {
+      "sparePairs": 8,
+      "usableYield": 0.8,
+      "conversion": 0.2,
+      "support_W": 0.0005,
+      "days": 365,
+      "webPct": 0.5,
+      "litFraction": 0.6055001116693834
+    },
+    "cases": 48,
+    "withinBoth": 6,
+    "reference": {
+      "feed_g": 13.5,
+      "cost_kJ_g": 5,
+      "conversion": 0.2,
+      "spares": 8,
+      "output_g": 10.8,
+      "required_g": 13.5,
+      "processWaste_g": 2.6999999999999993,
+      "meanWeb_W": 0.010801455457658876,
+      "supply_W": 0.002160291091531775,
+      "available_W": 0.0016602910915317752,
+      "available_J": 52358.93986254606,
+      "required_J": 67500,
+      "idealEnergyDays": 470.5500161897653,
+      "feedOK": true,
+      "energyOK": false,
+      "necessaryConditions": false
+    },
+    "ceiling_kJ_per_g": 3.8784399898182267,
+    "inputs": "external feed and external fabrication hardware assumed; necessary resource conditions only; no replication observed"
+  }
+}

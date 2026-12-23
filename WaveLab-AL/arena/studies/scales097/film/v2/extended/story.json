@@ -1,0 +1,411 @@
+[
+ {
+  "id": "s01",
+  "shot": "hero",
+  "ja": "月の上空を飛ぶ、小さな帆。飛行の途中で、ほんの少しだけ、予告なしに背中を押してみます。この帆は、自分でずれに気づいて、飛び方を変えられるでしょうか。",
+  "en": "A tiny sail is circling the Moon. Halfway through its flight, we give it a gentle push, without warning. Can the sail notice that something has changed and adjust its flight?",
+  "chapter": [
+   "小さな帆に、予告なしのひと押し",
+   "A push the sail cannot predict"
+  ],
+  "ja_read": "月のじょうくうを飛ぶ、小さな帆。飛行の途中で、ほんの少しだけ、予告なしに背中を押してみます。この帆は、自分でずれに気づいて、飛び方を変えられるでしょうか。"
+ },
+ {
+  "id": "s02",
+  "shot": "body",
+  "ja": "これは、宇宙モジホコリと名づけた、人工生命の研究です。光を感じることと、光で動くこと。この二つを、小さな体の中でつなぐ方法を探しています。",
+  "en": "This is Space Slime Mold, a research project about artificial life. We want to connect two abilities in a single small body. Sensing light, and using that light to move."
+ },
+ {
+  "id": "s03",
+  "shot": "fork",
+  "ja": "同じ状況なら、前にうまくいった動きを繰り返しても、うまく飛べるかもしれません。そこで今回は、途中で状況を変えて、観測を続ける意味を調べます。",
+  "en": "If conditions stay the same, repeating yesterday’s successful moves might work perfectly. So we change the conditions in a computer simulation, and ask what fresh observations are worth."
+ },
+ {
+  "id": "s04",
+  "shot": "orbit",
+  "ja": "舞台は、月の表面から百キロ上空です。緑の点は、月のまわりをおよそ二時間で一周します。この点が、帆に追いかけてもらう目標です。",
+  "en": "The green dot travels in a circle a hundred kilometers above the Moon. It makes one trip around in just under two hours. This moving point is our target.",
+  "chapter": [
+   "目標も月のまわりを動く",
+   "A moving target in lunar orbit"
+  ],
+  "ja_read": "舞台は、月の表面から百キロじょうくうです。緑の点は、月のまわりをおよそ二時間で一周します。この点が、帆に追いかけてもらう目標です。"
+ },
+ {
+  "id": "s05",
+  "shot": "runner",
+  "ja": "たとえば、同じトラックを同じ速さで走る二人を想像してください。一人が先に出発したら、何周走っても、二人の間には距離が残ります。",
+  "en": "Imagine two runners on a track. One gets a head start. If they keep the same pace, the gap stays there, no matter how many laps they run."
+ },
+ {
+  "id": "s06",
+  "shot": "offset",
+  "ja": "そこで、出発の位置を二通り用意しました。目標より二キロ先にいる場合と、二キロ後ろにいる場合です。どちらも、同じ円の上から出発します。",
+  "en": "We try two starting positions on that same circle. In one flight, the sail starts two kilometers ahead of the target. In another, it starts two kilometers behind."
+ },
+ {
+  "id": "s07",
+  "shot": "sensors",
+  "ja": "ここで、帆には目標の位置も、今の距離も教えません。頼りになるのは、明るさの変化、光の方向の手がかり、そして、あらかじめ時刻を合わせておいた時計です。",
+  "en": "The sail never gets a message telling it where the target is or how far away it is. It has cues from the light around it, and an internal clock synchronized before launch.",
+  "chapter": [
+   "距離を教えずに、ずれを見つける",
+   "Finding the gap without a distance sensor"
+  ]
+ },
+ {
+  "id": "s08",
+  "shot": "eclipse",
+  "ja": "月のまわりを進むと、やがて月そのものが太陽を隠します。光が消えた時刻と、もう一度光が届いた時刻。この二つを記録します。",
+  "en": "As the sail travels around the Moon, the Moon itself blocks the Sun. The sail records the time the light disappears, and the time it comes back."
+ },
+ {
+  "id": "s09",
+  "shot": "midpoint",
+  "ja": "二つの時刻のちょうど真ん中をとります。ほぼ円を描いて飛んでいるなら、その時刻が予定より早いほど、目標より先にいると考えられます。",
+  "en": "Take the time halfway between those two events. On a nearly circular path, an early midpoint is a clue that the sail is ahead of schedule. A late midpoint suggests it may be behind."
+ },
+ {
+  "id": "s10",
+  "shot": "align",
+  "ja": "ただし、軌道の形が少し変わっても、時刻はずれます。そこで、太陽に面した側で、目印となる線を通る時刻も、わかるときには組み合わせます。",
+  "en": "A slight change in the shape of the orbit can shift those times too. So when a second observation is available, we also use the time the sail crosses a reference line on the sunlit side."
+ },
+ {
+  "id": "s11",
+  "shot": "estimate",
+  "ja": "得られるのは、進行方向にどれくらい先行しているか、あるいは遅れているか、という見積もりです。さらに、前の一周と比べて、差が広がったか、縮まったかを調べます。",
+  "en": "This gives an estimate of how far ahead or behind the sail is along the orbit. We also compare it with the last estimate. Is the gap growing, or is it closing?"
+ },
+ {
+  "id": "s12",
+  "shot": "unit",
+  "ja": "この二つの情報を、一つの計算に入れます。答えは、二つのグループに光を何パーセントずつ配るかです。このように、結果を次の調整に使う仕組みを、フィードバックと呼びます。",
+  "en": "We feed those two numbers into a single calculation. Its answer is a percentage. How much of the available heating power should each group receive? Using the result of one action to guide the next is called feedback.",
+  "chapter": [
+   "観測した結果を次の動きに使う",
+   "How feedback works"
+  ]
+ },
+ {
+  "id": "s13",
+  "shot": "rule",
+  "ja": "大きなずれを感じても、光の配分には上限と下限があります。最初に二キロ先にいた帆では、最初の更新で、片方の取り分が、およそ十二パーセントになりました。",
+  "en": "Even a large estimated error can only change the split so far. In the flight that started two kilometers ahead, the first update sent about twelve percent of the heating power to group A."
+ },
+ {
+  "id": "s14",
+  "shot": "rulesplit",
+  "ja": "逆に、二キロ後ろから出発した帆では、およそ九十二パーセント。これだけ違う答えが、同じ計算の仕組みから出てきます。計算の係数は、人が決めたものです。",
+  "en": "On the flight that started behind, the first update sent about ninety-two percent to that same group. Both decisions came from one rule. The numbers that shape the rule were chosen by hand."
+ },
+ {
+  "id": "s15",
+  "shot": "web",
+  "ja": "では、光の分け方を変えると、どうして飛び方が変わるのでしょうか。帆は、一辺がおよそ五センチ。光を吸収する細い網が、体の面積のわずか、〇・五パーセントを占めています。",
+  "en": "How does changing a light split change a flight? Look closely at this sail, just over five centimeters across. A fine absorbing web occupies half of one percent of its area.",
+  "chapter": [
+   "光で小さな鏡を動かす",
+   "Turning sunlight into motion"
+  ],
+  "ja_read": "では、光の分け方を変えると、どうして飛び方が変わるのでしょうか。帆は、一辺がおよそ五センチ。光を吸収する細い網が、体の面積のわずか、れいてんごパーセントを占めています。"
+ },
+ {
+  "id": "s16",
+  "shot": "split",
+  "ja": "網が集めたエネルギーの一部を、小さな鏡の付け根に配ると仮定しました。鏡は全部で六十四枚。反対向きに開く二つのグループに分かれています。",
+  "en": "We assume that part of the energy collected by the web reaches the hinges of sixty-four little mirrors. The mirrors are divided into two groups that open in opposite directions."
+ },
+ {
+  "id": "s17",
+  "shot": "heater",
+  "ja": "鏡の付け根は、温めると伸びる量が違う、二つの材料を貼り合わせたものです。一方がもう一方より長くなろうとすると、貼り合わせた部分が曲がります。",
+  "en": "Imagine bonding a pair of thin strips together. When they warm up, one tries to grow longer than the other. Because they are joined, the pair bends. That is the idea behind each hinge."
+ },
+ {
+  "id": "s18",
+  "shot": "mirrors",
+  "ja": "片方に多くのエネルギーを送ると、そちらの付け根が温まり、鏡の開き方に差が生まれます。これは、後ろから出発した帆の、四周目の計算例です。",
+  "en": "Send more energy to one group, and its hinges warm up. The mirrors now open by different amounts. Here we are watching the fourth orbit of the sail that started behind."
+ },
+ {
+  "id": "s19",
+  "shot": "bounce",
+  "ja": "光には、物を押す働きがあります。ボールを斜めに投げ返すと、手はその反対側に押されますね。鏡が光をはね返すときにも、同じように力が働きます。",
+  "en": "Light carries momentum. Think about throwing a ball back at an angle. You feel a push on your hand in the opposite direction. A mirror also gets a push when it redirects light.",
+  "chapter": [
+   "鏡の角度が飛び方を変える",
+   "How a tilted mirror changes the push"
+  ]
+ },
+ {
+  "id": "s20",
+  "shot": "balance",
+  "ja": "左右の鏡が同じように開くと、横向きに押す力は互いに打ち消し合います。開き方に差が生まれると、横向きの力がわずかに残ります。",
+  "en": "When the two sets of mirrors open equally, their sideways pushes cancel. Open them by different amounts, and a small sideways force remains."
+ },
+ {
+  "id": "s21",
+  "shot": "shadowbody",
+  "ja": "月の影では、太陽の光が届かなくなり、光が押す力も消えます。一方、付け根はすぐには冷えません。温度と鏡の角度は、時間をかけて変わります。",
+  "en": "In the Moon’s shadow the push from sunlight disappears. But the hinges take time to cool. Their temperatures and the angles of the mirrors keep changing after the light goes out."
+ },
+ {
+  "id": "s22",
+  "shot": "cycle",
+  "ja": "影を出るたびに時刻を読み、光の配分を更新します。すると、鏡の角度が変わり、光に押されて軌道が少し変わる。次に影を通る時刻にも、その結果が表れます。",
+  "en": "At each return to sunlight, the sail updates the light split. The mirrors change angle, light nudges the orbit, and that affects the timing of the next trip through shadow."
+ },
+ {
+  "id": "s23",
+  "shot": "window",
+  "ja": "ここからは飛行試験です。月を八十周、日数にするとおよそ六日半、飛ばします。採点するのは、最後の十周です。",
+  "en": "Now we can put the sail to the test. We let it go around the Moon eighty times, about six and a half days. We score the entire final ten orbits.",
+  "chapter": [
+   "どこまで戻れば合格か",
+   "What counts as recovery?"
+  ]
+ },
+ {
+  "id": "s24",
+  "shot": "criteria",
+  "ja": "一つ目の条件は、目標との距離が一キロ以内に収まること。二つ目は、目標との速度の差が、毎秒五センチ以内に収まることです。",
+  "en": "The first rule is to stay within one kilometer of the moving target. The second is to keep the velocity difference within five centimeters per second."
+ },
+ {
+  "id": "s25",
+  "shot": "vectors",
+  "ja": "なぜ、速度まで見るのでしょうか。たとえ同じ場所を通っても、違う方向に進んでいれば、また離れてしまいます。そこで、速さと向きの両方を含めて比べます。",
+  "en": "Why check velocity too? Two objects could meet at the same point and immediately separate if they were traveling in different directions. Our comparison takes both speed and direction into account."
+ },
+ {
+  "id": "s26",
+  "shot": "baseline",
+  "ja": "まず、途中で何も加えずに飛ばします。最初から光の配分を固定した帆では、前から出発しても、後ろから出発しても、一キロ以内という条件を守れませんでした。",
+  "en": "First we let the sail fly without any surprise push. With the light split fixed from launch, it failed the distance rule from both starting positions.",
+  "chapter": [
+   "まず、予定どおりに飛ばしてみる",
+   "First, a flight with no surprise"
+  ]
+ },
+ {
+  "id": "s27",
+  "shot": "tuned",
+  "ja": "観測を続けながら配分を変えた帆は、最後の十周で、距離が最も大きいときでも、二つの出発点でそれぞれ約七十二メートルと、七十八メートル。速度の条件も満たしました。",
+  "en": "With feedback, the largest gaps over the last ten orbits were about seventy-two meters from one start and seventy-eight from the other. Both flights passed the velocity check as well."
+ },
+ {
+  "id": "s28",
+  "shot": "repeat",
+  "ja": "ただし、この二つの出発点は、計算の仕組みを調整するときにも使いました。同じ条件なら、光の配分を記録して、そのまま再生するだけでも、同じ結果になります。",
+  "en": "There is a catch. These are the two starts we used to tune the rule. If nothing changes, we can simply replay the recorded light settings and reproduce the same flight."
+ },
+ {
+  "id": "s29",
+  "shot": "clone",
+  "ja": "そこで、二キロ先から出発して、月を四十周したところで、計算の中の帆を三つにコピーします。位置も、速度も、鏡の温度も、すべて同じ状態です。",
+  "en": "So let’s start two kilometers ahead. After forty orbits, we make three copies of the sail inside the simulation. Their positions, velocities and even the temperatures of their hinges are identical.",
+  "chapter": [
+   "一つの飛行を三つに分ける",
+   "One flight becomes three"
+  ]
+ },
+ {
+  "id": "s30",
+  "shot": "held",
+  "ja": "青い帆は、ここから配分を固定します。直前まで使っていた設定を保つので、出発のときから配分を変えなかった帆とは、条件が違います。",
+  "en": "The blue copy freezes its light split at the last setting it used. Remember, this sail already had forty orbits of feedback before we froze it."
+ },
+ {
+  "id": "s31",
+  "shot": "replay",
+  "ja": "オレンジの帆は、影から出るたびに、先ほどの静かな飛行で記録した配分を、一つずつ再生します。今の飛び方に合わせて、数字を選び直すことはできません。",
+  "en": "The orange copy still detects each return to sunlight. Each time, it plays the next light split from the undisturbed flight. The values on that recording cannot adapt to the new flight."
+ },
+ {
+  "id": "s32",
+  "shot": "live",
+  "ja": "緑の帆だけは、新しく観測した時刻から、毎回、光の配分を決め直せます。三つの帆の違いは、次の配分をどう選ぶかです。",
+  "en": "Only the green copy can use the new timing information to calculate a fresh setting. What separates the three is how they choose the next light split."
+ },
+ {
+  "id": "s33",
+  "shot": "kick",
+  "ja": "それでは、三つの帆を、進行方向に同じだけ押します。速さを、毎秒一ミリだけ増やしました。押した瞬間に、位置や鏡の温度が急に変わることはありません。",
+  "en": "Now we give all three the very same push. It adds one millimeter per second in the direction of travel. Their velocities change instantly, while their positions and temperatures stay continuous.",
+  "chapter": [
+   "40周後の予告なしの外乱",
+   "An unannounced push after forty orbits"
+  ]
+ },
+ {
+  "id": "s34",
+  "shot": "blind",
+  "ja": "いつ押すか、どれだけ押すかを決めたのは、実験する側です。帆には知らせていません。緑の帆も、押された瞬間に反応できるわけではありません。",
+  "en": "We chose the instant and the size of the push. The sail gets neither piece of information. Even the green copy has to wait before it can change its response."
+ },
+ {
+  "id": "s35",
+  "shot": "delay",
+  "ja": "次に月の影を出たのは、押してから約八十二分後。押さなかった飛行と比べると、わずか千分の六秒ほど、遅くなりました。",
+  "en": "The next return to sunlight comes about eighty-two minutes after the push. Compared with the flight we left alone, it happens just over six thousandths of a second later.",
+  "chapter": [
+   "千分の六秒の違い",
+   "A difference of six milliseconds"
+  ]
+ },
+ {
+  "id": "s36",
+  "shot": "resolution",
+  "ja": "この小さな時間差は、二つの計算をあとから比べた値です。実物のセンサーで測れた値ではありません。計算では、二つの計算時刻の間で、いつ影を出たのかを推定しています。",
+  "en": "We found that tiny difference by comparing two simulated flights afterward. The computer estimates when the crossing falls between calculation steps. A real sensor has yet to demonstrate that timing accuracy."
+ },
+ {
+  "id": "s37",
+  "shot": "decision",
+  "ja": "このとき、光の配分はどう変わったでしょうか。青は約八十六パーセントを保ちます。オレンジは約八十五パーセントに下げ、緑は約八十八パーセントに上げました。",
+  "en": "At this first decision, blue holds at about eighty-six percent for group A. Orange lowers its share to about eighty-five percent. Green raises it to about eighty-eight percent."
+ },
+ {
+  "id": "s38",
+  "shot": "history",
+  "ja": "最初の違いは、ほんの数パーセントです。でも、それが次の周の飛び方を変え、その変化が、さらに次の判断に影響します。",
+  "en": "At first the settings differ by only a few percentage points. But each decision changes the next trip around the Moon, and that trip influences the decision that follows."
+ },
+ {
+  "id": "s39",
+  "shot": "chase",
+  "ja": "ここで、目標と一緒に動くカメラに切り替えます。真ん中の線が目標です。右に行くほど先行し、左に行くほど遅れています。三つの結果を、上下に分けて表示します。",
+  "en": "Now ride along with the target. The center line marks its position. To the right, a sail is ahead. To the left, it is behind. We put the three flights in separate lanes so we can follow them.",
+  "chapter": [
+   "目標と一緒に飛んで見比べる",
+   "Ride along with the target"
+  ]
+ },
+ {
+  "id": "s40",
+  "shot": "range",
+  "ja": "今見たのは、進行方向のずれでした。採点するときは、月に近づいたり遠ざかったりするずれも含めて、目標までの距離を測ります。",
+  "en": "That view showed the gap along the direction of travel. For the actual score we include motion toward or away from the Moon too. We measure the full distance to the target."
+ },
+ {
+  "id": "s41",
+  "shot": "distance",
+  "ja": "最後の十周で、いちばん離れたときを比べます。配分を固定すると約千三百八十三メートル。記録の再生では約九百二十メートル。観測を続けた帆では、約百五メートルでした。",
+  "en": "Here is the largest distance in the final ten orbits. Frozen reached about thirteen hundred and eighty-three meters. Replay reached about nine hundred and twenty. With live feedback, it was about a hundred and five."
+ },
+ {
+  "id": "s42",
+  "shot": "behind",
+  "ja": "二キロ後ろから出発した場合も、同じひと押しを加えました。記録の再生では約九百二十二メートル。観測に合わせて調整すると、約八十九メートルに収まりました。",
+  "en": "We also tried the same push after starting two kilometers behind. The largest gap with replay was about nine hundred and twenty-two meters. With live feedback it was about eighty-nine."
+ },
+ {
+  "id": "s43",
+  "shot": "speed",
+  "ja": "では、速度も合格でしょうか。前から出発した緑の帆を、八十周目の終わりで止めてみます。目標との速度の差は、毎秒およそ四・九六センチ。上限の五センチを下回っています。",
+  "en": "What about velocity? Pause the green sail at the finish of orbit eighty, in the flight that started ahead. The velocity difference is about four point nine six centimeters per second. That is just inside our limit of five.",
+  "chapter": [
+   "最後の瞬間だけではわからないこと",
+   "What the finish line hides"
+  ],
+  "ja_read": "では、速度も合格でしょうか。前から出発した緑の帆を、八十周目の終わりで止めてみます。目標との速度の差は、毎秒およそ、よんてんきゅうろくセンチ。上限の五センチを下回っています。"
+ },
+ {
+  "id": "s44",
+  "shot": "rewind",
+  "ja": "ところが、時間を巻き戻してみると、採点が始まった直後に、毎秒およそ六・五センチまで差が開いていました。最後の十周を通して見ると、不合格です。",
+  "en": "Now wind the clock back. Just after the scoring window began, the difference reached nearly six and a half centimeters per second. That one excursion is enough to fail the test."
+ },
+ {
+  "id": "s45",
+  "shot": "peaks",
+  "ja": "後ろから出発した帆も、最後の瞬間は基準内です。でも、その前に、毎秒およそ五・三センチまで差が広がりました。こちらも、わずかに上限を超えています。",
+  "en": "The sail that started behind also finishes within the limit. Earlier, though, its velocity difference reached about five point three centimeters per second. That is still too high."
+ },
+ {
+  "id": "s46",
+  "shot": "compare",
+  "ja": "それでも、観測したことに意味はありました。前から出発した例で、記録を再生した帆の速度の差は、最大で毎秒およそ七十九センチ。観測を続けた帆の、十二倍ほどです。",
+  "en": "The observations still made a difference. For the start ahead of the target, the replayed flight reached nearly seventy-nine centimeters per second of velocity error. That is about twelve times the peak with live feedback."
+ },
+ {
+  "id": "s47",
+  "shot": "grid",
+  "ja": "ここまでの実験では、進む方向に押しました。次は、少し減速させる場合も試します。強さを三段階、向きを二通り、出発点を二通りにして、合わせて十二通りです。",
+  "en": "Until now, we have pushed the sail forward. What if we slow it down instead? We try three strengths, two directions and two starting positions. That gives us twelve tests of live feedback.",
+  "chapter": [
+   "押す強さと向きを変えた12通り",
+   "Twelve ways to disturb the flight"
+  ]
+ },
+ {
+  "id": "s48",
+  "shot": "scores",
+  "ja": "毎秒〇・一ミリの変化は、四件すべて合格。毎秒一ミリでは、減速させた二件だけが合格。毎秒十ミリでは、一件も合格しませんでした。",
+  "en": "At a tenth of a millimeter per second, all four passed. At one millimeter per second, only the two braking cases passed. At ten millimeters per second, none passed.",
+  "ja_read": "毎秒れいてんいちミリの変化は、四件すべて合格。毎秒一ミリでは、減速させた二件だけが合格。毎秒十ミリでは、一件も合格しませんでした。"
+ },
+ {
+  "id": "s49",
+  "shot": "bounds",
+  "ja": "どの試験でも、帆を押したのは四十周を終えた瞬間です。別の場所や時刻で同じ結果になるかは、まだわかりません。ここで数えたのは、決めた条件での合格件数です。",
+  "en": "Every push came at exactly the same point, after forty orbits. Another time or another direction might produce a different result. These counts describe the cases we chose. They cannot tell us the odds of success in space."
+ },
+ {
+  "id": "s50",
+  "shot": "long",
+  "ja": "もう一つ、気になる結果があります。途中で何も加えずに、飛行時間だけを二倍の百六十周に延ばしてみました。最初の八十周で合格した二つの飛行です。",
+  "en": "There is another surprise. Take the two flights that passed with no disturbance. Leave them alone, but double the length of the simulation to a hundred and sixty orbits.",
+  "chapter": [
+   "何もしなくても続くのか",
+   "Does the result last?"
+  ]
+ },
+ {
+  "id": "s51",
+  "shot": "drift",
+  "ja": "最後の十周で、位置の差はどちらも約百二十メートル以内でした。一方、速度の差は、どちらも毎秒五センチを超えました。一度近づいても、その状態を長く保てるとは限りません。",
+  "en": "Over the final ten orbits, both sails stayed within about a hundred and twenty meters of the target. Yet both exceeded the velocity limit. Getting close once does not guarantee a lasting match."
+ },
+ {
+  "id": "s52",
+  "shot": "step",
+  "ja": "計算の刻み方も確かめました。約二秒ごとに計算していたものを、約一秒ごとに細かくして比べると、確認した二十件では、合格と不合格の判定がすべて一致しました。",
+  "en": "We checked the calculation itself by shrinking the time step from about two seconds to about one. In all twenty comparisons, the pass or fail decision stayed the same.",
+  "chapter": [
+   "計算で確かめたこと、残る仮定",
+   "Checking the calculation and its limits"
+  ]
+ },
+ {
+  "id": "s53",
+  "shot": "flat",
+  "ja": "動画では、立体の帆をいろいろな角度から見てきました。実際の軌道計算では、帆が太陽の方を向き続けると仮定し、月のまわりの一つの平面の中だけで、運動を計算しています。",
+  "en": "You have seen a three-dimensional model of the sail from many angles. The flight calculation keeps the sail facing the Sun and follows its motion in a single plane around the Moon."
+ },
+ {
+  "id": "s54",
+  "shot": "assume",
+  "ja": "正確な時計も、光の変化を読み取る仕組みも、理想化しています。光を分ける計算を、材料そのものの働きだけで実現できるかどうかも、これからの研究課題です。",
+  "en": "The clock and light sensors are idealized. We also have an open engineering question. Can the materials in the body perform the calculation that decides where to send the light?"
+ },
+ {
+  "id": "s55",
+  "shot": "lab",
+  "ja": "そこで、実物で確かめたいのは、まず一枚の小さな鏡です。光を強くしたり弱くしたりして、温度と角度がどのように変わるかを測り、計算と比べます。",
+  "en": "A useful first experiment would start with just one little mirror. Change the light falling on its hinge, measure the temperature and angle over time, and compare those measurements with the model.",
+  "chapter": [
+   "小さな鏡から実験へ",
+   "From a tiny mirror to an experiment"
+  ]
+ },
+ {
+  "id": "s56",
+  "shot": "outro",
+  "ja": "今回、同じ場所で同じように押された三つの帆は、その後の観測をどう使うかで、飛び方が変わりました。光で感じ、光で動き、その結果をまた光で感じる。宇宙モジホコリが目指す、小さな体の仕組みです。",
+  "en": "Three copies, the same push, and three different flights. What mattered was how they used the next observation. Sense the light, move with light, then sense the result. That is the loop we are exploring with Space Slime Mold."
+ }
+]

@@ -1,0 +1,149 @@
+1
+00:00:01,556 --> 00:00:03,983
+Could a tiny spacecraft find its way back
+
+2
+00:00:04,013 --> 00:00:07,135
+into formation using sunlight alone?
+
+3
+00:00:08,686 --> 00:00:10,562
+Meet Space Slime Mold.
+
+4
+00:00:10,626 --> 00:00:13,376
+It's a simulated artificial life form,
+
+5
+00:00:13,406 --> 00:00:18,079
+just five centimeters across,
+with 64 movable scales.
+
+6
+00:00:19,606 --> 00:00:22,763
+Imagine an invisible
+dot circling the Moon.
+
+7
+00:00:22,824 --> 00:00:25,299
+That's where we want
+our little sail to be.
+
+8
+00:00:27,216 --> 00:00:31,089
+In one test, it starts
+two kilometers ahead of the dot.
+
+9
+00:00:31,153 --> 00:00:33,893
+In another, two kilometers behind.
+
+10
+00:00:35,406 --> 00:00:36,704
+How does it know?
+
+11
+00:00:36,765 --> 00:00:40,043
+It times when it enters
+and leaves the Moon's shadow.
+
+12
+00:00:40,106 --> 00:00:43,359
+It also notes when
+the Sun and the Moon line up
+
+13
+00:00:43,389 --> 00:00:45,570
+on opposite sides of its body.
+
+14
+00:00:46,916 --> 00:00:50,173
+It compares those times
+with an internal clock.
+
+15
+00:00:50,233 --> 00:00:53,502
+A simple model of one neuron then decides
+
+16
+00:00:53,532 --> 00:00:56,900
+how to split the sunlight
+between two sets of scales.
+
+17
+00:00:58,336 --> 00:01:00,442
+More light warms the hinges.
+
+18
+00:01:00,504 --> 00:01:03,079
+One layer expands more than the other,
+
+19
+00:01:03,109 --> 00:01:05,982
+bending each hinge and tilting its mirror.
+
+20
+00:01:07,206 --> 00:01:09,071
+Light carries momentum.
+
+21
+00:01:09,134 --> 00:01:13,412
+When the mirrors redirect sunlight,
+the sail gets a tiny push.
+
+22
+00:01:16,806 --> 00:01:19,614
+Over many orbits, those pushes add up.
+
+23
+00:01:23,536 --> 00:01:25,223
+Watch the gap close.
+
+24
+00:01:25,253 --> 00:01:28,504
+With a fixed split,
+both tests miss the target.
+
+25
+00:01:28,565 --> 00:01:30,441
+With feedback, both come back
+
+26
+00:01:30,471 --> 00:01:33,228
+within one kilometer in under two days.
+
+27
+00:01:35,016 --> 00:01:37,396
+Over the last ten of 80 orbits,
+
+28
+00:01:37,426 --> 00:01:42,049
+neither sail strays more than
+78 meters from its moving target.
+
+29
+00:01:43,516 --> 00:01:45,045
+But there's a catch.
+
+30
+00:01:45,101 --> 00:01:47,317
+When we double the length of the test,
+
+31
+00:01:47,347 --> 00:01:50,894
+both sails drift too fast
+to pass our speed limit.
+
+32
+00:01:52,186 --> 00:01:54,623
+This is a computer simulation.
+
+33
+00:01:54,681 --> 00:01:57,485
+The next challenge is to build
+a body that can sense
+
+34
+00:01:57,515 --> 00:02:01,267
+the light, remember the timing,
+and steer itself.

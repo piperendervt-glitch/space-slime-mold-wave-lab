@@ -1,0 +1,170 @@
+{
+  "period_days": 365.25689832723634,
+  "initial_optics": {
+    "force": [
+      -0.026829108941904527,
+      0,
+      1.4205119678707947
+    ],
+    "torque": [
+      -4.718447854656915e-16,
+      6.394042008456566,
+      0
+    ],
+    "hit": 1.4978128677951659,
+    "abs": 0.3818152597633047,
+    "reflect": 0.07637767936354509,
+    "transmit": 1.0396199286683157
+  },
+  "saved": [
+    {
+      "sign": -1,
+      "mode": "material",
+      "ablation": "none",
+      "step": 1912,
+      "first": 2.6555555555555554,
+      "days": 969.9599855578832,
+      "previous_km": 9994.344267814584,
+      "crossing_km": 10018.55483826343
+    },
+    {
+      "sign": -1,
+      "mode": "material",
+      "ablation": "frozen",
+      "step": 1912,
+      "first": 2.6555555555555554,
+      "days": 969.9599855578832,
+      "previous_km": 9995.365165926934,
+      "crossing_km": 10019.577166829105
+    },
+    {
+      "sign": -1,
+      "mode": "fixed",
+      "ablation": "none",
+      "step": 807,
+      "first": 1.1208333333333333,
+      "days": 409.39210687511076,
+      "previous_km": 9977.600343872471,
+      "crossing_km": 10009.395237386643
+    },
+    {
+      "sign": 1,
+      "mode": "material",
+      "ablation": "none",
+      "step": 186,
+      "first": 0.25833333333333336,
+      "days": 94.3580320678694,
+      "previous_km": 9959.764772664783,
+      "crossing_km": 10085.63179803849
+    }
+  ],
+  "independent": [
+    {
+      "dv": -0.4,
+      "kind": "gravity",
+      "steps": 1440,
+      "days": 131.8670576573212,
+      "minAction": null,
+      "maxAction": null
+    },
+    {
+      "dv": -0.4,
+      "kind": "neutral",
+      "steps": 1440,
+      "days": 409.24215983625277,
+      "minAction": 0,
+      "maxAction": 0
+    },
+    {
+      "dv": -0.4,
+      "kind": "frozen",
+      "steps": 1440,
+      "days": 969.5512051009097,
+      "minAction": 0.9999620568583519,
+      "maxAction": 0.9999620568583519
+    },
+    {
+      "dv": -0.4,
+      "kind": "dynamic",
+      "steps": 1440,
+      "days": 969.5726048974254,
+      "minAction": 0.9999620568583519,
+      "maxAction": 0.9999737933077917
+    },
+    {
+      "dv": 0.4,
+      "kind": "dynamic",
+      "steps": 1440,
+      "days": 94.01321536252759,
+      "minAction": 0.9999620568583519,
+      "maxAction": 0.9999737809641268
+    },
+    {
+      "dv": -0.4,
+      "kind": "gravity",
+      "steps": 3600,
+      "days": 131.86709049681252,
+      "minAction": null,
+      "maxAction": null
+    },
+    {
+      "dv": -0.4,
+      "kind": "neutral",
+      "steps": 3600,
+      "days": 409.2422837706434,
+      "minAction": 0,
+      "maxAction": 0
+    },
+    {
+      "dv": -0.4,
+      "kind": "frozen",
+      "steps": 3600,
+      "days": 969.5516549497712,
+      "minAction": 0.9999620568583519,
+      "maxAction": 0.9999620568583519
+    },
+    {
+      "dv": -0.4,
+      "kind": "dynamic",
+      "steps": 3600,
+      "days": 969.5730611123652,
+      "minAction": 0.9999620568583519,
+      "maxAction": 0.9999737933079145
+    },
+    {
+      "dv": 0.4,
+      "kind": "dynamic",
+      "steps": 3600,
+      "days": 94.01330636265824,
+      "minAction": 0.9999620568583519,
+      "maxAction": 0.9999737809681827
+    }
+  ],
+  "sensitivity": [
+    {
+      "dv_mps": -0.32,
+      "firstDaysByToleranceKm": {
+        "100": 4.058409981413737,
+        "1000": 35.003786089693484,
+        "10000": 284.59599994663836
+      }
+    },
+    {
+      "dv_mps": -0.4,
+      "firstDaysByToleranceKm": {
+        "100": 3.0438074860603033,
+        "1000": 29.423472365249594,
+        "10000": 969.9599855578832
+      }
+    },
+    {
+      "dv_mps": -0.48,
+      "firstDaysByToleranceKm": {
+        "100": 2.536506238383586,
+        "1000": 24.85776113615914,
+        "10000": 550.4218537292381
+      }
+    }
+  ],
+  "minutesDynamicMinusFrozen": 30.824874135305436
+}

@@ -6,6 +6,12 @@
 
 GitHub の「Code」→「Download ZIP」で取得して展開し、WaveLab-Studio 内の LUNA60-Studio.html を WebGL 2 対応ブラウザーで開きます。HTML 単体でもオフラインで動作します。GitHub のコード表示やスマートフォンのファイルプレビューでは JavaScript が動かない場合があります。
 
+## 月周回と光熱応答の研究　Phase 097〜107
+
+最新の [Phase 107](WaveLab-AL/arena/studies/mesh107/README.md) では、光の向きを熱として記憶する受光網を試しました。[設計Cの3D表示と月周回試験](WaveLab-AL/arena/studies/mesh107/LUNA60-Mesh107.html) はダウンロード後にブラウザーで開けます。数値モデルの結果で、実機での動作は未検証です。
+
+[実験一覧とテスト手順](WaveLab-AL/arena/studies/README.md) ／ [Phase 106の身体構造](WaveLab-AL/arena/studies/body106/README.md) ／ [Phase 097のフィードバック比較](WaveLab-AL/arena/studies/scales097/film/v2/README.md)
+
 ## 太陽周回 #097　自由回転
 
 「光の実験場」から「太陽周回 #097　自由回転」を開きます。双峰型 D0805 と祖先を比較し、許容を1,000 kmへ変更するか、初速差を反転して失敗条件を確認できます。「夜間読込」で追加探索の best.json も再計算できます。長期は軌道面内の回転、3軸の外乱は別途1時間の数値試験です。

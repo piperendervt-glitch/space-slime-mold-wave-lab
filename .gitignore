@@ -17,3 +17,8 @@ Thumbs.db
 *.key
 *.pfx
 /verify-*/
+
+# Local masters and narration. Keep the experiments, edit scripts and captions.
+/WaveLab-AL/arena/studies/**/film/**/*.mp4
+/WaveLab-AL/arena/studies/**/film/**/*.mp3
+/WaveLab-AL/arena/studies/**/film/**/*.wav

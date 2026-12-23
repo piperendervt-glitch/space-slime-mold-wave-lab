@@ -1,0 +1,158 @@
+[
+  {
+    "id": "intro",
+    "ja": "光だけで、傾いた体を元に戻せるでしょうか。",
+    "en": "Can a tilted sail steady itself with sunlight alone?",
+    "speak": "ひかりだけで、傾いたからだをもとに戻せるでしょうか。"
+  },
+  {
+    "id": "introB",
+    "ja": "月を回る、宇宙モジホコリのシミュレーションです。",
+    "en": "Meet Space Slime Mold, a simulated solar sail orbiting the Moon.",
+    "speak": "つきをまわる、宇宙モジホコリのシミュレーションです。"
+  },
+  {
+    "id": "orbit",
+    "ja": "月面からの高さは100キロ。目標は、この光る点です。",
+    "en": "A hundred kilometers above the Moon, this glowing dot marks our target.",
+    "speak": "げつめんからの高さは、ひゃっキロ。目標は、このひかる点です。"
+  },
+  {
+    "id": "orbitB",
+    "ja": "同じ軌道で、目標より2キロ先に、体を1度傾けて放します。",
+    "en": "We release the sail two kilometers ahead on the same orbit, with a one degree tilt.",
+    "speak": "おなじ軌道で、目標より、にキロ先に、からだをいちど傾けて、はなします。"
+  },
+  {
+    "id": "body",
+    "ja": "重さは10グラム。中央には、熱で開く60枚の反射鱗があります。",
+    "en": "The ten gram body carries sixty tiny mirrors that open as they warm up.",
+    "speak": "重さはじゅうグラム。中央には、熱でひらく、ろくじゅうまいの反射ウロコがあります。"
+  },
+  {
+    "id": "bodyB",
+    "ja": "前後のおもりで回りやすさを調整し、背後に光を受ける網を置きます。",
+    "en": "Two weights balance the body. A fine mesh behind it catches sunlight.",
+    "speak": "ぜんごのおもりで、まわりやすさを調整し、はいごに光を受けるあみを置きます。"
+  },
+  {
+    "id": "mesh",
+    "ja": "ここで、一つの仮説を試します。",
+    "en": "Here is the idea we wanted to test.",
+    "speak": "ここで、一つの仮説を試します。"
+  },
+  {
+    "id": "meshB",
+    "ja": "網の両端にたまる熱の差で、光が押す場所を少しずらせたら、どうなるでしょう。",
+    "en": "What if heat builds up unevenly across the mesh, shifting the point where sunlight pushes?",
+    "speak": "あみのりょうたんにたまる、ねつのさで、光がおす場所をすこしずらせたら、どうなるでしょう。"
+  },
+  {
+    "id": "compare",
+    "ja": "左は光が押す場所を固定。右は、熱に応じて動く設定です。",
+    "en": "On the left, the pressure center stays fixed. On the right, it shifts with heat.",
+    "speak": "左は光が押す場所を固定。右は、熱に応じて動く設定です。"
+  },
+  {
+    "id": "compareB",
+    "ja": "どちらも一度は正面を向きます。でも、左はそのまま揺れ続けます。",
+    "en": "Both turn back toward the Sun. Watch the one on the left swing right past it.",
+    "speak": "どちらもいちどは、しょうめんを向きます。でも、ひだりはそのまま、ゆれつづけます。"
+  },
+  {
+    "id": "kick",
+    "ja": "では、いったん落ち着いた右の体を、40周のところで揺さぶります。",
+    "en": "Now watch the sail on the right. After forty orbits, we give it a sudden push.",
+    "speak": "では、いったん落ち着いたみぎのからだを、よんじゅっしゅうのところで、ゆさぶります。"
+  },
+  {
+    "id": "kickB",
+    "ja": "進む速さを毎秒1ミリだけ増やし、同時に、わずかな回転を加えます。",
+    "en": "We add one millimeter per second of forward speed, and a tiny spin.",
+    "speak": "すすむ速さを、まいびょういちミリだけふやし、どうじに、わずかな回転をくわえます。"
+  },
+  {
+    "id": "settle",
+    "ja": "傾きが大きくなり、光の押す位置が動きます。",
+    "en": "The tilt grows, and the pressure center shifts.",
+    "speak": "傾きが大きくなり、光の押す位置が動きます。"
+  },
+  {
+    "id": "settleB",
+    "ja": "約2時間38分後、傾きと回転の速さが、両方とも基準内に収まりました。",
+    "en": "About two hours and thirty eight minutes later, both tilt and turning rate are back within limits.",
+    "speak": "やくにじかん、さんじゅうはっぷんご、傾きと回転のはやさが、りょうほうとも基準内に、おさまりました。"
+  },
+  {
+    "id": "steer",
+    "ja": "姿勢が戻っても、軌道上の目標に追いつけるとは限りません。",
+    "en": "Pointing the right way is only half the test. Can the sail get back in step with the target?",
+    "speak": "姿勢が戻っても、軌道上の目標に追いつけるとは限りません。"
+  },
+  {
+    "id": "steerB",
+    "ja": "月の影を出入りする時刻などからずれを見積もり、鱗に配る光を変えます。",
+    "en": "The sail uses timing cues, including lunar eclipses, to adjust how it heats the mirrors.",
+    "speak": "つきのかげを出入りするじこくなどから、ずれを見積もり、ウロコにくばる光をかえます。"
+  },
+  {
+    "id": "feedback",
+    "ja": "外乱がなかったときの配光を再生すると、目標との速度差は大きくなりました。",
+    "en": "Replay the light pattern from an undisturbed flight, and the speed error grows.",
+    "speak": "がいらんがなかったときの、はいこうを再生すると、目標とのそくどさは、大きくなりました。"
+  },
+  {
+    "id": "feedbackB",
+    "ja": "観測のたびに配光を更新すると、最後の10周で、速度差は最大でも毎秒約40ミリです。",
+    "en": "With fresh observations, the largest speed error over the final ten orbits is about forty millimeters per second.",
+    "speak": "観測のたびに、はいこうを更新すると、さいごのじゅっしゅうで、そくどさは最大でも、まいびょうやくよんじゅうミリです。"
+  },
+  {
+    "id": "trials",
+    "ja": "外乱の向きや時刻などを変えた、別の32条件も試しました。",
+    "en": "We ran thirty two more scenarios, varying the direction and timing of the push.",
+    "speak": "がいらんの向きやじこくなどをかえた、べつのさんじゅうにじょうけんも、ためしました。"
+  },
+  {
+    "id": "trialsB",
+    "ja": "姿勢は全てで合格。軌道も含めると、30条件で合格しました。",
+    "en": "All thirty two passed the pointing test. Thirty also passed the orbit test.",
+    "speak": "しせいはすべてでごうかく。きどうもふくめると、さんじゅうじょうけんでごうかくしました。"
+  },
+  {
+    "id": "memory",
+    "ja": "一方、軌道のずれを熱で覚える仕組みには、はっきりした利点が見えません。",
+    "en": "A separate thermal memory stores a signal for steering along the orbit. Did it help?",
+    "speak": "いっぽう、きどうのずれをねつでおぼえるしくみには、はっきりしたりてんが見えません。"
+  },
+  {
+    "id": "memoryB",
+    "ja": "網の姿勢応答を残し、この記憶だけを読まなくしても、合否は同じでした。",
+    "en": "We kept the mesh response, but ignored that memory. Exactly the same cases passed.",
+    "speak": "あみのしせいおうとうをのこし、このきおくだけをよまなくしても、ごうひはおなじでした。"
+  },
+  {
+    "id": "limits",
+    "ja": "太陽を向く軸のまわりには、1度の回転が残りました。",
+    "en": "A one degree twist around the pointing axis stayed there.",
+    "speak": "たいようをむくじくのまわりには、いちどのかいてんが、のこりました。"
+  },
+  {
+    "id": "limitsB",
+    "ja": "速度だけを変えた長期試験でも、160周の終盤に速度差が基準を超えました。",
+    "en": "In a longer test with just a speed change, the sail missed the speed limit by orbit one hundred and sixty.",
+    "speak": "そくどだけをかえた、ちょうきしけんでも、ひゃくろくじゅっしゅうのしゅうばんに、そくどさが、きじゅんをこえました。"
+  },
+  {
+    "id": "end",
+    "ja": "時計とセンサーは理想化していて、材料の動きもまだ仮説です。",
+    "en": "The clock and sensors are idealized. The material response is still a hypothesis.",
+    "speak": "時計とセンサーは理想化していて、材料の動きもまだ仮説です。"
+  },
+  {
+    "id": "endB",
+    "ja": "次は、光で押す場所を、実際の網でおよそ0.3ミリ動かせるか。そこが実験の焦点です。",
+    "en": "The next experiment is tangible. Can a real mesh shift its pressure center by about a third of a millimeter?",
+    "speak": "つぎは、ひかりでおす場所を、じっさいのあみで、およそれいてんさんミリ、うごかせるか。そこが、じっけんのしょうてんです。"
+  }
+]
