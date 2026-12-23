@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>太陽周回 #097 ・ 月周回リング ｜ 自律復元試験</title>
+<style>
+:root{color-scheme:dark;--base:#07111c;--card:#0d1e2d;--line:#223b4e;--ink:#edf5fa;--muted:#a9bdcd;--a:#73e3cb;--b:#ffcb85;--blue:#abbefa}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:15px/1.7 system-ui,"Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1170px;padding:22px 26px 36px;margin:auto}
+header{padding:8px 0 16px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,36px);line-height:1.3;margin:12px 0}h2{font-size:20px}h3{font-size:16px;margin:16px 0 4px}
+small,.s,p{color:var(--muted)}p{margin:8px 0}b,strong,.mark{color:var(--a)}.sub{letter-spacing:.14em;font-size:12px;color:var(--a);font-weight:650}.amber{color:var(--b)}
+nav,.form,.stats,.columns{display:flex;gap:10px;flex-wrap:wrap}nav{margin-bottom:18px;border-bottom:1px solid var(--line);gap:20px}
+button{font:inherit;color:var(--muted);background:none;cursor:pointer;border:none;border-bottom:3px solid transparent;padding:8px 0}button[aria-pressed=true]{border-color:var(--a);color:var(--a)}
+section{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card);margin:0 0 15px}
+.sectionHead{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.columns section{flex:1 1 365px;min-width:0}.stats{margin:16px 0}.stats div{flex:1 1 140px;background:#0a1824;padding:11px 14px;border-left:2px solid #305467}.stats strong{display:block;color:white;font-size:22px;font-weight:600}
+select{border:1px solid #365062;border-radius:6px;padding:7px 9px;font:inherit;background:#0c1926;max-width:100%;color:white}
+.form{align-items:center;margin:14px 0}.form label{font-size:13px;color:var(--muted)}.form select{margin-left:4px}
+.scroll{overflow:auto}table{min-width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+td,th{text-align:right;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:500;color:var(--muted)}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:var(--card);padding-left:0}
+tr:last-child td{border-bottom:none}tr.focus td{color:var(--a);font-weight:650}
+svg{width:100%;display:block;overflow:visible}svg text{fill:#b9cede;font-size:12px;font-family:system-ui,sans-serif}
+.keys{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}.keys span:before{content:"";display:inline-block;height:3px;width:20px;margin:0 7px 4px 0;background:var(--color)}
+summary{cursor:pointer;font-weight:600}details{padding:10px 0;border-bottom:1px solid var(--line)}details:last-child{border:none}
+[hidden]{display:none!important}#chart{margin:13px 0}#ring{max-width:480px;margin:0 auto}
+input[type=range]{accent-color:var(--a);width:min(240px,62vw)}.formula{color:#c0cfff;font-size:15px}
+@media(max-width:650px){main{padding:14px 10px 24px}section{padding:14px 12px}nav{gap:14px;font-size:14px}h2{font-size:18px}.stats{gap:8px}.stats div{padding:8px 10px;flex-basis:120px}.stats strong{font-size:19px}td,th{padding:7px 8px}.form{gap:8px}body{font-size:14px}}
+</style>
+<main><header><div class="sub">LUNA 60　 /　 EVOLUTION LAB　　 2026.12.23</div><h1>群体は自力で軌道に戻れるか</h1>
+<p>二つの数値実験で、群れの広がりを抑える能力と、各個体が目標へ戻る能力を調べた。どちらにもマザーや月面からの指令は使っていない。</p>
+<small id="stamp"></small></header>
+<nav><button data-tab="moon" aria-pressed="true">月周回・32体</button><button data-tab="sun">太陽周回 #097</button><button data-tab="signals">隣同士の測距</button><button data-tab="notes">条件と限界</button></nav>
+<div id="moon">
+<section><div class="sectionHead"><h2>月の影と隣の距離で進み・遅れを推定</h2><small>高度100 km ／ 540周 ／ 約44.2日</small></div>
+<p>全体の初期位置を進行方向に ±2 km、各機に最大300 mの個別ずれを与えた。32体それぞれに円軌道上の目標がある。吸収率を0.1%と仮定し、補正する側の半周だけ反射を増やす。残りの光は透過する。</p>
+<div class="form"><label>地球の重力差<select id="earth"><option value="1">含める</option><option value="0">含めない</option></select></label>
+<label>情報交換<select id="link"><option value="realisticTest">24回・欠落5%</option><option value="clean">16回・欠落なし</option><option value="lowBudget">16回・欠落5%</option><option value="frequentLoss">24回・欠落30%</option><option value="coarse">24回・情報を10 m単位に丸める</option><option value="cutOne">1か所切断・40回</option><option value="cutTwo">2か所切断・各自の影を使う</option><option value="cutTwoOff">2か所切断・反射調整を止める</option></select></label></div>
+<div id="mstats" class="stats"></div><p id="mresult"></p>
+<small>判定は最後の30日間の全計算点で、全32体がそれぞれの目標から1 km以内、かつ目標と回る座標系で50 mm/s以下。最大値は8試行中の最悪値。欠落は各方向・各回独立。1回に1区間だけ情報が進む。</small></section>
+<section><div class="sectionHead"><h2>位置と速度の判定を分ける</h2><small>24回中継・パケット欠落5%の比較</small></div><div class="scroll" id="earthTable"></div>
+<p>地球の重力差を加えると、目標位置の近くにいても速度条件を満たせない。地球・月の相対運動を円とした簡略計算で、実際の月周回軌道の予測には使えない。</p></section>
+<section><h2>光の通し方と軌道のずれ</h2><p>同じ計算条件で反射を調整しない場合、通常の月重力だけの場合、地球の重力差を足した場合を比較。ここでは中継が完了したと仮定し、1周分遅らせたデータを使う。上の通信条件は適用しない。</p>
+<div class="form"><label>初期ずれ<select id="sign"><option value="2000">前方2 km</option><option value="-2000">後方2 km</option></select></label>
+<label>表示<select id="quantity"><option value="1">32体の位置誤差 RMS</option><option value="2">群体全体の進み・遅れ</option><option value="3">隣との円弧間隔の誤差 RMS</option><option value="4">半径方向の誤差 RMS</option></select></label></div>
+<div id="chart"></div><div id="keys" class="keys"></div>
+<small>各線は同一シードの1試行。各周64点で記録した値を周ごとに集計した。縦軸は絶対値の対数目盛で1 m未満を下端に表示。誤差は m 単位。</small>
+<div class="scroll" id="material"></div>
+<small>表は地球の重力差なし。位置RMSは最後の30周の各個体の位置誤差を全試行で二乗平均した平方根。表の判定は1周64点で、最初の表の全ステップ再検証とは区別する。</small></section>
+</div>
+<div id="sun" hidden>
+<section><h2>長い紐で分散を抑えられるか</h2><p>重心の初期位置を前後・太陽側・反太陽側に各2,000 kmずらした。初期相対速度は 0、−400、+400 mm/s。基準個体 N0012960、個体間隔10 km、紐の線密度0.01 mg/mで比較した。</p>
+<div id="sstats" class="stats"></div><div class="scroll" id="pair"></div>
+<small>各48条件は進行方向・半径方向の2体、半径方向の3体・5体を合わせたもの。広がりは任意の2体間の最大距離。重心が1,000 km圏内に連続30日間入っただけでは、群れ全体の復元と判定しない。</small>
+</section>
+<section><h2>方向別の試験記録</h2><div class="form"><label>試験<select id="scenario"><option value="core">365日・N0012960</option><option value="long">1,096日・N0012960</option><option value="legacy">365日・N0009472</option></select></label>
+<label>配置<select id="layout"></select></label><label>初速差<select id="dv"><option value="0">0 mm/s</option><option value="-0.4">−400 mm/s</option><option value="0.4">+400 mm/s</option></select></label></div>
+<div class="scroll" id="direction"></div><p id="dirNote"></p><small>近接は中心間が0.1 m未満の可能性が生じた時点で打ち切り。接触したかは未判定。滞在は重心の最長連続日数。低速は同じ圏内で重心の相対速度が50 mm/s以下だった最長連続日数。</small></section>
+<section><h2>追加の大型群体</h2><p>10 km間隔の8・16・32体を進行方向と半径方向に配置した。短い鎖用の反復計算が収束しなかったケースを含めて、直列専用の計算で再検証した。</p><div class="scroll" id="longChain"></div>
+<small>90日間。送受信を使わない光応答と、隣の距離と距離変化率で応答を変える方式を含む。再検証の件数は上の主探索に含めない。</small></section>
+<section><h2>探索と追加試験の内訳</h2><div class="scroll" id="phases"></div><p id="cutNote"></p>
+<small>表は初期ずれゼロの対照を除く。進入と滞在は打ち切られずに完走した試験だけで集計。同一候補の条件違いや刻み違いを含み、独立な機体数や成功確率を表さない。</small></section></div>
+<div id="signals" hidden><div class="columns"><section><h2>1回に隣の1体まで届く</h2><div id="ring"></div>
+<div class="form"><label for="hops">中継回数</label><input id="hops" type="range" min="0" max="31" value="8"><b id="num"></b>
+<select id="broken"><option value="0">切断なし</option><option value="1">切断1か所</option><option value="2">切断2か所</option></select></div><p id="reach"></p>
+<small>1体の記録が両隣に届く様子を表示。月は縮尺どおり。通信欠落なし。出発点は説明用で、マザーは置かない。どの個体も発信できる。</small></section>
+<section><h2>相対位置から分かる範囲</h2>
+<p>高度100 kmの同一円軌道と並び順を既知とすると隣まで約360 km。弦の距離から円弧の長さを求め、隣へ渡すことで相対位置を推定できる。</p>
+<p>32体で各測距に標準偏差1 mの独立誤差を仮定した2,000試行では、基準個体に対する円弧位置のRMS誤差の95パーセンタイルは<b>3.92 m</b>。1か所切れると7.13 mになった。</p>
+<p>軌道が円だと分からない場合、隣との距離だけでは平面内でも形を特定できない。32体で2体先も直接測ると、今回の配置では局所的な変形を検出できた。単に情報を転送することとは異なる。</p>
+<p class="amber">全体が同じだけ回転すると距離は変わらない。そこで月の影と共通の時刻を使う。</p></section></div>
+<section><h2>時刻の誤差と月の影</h2><p>予測した日陰の中央通過時刻と、進入・退出の観測時刻の平均を比較。各機の記録を隣へ伝え、同じIDの記録を重ねて数えない。</p>
+<div class="scroll"><table><tr><th>仮定した独立誤差</th><th>1体の推定誤差</th><th>32体の共通ずれの推定誤差</th></tr><tr><td>0.1 秒</td><td>116 m</td><td>20.6 m</td></tr><tr><td>1 秒</td><td>1,156 m</td><td>206 m</td></tr><tr><td>10 秒</td><td>11,559 m</td><td>2,064 m</td></tr></table></div>
+<p>上表は円軌道上での時刻誤差のみの計算で、飛行制御の成績とは異なる。全時計が一斉に1秒ずれると約1,634 mの偏りが残る。今回の球形・円柱影モデルでは太陽方向が軌道面から80°のときに日陰を通らない。</p>
+<h3>届いた情報が古いとき</h3><p>別の2時間の合成信号試験で、時刻と距離変化率を使い、遅延による相対位置誤差を6.25 mから1.72 mに抑えた。変化率の精度を下げると11.89 mに悪化した。測定精度、帯域、電力を実機で確かめる必要がある。</p></section></div>
+<div id="notes" hidden><section><h2>今回の判定条件</h2>
+<details open><summary>太陽周回 #097</summary><p>太陽から1 auの円軌道を動く目標点を追う。重心が1,000 km以内かつ相対速度50 mm/s以下、全個体が1,000 km以内という条件を最後の30日間すべて満たし、群体幅が一度も初期幅の3倍を超えない場合を合格とした。</p>
+<p>各個体は10 g。太陽光の入射と吸収履歴で反射率が変わり、姿勢の回転は1自由度。紐の両端を重心につなぎ、質量は両端へ半分ずつ配分した。伸びず、たるんだら張力ゼロ。張ったときに非弾性的な拘束をかける。紐の受光、曲げ、切断、絡み、相互遮光を無視した。実際の紐の強度は判定できない。</p></details>
+<details open><summary>月周回の32体</summary><p>月半径1,737.4 km、同一平面内の円軌道。太陽周回の形状モデルから分け、各機を10 g、51.2 mm角の理想的な太陽正対面とした。材料の反射率を0〜30%で調整し、吸収した分と反射した分の2倍の合計を放射圧係数とする。光の残部は直進透過する。</p>
+<p>機体順・太陽方向・予定時刻が既知。測距の標準偏差1 m、影境界の時刻の標準偏差0.1秒。半径の変化で影の通過時刻に偏りが出るため、隣との距離の周期的な変化から共通の離心率成分を一次近似して補正した。中継には1周分の時間を確保。時刻共有や正対姿勢を実現するハードウェアは仮定した。</p>
+<p>地球の重力差は月中心と各機に働く地球重力の差を加えた場合。月の重力分布の偏り、面外運動、半影、熱放射、送受信時の反動や電力収支は扱っていない。約44日間の維持をそれ以降に延長して解釈できない。</p></details>
+<details><summary>保存された数値</summary><p>同じフォルダーの summary.json に集計、solar-cases.csv に太陽周回の固定条件、candidate-index.csv に候補と再試験番号、lunar-cases.csv と peer-cases.csv に追加実験を保存した。各試行は sets フォルダー、各追加実験は隣の noon- から始まるフォルダーを参照。途中で終了した最後の未完了組は集計から除外した。</p></details>
+</section></div><small>すべてモデル上の数値計算。実機測定・長期の3軸検証は未実施。</small></main>
+<script>
+const D=/*STUDYDATA*/;
+const $=s=>document.getElementById(s),fmt=(x,p=1)=>x==null?'—':x.toLocaleString('ja-JP',{maximumFractionDigits:p});
+const stats=(id,obj)=>$(id).innerHTML=Object.entries(obj).map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+const table=(id,head,rows)=>$(id).innerHTML='<table><thead><tr>'+head.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const total=(arr,k)=>arr.reduce((s,a)=>s+Number(a[k]),0);
+const title={core:'基準',legacy:'以前の首位',spacing:'紐の長さ・間隔',density:'紐の線密度',ballast:'同じ質量で紐なし',gravity:'重力のみ',frozen:'応答固定',memoryOff:'記憶なし',mixed:'異種混成',opposed:'逆向き姿勢差',velocity:'速度差',long:'1,096日',evolve:'進化探索',verify:'候補の長期再試験',diagonal:'斜め方向',repeat:'7.5秒刻み',independent:'別条件の外乱',fixedOptics:'候補の応答固定'};
+$('stamp').textContent=(D.s.status==='finished'?'完了':'記録時点')+'　'+new Date(D.s.updated).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+' 日本時間';
+function section(id){
+ for(const e of document.querySelectorAll('nav button')){e.setAttribute('aria-pressed',String(e.dataset.tab===id));$(e.dataset.tab).hidden=e.dataset.tab!==id}
+ if(id==='moon')chart();
+}
+for(const e of document.querySelectorAll('nav button'))e.onclick=()=>section(e.dataset.tab);
+const look=(sub,key,earth=0)=>D.moon.find(r=>r.sub===sub&&r.key===key&&r.earth===earth);
+function lunar(){
+ const e=+$('earth').value,m=look('flood',$('link').value,e);
+ stats('mstats',{'全記録が届いた割合':fmt(m.coverage*100,2)+'%','位置合格':m.pos+' / '+m.count,'位置＋速度合格':m.stable+' / '+m.count,'最大位置ずれ':fmt(m.peak)+' m','最大相対速度':fmt(m.peakSpeed)+' mm/s'});
+ $('mresult').textContent='最後の30周の個体別位置誤差はRMS '+fmt(m.rms)+' m。群体全体の進み・遅れはRMS '+fmt(m.common)+' m。';
+}
+$('link').onchange=$('earth').onchange=lunar;lunar();
+table('earthTable',['地球の重力差','位置合格','位置＋速度合格','最大位置ずれ','最大相対速度'],[0,1].map(e=>{const r=look('flood','realisticTest',e);return [e?'あり':'なし',r.pos+'/8',r.stable+'/8',fmt(r.peak)+' m',fmt(r.peakSpeed)+' mm/s']}));
+table('material',['光学条件','位置RMS','位置合格','位置＋速度合格'],Object.entries({noControl:'反射調整なし',neighborOnly:'隣との距離のみ',ownShadow:'自分の影通過のみ',transparent:'吸収率 0%',loss001:'吸収率 0.1%',loss005:'吸収率 0.5%',loss01:'吸収率 1%',opaque:'不透明面'}).map(([k,v])=>{const r=look('transmission',k);return [v,fmt(r.rms)+' m',r.pos+'/8',r.stable+'/8']}));
+function chart(){
+ const choices=[['noControl','反射調整なし','#ffcd80'],['twoBody','地球重力差なし','#73e3cb'],['tide','地球重力差あり','#b29afa']];
+ const g=+$('sign').value,index=+$('quantity').value,w=Math.max(300,$('chart').clientWidth),h=260;
+ let svg='<svg viewBox="0 0 '+w+' '+h+'">';
+ const X=d=>49+(w-66)*d/44.2,Y=a=>h-30-(h-46)*Math.min(1,Math.log10(Math.max(1,Math.abs(a)))/4);
+ for(const n of [1,10,100,1000,10000])svg+='<path stroke="#304659" d="M49 '+Y(n)+'H'+(w-15)+'"/><text x="43" y="'+(Y(n)+4)+'" text-anchor="end">'+fmt(n)+'</text>';
+ for(const d of [0,11,22,33,44])svg+='<text text-anchor="middle" x="'+X(d)+'" y="'+(h-7)+'">'+d+'日</text>';
+ for(const [id,name,color] of choices){
+  const a=D.traces.find(t=>t.common===g&&t.name===id).data;
+  svg+='<polyline fill="none" stroke-width="1.8" stroke="'+color+'" points="'+a.map(row=>X(row[0]).toFixed(2)+','+Y(row[index]).toFixed(2)).join(' ')+'"/>';
+ }
+ $('chart').innerHTML=svg+'</svg>';$('keys').innerHTML=choices.map(([k,v,c])=>'<span style="--color:'+c+'">'+v+'</span>').join('');
+}
+$('sign').onchange=$('quantity').onchange=chart;window.addEventListener('resize',chart);chart();
+const q=D.s;
+stats('sstats',{'主探索・総試行':fmt(D.total),'期間を完走':fmt(D.ok),'試験途中の打ち切り':fmt(D.total-D.ok),'進化候補':fmt(q.labels.evolve),'組内の全変位で合格':D.groupsAll});
+table('pair',['条件','幅が3倍超','圏内30日以上','復元合格'],[['core-free','紐なし'],['ballast-free','紐と同じ質量を追加'],['core-link','紐あり']].map(([k,v])=>{const x=D.pair[k];return [v,x.spread+'/48',x.held+'/48',x.recovered+'/48']}));
+$('layout').innerHTML=Object.entries(D.layouts).map(([k,v])=>'<option value="'+k+'">'+v.label+'</option>').join('');$('layout').value='chain5';
+function direction(){
+ const ds=D.core.filter(r=>r.label===$('scenario').value&&r.layout===$('layout').value&&r.dv===+$('dv').value);
+ const j={ahead:'前方',behind:'後方',sunward:'太陽側',outward:'反太陽側'};
+ table('direction',['初期位置','最短 km','初進入 日','滞在 日','低速 日','最大幅 km','判定'],ds.map(r=>[j[r.dir],fmt(r.minKm),fmt(r.entry),fmt(r.longestD),fmt(r.maxSlowD),fmt(r.spanKm),r.cut==='close'?'近接で打ち切り':r.cut?'未確定':r.settled?'復元':r.wide?'幅が3倍超':r.held?'滞在のみ':'未達']));
+ $('dirNote').textContent='重心の初期ずれ 2,000 km　／　復元合格 '+total(ds,'settled')+' 件　／　打ち切り '+ds.filter(r=>r.cut).length+' 件';
+}
+$('scenario').onchange=$('layout').onchange=$('dv').onchange=direction;direction();
+table('longChain',['構成','試行','完走','最大幅','復元合格'],[8,16,32].map(n=>{const a=D.peer.filter(r=>r.folder==='chain'&&r.layout.startsWith('train'+n));return [n+'体',total(a,'n'),total(a,'valid'),fmt(Math.max(...a.map(r=>r.spanKm)))+' km',total(a,'stable')]}));
+table('phases',['試験区分','試行','完走','進入','30日滞在','復元合格'],Object.entries(D.byLabel).map(([k,r])=>[title[k]||k,...[r.attempted,r.complete,r.entry,r.held,r.recovered].map(v=>fmt(v))]));
+$('cutNote').textContent='中心対照を含む主探索全体で、近接による打ち切り '+fmt(q.cuts.close||0)+' 件、回転が計算限界を超えた打ち切り '+fmt(q.cuts.spin||0)+' 件、計算エラー '+fmt(q.errors)+' 件。';
+function ring(){
+ const h=+$('hops').value,broken=+$('broken').value,dist=[0,...Array(31).fill(Infinity)],edges=[];
+ for(let i=0;i<32;i++)if(!(broken>0&&i===31||broken>1&&i===15))edges.push([i,(i+1)%32]);
+ for(let it=0;it<32;it++)for(const [a,b] of edges){dist[a]=Math.min(dist[a],dist[b]+1);dist[b]=Math.min(dist[b],dist[a]+1)}
+ const point=i=>[170+149*Math.sin(i*Math.PI/16),170-149*Math.cos(i*Math.PI/16)];
+ let v='<svg viewBox="0 0 340 340"><circle fill="#293b4a" cx="170" cy="170" r="140.89"/><circle fill="#263746" cx="118" cy="112" r="32"/><circle fill="#273947" cx="213" cy="219" r="45"/>';
+ for(const [i,j] of edges){const [x,y]=point(i),[u,z]=point(j);v+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+z+'" stroke="'+(Math.max(dist[i],dist[j])<=h?'#73e3cb':'#4e7082')+'" stroke-width="2"/>'}
+ for(let i=0;i<32;i++){const [x,y]=point(i);v+='<circle cx="'+x+'" cy="'+y+'" r="'+(i?4.5:6)+'" stroke="#112336" fill="'+(!i?'#ffcb85':dist[i]<=h?'#73e3cb':'#617789')+'"/>'}
+ const k=dist.filter(d=>d<=h).length;
+ $('ring').innerHTML=v+'<text x="170" y="156" text-anchor="middle">記録を持つ個体</text><text x="170" y="195" text-anchor="middle" style="font-size:29px;fill:#ecf9fa">'+k+' / 32</text></svg>';
+ $('num').textContent=h+' 回';$('reach').textContent=['切断なしなら最短16回で一周の全員に届く。','一本の鎖として残る。図の端から反対の端まで31回必要。','二群に分かれ、反対側に記録を届けられない。'][broken];
+}
+$('hops').oninput=$('broken').onchange=ring;ring();
+</script></html>

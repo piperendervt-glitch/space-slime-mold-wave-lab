@@ -1,0 +1,348 @@
+{
+  "model": "along-track estimation, no steering",
+  "count": 9,
+  "spacing_m": 500,
+  "initialSlack_m": 0.1,
+  "laps": 4,
+  "impulseLap": 0.25,
+  "sensitivity": [
+    {
+      "stepLimit_s": 1,
+      "rows": [
+        {
+          "id": "tether",
+          "absoluteRMSE_m": 18.23173119955574,
+          "absoluteCoverage": 1,
+          "groupMeanRMSE_m": 5.487274019895456,
+          "completeEpochFraction": 1,
+          "relativeRMSE_m": 23.56626190465635,
+          "relativeCoverage": 1,
+          "trueSpacingRMSE_m": 488.60616026718134,
+          "reversedPairFraction": 0.40625,
+          "cablePeakStepMean_N": 0.014056680627204119,
+          "maxCableViolation_m": 1.025199480864103e-8,
+          "attemptedEdgesPerEpoch": 0,
+          "usableEdgesPerEpoch": 0
+        },
+        {
+          "id": "tetherRadio",
+          "absoluteRMSE_m": 1167.7283079343724,
+          "absoluteCoverage": 1,
+          "groupMeanRMSE_m": 5.487274019895456,
+          "completeEpochFraction": 1,
+          "relativeRMSE_m": 530.6426766790693,
+          "relativeCoverage": 1,
+          "trueSpacingRMSE_m": 488.60616026718134,
+          "reversedPairFraction": 0.40625,
+          "cablePeakStepMean_N": 0.014056680627204119,
+          "maxCableViolation_m": 1.025199480864103e-8,
+          "attemptedEdgesPerEpoch": 8,
+          "usableEdgesPerEpoch": 7.82421875
+        },
+        {
+          "id": "tetherBearing",
+          "absoluteRMSE_m": 6.643666328817351,
+          "absoluteCoverage": 1,
+          "groupMeanRMSE_m": 5.487274019895457,
+          "completeEpochFraction": 1,
+          "relativeRMSE_m": 3.4252735904852343,
+          "relativeCoverage": 1,
+          "trueSpacingRMSE_m": 488.60616026718134,
+          "reversedPairFraction": 0.40625,
+          "cablePeakStepMean_N": 0.014056680627204119,
+          "maxCableViolation_m": 1.025199480864103e-8,
+          "attemptedEdgesPerEpoch": 8,
+          "usableEdgesPerEpoch": 7.82421875
+        }
+      ]
+    },
+    {
+      "stepLimit_s": 0.5,
+      "rows": [
+        {
+          "id": "tether",
+          "absoluteRMSE_m": 17.367731700800743,
+          "absoluteCoverage": 1,
+          "groupMeanRMSE_m": 5.486928738252994,
+          "completeEpochFraction": 1,
+          "relativeRMSE_m": 23.864568241450215,
+          "relativeCoverage": 1,
+          "trueSpacingRMSE_m": 542.8723557764516,
+          "reversedPairFraction": 0.4375,
+          "cablePeakStepMean_N": 0.03328887715572114,
+          "maxCableViolation_m": 1.0252165338897612e-8,
+          "attemptedEdgesPerEpoch": 0,
+          "usableEdgesPerEpoch": 0
+        },
+        {
+          "id": "tetherRadio",
+          "absoluteRMSE_m": 1330.9909855733965,
+          "absoluteCoverage": 1,
+          "groupMeanRMSE_m": 5.486928738253,
+          "completeEpochFraction": 1,
+          "relativeRMSE_m": 596.074682683786,
+          "relativeCoverage": 1,
+          "trueSpacingRMSE_m": 542.8723557764516,
+          "reversedPairFraction": 0.4375,
+          "cablePeakStepMean_N": 0.03328887715572114,
+          "maxCableViolation_m": 1.0252165338897612e-8,
+          "attemptedEdgesPerEpoch": 8,
+          "usableEdgesPerEpoch": 7.82421875
+        },
+        {
+          "id": "tetherBearing",
+          "absoluteRMSE_m": 6.369823425315949,
+          "absoluteCoverage": 1,
+          "groupMeanRMSE_m": 5.486928738252993,
+          "completeEpochFraction": 1,
+          "relativeRMSE_m": 2.985265969436949,
+          "relativeCoverage": 1,
+          "trueSpacingRMSE_m": 542.8723557764516,
+          "reversedPairFraction": 0.4375,
+          "cablePeakStepMean_N": 0.03328887715572114,
+          "maxCableViolation_m": 1.0252165338897612e-8,
+          "attemptedEdgesPerEpoch": 8,
+          "usableEdgesPerEpoch": 7.82421875
+        }
+      ]
+    }
+  ],
+  "stepLimit_s": 2,
+  "starts_m": [
+    2000,
+    -2000
+  ],
+  "seeds": 64,
+  "noiseS": 0.01,
+  "links": {
+    "radio": {
+      "sigmaM": 0.5,
+      "drop": 0.02
+    },
+    "optical": {
+      "sigmaM": 0.05,
+      "drop": 0.15
+    }
+  },
+  "configs": [
+    {
+      "id": "solo"
+    },
+    {
+      "id": "tether",
+      "tether": true
+    },
+    {
+      "id": "relative",
+      "link": "radio",
+      "relative": true
+    },
+    {
+      "id": "radio",
+      "link": "radio"
+    },
+    {
+      "id": "optical",
+      "link": "optical"
+    },
+    {
+      "id": "tetherRadio",
+      "link": "radio",
+      "tether": true
+    },
+    {
+      "id": "independentClocks",
+      "link": "radio",
+      "clock": "independent"
+    },
+    {
+      "id": "sharedClockError",
+      "link": "radio",
+      "clock": "common"
+    },
+    {
+      "id": "sensorLoss",
+      "link": "radio",
+      "failed": true
+    },
+    {
+      "id": "relayLoss",
+      "link": "radio",
+      "failed": true,
+      "cut": true
+    },
+    {
+      "id": "tetherBearing",
+      "link": "radio",
+      "tether": true,
+      "bearing": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "solo",
+      "absoluteRMSE_m": 16.166343063326007,
+      "absoluteCoverage": 1,
+      "groupMeanRMSE_m": 5.489956950817038,
+      "completeEpochFraction": 1,
+      "relativeRMSE_m": 22.796400083298643,
+      "relativeCoverage": 1,
+      "trueSpacingRMSE_m": 28.680844153889517,
+      "reversedPairFraction": 0,
+      "cablePeakStepMean_N": 0,
+      "maxCableViolation_m": 0,
+      "attemptedEdgesPerEpoch": 0,
+      "usableEdgesPerEpoch": 0
+    },
+    {
+      "id": "tether",
+      "absoluteRMSE_m": 18.511719219635008,
+      "absoluteCoverage": 1,
+      "groupMeanRMSE_m": 5.488017720256767,
+      "completeEpochFraction": 1,
+      "relativeRMSE_m": 23.748297382437563,
+      "relativeCoverage": 1,
+      "trueSpacingRMSE_m": 594.2854174574213,
+      "reversedPairFraction": 0.5625,
+      "cablePeakStepMean_N": 0.0029604413066997974,
+      "maxCableViolation_m": 1.0251767434965586e-8,
+      "attemptedEdgesPerEpoch": 0,
+      "usableEdgesPerEpoch": 0
+    },
+    {
+      "id": "relative",
+      "absoluteRMSE_m": null,
+      "absoluteCoverage": 0,
+      "groupMeanRMSE_m": null,
+      "completeEpochFraction": 0,
+      "relativeRMSE_m": 0.5019855948825384,
+      "relativeCoverage": 0.97802734375,
+      "trueSpacingRMSE_m": 28.680844153889517,
+      "reversedPairFraction": 0,
+      "cablePeakStepMean_N": 0,
+      "maxCableViolation_m": 0,
+      "attemptedEdgesPerEpoch": 8,
+      "usableEdgesPerEpoch": 7.82421875
+    },
+    {
+      "id": "radio",
+      "absoluteRMSE_m": 6.116803133861651,
+      "absoluteCoverage": 1,
+      "groupMeanRMSE_m": 5.489956950817029,
+      "completeEpochFraction": 1,
+      "relativeRMSE_m": 2.3707080243052436,
+      "relativeCoverage": 1,
+      "trueSpacingRMSE_m": 28.680844153889517,
+      "reversedPairFraction": 0,
+      "cablePeakStepMean_N": 0,
+      "maxCableViolation_m": 0,
+      "attemptedEdgesPerEpoch": 8,
+      "usableEdgesPerEpoch": 7.82421875
+    },
+    {
+      "id": "optical",
+      "absoluteRMSE_m": 8.065811478359663,
+      "absoluteCoverage": 1,
+      "groupMeanRMSE_m": 5.489956950817039,
+      "completeEpochFraction": 1,
+      "relativeRMSE_m": 6.145642095324576,
+      "relativeCoverage": 1,
+      "trueSpacingRMSE_m": 28.680844153889517,
+      "reversedPairFraction": 0,
+      "cablePeakStepMean_N": 0,
+      "maxCableViolation_m": 0,
+      "attemptedEdgesPerEpoch": 8,
+      "usableEdgesPerEpoch": 6.88671875
+    },
+    {
+      "id": "tetherRadio",
+      "absoluteRMSE_m": 1430.158628256628,
+      "absoluteCoverage": 1,
+      "groupMeanRMSE_m": 5.488017720256765,
+      "completeEpochFraction": 1,
+      "relativeRMSE_m": 645.3955330470051,
+      "relativeCoverage": 1,
+      "trueSpacingRMSE_m": 594.2854174574213,
+      "reversedPairFraction": 0.5625,
+      "cablePeakStepMean_N": 0.0029604413066997974,
+      "maxCableViolation_m": 1.0251767434965586e-8,
+      "attemptedEdgesPerEpoch": 8,
+      "usableEdgesPerEpoch": 7.82421875
+    },
+    {
+      "id": "independentClocks",
+      "absoluteRMSE_m": 36.57718647758495,
+      "absoluteCoverage": 1,
+      "groupMeanRMSE_m": 34.151222307625446,
+      "completeEpochFraction": 1,
+      "relativeRMSE_m": 13.439633862922324,
+      "relativeCoverage": 1,
+      "trueSpacingRMSE_m": 28.680844153889517,
+      "reversedPairFraction": 0,
+      "cablePeakStepMean_N": 0,
+      "maxCableViolation_m": 0,
+      "attemptedEdgesPerEpoch": 8,
+      "usableEdgesPerEpoch": 7.82421875
+    },
+    {
+      "id": "sharedClockError",
+      "absoluteRMSE_m": 192.59770938708502,
+      "absoluteCoverage": 1,
+      "groupMeanRMSE_m": 192.57882083114188,
+      "completeEpochFraction": 1,
+      "relativeRMSE_m": 2.370662602935877,
+      "relativeCoverage": 1,
+      "trueSpacingRMSE_m": 28.680844153889517,
+      "reversedPairFraction": 0,
+      "cablePeakStepMean_N": 0,
+      "maxCableViolation_m": 0,
+      "attemptedEdgesPerEpoch": 8,
+      "usableEdgesPerEpoch": 7.82421875
+    },
+    {
+      "id": "sensorLoss",
+      "absoluteRMSE_m": 6.536588355049765,
+      "absoluteCoverage": 1,
+      "groupMeanRMSE_m": 5.898130814338585,
+      "completeEpochFraction": 1,
+      "relativeRMSE_m": 2.4817143466646687,
+      "relativeCoverage": 1,
+      "trueSpacingRMSE_m": 28.680844153889517,
+      "reversedPairFraction": 0,
+      "cablePeakStepMean_N": 0,
+      "maxCableViolation_m": 0,
+      "attemptedEdgesPerEpoch": 8,
+      "usableEdgesPerEpoch": 7.82421875
+    },
+    {
+      "id": "relayLoss",
+      "absoluteRMSE_m": 8.736581960760947,
+      "absoluteCoverage": 0.8888888888888888,
+      "groupMeanRMSE_m": null,
+      "completeEpochFraction": 0,
+      "relativeRMSE_m": 3.151881016282717,
+      "relativeCoverage": 0.75,
+      "trueSpacingRMSE_m": 28.680844153889517,
+      "reversedPairFraction": 0,
+      "cablePeakStepMean_N": 0,
+      "maxCableViolation_m": 0,
+      "attemptedEdgesPerEpoch": 6,
+      "usableEdgesPerEpoch": 5.86328125
+    },
+    {
+      "id": "tetherBearing",
+      "absoluteRMSE_m": 6.5210950056553845,
+      "absoluteCoverage": 1,
+      "groupMeanRMSE_m": 5.48801772025677,
+      "completeEpochFraction": 1,
+      "relativeRMSE_m": 3.127474381945464,
+      "relativeCoverage": 1,
+      "trueSpacingRMSE_m": 594.2854174574213,
+      "reversedPairFraction": 0.5625,
+      "cablePeakStepMean_N": 0.0029604413066997974,
+      "maxCableViolation_m": 1.0251767434965586e-8,
+      "attemptedEdgesPerEpoch": 8,
+      "usableEdgesPerEpoch": 7.82421875
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月面に太陽熱を届ける ｜ LUNA 60</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--mint:#71edd1;--amber:#ffca7c;--muted:#b3c8da;--edge:#294052}
+body{margin:0;color:#edf6fc;background:radial-gradient(ellipse at 20% 0%,#132c41,transparent 70%),#060f1a;font:15px/1.7 system-ui,"Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:28px 24px 72px}header,.row{display:flex;gap:12px;justify-content:space-between;align-items:center}header{border-bottom:1px solid var(--edge);padding-bottom:15px}header strong{letter-spacing:.14em;color:var(--mint);font-size:13px}
+h1{margin:23px 0 4px;font-size:clamp(23px,4vw,32px);letter-spacing:.04em}h2{font-size:17px;margin:0 0 8px}p{margin:.3em 0 .8em;color:var(--muted)}small,.note{font-size:13px;color:var(--muted)}b,a,output{color:var(--mint)}
+.grid{display:grid;grid-template-columns:1fr 320px;gap:16px;margin-top:20px}.pane,details{border:1px solid var(--edge);border-radius:15px;padding:19px;background:#091622d9;min-width:0}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hero>div{border-left:2px solid #34766d;padding-left:12px}.hero strong{display:block;color:var(--mint);font-size:clamp(18px,2.4vw,26px);font-weight:600;line-height:1.5}.hero div:first-child strong,.gold{color:var(--amber)}
+label{display:block;margin:14px 0}input,select{width:100%;accent-color:var(--mint);margin:6px 0 0}input{cursor:pointer}select,button{font:inherit;border:1px solid #395165;border-radius:8px;padding:6px 10px;background:#102234;color:white}button{cursor:pointer;font-size:13px}button:hover,button:focus-visible{border-color:var(--mint);color:var(--mint)}
+canvas{display:block;width:100%;height:222px;margin:8px 0}hr{border:0;border-top:1px solid var(--edge);margin:15px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}.stats div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #28405380;padding:6px 0;align-items:center;font-size:14px}
+.stats strong{text-align:right;white-space:nowrap}.box{background:#152637;border-radius:10px;padding:12px;margin-top:13px;font-size:14px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;color:#d2f7f0}details p{margin-top:12px}a{overflow-wrap:anywhere} .refs a{margin-right:14px;display:inline-block} .ctrl{margin-bottom:8px}
+@media(max-width:810px){.grid{grid-template-columns:1fr}.ctrl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.ctrl label{margin:9px 0}main{padding:15px 12px 46px}.pane,details{padding:14px}}
+@media(max-width:560px){.stats,.ctrl{grid-template-columns:1fr}.hero{grid-template-columns:1fr 1fr}.hero>div:first-child{grid-column:span 2}.hero strong{font-size:21px}canvas{height:183px}.stats{gap:0}header strong{font-size:11px}.row{gap:6px}body{font-size:14px}}
+</style>
+<main>
+<header><strong>LUNA 60　 /　LUNAR HEAT</strong><button id="reset">初期値に戻す</button></header>
+<h1>月面に太陽熱を届ける</h1>
+<p>月の極に置いた受光器に、周回する鏡が太陽光を反射します。衛星が真上を通る瞬間と、見えない時間も含めた平均を比べてください。</p>
+<div class="grid">
+<section class="pane">
+<div class="hero" aria-live="polite">
+<div><small>月面で受ける光の平均</small><strong id="light"></strong></div>
+<div><small>平均の電力換算</small><strong id="electric"></strong></div>
+<div><small>真上の太陽像の直径</small><strong id="spot"></strong></div>
+</div>
+<hr>
+<div class="row"><h2>鏡1枚から届く光</h2><small id="window"></small></div>
+<canvas id="chart" role="img" aria-label="真上を通過する前後の受光器への入射電力"></canvas>
+<p class="note" id="story"></p>
+<div class="stats">
+<div>受光割合・真上<strong id="capture"></strong></div>
+<div>鏡の総面積<strong id="area"></strong></div>
+<div>軌道上の総質量<strong id="mass"></strong></div>
+<div>平均の受光密度<strong id="density"></strong></div>
+<div>射出の運動エネルギー<strong id="kinetic"></strong></div>
+<div>射出分の回収年数<strong id="pay"></strong></div>
+</div>
+<div class="box" id="energy"></div>
+</section>
+<aside class="pane">
+<div class="row"><h2>軌道と集熱装置</h2><small>仮定を変更</small></div>
+<form id="setup"><div class="ctrl">
+<label>鏡の仕様<select id="size"><option value="0">51.2 mm角 ／ 10 g</option><option value="1">1 m角 ／ 100 g（仮想）</option></select></label>
+<label><span class="row">鏡の数<output id="nv"></output></span><input type="range" id="n" min="0" max="7" step="0.05" value="6"></label>
+<label><span class="row">周回高度<output id="hv"></output></span><input type="range" id="h" min="20" max="500" step="5" value="100"></label>
+<label><span class="row">受光器の直径<output id="dv"></output></span><input type="range" id="d" min="1" max="100" value="10"></label>
+<label><span class="row">鏡面反射率<output id="rv"></output></span><input type="range" id="refl" min="10" max="100" value="90"></label>
+<label><span class="row">受光から発電までの効率<output id="ev"></output></span><input type="range" id="eff" min="0" max="50" value="20"></label>
+</div></form>
+<div class="row"><button id="wide">受光径 100 m</button><button id="large">薄膜鏡 1 m角</button></div>
+<hr><p class="note">光学面積と質量の比較用に置いた仮想の平面鏡です。四角錐 #097 の反射率や姿勢保持能力を引き継いでいません。</p>
+</aside>
+</div>
+<details open><summary>発電量の読み方</summary>
+<p>受光した光をすべて熱にできても、熱機関には温度差が必要です。発電量は、二次集光・蓄熱・放熱が十分に働いて指定の効率が得られる場合の換算値です。入熱が弱ければ発電できない可能性もあります。スターリング機関の始動温度や放射損失は計算していません。</p>
+<p id="local"></p>
+<p>射出分の回収年数は、月面から楕円軌道に入るときの運動エネルギーだけを平均電力で割った楽観値です。打ち上げ効率、遠月点での円軌道化、製造、運搬、追尾、劣化、衝突回避に必要な電力や質量は含めていません。</p>
+</details>
+<details><summary>計算条件と資料</summary>
+<p>月の半径を1,737.4 km、重力定数と月質量の積を4.9028 × 10¹² m³/s²、日射を1,361 W/m²とします。円軌道面に太陽光が垂直に入射し、極点を通過する理想的な一周です。太陽は受光地点の水平線上にあり、反射に使える投影面積は鏡面積の1/√2です。水平な受光器の中心に、各鏡が常に正確に照準を合わせるとします。</p>
+<p>鏡から受光器までの距離を L、受光径を D、衛星仰角を e とすると、光束に垂直な太陽像の直径は約 0.0093 L。反射光のうち受光器に入る割合を sin(e) × (D / (0.0093 L))² として一様な太陽円盤で近似します。可視時間の片側を4,096区間に分けた中点則で積分し、一周の平均を求めます。地平線の下では受光量をゼロにします。</p>
+<p>太陽方向が固定された有利な一周を反復する比較用の試算です。実際には季節や太陽方向、地形、月の重力の偏り、衛星同士の遮蔽、軌道の維持や鏡の追尾精度も影響します。鏡の数は独立な1枚の結果に掛けた値で、全機を同じ場所に置けるという仮定は要りません。</p>
+<p class="refs"><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html">NASA 月の諸量</a><a href="https://ntrs.nasa.gov/api/citations/19820025545/downloads/19820025545.pdf#page=13">反射光の広がり</a><a href="https://pureportal.strath.ac.uk/en/publications/use-of-orbiting-reflectors-to-decrease-the-technological-challeng/">月周回鏡の研究</a><a href="https://ntrs.nasa.gov/citations/20060028456">月面での太陽熱利用</a><a href="https://ntrs.nasa.gov/citations/19820052082">月面電磁射出の研究</a></p>
+</details>
+</main>
+<script>
+'use strict';
+const get=id=>document.getElementById(id),set=(id,s)=>get(id).textContent=s;
+const fmt=(x,places=3)=>x.toLocaleString('ja-JP',{maximumSignificantDigits:places});
+const watts=x=>x===0?'0 W':x>=1e6?fmt(x/1e6)+' MW':x>=1000?fmt(x/1000)+' kW':x>=1?fmt(x)+' W':x>=.001?fmt(x*1000)+' mW':x>=1e-6?fmt(x*1e6)+' µW':fmt(x*1e9)+' nW';
+function calculate(count,side,kg,alt,d,reflect,eta,N=4096){
+ const R=1737400,r=R+alt,mu=4.9028e12,period=2*Math.PI*Math.sqrt(r**3/mu);
+ const arc=Math.acos(R/r),minutes=period*arc/(60*Math.PI),beam=.0093*alt;
+ const output=1361*side**2*reflect/Math.SQRT2;
+ // This aperture is always smaller than the projected solar image.
+ if(d>beam)throw Error('受光器が近似範囲を超えています');
+ function power(angle){
+  const z=r*Math.cos(angle)-R,L=Math.hypot(r*Math.sin(angle),z);
+  return output*Math.max(0,z/L)*(d/(.0093*L))**2;
+ }
+ let sum=0;
+ for(let i=0;i<N;i++)sum+=power(arc*(i+.5)/N);
+ const avg=count*sum/N*arc/Math.PI,el=avg*eta;
+ const launch=mu*(1/R-1/(R+r))*kg*count/3600;
+ return {period,minutes,beam,peak:power(0),arc,power,avg,el,launch,years:launch/el/8766};
+}
+function plot(a){
+ const canvas=get('chart'),w=canvas.clientWidth,h=canvas.clientHeight,D=Math.min(3,window.devicePixelRatio||1);
+ canvas.width=Math.round(w*D);canvas.height=Math.round(h*D);
+ const ctx=canvas.getContext('2d');ctx.scale(D,D);ctx.font='12px system-ui';
+ const start=13,wd=w-26,bottom=h-30,ht=h-65;
+ const x=u=>start+wd*(u+1)/2,y=u=>bottom-ht*a.power(a.arc*u)/a.peak;
+ ctx.strokeStyle='#2a4054';ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){
+  const v=bottom-ht*i/4;ctx.beginPath();ctx.moveTo(start,v);ctx.lineTo(w-start,v);ctx.stroke();
+ }
+ ctx.beginPath();ctx.moveTo(x(0),bottom);ctx.lineTo(x(0),bottom-ht);ctx.stroke();
+ const grad=ctx.createLinearGradient(0,35,0,bottom);
+ grad.addColorStop(0,'#ffca7c77');grad.addColorStop(1,'#ffca7c06');
+ ctx.beginPath();for(let i=-300;i<=300;i++){const u=i/300;ctx.lineTo(x(u),y(u))}
+ ctx.strokeStyle='#ffca7c';ctx.lineWidth=2;ctx.stroke();ctx.lineTo(x(1),bottom);ctx.lineTo(x(-1),bottom);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+ ctx.fillStyle='#ffca7c';ctx.textAlign='center';ctx.fillText(watts(a.peak),x(0),21);
+ ctx.fillStyle='#b3c8da';ctx.fillText('真上',x(0),h-7);ctx.textAlign='left';ctx.fillText('−'+fmt(a.minutes/2)+' 分',x(-1),h-7);
+ ctx.textAlign='right';ctx.fillText('＋'+fmt(a.minutes/2)+' 分',x(1),h-7);
+}
+function update(){
+ const n=Math.round(10**+get('n').value),large=+get('size').value,side=large?1:.0512,kg=large?.1:.01;
+ const h=+get('h').value,d=+get('d').value,r=+get('refl').value,e=+get('eff').value;
+ const a=calculate(n,side,kg,h*1000,d,r/100,e/100),m=kg*n;
+ for(const [id,t] of Object.entries({nv:n.toLocaleString('ja-JP')+' 枚',hv:h+' km',dv:d+' m',rv:r+' %',ev:e+' %',light:watts(a.avg),electric:watts(a.el),spot:fmt(a.beam)+' m',
+  window:fmt(a.period/60)+' 分のうち '+fmt(a.minutes)+' 分',
+  capture:fmt(100*(d/a.beam)**2)+' %',area:fmt(n*side**2)+' m²',mass:m>=1000?fmt(m/1000)+' t':fmt(m)+' kg',
+  density:watts(a.avg/(Math.PI*d*d/4))+'/m²',kinetic:a.launch>=1000?fmt(a.launch/1000)+' kWh':fmt(a.launch)+' Wh',
+  pay:e?fmt(a.years)+' 年':'回収不可'}))set(id,t);
+ set('story','1枚あたり、真上で '+watts(a.peak)+'。見えている時間外も含めると平均で '+watts(a.avg/n)+' です。上の総電力はこの平均から求めます。');
+ set('energy',e?'平均 1 kW 相当を得るには、この仮定で鏡が約 '+fmt(Math.ceil(1000*n/a.el))+' 枚、合計質量は約 '+fmt(kg*n/a.el)+' t です。':'熱をすべて直接利用し、発電には使わない設定です。');
+ set('local','比較用に、日照のある月面で太陽に対する投影面積100 m²の鏡を使い、反射光を近くの炉で全量受け取るとします。同じ反射率なら日照中の入熱は最大 '+watts(1361*r)+'、同じ効率で '+watts(1361*r*e/100)+' 相当です。日照の時間割合は含みません。');
+ plot(a);
+}
+get('setup').oninput=update;
+get('reset').onclick=()=>{get('setup').reset();update()};
+get('wide').onclick=()=>{get('d').value='100';update()};
+get('large').onclick=()=>{get('size').value='1';update()};
+window.addEventListener('resize',update);update();
+</script></html>

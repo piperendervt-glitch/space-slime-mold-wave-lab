@@ -1,0 +1,174 @@
+1
+00:00:01,333 --> 00:00:04,933
+Can a tilted sail steady
+itself with sunlight alone?
+
+2
+00:00:05,333 --> 00:00:09,800
+Meet Space Slime Mold, a simulated
+solar sail orbiting the Moon.
+
+3
+00:00:11,167 --> 00:00:15,567
+A hundred kilometers above the Moon,
+this glowing dot marks our target.
+
+4
+00:00:15,967 --> 00:00:21,133
+We release the sail two kilometers ahead
+on the same orbit, with a one-degree tilt.
+
+5
+00:00:22,500 --> 00:00:27,267
+The ten-gram body carries sixty tiny
+mirrors that open as they warm up.
+
+6
+00:00:27,667 --> 00:00:32,867
+Two weights balance the body.
+A fine mesh behind it catches sunlight.
+
+7
+00:00:34,233 --> 00:00:36,533
+Here is the idea we wanted to test.
+
+8
+00:00:36,933 --> 00:00:39,910
+What if heat builds up
+unevenly across the mesh,
+
+9
+00:00:39,910 --> 00:00:42,333
+shifting the point where sunlight pushes?
+
+10
+00:00:43,700 --> 00:00:46,900
+On the left, the pressure
+center stays fixed.
+
+11
+00:00:46,900 --> 00:00:49,300
+On the right, it shifts with heat.
+
+12
+00:00:49,700 --> 00:00:54,733
+Both turn back toward the Sun. Watch the
+one on the left swing right past it.
+
+13
+00:00:56,100 --> 00:01:01,333
+Now watch the sail on the right. After
+forty orbits, we give it a sudden push.
+
+14
+00:01:01,733 --> 00:01:06,433
+We add one millimeter per second
+of forward speed, and a tiny spin.
+
+15
+00:01:07,800 --> 00:01:11,000
+The tilt grows, and the
+pressure center shifts.
+
+16
+00:01:11,400 --> 00:01:14,060
+About two hours and
+thirty-eight minutes later,
+
+17
+00:01:14,060 --> 00:01:17,200
+both tilt and turning rate
+are back within limits.
+
+18
+00:01:18,567 --> 00:01:21,410
+Pointing the right way
+is only half the test.
+
+19
+00:01:21,410 --> 00:01:24,267
+Can the sail get back in
+step with the target?
+
+20
+00:01:24,667 --> 00:01:28,370
+The sail uses timing cues,
+including lunar eclipses,
+
+21
+00:01:28,370 --> 00:01:30,467
+to adjust how it heats the mirrors.
+
+22
+00:01:31,833 --> 00:01:36,467
+Replay the light pattern from an undisturbed
+flight, and the speed error grows.
+
+23
+00:01:36,867 --> 00:01:39,867
+With fresh observations,
+the largest speed error
+
+24
+00:01:39,867 --> 00:01:43,867
+over the final ten orbits is about
+forty millimeters per second.
+
+25
+00:01:45,233 --> 00:01:50,267
+We ran thirty-two more scenarios, varying
+the direction and timing of the push.
+
+26
+00:01:50,667 --> 00:01:55,867
+All thirty-two passed the pointing test.
+Thirty also passed the orbit test.
+
+27
+00:01:57,233 --> 00:01:59,740
+A separate thermal memory stores a signal
+
+28
+00:01:59,740 --> 00:02:02,433
+for steering along the orbit. Did it help?
+
+29
+00:02:02,833 --> 00:02:06,310
+We kept the mesh response,
+but ignored that memory.
+
+30
+00:02:06,310 --> 00:02:08,700
+Exactly the same cases passed.
+
+31
+00:02:10,067 --> 00:02:14,133
+A one-degree twist around the
+pointing axis stayed there.
+
+32
+00:02:14,533 --> 00:02:17,110
+In a longer test with just a speed change,
+
+33
+00:02:17,110 --> 00:02:20,733
+the sail missed the speed limit
+by orbit one hundred and sixty.
+
+34
+00:02:22,100 --> 00:02:24,640
+The clock and sensors are idealized.
+
+35
+00:02:24,640 --> 00:02:27,733
+The material response
+is still a hypothesis.
+
+36
+00:02:28,133 --> 00:02:30,200
+The next experiment is tangible.
+
+37
+00:02:30,200 --> 00:02:34,800
+Can a real mesh shift its pressure
+center by about a third of a millimeter?

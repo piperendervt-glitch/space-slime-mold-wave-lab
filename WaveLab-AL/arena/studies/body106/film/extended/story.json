@@ -1,0 +1,368 @@
+[
+ {
+  "id": "s01",
+  "shot": "hero",
+  "ja": "月を回る小さな帆が、急にバランスを崩しました。地上からの指令も、姿勢を直すための燃料もありません。この帆は、太陽の光だけで、向きを戻せるでしょうか。",
+  "en": "A tiny sail orbiting the Moon has been knocked off balance. No one on the ground is steering it. There’s no fuel to turn it around. Could sunlight alone help it find its bearings?",
+  "chapter": [
+   "太陽の光で姿勢を戻せるか",
+   "Can sunlight steady a sail?"
+  ]
+ },
+ {
+  "id": "s02",
+  "shot": "body",
+  "ja": "これは、宇宙モジホコリと名づけた、人工生命の研究です。生き物のように、体の形や、材料の性質そのものを使って、周りの変化に対応できるかを調べています。",
+  "en": "This is Space Slime Mold, a project about artificial life. We’re exploring how the shape of a body, and the materials it’s made of, might help it respond to changes around it."
+ },
+ {
+  "id": "s03",
+  "shot": "challenge",
+  "ja": "今回、コンピューターの中で試すのは、二つのことです。傾いた体をまっすぐに戻すこと。もう一つは、月を回りながら、目標の位置と速度に近づくことです。",
+  "en": "In this computer simulation, the sail has two jobs. It has to steady itself when it tilts. And as it circles the Moon, it has to match the position and velocity of a moving target."
+ },
+ {
+  "id": "s04",
+  "shot": "orbit",
+  "ja": "場所は、月面からおよそ100キロ上空。緑の点が目標です。月のまわりを、およそ1時間58分で、一周します。",
+  "en": "We’re a hundred kilometers above the Moon. The green dot marks our target. It travels around the Moon in just under two hours.",
+  "chapter": [
+   "同じ軌道でも、同じ場所とは限らない",
+   "On the same orbit, but ahead of the target"
+  ]
+ },
+ {
+  "id": "s05",
+  "shot": "runner",
+  "ja": "陸上競技のトラックで、二人が同じ速さで走っているところを想像してください。一人が先に出発したら、同じコースを何周しても、二人の間には距離が残ります。",
+  "en": "Picture two runners on a track. One gets a head start. If they keep exactly the same pace, they can run lap after lap on the same track and never close the gap."
+ },
+ {
+  "id": "s06",
+  "shot": "release",
+  "ja": "実験では、帆を目標より2キロ先から出発させます。さらに、太陽の光に対して、体の軸を1度傾けます。二つのずれを、一緒に与えた状態です。",
+  "en": "We give the sail a two-kilometer head start on the very same orbit. Then we tilt its body one degree away from alignment with the sunlight. Now we have both errors at once."
+ },
+ {
+  "id": "s07",
+  "shot": "explode",
+  "ja": "機体は、一辺が約5センチ、重さは10グラムです。中央のキラキラした部分と、前後の丸いおもり、その後ろにある細いメッシュに注目してください。",
+  "en": "The body measures about five centimeters across and weighs ten grams. Look for three parts. The shiny surface in the middle, a pair of round weights, and a fine mesh at the back.",
+  "chapter": [
+   "帆を分解してみる",
+   "Three parts of the body"
+  ]
+ },
+ {
+  "id": "s08",
+  "shot": "scales",
+  "ja": "中央には、魚のうろこのような、小さな鏡が60枚あります。鏡を支える部分が温まると、開く角度が変わります。角度が変わると、光を反射する向きも変わります。",
+  "en": "The middle holds sixty tiny mirrors, arranged like fish scales. As their hinges warm up, the mirrors change angle. That changes the direction in which they reflect sunlight."
+ },
+ {
+  "id": "s09",
+  "shot": "mirror",
+  "ja": "光が鏡ではね返ると、鏡も押されます。ボールを斜めに投げ返したときに、手が反対向きに押されるのとよく似ています。",
+  "en": "When light bounces off a mirror, the mirror gets a push. Think of catching a ball and throwing it back at an angle. You can feel the reaction in your hands.",
+  "chapter": [
+   "反射する光で力を変える",
+   "Steering the push from light"
+  ]
+ },
+ {
+  "id": "s10",
+  "shot": "route",
+  "ja": "鏡は30枚ずつ、向きの違う二つのグループに分けました。片方に多くの光を配って温めると、二つのグループが生む力のつり合いが変わります。",
+  "en": "We put the mirrors in two groups of thirty, tilted in opposite directions. Send more light to heat the hinges in one group, and the balance between the two pushes changes."
+ },
+ {
+  "id": "s11",
+  "shot": "ballast",
+  "ja": "では、前後のおもりは何のためにあるのでしょうか。回転している人が、腕を広げたり、体に引き寄せたりする様子を思い浮かべてください。",
+  "en": "What are the two weights for? Picture a skater spinning on the ice. Watch what happens when the skater stretches out both arms, then pulls them in.",
+  "chapter": [
+   "重さの置き方と回りやすさ",
+   "Why the placement of mass matters"
+  ]
+ },
+ {
+  "id": "s12",
+  "shot": "inertia",
+  "ja": "同じ勢いで回り始めても、重さが軸から遠いと、ゆっくり回ります。重さを軸の近くに集めると、速く回ります。この回転の変えにくさを、慣性モーメントと呼びます。",
+  "en": "With the same angular momentum, the spin is slower when the weights are farther from the axis. Bring them closer, and the spin speeds up. The resistance to changing that spin is called the moment of inertia."
+ },
+ {
+  "id": "s13",
+  "shot": "trim",
+  "ja": "今回の帆では、飛行前におもりの位置と重さを調整しました。重心を中央の鏡の面に置き、三つの軸のまわりで、回転の変えにくさをそろえています。",
+  "en": "We set the positions and masses of the weights before the flight. This puts the center of mass in the plane of the mirrors and makes the moments of inertia equal about all three axes."
+ },
+ {
+  "id": "s14",
+  "shot": "mesh",
+  "ja": "三つ目は、光を受けるメッシュです。鏡のすぐ裏ではなく、重心から光の進む方向へ、24ミリ離れたところに取り付けています。",
+  "en": "The third part is the mesh that catches some of the sunlight. It sits twenty-four millimeters behind the center of mass, measured along the direction the light travels.",
+  "chapter": [
+   "後ろのメッシュが姿勢を戻す理由",
+   "Why put the mesh behind the sail?"
+  ]
+ },
+ {
+  "id": "s15",
+  "shot": "vane",
+  "ja": "風見鶏のしっぽを想像してください。向きがずれると、後ろのしっぽを風が押して、元の向きに戻そうとします。この帆では、光が風の役割を果たします。",
+  "en": "Think of the tail of a weather vane. When the vane turns away from the wind, the wind pushes on the tail and tends to turn it back. On our sail, light takes the place of the wind."
+ },
+ {
+  "id": "s16",
+  "shot": "spring",
+  "ja": "でも、ここで一つ問題があります。元の向きに戻った瞬間にも、まだ回転の勢いが残っていると、反対側まで行き過ぎてしまいます。",
+  "ja_read": "でも、ここで一つ問題があります。もとのむきに戻った瞬間にも、まだ回転の勢いが残っていると、反対側まで行き過ぎてしまいます。",
+  "en": "There’s a catch. At the instant the sail points the right way again, it may still be turning. That carries it past the middle, and it starts to lean the other way."
+ },
+ {
+  "id": "s17",
+  "shot": "rock",
+  "ja": "振り子と同じです。真ん中に戻す力があるだけでは、揺れが収まるとは限りません。どうすれば、行き過ぎるたびに、揺れを小さくできるでしょうか。",
+  "en": "It’s like a pendulum. A force that pulls it toward the middle can keep it swinging. So how could we make each swing a little smaller than the one before?"
+ },
+ {
+  "id": "s18",
+  "shot": "center",
+  "ja": "そこで、メッシュ全体への小さな光の力を、一か所でまとめて受けると考えてみます。金色の点が、その場所です。これをメッシュの受光中心と呼びます。",
+  "en": "Imagine replacing all the tiny pushes on the mesh with a single push. The gold dot marks where that push would act. We’ll call it the center of pressure of the mesh.",
+  "chapter": [
+   "光が押す場所を動かす仮説",
+   "A point of pressure that can move"
+  ]
+ },
+ {
+  "id": "s19",
+  "shot": "hypothesis",
+  "ja": "ここからが、今回の仮説です。光が斜めから当たると、メッシュの両端で熱のたまり方が変わり、その差によって、片側がもう一方より多くの光を受けられると仮定しました。",
+  "en": "Here’s the hypothesis we want to test. Suppose light coming in at an angle warms the two edges unevenly. And suppose that difference in stored heat lets one side intercept more light than the other."
+ },
+ {
+  "id": "s20",
+  "shot": "map",
+  "ja": "片側で増えた分だけ、反対側で光を受ける量を減らします。全体が受ける光の量は同じでも、押される場所が動くので、体を回す力が変わります。",
+  "en": "Whatever one edge gains, the opposite edge gives up. The total light caught by the mesh stays the same. But moving the point where it pushes changes the turning effect on the body."
+ },
+ {
+  "id": "s21",
+  "shot": "delay",
+  "ja": "熱は、光の向きが変わっても、しばらく残ります。今回選んだ設定では、新しく熱が加わらないと、およそ18分で、たまっていた熱が、もとの4割ほどまで減ります。",
+  "en": "Heat lingers after the light changes direction. At our chosen setting, if no new heat arrives, roughly forty percent of the stored heat remains after about eighteen minutes."
+ },
+ {
+  "id": "s22",
+  "shot": "timing",
+  "ja": "この時間差があると、体が真ん中を通り過ぎるときにも、先ほどの傾きの影響が残ります。うまくタイミングが合うと、次の揺れにブレーキをかけられます。",
+  "en": "Because of that delay, the previous tilt still influences the push as the sail swings through the middle. With the right timing, this can put a brake on the next swing."
+ },
+ {
+  "id": "s23",
+  "shot": "twins",
+  "ja": "では、同じ帆を二つ用意します。左は、熱に応じて光の押す場所が変わる帆です。右は、熱をためる仕組みはそのままで、押す場所だけを中央に固定しました。",
+  "en": "Let’s compare two copies of the same sail. On the left, heat can shift the center of pressure. On the right, the mesh stores heat in exactly the same way, but we lock the point of pressure in the middle.",
+  "chapter": [
+   "同じ帆を二つ並べて比べる",
+   "Two sails, one difference"
+  ]
+ },
+ {
+  "id": "s24",
+  "shot": "first",
+  "ja": "最初に、傾きが0.1度を下回ったのは、意外にも、右の帆でした。ところが、よく見ると、そのまま反対側へ大きく振れてしまいます。",
+  "en": "Surprisingly, the sail on the right is the first to get within a tenth of a degree of alignment. But keep watching. It swings straight through and ends up leaning far the other way."
+ },
+ {
+  "id": "s25",
+  "shot": "steady",
+  "ja": "左の帆は、何度か揺れたあと、およそ3周で、傾きも回転の速さも小さくなりました。一度だけ正面を向くことと、その向きを保てることの違いです。",
+  "en": "The sail on the left rocks a few times. After about three orbits, both the tilt and the rate of turning are small. There’s a difference between passing through the right direction and staying there."
+ },
+ {
+  "id": "s26",
+  "shot": "kick",
+  "ja": "ここで、もう一つ試してみます。月を40周したところで、進む速さを毎秒1ミリだけ増やし、同時に、体を回す小さなひねりを加えます。",
+  "en": "Now for a second test. Just as the sail finishes orbit forty, we add one millimeter per second to its forward speed. At the same instant, we give the body a small twist.",
+  "chapter": [
+   "40周後に突然の外乱を加える",
+   "A push and a twist after forty orbits"
+  ]
+ },
+ {
+  "id": "s27",
+  "shot": "response",
+  "ja": "金色の点を見てください。帆が傾くと、光が押す場所が、少し遅れて動きます。外乱のあとに、この点が中心から離れた距離は、最大でおよそ0.12ミリでした。",
+  "en": "Watch the gold dot. As the sail tilts, the push shifts with a slight delay. After the disturbance, the farthest that point moves from the middle is about twelve hundredths of a millimeter."
+ },
+ {
+  "id": "s28",
+  "shot": "recovery",
+  "ja": "この例では、およそ2時間40分で、姿勢が再び基準の範囲に収まりました。そこから80周目の終わりまで、その範囲を保ちました。",
+  "en": "In this example, it takes about two hours and forty minutes to settle again. From then until the end of orbit eighty, the sail stays within both of our pointing limits."
+ },
+ {
+  "id": "s29",
+  "shot": "shadow",
+  "ja": "さて、向きが戻っても、まだ、目標との距離が残っています。月の上空で、自分がどれくらい先を飛んでいるのか、何を手がかりにすればよいでしょうか。",
+  "ja_read": "さて、向きが戻っても、まだ、目標との距離が残っています。月のじょうくうで、自分がどれくらい先を飛んでいるのか、何を手がかりにすればよいでしょうか。",
+  "en": "The sail is pointing the right way again. But a gap remains between the sail and its target. High above the Moon, how could it tell how far ahead it was flying?",
+  "chapter": [
+   "月の影を時刻の手がかりにする",
+   "Using the Moon’s shadow as a timing cue"
+  ]
+ },
+ {
+  "id": "s30",
+  "shot": "eclipse",
+  "ja": "月の裏を通るとき、しばらく太陽の光が届かなくなります。影に入る時刻や、影から出る時刻を、予定していた時刻と比べれば、ずれを推定する手がかりになります。",
+  "en": "When the Moon blocks the Sun, the sail spends part of each orbit in shadow. Comparing the actual times of shadow entry and exit with the expected times gives us clues about the sail’s position."
+ },
+ {
+  "id": "s31",
+  "shot": "clock",
+  "ja": "この計算では、正確な時計があり、影の境目や、太陽側の基準点を通る時刻がわかると仮定しました。月面から、位置を教えてもらう仕組みは使っていません。",
+  "en": "The model assumes an accurate clock. It can also detect the shadow boundaries and the moment it crosses a reference line on the sunlit side. It gets no position reports from the lunar surface."
+ },
+ {
+  "id": "s32",
+  "shot": "update",
+  "ja": "影から出るたびに、今のずれと、前の周からの変化を見ます。それをもとに、中央の鏡を支える二つのグループへ、光をどれだけずつ配るかを決め直します。",
+  "en": "Every time it leaves the shadow, the model checks the estimated error and how that error has changed since the previous orbit. It then updates how much light goes to each group of mirror hinges."
+ },
+ {
+  "id": "s33",
+  "shot": "replay",
+  "ja": "ここで、一つ疑問が残ります。毎回、決まった順番で鏡を動かしても、たまたま目標に近づくのではないでしょうか。そこで、もう一つの帆を使って比べました。",
+  "en": "Could a fixed sequence of mirror movements get just as close to the target by chance? To find out, we gave another copy of the sail a different set of instructions.",
+  "chapter": [
+   "録画した動きをまねても戻れるか",
+   "Could a prerecorded sequence work?"
+  ]
+ },
+ {
+  "id": "s34",
+  "shot": "schedule",
+  "ja": "まず、途中で乱れを加えずに飛ばし、光の分け方を記録します。次に、40周目の終わりに乱れを加えた帆に、その記録を、一周ずつ、そっくり再生させます。",
+  "en": "First, we recorded the light split on a flight with no midflight disturbance. Then we replayed those settings, orbit by orbit, on a sail that did get the push and twist at orbit forty."
+ },
+ {
+  "id": "s35",
+  "shot": "velocity",
+  "ja": "最後の10周で、目標との速度の差が、どこまで大きくなったかを比べます。その都度調整した帆は、最大で毎秒およそ4センチ。記録を再生した帆は、およそ78センチでした。",
+  "en": "Look at the largest velocity mismatch over the final ten orbits. The sail that kept adjusting reached about four centimeters per second. The one following the recording reached about seventy-eight."
+ },
+ {
+  "id": "s36",
+  "shot": "distance",
+  "ja": "実は、記録を再生した帆も、位置だけなら、目標から1キロ以内に収まっていました。同じ場所を通りかかっても、速度が違えば、その先でまた離れていく可能性があります。",
+  "en": "Even the sail following the recording stayed within a kilometer of the target during those last ten orbits. But two objects can pass close together and then drift apart if their velocities differ."
+ },
+ {
+  "id": "s37",
+  "shot": "criteria",
+  "ja": "そこで、最後の10周を通して、位置の差は1キロ以内、速度の差は毎秒5センチ以内としました。体の向きと、向きが変わる速さにも、それぞれ基準を設けました。",
+  "en": "So we set two orbital limits for the entire final ten orbits. Stay within one kilometer of the target and keep the velocity error below five centimeters per second. We check the tilt and the turning rate separately.",
+  "chapter": [
+   "何をもって成功とするか",
+   "How we score a flight"
+  ]
+ },
+ {
+  "id": "s38",
+  "shot": "matrix",
+  "ja": "メッシュの位置や、熱に対する反応の強さも変えてみました。メッシュが重心の近くにあるときと、遠くにあるときでは、うまくいく組み合わせが入れ替わりました。",
+  "en": "We also varied how far the mesh sat behind the center of mass and how strongly it responded to heat. Moving the mesh farther back changed which response worked best."
+ },
+ {
+  "id": "s39",
+  "shot": "fast",
+  "ja": "反応が速いほど良いとも限りません。熱が残る時間の目安を、およそ18分から30秒に短くすると、選んだ二つの設計は、どちらも16件すべてで、総合判定に届きませんでした。",
+  "en": "Faster wasn’t always better. When we shortened the characteristic cooling time from about eighteen minutes to thirty seconds, neither of the two selected designs passed both tests in any of sixteen trials."
+ },
+ {
+  "id": "s40",
+  "shot": "trials",
+  "ja": "次は、別の32通りの試験です。最初の傾きの方向や、乱れを加える時刻を変え、おもりの位置にも、小さな誤差を入れました。",
+  "en": "Next came a separate set of thirty-two flights. We varied the direction of the initial tilt and the timing of the disturbance. We also introduced small errors in the placement of the weights.",
+  "chapter": [
+   "条件を変えた32回の飛行",
+   "Thirty-two more flights"
+  ]
+ },
+ {
+  "id": "s41",
+  "shot": "score",
+  "ja": "メッシュを24ミリ後ろに置いた設計は、32件すべてで姿勢が安定しました。位置と速度の条件まで満たしたのは30件です。光が押す場所を固定すると、姿勢の合格はゼロでした。",
+  "en": "With the mesh twenty-four millimeters back, the body settled in all thirty-two trials. Thirty also passed the orbital test. When we locked the center of pressure, none of the thirty-two passed the pointing test."
+ },
+ {
+  "id": "s42",
+  "shot": "miss",
+  "ja": "外れた2件で問題になったのは、速度でした。上限は毎秒5センチです。それぞれ、およそ5.9センチと、5.6センチまで、ずれが大きくなりました。",
+  "en": "The two misses came down to velocity. We had set a limit of five centimeters per second. In those two trials, the errors reached about five point nine and five point six centimeters per second."
+ },
+ {
+  "id": "s43",
+  "shot": "twoheat",
+  "ja": "もう一つ、はっきりさせておきたいことがあります。このモデルには、熱を使う仕組みが二つあります。メッシュに残る熱と、軌道の調整に使う、別の二つの蓄熱部です。",
+  "en": "There’s an important distinction here. We used heat in two different ways. Heat stored around the mesh affects pointing. A separate pair of heat stores carries information for the orbital correction.",
+  "chapter": [
+   "二種類の熱の記憶を切り分ける",
+   "Two different uses of heat"
+  ]
+ },
+ {
+  "id": "s44",
+  "shot": "silent",
+  "ja": "軌道用の二つの蓄熱部から、温度差を読み取るのをやめてみました。すると、合格したのは、先ほどと全く同じ30件でした。",
+  "en": "We stopped reading the temperature difference between those two orbital heat stores. The result? Exactly the same thirty flights passed both tests."
+ },
+ {
+  "id": "s45",
+  "shot": "meaning",
+  "ja": "メッシュに残る熱と、前の周の位置の推定は、そのままです。今回の結果からは、軌道用に追加した熱の記憶まで必要だったとは、まだ言えません。",
+  "en": "The mesh still retained heat, and the controller still had its previous position estimate. So these results don’t establish that the extra thermal memory for orbital correction was necessary."
+ },
+ {
+  "id": "s46",
+  "shot": "roll",
+  "ja": "この帆には、苦手な動きもあります。太陽の光が進む方向を軸にして、こまのように回る動きです。最初に1度だけ回しておくと、その1度が最後まで残りました。",
+  "en": "The sail also has a blind spot. It can roll around the direction of the incoming sunlight. In a separate test, we started it with one degree of roll. That same degree was still there at the end.",
+  "chapter": [
+   "長く飛ばすと何が起きるか",
+   "What happens on a longer flight?"
+  ]
+ },
+ {
+  "id": "s47",
+  "shot": "long",
+  "ja": "速度だけを乱した別の例では、月を160周するまで計算を延ばしました。姿勢は落ち着いていても、終盤の速度のずれは、毎秒およそ7.3センチ。上限を超えました。",
+  "en": "In another flight, we disturbed the forward speed without adding a twist, and extended the run to a hundred and sixty orbits. The body stayed aligned, but the final velocity error peaked at about seven point three centimeters per second. That’s over the limit."
+ },
+ {
+  "id": "s48",
+  "shot": "question",
+  "ja": "そして、いちばん大きな宿題が、メッシュそのものです。32回の試験で、光が押す場所は、最大でおよそ0.29ミリ動きました。実物でこの動きを作れるかどうかは、まだわかりません。",
+  "en": "The biggest open question is the mesh itself. Across the thirty-two flights, its center of pressure moved by as much as zero point two nine millimeters. We still don’t know if a real mesh can do that.",
+  "chapter": [
+   "計算から、次の実験へ",
+   "From a model to an experiment"
+  ]
+ },
+ {
+  "id": "s49",
+  "shot": "test",
+  "ja": "次に試したいのは、小さな試験片です。光を当てる角度を左右に切り替え、どちらが温まるか、どれだけ熱が残るか、そして光を受ける場所がどう変わるかを調べます。",
+  "en": "We’d start with a small sample. Shine light from slightly different angles on either side. Measure which edge warms up, how long the heat lasts, and where the sample absorbs the light."
+ },
+ {
+  "id": "s50",
+  "shot": "outro",
+  "ja": "おもりの配置で、回りやすさを整える。メッシュに残る熱で、揺れを抑える。小さな鏡で、飛び方を調整する。こうした働きを、体そのものに持たせることが、宇宙モジホコリの目標です。",
+  "en": "Place the weights to shape how the body turns. Use lingering heat to calm the wobble. Adjust the flight with tiny mirrors. The goal of Space Slime Mold is to build those abilities into the body itself."
+ }
+]

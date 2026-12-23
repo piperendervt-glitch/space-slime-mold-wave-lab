@@ -1,0 +1,858 @@
+1
+00:00:01,067 --> 00:00:04,847
+A tiny sail orbiting the Moon
+has been knocked off balance.
+
+2
+00:00:04,847 --> 00:00:07,108
+No one on the ground is steering it.
+
+3
+00:00:07,108 --> 00:00:09,462
+There’s no fuel to turn it around.
+
+4
+00:00:09,462 --> 00:00:12,247
+Could sunlight alone help
+it find its bearings?
+
+5
+00:00:12,867 --> 00:00:17,176
+This is Space Slime Mold,
+a project about artificial life.
+
+6
+00:00:17,176 --> 00:00:21,383
+We’re exploring how the shape of a body,
+and the materials it’s made of,
+
+7
+00:00:21,383 --> 00:00:23,977
+might help it respond
+to changes around it.
+
+8
+00:00:24,600 --> 00:00:28,227
+In this computer simulation,
+the sail has two jobs.
+
+9
+00:00:28,227 --> 00:00:30,770
+It has to steady itself when it tilts.
+
+10
+00:00:30,770 --> 00:00:32,664
+And as it circles the Moon,
+
+11
+00:00:32,664 --> 00:00:36,350
+it has to match the position
+and velocity of a moving target.
+
+12
+00:00:37,533 --> 00:00:39,980
+We’re a hundred kilometers above the Moon.
+
+13
+00:00:39,980 --> 00:00:42,139
+The green dot marks our target.
+
+14
+00:00:42,139 --> 00:00:45,323
+It travels around the Moon
+in just under two hours.
+
+15
+00:00:45,910 --> 00:00:50,631
+Picture two runners on a track.
+One gets a head start.
+
+16
+00:00:50,631 --> 00:00:53,067
+If they keep exactly the same pace,
+
+17
+00:00:53,067 --> 00:00:57,300
+they can run lap after lap
+on the same track and never close the gap.
+
+18
+00:00:57,877 --> 00:01:02,085
+We give the sail a two-kilometer
+head start on the very same orbit.
+
+19
+00:01:02,085 --> 00:01:06,439
+Then we tilt its body one degree away
+from alignment with the sunlight.
+
+20
+00:01:06,439 --> 00:01:08,977
+Now we have both errors at once.
+
+21
+00:01:10,167 --> 00:01:14,777
+The body measures about five centimeters
+across and weighs ten grams.
+
+22
+00:01:14,777 --> 00:01:18,434
+Look for three parts.
+The shiny surface in the middle,
+
+23
+00:01:18,434 --> 00:01:21,977
+a pair of round weights,
+and a fine mesh at the back.
+
+24
+00:01:22,567 --> 00:01:26,945
+The middle holds sixty tiny mirrors,
+arranged like fish scales.
+
+25
+00:01:26,945 --> 00:01:30,424
+As their hinges warm up,
+the mirrors change angle.
+
+26
+00:01:30,424 --> 00:01:33,677
+That changes the direction
+in which they reflect sunlight.
+
+27
+00:01:34,833 --> 00:01:38,567
+When light bounces off a mirror,
+the mirror gets a push.
+
+28
+00:01:38,567 --> 00:01:42,003
+Think of catching a ball
+and throwing it back at an angle.
+
+29
+00:01:42,003 --> 00:01:44,423
+You can feel the reaction in your hands.
+
+30
+00:01:45,000 --> 00:01:49,648
+We put the mirrors in two groups
+of thirty, tilted in opposite directions.
+
+31
+00:01:49,648 --> 00:01:52,576
+Send more light to heat
+the hinges in one group,
+
+32
+00:01:52,576 --> 00:01:55,520
+and the balance between
+the two pushes changes.
+
+33
+00:01:56,700 --> 00:01:58,466
+What are the two weights for?
+
+34
+00:01:58,466 --> 00:02:01,172
+Picture a skater spinning on the ice.
+
+35
+00:02:01,172 --> 00:02:03,043
+Watch what happens when the skater
+
+36
+00:02:03,043 --> 00:02:05,940
+stretches out both arms,
+then pulls them in.
+
+37
+00:02:06,500 --> 00:02:08,572
+With the same angular momentum,
+
+38
+00:02:08,572 --> 00:02:12,170
+the spin is slower when the weights
+are farther from the axis.
+
+39
+00:02:12,170 --> 00:02:15,086
+Bring them closer, and the spin speeds up.
+
+40
+00:02:15,086 --> 00:02:19,270
+The resistance to changing that spin
+is called the moment of inertia.
+
+41
+00:02:19,867 --> 00:02:23,497
+We set the positions and masses
+of the weights before the flight.
+
+42
+00:02:23,497 --> 00:02:26,507
+This puts the center of mass
+in the plane of the mirrors
+
+43
+00:02:26,507 --> 00:02:30,207
+and makes the moments of inertia
+equal about all three axes.
+
+44
+00:02:31,367 --> 00:02:34,785
+The third part is the mesh
+that catches some of the sunlight.
+
+45
+00:02:34,785 --> 00:02:38,159
+It sits twenty-four millimeters
+behind the center of mass,
+
+46
+00:02:38,159 --> 00:02:40,657
+measured along the direction
+the light travels.
+
+47
+00:02:41,200 --> 00:02:43,442
+Think of the tail of a weather vane.
+
+48
+00:02:43,442 --> 00:02:45,852
+When the vane turns away from the wind,
+
+49
+00:02:45,852 --> 00:02:49,433
+the wind pushes on the tail
+and tends to turn it back.
+
+50
+00:02:49,433 --> 00:02:52,710
+On our sail, light takes
+the place of the wind.
+
+51
+00:02:53,233 --> 00:02:54,551
+There’s a catch.
+
+52
+00:02:54,551 --> 00:02:57,548
+At the instant the sail
+points the right way again,
+
+53
+00:02:57,548 --> 00:02:59,292
+it may still be turning.
+
+54
+00:02:59,292 --> 00:03:03,123
+That carries it past the middle,
+and it starts to lean the other way.
+
+55
+00:03:03,677 --> 00:03:05,169
+It’s like a pendulum.
+
+56
+00:03:05,169 --> 00:03:08,550
+A force that pulls it
+toward the middle can keep it swinging.
+
+57
+00:03:08,550 --> 00:03:12,977
+So how could we make each swing
+a little smaller than the one before?
+
+58
+00:03:14,167 --> 00:03:18,872
+Imagine replacing all the tiny pushes
+on the mesh with a single push.
+
+59
+00:03:18,872 --> 00:03:22,026
+The gold dot marks where
+that push would act.
+
+60
+00:03:22,026 --> 00:03:24,967
+We’ll call it the
+center of pressure of the mesh.
+
+61
+00:03:25,533 --> 00:03:27,984
+Here’s the hypothesis we want to test.
+
+62
+00:03:27,984 --> 00:03:32,678
+Suppose light coming in at an angle
+warms the two edges unevenly.
+
+63
+00:03:32,678 --> 00:03:35,239
+And suppose that difference in stored heat
+
+64
+00:03:35,239 --> 00:03:38,113
+lets one side intercept
+more light than the other.
+
+65
+00:03:38,667 --> 00:03:42,457
+Whatever one edge gains,
+the opposite edge gives up.
+
+66
+00:03:42,457 --> 00:03:45,852
+The total light caught
+by the mesh stays the same.
+
+67
+00:03:45,852 --> 00:03:50,377
+But moving the point where it pushes
+changes the turning effect on the body.
+
+68
+00:03:50,967 --> 00:03:54,072
+Heat lingers after the light
+changes direction.
+
+69
+00:03:54,072 --> 00:03:57,278
+At our chosen setting,
+if no new heat arrives,
+
+70
+00:03:57,278 --> 00:04:01,847
+roughly forty percent of the stored heat
+remains after about eighteen minutes.
+
+71
+00:04:02,410 --> 00:04:03,772
+Because of that delay,
+
+72
+00:04:03,772 --> 00:04:06,132
+the previous tilt still
+influences the push
+
+73
+00:04:06,132 --> 00:04:08,640
+as the sail swings through the middle.
+
+74
+00:04:08,640 --> 00:04:12,220
+With the right timing,
+this can put a brake on the next swing.
+
+75
+00:04:13,367 --> 00:04:16,176
+Let’s compare two copies of the same sail.
+
+76
+00:04:16,176 --> 00:04:19,727
+On the left, heat can shift
+the center of pressure.
+
+77
+00:04:19,727 --> 00:04:23,826
+On the right, the mesh
+stores heat in exactly the same way,
+
+78
+00:04:23,826 --> 00:04:26,327
+but we lock the point of pressure
+in the middle.
+
+79
+00:04:26,933 --> 00:04:28,887
+Surprisingly, the sail on the right
+
+80
+00:04:28,887 --> 00:04:32,320
+is the first to get within
+a tenth of a degree of alignment.
+
+81
+00:04:32,320 --> 00:04:33,517
+But keep watching.
+
+82
+00:04:33,517 --> 00:04:37,213
+It swings straight through
+and ends up leaning far the other way.
+
+83
+00:04:37,800 --> 00:04:40,620
+The sail on the left rocks a few times.
+
+84
+00:04:40,620 --> 00:04:44,827
+After about three orbits, both the tilt
+and the rate of turning are small.
+
+85
+00:04:44,827 --> 00:04:48,282
+There’s a difference between
+passing through the right direction
+
+86
+00:04:48,282 --> 00:04:49,550
+and staying there.
+
+87
+00:04:50,767 --> 00:04:52,668
+Now for a second test.
+
+88
+00:04:52,668 --> 00:04:55,545
+Just as the sail finishes orbit forty,
+
+89
+00:04:55,545 --> 00:04:59,099
+we add one millimeter per second
+to its forward speed.
+
+90
+00:04:59,099 --> 00:05:02,607
+At the same instant,
+we give the body a small twist.
+
+91
+00:05:03,233 --> 00:05:04,771
+Watch the gold dot.
+
+92
+00:05:04,771 --> 00:05:08,176
+As the sail tilts,
+the push shifts with a slight delay.
+
+93
+00:05:08,176 --> 00:05:09,488
+After the disturbance,
+
+94
+00:05:09,488 --> 00:05:12,208
+the farthest that point
+moves from the middle
+
+95
+00:05:12,208 --> 00:05:14,983
+is about twelve hundredths
+of a millimeter.
+
+96
+00:05:15,533 --> 00:05:16,720
+In this example,
+
+97
+00:05:16,720 --> 00:05:20,154
+it takes about two hours
+and forty minutes to settle again.
+
+98
+00:05:20,154 --> 00:05:22,665
+From then until the end of orbit eighty,
+
+99
+00:05:22,665 --> 00:05:25,403
+the sail stays within
+both of our pointing limits.
+
+100
+00:05:26,600 --> 00:05:29,138
+The sail is pointing the right way again.
+
+101
+00:05:29,138 --> 00:05:32,483
+But a gap remains
+between the sail and its target.
+
+102
+00:05:32,483 --> 00:05:36,850
+High above the Moon, how could it
+tell how far ahead it was flying?
+
+103
+00:05:37,410 --> 00:05:39,234
+When the Moon blocks the Sun,
+
+104
+00:05:39,234 --> 00:05:42,481
+the sail spends part
+of each orbit in shadow.
+
+105
+00:05:42,481 --> 00:05:45,659
+Comparing the actual times
+of shadow entry and exit
+
+106
+00:05:45,659 --> 00:05:49,900
+with the expected times gives us clues
+about the sail’s position.
+
+107
+00:05:50,443 --> 00:05:52,938
+The model assumes an accurate clock.
+
+108
+00:05:52,938 --> 00:05:55,318
+It can also detect the shadow boundaries
+
+109
+00:05:55,318 --> 00:05:58,671
+and the moment it crosses
+a reference line on the sunlit side.
+
+110
+00:05:58,671 --> 00:06:01,783
+It gets no position reports
+from the lunar surface.
+
+111
+00:06:02,367 --> 00:06:06,286
+Every time it leaves the shadow,
+the model checks the estimated error
+
+112
+00:06:06,286 --> 00:06:09,698
+and how that error has changed
+since the previous orbit.
+
+113
+00:06:09,698 --> 00:06:13,557
+It then updates how much light goes
+to each group of mirror hinges.
+
+114
+00:06:14,700 --> 00:06:17,186
+Could a fixed sequence of mirror movements
+
+115
+00:06:17,186 --> 00:06:19,660
+get just as close to the target by chance?
+
+116
+00:06:19,660 --> 00:06:20,789
+To find out, we gave
+
+117
+00:06:20,789 --> 00:06:24,290
+another copy of the sail
+a different set of instructions.
+
+118
+00:06:24,867 --> 00:06:29,665
+First, we recorded the light split
+on a flight with no midflight disturbance.
+
+119
+00:06:29,665 --> 00:06:32,790
+Then we replayed those settings,
+orbit by orbit,
+
+120
+00:06:32,790 --> 00:06:36,107
+on a sail that did get
+the push and twist at orbit forty.
+
+121
+00:06:36,700 --> 00:06:40,687
+Look at the largest velocity mismatch
+over the final ten orbits.
+
+122
+00:06:40,687 --> 00:06:45,003
+The sail that kept adjusting
+reached about four centimeters per second.
+
+123
+00:06:45,003 --> 00:06:48,210
+The one following the recording
+reached about seventy-eight.
+
+124
+00:06:48,800 --> 00:06:50,966
+Even the sail following the recording
+
+125
+00:06:50,966 --> 00:06:55,065
+stayed within a kilometer of the target
+during those last ten orbits.
+
+126
+00:06:55,065 --> 00:06:57,641
+But two objects can pass close together
+
+127
+00:06:57,641 --> 00:07:00,320
+and then drift apart
+if their velocities differ.
+
+128
+00:07:01,500 --> 00:07:05,658
+So we set two orbital limits
+for the entire final ten orbits.
+
+129
+00:07:05,658 --> 00:07:08,079
+Stay within one kilometer of the target
+
+130
+00:07:08,079 --> 00:07:11,756
+and keep the velocity error
+below five centimeters per second.
+
+131
+00:07:11,756 --> 00:07:14,490
+We check the tilt
+and the turning rate separately.
+
+132
+00:07:15,063 --> 00:07:18,946
+We also varied how far the mesh
+sat behind the center of mass
+
+133
+00:07:18,946 --> 00:07:21,332
+and how strongly it responded to heat.
+
+134
+00:07:21,332 --> 00:07:25,243
+Moving the mesh farther back
+changed which response worked best.
+
+135
+00:07:25,833 --> 00:07:28,055
+Faster wasn’t always better.
+
+136
+00:07:28,055 --> 00:07:30,537
+When we shortened
+the characteristic cooling time
+
+137
+00:07:30,537 --> 00:07:33,371
+from about eighteen minutes
+to thirty seconds,
+
+138
+00:07:33,371 --> 00:07:35,504
+neither of the two selected designs
+
+139
+00:07:35,504 --> 00:07:38,453
+passed both tests
+in any of sixteen trials.
+
+140
+00:07:39,700 --> 00:07:42,909
+Next came a separate set
+of thirty-two flights.
+
+141
+00:07:42,909 --> 00:07:45,355
+We varied the direction
+of the initial tilt
+
+142
+00:07:45,355 --> 00:07:47,250
+and the timing of the disturbance.
+
+143
+00:07:47,250 --> 00:07:50,890
+We also introduced small errors
+in the placement of the weights.
+
+144
+00:07:51,467 --> 00:07:53,764
+With the mesh
+twenty-four millimeters back,
+
+145
+00:07:53,764 --> 00:07:56,565
+the body settled in all thirty-two trials.
+
+146
+00:07:56,565 --> 00:07:59,196
+Thirty also passed the orbital test.
+
+147
+00:07:59,196 --> 00:08:01,289
+When we locked the center of pressure,
+
+148
+00:08:01,289 --> 00:08:04,007
+none of the thirty-two
+passed the pointing test.
+
+149
+00:08:04,600 --> 00:08:07,085
+The two misses came down to velocity.
+
+150
+00:08:07,085 --> 00:08:10,455
+We had set a limit of
+five centimeters per second.
+
+151
+00:08:10,455 --> 00:08:13,966
+In those two trials, the errors
+reached about five point nine
+
+152
+00:08:13,966 --> 00:08:16,690
+and five point six centimeters per second.
+
+153
+00:08:17,833 --> 00:08:19,919
+There’s an important distinction here.
+
+154
+00:08:19,919 --> 00:08:22,568
+We used heat in two different ways.
+
+155
+00:08:22,568 --> 00:08:25,602
+Heat stored around the mesh
+affects pointing.
+
+156
+00:08:25,602 --> 00:08:29,883
+A separate pair of heat stores carries
+information for the orbital correction.
+
+157
+00:08:30,467 --> 00:08:33,086
+We stopped reading
+the temperature difference
+
+158
+00:08:33,086 --> 00:08:35,826
+between those two orbital heat stores.
+
+159
+00:08:35,826 --> 00:08:39,667
+The result? Exactly the same
+thirty flights passed both tests.
+
+160
+00:08:40,233 --> 00:08:42,115
+The mesh still retained heat,
+
+161
+00:08:42,115 --> 00:08:45,468
+and the controller still had
+its previous position estimate.
+
+162
+00:08:45,468 --> 00:08:47,297
+So these results don’t establish
+
+163
+00:08:47,297 --> 00:08:51,253
+that the extra thermal memory
+for orbital correction was necessary.
+
+164
+00:08:52,467 --> 00:08:54,853
+The sail also has a blind spot.
+
+165
+00:08:54,853 --> 00:08:58,253
+It can roll around the direction
+of the incoming sunlight.
+
+166
+00:08:58,253 --> 00:09:02,173
+In a separate test,
+we started it with one degree of roll.
+
+167
+00:09:02,173 --> 00:09:04,957
+That same degree was
+still there at the end.
+
+168
+00:09:05,510 --> 00:09:09,763
+In another flight, we disturbed
+the forward speed without adding a twist,
+
+169
+00:09:09,763 --> 00:09:12,898
+and extended the run
+to a hundred and sixty orbits.
+
+170
+00:09:12,898 --> 00:09:14,494
+The body stayed aligned,
+
+171
+00:09:14,494 --> 00:09:16,271
+but the final velocity error peaked
+
+172
+00:09:16,271 --> 00:09:19,317
+at about seven point three
+centimeters per second.
+
+173
+00:09:19,317 --> 00:09:20,860
+That’s over the limit.
+
+174
+00:09:22,033 --> 00:09:25,244
+The biggest open question
+is the mesh itself.
+
+175
+00:09:25,244 --> 00:09:28,290
+Across the thirty-two flights,
+its center of pressure moved
+
+176
+00:09:28,290 --> 00:09:31,659
+by as much as
+zero point two nine millimeters.
+
+177
+00:09:31,659 --> 00:09:34,493
+We still don’t know
+if a real mesh can do that.
+
+178
+00:09:35,100 --> 00:09:37,147
+We’d start with a small sample.
+
+179
+00:09:37,147 --> 00:09:40,698
+Shine light from slightly different angles
+on either side.
+
+180
+00:09:40,698 --> 00:09:44,187
+Measure which edge warms up,
+how long the heat lasts,
+
+181
+00:09:44,187 --> 00:09:46,380
+and where the sample absorbs the light.
+
+182
+00:09:46,967 --> 00:09:49,984
+Place the weights to shape
+how the body turns.
+
+183
+00:09:49,984 --> 00:09:52,966
+Use lingering heat to calm the wobble.
+
+184
+00:09:52,966 --> 00:09:55,687
+Adjust the flight with tiny mirrors.
+
+185
+00:09:55,687 --> 00:10:00,627
+The goal of Space Slime Mold is to build
+those abilities into the body itself.

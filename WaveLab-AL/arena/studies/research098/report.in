@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUNA 60 | 月周回の自律復元試験</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#060e18;color:#eaf6ff;font:15px/1.7 "Segoe UI","Yu Gothic UI","Meiryo",sans-serif;--a:#73efd4;--g:#ffca81;--b:#8acaff;--mute:#a2b8cb;--bd:#223849}
+body{margin:0 auto;padding:22px 4vw 65px;max-width:1580px}small,.hint{color:var(--mute);font-size:13px}header,.toolbar,.sp,.ctrl,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.sp{justify-content:space-between}
+.brand{font-size:12px;color:var(--a);letter-spacing:.17em;font-weight:700}.symbol{width:31px;height:31px;transform:rotate(30deg);border:2px solid var(--a);border-radius:8px;background:repeating-linear-gradient(90deg,#153643 0 6px,#6dd6c6 6px 7px)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,2.4vw,31px);letter-spacing:.025em}h2{font-size:21px}h3{font-size:16px}
+header{margin-bottom:20px}a{color:var(--a)}button,select{color:#d7ebf8;border:1px solid #304a5b;background:#102332;font:inherit;font-size:14px;border-radius:7px;padding:8px 13px;cursor:pointer}
+button.active,button:hover,select:hover{border-color:var(--a);color:var(--a);background:#103333}select{max-width:100%}
+.frame{background:#0b1926;border:1px solid var(--bd);border-radius:15px;overflow:hidden}#experiment{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#model{height:clamp(360px,49vh,590px);position:relative;isolation:isolate;background:radial-gradient(ellipse at 29% 72%,#14355388,transparent 64%),radial-gradient(ellipse at 87% 30%,#4f3d2b46,transparent 55%),#050d19}
+#model:before{content:"";z-index:-1;position:absolute;inset:0;opacity:.47;background:radial-gradient(1px 1px at 30px 9px,#bfe6f2,transparent) 0 0/97px 91px,radial-gradient(1px 1px at 13px 21px,#d3efff,transparent) 0 0/47px 71px}
+#body{display:block;width:100%;height:100%;cursor:grab;touch-action:none}#over{position:absolute;top:16px;left:20px;right:18px;pointer-events:none}.tools{position:absolute;bottom:12px;right:12px;display:flex;gap:5px}.tools button{padding:5px 10px;background:#0c1928e3}
+#light,.mint,.good{color:var(--a)}.amber{color:var(--g)}.bad{color:#ff9b83}
+#states{display:grid;grid-template-columns:repeat(3,1fr);padding:16px}
+#states>div{padding:0 13px}#states>div+div{border-left:1px solid var(--bd)}
+b,.value,td{font-variant-numeric:tabular-nums}#states b{font-size:clamp(16px,1.75vw,24px);display:block;white-space:nowrap}
+#graphs{padding:19px 23px;display:flex;flex-direction:column;gap:10px}#graph{display:block;width:100%;height:clamp(190px,28vh,315px);cursor:crosshair;touch-action:pan-y}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:8px 7px;border-bottom:1px solid var(--bd);font-weight:400}
+th{color:var(--mute);font-size:13px}td:first-child,th:first-child{text-align:left}td{white-space:nowrap}tr.selected{background:#14313a}tr:last-child td{border:0}
+.overflow{overflow:auto}.ctrl{margin:13px 0 24px;padding:12px 15px;gap:14px}.ctrl input{flex:1;min-width:80px;accent-color:var(--a)}#lap{min-width:76px;font-variant-numeric:tabular-nums}
+#play{background:var(--a);color:#062923;font-weight:700;min-width:80px}
+#nav{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:16px 0 10px}
+#nav button{padding:9px 3px}#nav span{display:block;font:bold 12px monospace;color:var(--mute);padding-bottom:5px}
+#card{display:grid;grid-template-columns:1fr 1.25fr;gap:30px;align-items:start;padding:24px 26px}
+#card h2{margin:6px 0 14px}#card p{color:#c5d9e9;max-width:52em}#card small{display:block;margin-top:13px}
+#card table{min-width:355px}.tag{font:600 13px monospace;letter-spacing:.13em;color:var(--a)}footer{margin-top:17px}
+@media(max-width:1000px){body{padding:17px 2vw 39px}#nav{grid-template-columns:repeat(4,1fr)}#experiment,#card{grid-template-columns:1fr}#model{height:390px}#card{gap:16px}#graph{height:230px}#graphs{gap:5px}}
+@media(max-width:540px){html{font-size:14px}body{padding:12px 10px 40px}.brand{font-size:10px}#graphs,#card{padding:13px}#states{padding:10px 3px}#states>div{padding:0 7px}small,.hint,th{font-size:12px}td,th{padding:8px 3px;font-size:12px}#model{height:320px}#states b{font-size:15px}button,select{font-size:13px;padding:7px 8px}.toolbar{gap:6px}#nav button{font-size:12px}#graph{height:188px}#card table{min-width:275px}#over{top:11px;left:13px}h2{font-size:18px}.ctrl{gap:7px;padding:10px}#seek{flex-basis:100%;order:-1}.ctrl select{margin-left:auto}.sp{gap:5px}header{margin-bottom:12px}#nav{gap:4px}.tools button{font-size:12px}}
+.extra{grid-column:1/-1;border-top:1px solid var(--bd);padding-top:17px}.extra p{margin-top:10px}#card>div{min-width:0}
+#model{flex:1;min-height:330px}#experiment>.frame:first-child{display:flex;flex-direction:column}
+@media(max-width:1000px){#model{flex:none;min-height:320px}}
+.bars{display:flex;gap:6px;align-items:flex-end;max-width:790px;padding-top:1.6em}
+.bars>div{flex:1;text-align:center;font:13px/1.6 "Segoe UI",sans-serif;color:#cfe4f3}
+.bars i{display:block;margin:3px 0 7px;border-radius:3px}.bars b{font-weight:500}
+@media(max-width:450px){.bars{gap:4px}.bars>div{font-size:10px}}
+</style>
+<header>
+ <div class="brand"><div class="symbol"></div><div>LUNA 60　/　ORBIT LAB<br><h1 style="color:#eff9ff">月周回の自律復元試験</h1></div></div>
+ <div class="toolbar"><select id="side" aria-label="開始位置"><option value="1">2 km 先行</option><option value="-1">2 km 後方</option></select>
+ <select id="method" aria-label="個体と制御"><option value="live">100 新候補</option><option value="original">097 元の個体</option><option value="replay">100 指令再生</option><option value="frozen">100 配光固定</option></select>
+ <button id="export">CSV 保存</button><button id="rigid">3軸試験へ ↓</button></div>
+</header>
+<div id="experiment">
+ <div class="frame"><div id="model"><canvas id="body" tabindex="0" aria-label="回転できる鱗の立体模式図"></canvas>
+ <div class="sp" id="over"><div><h3 id="specimen"></h3><small>立体模式図　／　ドラッグで回転</small></div><span id="light"></span></div>
+ <div class="tools"><button id="pathBtn">光路 ON</button><button id="minus" aria-label="縮小">−</button><button id="plus" aria-label="拡大">＋</button><button id="home">初期視点</button></div>
+ </div><div id="states"><div><small>A 側への配光</small><b class="amber" id="pct"></b></div><div><small>鱗の開き A / B</small><b id="angles"></b></div><div><small>温度 A / B</small><b id="temps"></b></div></div></div>
+ <div id="graphs" class="frame"><div class="sp"><h3>40周後に ＋1 mm/s</h3><div><button class="active" id="pos">位置ずれ</button> <button id="vel">相対速度</button></div></div>
+ <div class="sp"><b id="value"></b><button id="zoom">最後の10周</button></div>
+ <canvas id="graph" aria-label="目標に対する距離または速度の履歴"></canvas>
+ <div class="sp"><small>同じ開始位置で比較　／　最終10周の最大値</small><small>合格 ≤ 1 km・50 mm/s</small></div>
+ <div class="overflow" id="comparison"></div></div>
+</div>
+<div class="frame ctrl"><button id="play">▶ 再生</button><span id="lap"></span><input type="range" id="seek" aria-label="時刻" min="0" step="1" value="0">
+ <button id="impact">外乱へ</button><select id="rate" aria-label="再生速度"><option value=".04">0.04 周/秒</option><option value=".5">0.5 周/秒</option><option selected value="2">2 周/秒</option><option value="8">8 周/秒</option></select></div>
+<div class="sp"><h2>研究記録</h2><small>2026.12.23　／　数値実験と仮説の検討</small></div>
+<nav id="nav" aria-label="研究段階"></nav>
+<section id="card" class="frame"></section>
+<footer class="hint">上段は太陽に正対した平面軌道の計算記録です。グラフは約48点／周と周回境界を表示し、合否は約2秒刻みの全計算点で判定します。再生速度は表示用です。各試験の条件と限界は研究記録で確認できます。実機測定は含みません。</footer>
+<script>/*BODY*/</script>
+<script>/*DATA*/</script>
+<script>/*APP*/</script>
+</html>

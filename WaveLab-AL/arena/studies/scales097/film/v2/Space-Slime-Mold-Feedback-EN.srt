@@ -1,0 +1,416 @@
+1
+00:00:01,350 --> 00:00:05,556
+Is this little sail steering itself,
+or just following a recording?
+
+2
+00:00:05,841 --> 00:00:07,198
+Here's a way to tell.
+
+3
+00:00:07,482 --> 00:00:09,843
+Give it a push the recording never saw.
+
+4
+00:00:11,647 --> 00:00:15,435
+Space Slime Mold is a design
+for artificial life.
+
+5
+00:00:15,719 --> 00:00:18,556
+In this simulation, it weighs 10 grams.
+
+6
+00:00:18,841 --> 00:00:23,142
+Its body is a glass fiber net
+with 64 tiny mirrors.
+
+7
+00:00:24,847 --> 00:00:27,781
+Imagine an invisible dot
+circling the Moon.
+
+8
+00:00:28,065 --> 00:00:30,322
+That's where we want
+our little sail to be.
+
+9
+00:00:32,047 --> 00:00:35,699
+In one test, it starts
+2 kilometers ahead of the dot.
+
+10
+00:00:35,983 --> 00:00:38,492
+In another, 2 kilometers behind.
+
+11
+00:00:40,213 --> 00:00:42,462
+The sail is already on the right path.
+
+12
+00:00:42,746 --> 00:00:44,286
+The problem is timing.
+
+13
+00:00:44,570 --> 00:00:47,852
+Can it catch up if it's late,
+and fall back if it's early?
+
+14
+00:00:49,580 --> 00:00:52,191
+The simulator knows the exact gap.
+
+15
+00:00:52,475 --> 00:00:54,688
+The sail never sees that number.
+
+16
+00:00:54,972 --> 00:00:58,365
+All its controller gets
+is the timing of three events.
+
+17
+00:01:00,080 --> 00:01:01,155
+How does it know?
+
+18
+00:01:01,439 --> 00:01:04,496
+It times when it enters
+and leaves the Moon's shadow.
+
+19
+00:01:04,780 --> 00:01:08,029
+It also notes when
+the Sun and the Moon line up
+
+20
+00:01:08,029 --> 00:01:10,021
+on opposite sides of its body.
+
+21
+00:01:11,747 --> 00:01:15,581
+An internal clock tells the sail
+when those events should happen.
+
+22
+00:01:15,865 --> 00:01:18,704
+If they happen early,
+the sail may be ahead.
+
+23
+00:01:20,413 --> 00:01:24,431
+Once per orbit, it compares this estimate
+with the previous one.
+
+24
+00:01:24,715 --> 00:01:27,842
+A single simulated neuron uses both
+
+25
+00:01:27,842 --> 00:01:31,471
+to divide the collected light
+between two sets of hinges.
+
+26
+00:01:33,180 --> 00:01:35,917
+Here are the first commands
+from the two trials.
+
+27
+00:01:36,201 --> 00:01:39,552
+When the sail starts ahead,
+side A gets 12%.
+
+28
+00:01:39,832 --> 00:01:43,993
+When it starts behind,
+the same side gets 92%.
+
+29
+00:01:45,713 --> 00:01:47,598
+More light warms the hinges.
+
+30
+00:01:47,882 --> 00:01:50,452
+One layer expands more than the other,
+
+31
+00:01:50,452 --> 00:01:53,138
+bending each hinge and tilting its mirror.
+
+32
+00:01:54,797 --> 00:01:56,440
+Light carries momentum.
+
+33
+00:01:56,724 --> 00:02:00,781
+When the mirrors redirect sunlight,
+the sail gets a tiny push.
+
+34
+00:02:02,287 --> 00:02:04,872
+Over many orbits, those pushes add up.
+
+35
+00:02:07,547 --> 00:02:10,209
+Before we try the push, we need two rules.
+
+36
+00:02:10,493 --> 00:02:12,429
+For the final 10 orbits,
+
+37
+00:02:12,429 --> 00:02:16,111
+the sail must stay within 1 kilometer
+of the moving target.
+
+38
+00:02:16,395 --> 00:02:21,115
+Its velocity must also match
+within 50 millimeters per second.
+
+39
+00:02:22,847 --> 00:02:24,326
+Watch the gap close.
+
+40
+00:02:24,564 --> 00:02:27,592
+With a fixed split,
+both tests miss the target.
+
+41
+00:02:27,876 --> 00:02:32,314
+With feedback, both come back
+within 1 kilometer in under two days.
+
+42
+00:02:34,047 --> 00:02:36,423
+Over the last 10 of 80 orbits,
+
+43
+00:02:36,423 --> 00:02:40,858
+neither sail strays more than
+78 meters from its moving target.
+
+44
+00:02:43,000 --> 00:02:46,302
+We tuned the controller
+on these two starting positions.
+
+45
+00:02:46,587 --> 00:02:49,684
+So let's give it a problem
+we didn't use for tuning.
+
+46
+00:02:51,780 --> 00:02:54,788
+Start with the sail
+that was 2 kilometers ahead.
+
+47
+00:02:55,072 --> 00:02:58,504
+After 40 orbits,
+make three identical copies.
+
+48
+00:02:58,788 --> 00:03:02,082
+They have the same position,
+the same velocity,
+
+49
+00:03:02,082 --> 00:03:04,228
+and even the same hinge temperatures.
+
+50
+00:03:05,947 --> 00:03:08,076
+One keeps the light split frozen.
+
+51
+00:03:08,360 --> 00:03:11,666
+One replays the commands
+from the original flight.
+
+52
+00:03:11,950 --> 00:03:15,713
+The third keeps making decisions
+from fresh observations.
+
+53
+00:03:17,413 --> 00:03:18,932
+With no disturbance,
+
+54
+00:03:18,932 --> 00:03:22,503
+replay and live control
+trace exactly the same path.
+
+55
+00:03:22,787 --> 00:03:25,102
+So far, you can't tell them apart.
+
+56
+00:03:27,143 --> 00:03:29,668
+Now give all three the same tiny boost.
+
+57
+00:03:29,952 --> 00:03:33,797
+Just 1 millimeter per second,
+in the direction of travel.
+
+58
+00:03:34,081 --> 00:03:35,968
+The controller gets no warning.
+
+59
+00:03:37,880 --> 00:03:39,960
+The mirrors don't react straight away.
+
+60
+00:03:40,244 --> 00:03:43,600
+The sail has to wait
+for the next set of observations.
+
+61
+00:03:43,884 --> 00:03:46,208
+Only then does it change the light split.
+
+62
+00:03:47,913 --> 00:03:50,337
+In this run, the sail left the shadow
+
+63
+00:03:50,337 --> 00:03:54,050
+just 6 milliseconds later
+than in the original flight.
+
+64
+00:03:54,335 --> 00:03:56,586
+Our simulator can tell the difference.
+
+65
+00:03:56,870 --> 00:03:58,469
+Can a real sensor do that?
+
+66
+00:04:00,180 --> 00:04:02,068
+Now ride along with the target.
+
+67
+00:04:02,352 --> 00:04:04,946
+At the end of each orbit,
+take a picture.
+
+68
+00:04:05,230 --> 00:04:07,210
+The frozen sail pulls ahead.
+
+69
+00:04:07,494 --> 00:04:09,256
+The replay falls behind.
+
+70
+00:04:09,540 --> 00:04:11,654
+Watch how close
+the green one stays.
+
+71
+00:04:13,430 --> 00:04:14,914
+Follow the green line.
+
+72
+00:04:15,198 --> 00:04:17,278
+Over the final 10 orbits,
+
+73
+00:04:17,278 --> 00:04:21,839
+the recorded commands
+let the gap grow to 920 meters.
+
+74
+00:04:22,123 --> 00:04:25,401
+Live control keeps it to about 105.
+
+75
+00:04:28,567 --> 00:04:31,446
+Starting behind gives a similar result.
+
+76
+00:04:31,730 --> 00:04:33,650
+But look at the velocity test.
+
+77
+00:04:33,935 --> 00:04:37,517
+Both sails are still moving too fast
+relative to the target.
+
+78
+00:04:37,801 --> 00:04:39,742
+They miss the second requirement.
+
+79
+00:04:41,467 --> 00:04:43,436
+Look at the very last instant.
+
+80
+00:04:43,720 --> 00:04:45,157
+Both seem to pass.
+
+81
+00:04:45,441 --> 00:04:46,525
+Now rewind.
+
+82
+00:04:46,809 --> 00:04:50,060
+The velocity difference
+was too large earlier,
+
+83
+00:04:50,060 --> 00:04:52,547
+and our rule covers all 10 orbits.
+
+84
+00:04:55,227 --> 00:04:58,921
+We tried smaller and larger pushes
+in both directions.
+
+85
+00:04:59,205 --> 00:05:02,321
+The smallest passed every time
+in these four tests.
+
+86
+00:05:02,605 --> 00:05:04,414
+The largest failed all four.
+
+87
+00:05:07,313 --> 00:05:09,002
+Even without a push,
+
+88
+00:05:09,002 --> 00:05:13,301
+doubling the flight to 160 orbits
+exposed a problem.
+
+89
+00:05:13,585 --> 00:05:16,248
+The velocity error grew beyond our limit.
+
+90
+00:05:18,420 --> 00:05:21,593
+So the sail did respond
+to an unexpected change.
+
+91
+00:05:21,877 --> 00:05:24,485
+That is evidence
+for feedback in this model.
+
+92
+00:05:24,769 --> 00:05:27,704
+A physical sail would still need a clock,
+
+93
+00:05:27,704 --> 00:05:31,405
+a way to sense the light,
+and a working optical controller.

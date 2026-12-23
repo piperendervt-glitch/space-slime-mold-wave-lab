@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data: blob:">
+<title>LUNA 60 ｜ 光で動く鱗と月周回</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div class="lab">
+<header>
+  <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m24 3 18 10v22L24 45 6 35V13zM6 13l18 11 18-11M24 24v21M15 8v22l18 10M33 8v22L15 40M6 24l18 11 18-11"/></g><path d="M9 13 24 5l6 3-15 9z" fill="currentColor"/></svg>
+  <div class="brand"><div>LUNA 60 <i></i> ORBIT LAB <i></i> 097</div><h1>光で動く鱗と月周回</h1></div>
+  <div class="actions">
+    <button id="notes"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 14v-5m0-3v1"/></svg>モデル</button>
+    <button id="csv"><svg viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>CSV</button>
+    <button id="options" class="highlight"><svg viewBox="0 0 20 20"><path d="M2 6h4m4 0h8M2 14h9m4 0h3"/><circle cx="8" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>試験条件</button>
+  </div>
+</header>
+<main>
+<section class="panel scene">
+  <div class="space" id="space">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <canvas id="body" tabindex="0" aria-label="回転できる鱗の立体図。矢印で回転、プラスとマイナスで拡縮、Homeで戻す"></canvas>
+    <canvas id="section" hidden aria-label="左右の鱗の向きと光路の断面"></canvas>
+    <canvas id="moon" hidden aria-label="月と円軌道、個体の位置"></canvas>
+    <div class="viewheads"><div class="switch" id="views"><button data-view="body" aria-pressed="true">個体 3D</button><button data-view="section" aria-pressed="false">鱗の断面</button><button data-view="moon" aria-pressed="false">月周回</button></div>
+      <div id="sunState"><i></i><span>日照</span></div>
+    </div>
+    <div class="lightsource" id="incident"><svg viewBox="0 0 19 19"><circle cx="9.5" cy="9.5" r="3.6"/><path d="M9.5 1v2m0 13v2M1 9.5h2m13 0h2M3.5 3.5 5 5m9 9 1.5 1.5m-12 0L5 14m9-9 1.5-1.5"/></svg><span id="sunValue"></span></div>
+    <div id="tools"><button id="rays" aria-pressed="true">光路</button><button id="plus" aria-label="拡大">＋</button><button id="minus" aria-label="縮小">−</button><button id="home" aria-label="視点を戻す"><svg viewBox="0 0 20 20"><path d="M3 8a7 7 0 1 1 .7 6M3 3v5h5"/></svg></button></div>
+    <div id="hint">ドラッグで回転　·　スクロールで拡縮</div>
+    <div id="dims">51.2 mm　/　10 g</div>
+  </div>
+  <div class="playback">
+    <div id="transport">
+      <button id="play" aria-label="再生"><svg viewBox="0 0 20 20"><path d="M5 3v14l11-7z" fill="currentColor"/></svg></button>
+      <button id="back" aria-label="最初に戻る" title="最初に戻る"><svg viewBox="0 0 20 20"><path d="M4 4v12M15 4 6 10l9 6z" fill="currentColor"/></svg></button>
+      <strong id="clock"></strong><span class="muted">/ <span id="endTime"></span></span>
+      <div class="spacer"></div>
+      <select id="speed" title="再生倍率" aria-label="再生倍率"><option value="1">1×</option><option value="10">10×</option><option value="60">60×</option><option value="120" selected>120×</option><option value="300">300×</option><option value="1200">1,200×</option><option value="3600">3,600×</option></select>
+      <select id="laps" aria-label="周回数"><option value="1">1 周</option><option value="3">3 周</option><option value="10">10 周</option><option value="30">30 周</option></select>
+    </div>
+    <input id="seek" type="range" min="0" max="10000" step="1" aria-label="シミュレーションの時刻">
+    <div class="quick"><span><i></i> 月の影</span><button id="entry">影に入る</button><button id="exit">日照に戻る</button><button id="finish">終点へ ›</button></div>
+  </div>
+</section>
+<aside>
+<section class="panel response">
+  <div class="sect"><h2>光の分配と熱応答</h2><button id="balance">均等に配分</button></div>
+  <div class="split"><b class="gold">A <span id="aRatio"></span></b><span>ヒンジへの配光</span><b class="blue"><span id="bRatio"></span> B</b></div>
+  <input type="range" aria-label="Aへの配光率（%）" id="balanceSlider" min="0" max="100" step="1">
+  <div class="dual">
+    <div><strong id="aAng" class="gold"></strong><small id="aHeat"></small></div>
+    <div class="metricLabel">開き角<br><span>温度・加熱</span></div>
+    <div><strong id="bAng" class="blue"></strong><small id="bHeat"></small></div>
+  </div>
+  <div class="forces"><div>光圧の力 <b>+X</b><strong id="forceX"></strong></div><div>横方向 <b>Y</b><strong id="forceY"></strong></div><div>直進透過率<strong id="through"></strong></div></div>
+</section>
+<section class="panel history">
+  <div class="sect"><h2>時間変化</h2><span id="plotUnit"></span></div>
+  <div class="switch tabs" id="metrics"><button data-key="angle" aria-pressed="true">開き角</button><button data-key="temp" aria-pressed="false">温度</button><button data-key="force" aria-pressed="false">力</button><button data-key="error" aria-pressed="false">軌道のずれ</button></div>
+  <div class="chart"><canvas id="chart" aria-label="シミュレーション推移グラフ。クリックで移動"></canvas></div>
+  <div class="legend" id="legend"></div>
+</section>
+</aside>
+</main>
+<section class="panel compare">
+  <div class="compTitle"><h2>基準軌道からのずれ</h2><span>高度 100 km・光圧なしの円軌道が基準</span></div>
+  <div class="result"><span><i class="greenDot"></i>熱で動く鱗</span><strong id="moving"></strong></div>
+  <div class="result"><span><i class="goldDot"></i>固定 <select id="fixed" aria-label="対照の固定角度"></select></span><strong id="locked"></strong></div>
+  <div class="result"><span id="finalLabel"></span><strong id="both"></strong></div>
+</section>
+<footer><span>簡略モデル　·　軌道面内 2 次元　·　太陽に正対　·　実測値なし</span><span>単体の受動応答を試験中　/　自律復元制御なし</span></footer>
+</div>
+<dialog id="settings"><form id="params">
+  <div class="dialogHead"><h2>試験条件</h2><button type="button" data-close aria-label="閉じる">×</button></div>
+  <div class="scroll">
+    <div class="presets"><button type="button" data-set="base">標準</button><button type="button" data-set="thin">細い網 0.1%</button><button type="button" data-set="insulated">細い網＋低放射</button><button type="button" data-set="none">熱変形なし</button><button type="button" data-set="flip">配光を反転</button></div>
+    <p>試作の仮定値です。AとBにはそれぞれ32枚の鱗があります。0°では鱗の薄い縁が太陽を向き、90°で正面を向きます。</p>
+    <div id="inputs"></div>
+  </div>
+  <div class="dialogFoot"><button type="button" data-close>キャンセル</button><button type="submit" class="highlight">この条件で再計算</button></div>
+</form></dialog>
+<dialog id="info">
+  <div class="dialogHead"><h2>モデルと読み方</h2><button data-close aria-label="閉じる">×</button></div>
+  <div class="scroll">
+    <h3>最初の実験</h3>
+    <p>「最初に戻る」から再生すると、集光、ヒンジ加熱、反射面の回転、月の影での冷却を追えます。AとBの配光を逆にすると、左右の温度と力の向きがどう変わるか調べられます。条件変更後は同じ経過時刻まで最初から再計算します。</p>
+    <h3>1　光の分配</h3>
+    <p>太陽光は慣性系の +X に進みます。51.2 mm角・10 g の個体は太陽に正対し、支持網は指定された面積率の光をすべて吸収します。うち一部を光学的にヒンジに集め、残りを本体の熱にします。配光率は固定の設計値です。回折・散乱、反射の再入射や個々の繊維内の伝搬は解いていません。</p>
+    <h3>2　温度と変形</h3>
+    <p>A・Bのヒンジ群と本体の3つに分け、内部の熱伝導と真空中の放射を計算します。鱗の吸収熱は本体に入ります。初期温度は190 K、背景の有効温度は150 Kと仮定しました。</p>
+    <code>Cᵢ dTᵢ/dt = Pᵢ + Σ Gᵢⱼ(Tⱼ − Tᵢ) − εAᵢσ(Tᵢ⁴ − T背景⁴)</code>
+    <p>標準では、ヒンジの有効放射面積 εA は片群28 mm²、本体900 mm²。熱コンダクタンスは群間10 µW/K、各群から本体へ20 µW/K、本体の熱容量は6 J/K。「細い網＋低放射」はヒンジの εA を4 mm²に仮定し、熱を逃がしにくくした比較用です。実現性や温度限界は未検証です。</p>
+    <code>β目標 = β₀ + 1.5 Δα (T − 215 K) L / h</code>
+    <p>等厚・等弾性率の二層片の自由曲率を積分した近似です。角度は式中ではrad。0〜90°に制限し、一次遅れで追従します。反射膜とヒンジは別の部品です。熱応力、塑性、疲労、接合部の強度、製造性は未評価です。</p>
+    <h3>3　光圧と比較条件</h3>
+    <code>μ = sin β　　n = (μ, ±cos β)<br>F = (P網/c) eₓ + Σ (P鱗/c) [(1 − ρ)eₓ + 2ρμn]</code>
+    <p>P鱗は投影後の入射電力です。網を除いた面積に占める鱗の面積率を指定します。鱗は不透明で鏡面反射し、残りを吸収。隙間は光を直進させます。再放射は対称と仮定しました。直進透過率は網と隙間を含む面全体の値で、無照射時は定義しません。</p>
+    <p>固定対照は両群を同じ角度に拘束し、支持網を含めて同条件で飛ばします。0°固定でも支持網の吸収による力が残ります。表示するずれは同時刻の光圧なし円軌道上の点との距離です。小さい値だけで復元能力を判定できません。</p>
+    <h3>4　月周回と限界</h3>
+    <p>月の半径1,737.4 km、重力定数 μ = 4.9028 × 10¹² m³/s²。日照側から同じ位置・速度で開始し、月の点質量重力、円筒状の影、固定太陽方向で計算します。最大刻み2秒、熱は中点法、軌道は回転座標系の非線形方程式をRK4で積分。影の境界では刻みを分割します。</p>
+    <p>軌道面内の短期比較です。太陽追尾に必要な姿勢制御、回転トルク、月の重力場の偏り、地球の潮汐、軌道誤差の検知、群体通信は含みません。3D表示では網やヒンジの太さ、光線、温度色を見やすく強調しています。図の光線は方向の例です。</p>
+    <h3>参考</h3><p>Timoshenko (1925), Analysis of Bi-Metal Thermostats, DOI 10.1364/JOSA.11.000233。光熱駆動の実験例は Micromachines (2021), DOI 10.3390/mi12040428。関連実験とは照射・構造条件が異なり、ここでの物性値は仮説です。</p>
+  </div>
+</dialog>
+<script>/*ORBIT*/</script>
+<script>/*MODEL*/</script>
+<script>/*BODY*/</script>
+<script>/*SECTION*/</script>
+<script>/*MOON*/</script>
+<script>/*APP*/</script></body></html>

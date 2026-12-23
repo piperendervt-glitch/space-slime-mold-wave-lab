@@ -1,0 +1,50 @@
+hero	光で姿勢を戻す身体	A sail that steadies itself	宇宙モジホコリ	Space Slime Mold	月を回る、手のひらサイズの帆	A palm-sized solar sail in lunar orbit	数値シミュレーション	A numerical simulation
+body	体の形に、どんな働きを持たせられるか	What can the shape of a sail do?	光を受ける	Collect sunlight	熱を蓄える	Store heat	向きを整える	Steady the sail
+challenge	戻したいものは二つ	Two ways to get back on track	姿勢	Orientation	光に対する傾き	Tilt relative to sunlight	軌道上の位置と速度	Position and velocity in orbit
+orbit	月を一周する時間	One trip around the Moon	高度 100 km の円軌道	Circular orbit at 100 km	約 1時間58分	1 h 58 min	緑の点が目標位置	The green dot marks the target
+runner	同じコース、同じ速さ。それでも距離が残る	Same track, same speed, still apart	先に出発すると	Start a little earlier	差は残る	A gap remains	陸上トラックでのたとえ	An analogy on a running track
+release	スタート時に二つのずれを与える	Start with two offsets	目標より前へ	Ahead of the target	2 km	2 km	初期の傾き  +1°	Initial tilt   +1°
+explode	帆を支える三つの部品	Three parts of the sail	一辺の長さ	Width	51.2 mm	51.2 mm	総質量  10 g   /   分解図	Total mass  10 g   /   Exploded view
+scales	温まると開く、小さな鏡	Tiny mirrors open as they warm	中央の反射鱗	Reflective scales	60 枚	60 mirrors	ヒンジが熱で変形する想定	Heat bends a tiny hinge in the model
+mirror	光の向きを変えると、鏡も押される	A beam changes direction and pushes the mirror	鏡面反射率の設定	Model reflectance	86%	86%	光の運動量の変化を模式化	A sketch of momentum transfer
+route	二つのグループに光を分ける	Splitting sunlight between two banks	反射鱗の枚数	Mirrors per bank	30  +  30	30  +  30	配光で開き角が変わる	Heating changes the opening angles
+ballast	おもりを前後に置く理由	Why put a weight on each side?	重心から各球の中心まで	Each weight from the center of mass	15.24 mm	15.24 mm	前後に約 2.5 g ずつ	About 2.5 g on either side
+inertia	重さの配置と回りやすさ	How the position of mass affects spin	同じ角運動量で比較	Equal angular momentum	慣性モーメント	Moment of inertia	おもりが遠いほど遅く回る	Mass farther out spins more slowly
+trim	重心を中央の鏡に合わせる	Balancing the sail before launch	おもりの質量と位置	Set weight and spacing	重心を鱗の面へ	Center of mass at mirror plane	3軸の慣性をそろえる	Match inertia on three axes
+mesh	細い網を、重心から離す	Placing the mesh behind the center of mass	光の進む方向へ	Downstream of the mirrors	24 mm	24 mm	メッシュが光を受ける	The fine mesh intercepts sunlight
+vane	風見鶏のしっぽと同じ働き	How a weather vane turns into the wind	軸から離れた場所を押す	A push away from the pivot	回す力	Torque	風と光の働きを比べる模式図	An analogy between wind and light
+spring	正面を通り過ぎてしまう	Why the sail overshoots	正面に戻る	Face the light	勢いが残る	Keep rotating	反対に傾く	Tip the other way
+rock	揺れは自然に止まるのか	Will the oscillation die away?	受光中心を中央に固定	Center of pressure fixed	揺れが続く	Still swinging	投入から最初の 4 周	The first four orbits
+center	金色の点は、光が押す場所	The gold dot marks the net push of light	網にかかる力の作用点	Where the mesh feels the net force	受光中心	Center of pressure	変位を55倍に強調	Displacement shown at 55×
+hypothesis	仮説　斜めの光で両端に熱の差が生まれる	Hypothesis   /   Angled light heats the edges unevenly	光が斜めに入る	Light arrives at an angle	熱の差が残る	Heat builds unevenly	受光の偏りが変わる	Collection shifts
+map	同じ光の量でも、押す位置で回り方が変わる	Same amount of light, different turning effect	左右の合計	Total intercepted light	一定	Held constant	受光分布を変える仮説	Assumed change in light collection
+delay	熱はどれくらい残るか	How long does the heat last?	時定数  1,100 秒	Time constant   1,100 s	約 18 分	18.3 min	入熱を止めた場合	With the heat input switched off
+timing	少し遅れて、押す場所が動く	A delayed shift can slow the swing	姿勢が変わる	The sail tilts	熱の差が残る	A heat imbalance lingers	次の揺れを抑える	The next swing shrinks
+twins	同じ条件で二つの帆を比べる	Two identical starts, one change	受光中心が動く	Mobile center of pressure	受光中心を固定	Fixed center of pressure	両方とも熱を蓄える	Both store heat
+first	先に正面を向くのはどちらか	Which sail faces the light first?	受光中心が動く	Mobile center of pressure	受光中心を固定	Fixed center of pressure	初めて傾きが 0.1° 未満	First time below 0.1° of tilt
+steady	一度通り過ぎることと、姿勢を保つこと	Passing through zero and staying there	受光中心が動く	Mobile center of pressure	受光中心を固定	Fixed center of pressure	投入直後の比較	Early flight
+kick	40 周後、速度と回転に外乱を与える	After 40 orbits, a push and a twist	進行方向へ	Along the orbit	+1 mm/s	+1 mm/s	回転にも +0.00015°/s	Spin change   +0.00015°/s
+response	外乱のあと、金色の点を追う	Follow the gold dot after the disturbance	外乱後の最大変位	Peak shift after the disturbance	0.124 mm	0.124 mm	変位を55倍に強調	Displacement shown at 55×
+recovery	外乱から姿勢が収まるまで	How long until the sail settles again?	姿勢の基準に復帰	Back within both pointing limits	約 2.64 時間	2.64 hours	80 周終了まで維持	Held through orbit 80
+shadow	位置をどう知るか	Where is the sail?	月面からの位置情報	Position updates from the Moon	なし	None	時刻を手がかりにずれを推定	Estimate the offset from timing
+eclipse	月の影を通る時刻を比べる	Using the Moon’s shadow as a timing mark	影に入る	Enter the shadow	影から出る	Return to sunlight	予定と比べる	Compare with the plan
+clock	三つの手がかりと仮定	Three timing assumptions	正確な時計	An ideal clock	月影の出入りの時刻	Shadow entry and exit	太陽側の通過時刻	Sunward crossing time
+update	光が戻るたびに、配分を選び直す	Adjust the split each time sunlight returns	現在のずれを推定	Estimate the offset	前の周と比べる	Compare with the last orbit	配光を更新	Adjust the light split
+replay	決まった順序を再生するだけでも戻れるか	Could a prerecorded sequence do the same job?	その場で配光を更新	Adjust during flight	記録した配光を再生	Replay a recording	両方に同じ外乱	Same disturbance in both flights
+schedule	外乱のない飛行で記録した配光と比べる	Replaying the light split from an undisturbed flight	同じ外乱を与えた 2 例	Two flights after the same kick	40 → 80 周	Orbits 40–80	出影ごとの A 側の割合	Share sent to A at each shadow exit
+velocity	速度の差は、どこまで大きくなったか	How far apart were the velocities?	最終10周の最大速度差	Peak velocity error in the last 10 orbits	4.02 cm/s	4.02 cm/s	記録再生では 78.41 cm/s	With playback   78.41 cm/s
+distance	位置の差だけなら、どちらも 1 km 以内	Both stay within a kilometer over the last ten orbits	最終10周の最大位置差	Peak position error in the last 10 orbits	83.58 m	83.58 m	記録再生では 919.74 m	With playback   919.74 m
+criteria	成功の条件を四つに分ける	Four checks for a successful flight	全 80 周のうち	Of the 80 orbits	最終 10 周	Last 10 orbits	全ての計算時点で判定	Checked at every integration step
+matrix	網までの距離と、熱への反応の強さ	Mesh distance and response strength work together	同じ条件で 4 案を比較	Four designs, same test cases	各 16 件	16 per design	姿勢と軌道の両方に合格	Passing both sets of checks
+fast	熱の残る時間を短くするとどうなるか	What if the heat fades faster?	応答の時定数を短縮	Shortening the time constant	1,100 → 30 s	1,100 → 30 s	選んだ 2 案を再試験	Two selected designs retested
+trials	別の 32 条件で確かめる	Testing 32 new sets of conditions	初期の傾きの方向	Direction of initial tilt	外乱の時刻	Timing of the disturbance	おもりの位置誤差	Weight placement error
+score	姿勢と軌道を別々に数える	Pointing and orbit, scored separately	24 mm 案の総合合格	Passed all checks at 24 mm	30 / 32	30 / 32	数値試験での件数	Counts from simulated flights
+miss	2 件が基準を外れた理由	Why two flights fell short	許容する最大速度差	Velocity error limit	5 cm/s	5 cm/s	最終 10 周に上限超過	Over the limit in the final 10 orbits
+twoheat	熱を記憶する場所は二つある	Two distinct ways to store heat	姿勢と軌道の調整	Pointing and orbital control	2 系統	Two systems	受光網と、別の蓄熱部	The mesh and a separate pair of stores
+silent	軌道用の温度差を読まないとどうなるか	What if we ignore the orbital heat signal?	温度差を読まない場合	Orbital heat readout off	30 / 32	30 / 32	合格した飛行も同じ	The very same flights passed
+meaning	何が必要だったか、どこまで言えるか	What do these trials establish?	受光網の蓄熱は継続	Mesh memory stays on	前周の推定も残る	Prior estimate retained	追加の蓄熱の必要性は未確定	Extra heat storage may be optional
+roll	光の軸まわりの回転は戻らなかった	Roll about the light axis persisted	初期ロール 1°	Starting roll angle   1°	1° → 1°	1° → 1°	80 周後にも残る	Still present after 80 orbits
+long	飛行時間を 2 倍に延ばすと	Doubling the length of the flight	160 周試験の最終10周	Last 10 of 160 orbits	7.30 cm/s	7.30 cm/s	速度だけを乱した別の試験	Separate test with a velocity kick only
+question	実際の網で、この変化をつくれるか	Could a real mesh produce this shift?	32 件での受光中心の最大変位	Largest shift across 32 trials	0.288 mm	0.288 mm	モデルの予測値  /  変位 55 倍	Model prediction   /   Shift shown at 55×
+test	次の実験案　小さな網に光を当てる	Proposed experiment   /   Illuminate a small sample	光の向きを切り替える	Reverse the light angle	残る熱を測る	Measure retained heat	受光中心の変化を測る	Track the center of pressure
+outro	体の形で、光を使う	A body that responds to light	おもりで回りやすさを調整	Weights set the inertia	熱の記憶で揺れを抑える	Stored heat damps the swing	小さな鏡で飛び方を変える	Tiny mirrors adjust the flight

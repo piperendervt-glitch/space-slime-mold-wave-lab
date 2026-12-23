@@ -1,0 +1,30 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {monitor,pair,day,days,directions}=require('./measure.cjs');
+function sample(points,cut=false){
+ const m=monitor();
+ for(const [t,d] of points)m.visit(t*day,d,1000*d,0,0,0);
+ return m.result(cut);
+}
+const miss=sample([[0,2000],[days,1700]]);
+assert.equal(miss.firstEntryD,null);assert.equal(miss.held30,false);
+assert.equal(miss.endKm,1700);
+const touch=sample([[0,2000],[5,1000],[10,2000],[days,2000]]);
+assert.equal(touch.firstEntryD,5);assert.equal(touch.longestD,0);assert.equal(touch.exits,1);
+const short=sample([[0,2000],[10,0],[20,2000],[30,0],[40,2000],[50,0],[60,2000],[days,2000]]);
+assert.equal(short.firstEntryD,5);assert.equal(short.longestD,10);assert.equal(short.totalD,30);
+assert.equal(short.held30,false);assert.equal(short.exits,3);
+const hold=sample([[0,2000],[10,0],[30,0],[40,2000],[days,2000]]);
+assert.equal(hold.held30,true);assert.equal(hold.first30D,35);assert.equal(hold.final30,false);
+assert.equal(hold.tailD,0);assert.equal(hold.exits,1);
+const last=sample([[0,2000],[days-31,2000],[days-29,0],[days,0]]);
+assert.equal(last.final30,true);assert.equal(last.first30D,days);
+const cut=sample([[0,2000],[10,0],[50,0]],true);assert.equal(cut.held30,null);
+assert.equal(pair(cut,hold).pairEndKm,null);
+assert.equal(sample([[0,0],[days,500]]).totalD,days);
+const a=sample(Array.from({length:days+1},(_,i)=>[i,2500]));
+const b=sample(Array.from({length:days+1},(_,i)=>[i,500]));
+assert.equal(pair(a,b).pairLast30RmsKm,2000);
+assert.equal(pair(a,b).pairEndKm,2000);
+assert.deepEqual(directions.map(([,x,z])=>Math.hypot(x,z)),[2000,2000,2000,2000,0]);
+console.log('PASS: synthetic crossing, touch, 3 short visits, exact 30-day stay, exit, terminal stay, cut, paired distance, axes.');

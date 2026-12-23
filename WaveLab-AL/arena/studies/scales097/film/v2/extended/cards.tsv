@@ -1,0 +1,56 @@
+hero	光でずれに気づく帆	The feedback test	宇宙モジホコリ	Space Slime Mold	月を回る小さな帆の実験	A tiny sail in lunar orbit	軌道面内の数値シミュレーション	A planar flight simulation
+body	光を感じて、光で動く	A body that senses and moves with light	手のひらサイズの帆	A palm-sized sail	10 g	10 g	光熱応答を使った人工生命の研究	Exploring artificial life with light and heat
+fork	前に成功した動きで、また戻れるか	Will the same actions work again?	同じ出発点	Same starting point	途中で変化を加える	Change the conditions	観測の効果を比べる	Test the value of feedback
+orbit	月を一周する目標	A target in lunar orbit	月面から 100 km	100 km above the Moon	約 1時間58分	1 h 58 min	緑の点が目標位置	The green dot marks the target
+runner	同じ速さで走っても、距離が残る	Same track, same pace, still apart	一人が先に出発	One runner starts early	差が残る	A lasting gap	陸上トラックでのたとえ	A running track analogy
+offset	同じ円の上で、前と後ろから出発	Two starting points on the same circle	目標に対する初期位置	Starting offset along the orbit	±2 km	±2 km	別々の飛行で比較	Two separate flights
+sensors	帆には何がわかるか	What can the sail sense?	光の明暗	Light and shadow	光の向きの手がかり	A directional cue	時刻を合わせた時計	A synchronized clock
+eclipse	月が太陽を隠すとき	When the Moon blocks the Sun	時刻を記録	Time stamps	入口と出口	Entry and exit	月の影を通るたびに観測	Recorded on every orbit
+midpoint	影の真ん中を、いつ通ったか	When did the sail cross the middle of the shadow?	影に入った時刻	Shadow entry	光が戻った時刻	Return to sunlight	中間の時刻を求める	Find the midpoint
+align	太陽側にも、もう一つの目印	A second timing mark on the sunlit side	軌道の形による影響を減らす	Reducing error from orbit shape	太陽側の通過	Sunward crossing	時刻がわかる場合に併用	Combined when available
+estimate	進みすぎか、遅れているか	Ahead of schedule or falling behind?	今のずれを推定	Estimate the gap	前の周と比べる	Compare with last orbit	変化量を求める	Find the change
+unit	次の動きを決めるフィードバック	Feedback turns estimates into action	ずれと変化量	Offset and change	一つの計算	One calculation	光の配分を更新	Update the split
+rule	先に出発した帆が、最初に選ぶ配分	The first adjustment from ahead	2 km 前から出発  /  A 側	2 km ahead   /   Share to A	約 12%	About 12%	投入時の A は 52%	A starts at 52%
+rulesplit	後ろから出発すると、配分が逆転する	The first adjustment from behind	2 km 後ろから出発  /  A 側	2 km behind   /   Share to A	約 92%	About 92%	係数は手動で設定	Hand-set coefficients
+web	細い網で光を集める	A fine web collects energy	吸収する網の面積比	Absorbing fraction of the surface	0.5%	0.5%	一辺 51.2 mm	Width   51.2 mm
+split	集めた光を鏡の付け根に配る	Sharing energy between the hinges	反射する小さな鱗	Reflecting scales	64 枚	64 mirrors	配光の仕組みはモデル上の仮定	Light routing is assumed
+heater	違う伸び方をする材料を貼り合わせる	Two bonded layers bend when heated	熱が加わる	Heat the hinge	伸び方に差が出る	Layers expand differently	付け根が曲がる	The hinge bends
+mirrors	光の配分が鏡の開き角を変える	Uneven heating changes mirror angles	後ろから出発した帆	Sail that started behind	第 4 周	Orbit 4	付け根の温度と角度を計算	Calculated temperatures and angles
+bounce	光をはね返すと鏡も押される	Light pushes back on the mirror	モデルの鏡面反射率	Model reflectance	86%	86%	光の運動量が変わる	Light changes momentum
+balance	横向きの力が残る理由	Why a sideways push remains	二つの鏡の向き	Opposing mirrors	開き角に差	Unequal angles	横方向の力のつり合いが変わる	The sideways forces no longer cancel
+shadowbody	光が消えたあとも、熱は残る	The light is gone but heat lingers	月の影に入る	Enter lunar shadow	光圧が消える	Light pressure stops	ゆっくり冷える	The hinges cool over time
+cycle	観測から、次の観測まで	One feedback cycle	影を出た時刻を知る	Observe shadow exit	鏡の角度が変わる	Mirror angles change	次の通過時刻が変わる	Crossing time shifts
+window	どの期間を採点するか	Which part of the flight counts?	月を 80 周  /  約 6.54 日	80 orbits   /   6.54 days	最終 10 周	Last 10 orbits	70 周完了から 80 周完了まで	From 70 to 80 completed orbits
+criteria	同時に守る二つの条件	Two limits to meet together	同時刻の目標と比較	Compare at the same instant	位置と速度	Position and velocity	採点区間の全計算時点で確認	Check every step in the scoring window
+vectors	同じ位置でも離れていくことがある	Two paths can meet and separate	同じ場所を通る	Meet at one point	進む向きが違う	Travel in different directions	また離れていく	Drift apart again
+baseline	配光を最初から固定した場合	One fixed setting from launch	A と B の配分	Constant split between A and B	52 / 48	52 / 48	外乱を加えない基準試験	No disturbance
+tuned	観測を続けると、どこまで近づくか	How close can feedback get?	外乱なし  /  両条件に合格	Undisturbed flights passing both rules	2 / 2	2 / 2	この 2 例で配光の規則を調整	These starts were used for tuning
+repeat	記録を再生するだけでも同じ軌道をたどる	A recording works under identical conditions	外乱なし  /  前方から出発	No disturbance   /   Ahead start	完全に一致	Exact match	記録した配光を順番に再生	Replay the recorded settings
+clone	40 周目に同じ状態の帆を三つ用意する	Three copies of one flight at orbit 40	同じ位置	Same position	同じ速度	Same velocity	同じ温度	Same temperatures
+held	青は、直前の配分を保つ	Blue holds the last setting	40 周までは観測して調整	Feedback through orbit 40	途中で固定	Frozen	直前の配分を使い続ける	Keep the last split
+replay	オレンジは、以前の配分を再生する	Orange plays back a recording	光が戻るたびに	Whenever sunlight returns	記録を再生	Replay	外乱なしの飛行で記録	Recorded without a push
+live	緑は、新しい観測を使う	Green uses fresh observations	影を出るたびに	At each shadow exit	その場で更新	Live feedback	現在の飛行に合わせて調整	Adapt to this flight
+kick	月を 40 周した瞬間、同じだけ押す	The same push after 40 orbits	進行方向への速度の変化	Change in forward speed	+1 mm/s	+1 mm/s	位置と温度は連続	No jump in position or temperature
+blind	帆が知らない二つのこと	Two unknowns	外乱の記録は研究者側のみ	Only the experimenter knows	時刻と強さ	When and how much	次の観測まで配光を維持	Hold the split until the next observation
+delay	初めての観測機会はいつ来るか	When can the sail update its settings?	押してから次に影を出るまで	From the push to the next shadow exit	82.13 分	82.13 min	前方 2 km から出発した例	Start   2 km ahead
+resolution	6.35 ミリ秒という数字の意味	What do those 6.35 milliseconds mean?	二つの飛行を後から比較	Two flights compared afterward	6.35 ms	6.35 ms	実際のセンサー精度は未確認	Real timing accuracy remains unknown
+decision	最初の更新で、違いが生まれる	The first three decisions	外乱直前  /  A 側の配分	Group A just before the push	86.47%	86.47%	次の出影時に配光が分かれる	Settings diverge at shadow exit
+history	小さな違いが次の観測に影響する	One decision shapes the next observation	出影のたびに選ぶ配光	New settings at each shadow exit	40 → 80 周	Orbits 40–80	前方 2 km から出発した例	Start   2 km ahead
+chase	目標と一緒に移動する視点	Moving with the target	進行方向のずれ	Along-track offset	中央が目標	Target at zero	各周の記録をつないで表示	Interpolated between whole orbits
+range	目標までの距離を測る	Measuring the full gap	進行方向のずれ	Along the orbit	半径方向のずれ	Toward or away from the Moon	直線距離で採点	Score the straight-line gap
+distance	前方から出発したときの最大の距離	Peak distance after starting ahead	観測して更新  /  最終 10 周	Live feedback   /   Final 10 orbits	105.41 m	105.41 m	出発時は 2 km 前方	Start   2 km ahead
+behind	後方から出発しても、同じひと押し	The same push after starting behind	観測して更新  /  最終 10 周	Live feedback   /   Final 10 orbits	89.31 m	89.31 m	出発時は 2 km 後方	Start   2 km behind
+speed	最後の瞬間だけを見ると、基準内	At the finish, the velocity looks good	前方から出発  /  80 周完了	Ahead start   /   End of orbit 80	4.96 cm/s	4.96 cm/s	上限は 5 cm/s	Limit   5 cm/s
+rewind	10 周分を巻き戻してみる	Rewind the last ten orbits	前方から出発  /  最大速度差	Ahead start   /   Peak velocity error	6.47 cm/s	6.47 cm/s	採点開始直後に上限を超えた	Above the limit early in the window
+peaks	後方から出発した場合も、途中で超えた	The flight from behind also crossed the limit	後方から出発  /  最大速度差	Behind start   /   Peak velocity error	5.29 cm/s	5.29 cm/s	終了時は 4.31 cm/s	At the finish   4.31 cm/s
+compare	速度の差をどれだけ抑えたか	How much did feedback help?	前方の例  /  再生と更新の比	Peak error ratio   /   Replay to live	約 12 倍	About 12×	どちらも上限超過	Both missed the velocity limit
+grid	強さ、向き、出発点を組み合わせる	Vary the strength, direction and starting point	外乱の強さを 3 段階に	Three strengths	加速と減速	Boost or brake	前後の 2 地点	Ahead or behind
+scores	どの組み合わせなら合格したか	Which combinations passed both tests?	観測を続けた 12 例	Twelve live feedback trials	6 / 12	6 / 12	1 mm/s は減速した 2 例が合格	At 1 mm/s only braking passed
+bounds	この件数から言える範囲	What the trial counts tell us	外乱を加えたタイミング	The same timing in every test	40 周後	After 40 orbits	実機の成功確率は不明	Hardware success rates are unknown
+long	外乱なしで、飛行を 2 倍に延長	Double the flight time without a push	別の延長試験	A separate test	80 → 160 周	80 → 160 orbits	調整に使った前後 2 例	Both original starting points
+drift	近くにいても、速度が合わなくなる	Still nearby, but drifting out of step	160 周試験の最終 10 周	Final ten of 160 orbits	約 120 m 以内	Within 120 m	両方で速度が基準外	Both exceeded the velocity limit
+step	計算の時間刻みを半分にする	Halving the simulation time step	合否が一致した比較	Matching verdicts	20 / 20	20 / 20	同じ運動方程式で再計算	Same equations, smaller steps
+flat	立体の帆と平面内の軌道計算	A planar flight model	軌道の計算範囲	Motion in the calculation	一つの平面	One plane	太陽を向く姿勢を仮定	Assumed to face the Sun
+assume	理想化している三つの要素	Three idealizations in the model	正確な時計	An ideal clock	光の変化を検出	Ideal light sensors	配光の計算と実現	A working light controller
+lab	次の実験案　鏡を一枚だけ試す	A proposed experiment with a single mirror	光の強さを変える	Vary the light intensity	温度と角度を測る	Measure heat and angle	計算と比べる	Compare with the model
+outro	光で感じ、光で動く	A feedback loop made of light	光の変化を感じる	Sense a change in light	光で飛び方を変える	Use light to adjust the flight	結果をもう一度感じる	Observe the result

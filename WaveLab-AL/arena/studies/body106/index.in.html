@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>LUNA 60　光で姿勢を戻す身体 ｜ 106</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06111c;color:#e1eff8;font:14px/1.6 "Segoe UI","Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;font-variant-numeric:tabular-nums;--line:#233c4c;--t:#6de9cf;--g:#ffc274;--mut:#9eb6c7}main{max-width:1520px;margin:auto;padding:19px clamp(12px,2.6vw,46px) 45px}h1,h2,p{margin:0}h1{font-size:clamp(21px,2vw,29px);letter-spacing:.04em;font-weight:640}h2{font-size:16px;font-weight:650}header,.row,.tools,.buttons,.pair,.seek{display:flex;align-items:center;gap:8px}header,.row{justify-content:space-between}header{flex-wrap:wrap;margin-bottom:17px}.mark{display:flex;align-items:center;gap:15px}.tag{font:700 11px/1.6 "Segoe UI",sans-serif;letter-spacing:.21em;color:var(--t)}.tools{gap:14px;flex-wrap:wrap}button,select{border-radius:7px;background:#102332;border:1px solid #2b4558;font:inherit;cursor:pointer;color:#dfeefa;padding:6px 11px;font-size:13px;min-height:34px}button:hover,select:hover{border-color:var(--t)}button[aria-pressed=true],#play{background:#113e40;border-color:#39877e;color:#8efce3}#play{min-width:63px}button:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid var(--g)}label,small,.muted,p{color:var(--mut);font-size:13px}label select{margin-left:5px}.layout{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(405px,1fr);gap:15px}.panel{background:#0b1b29;border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}.stage{display:flex;flex-direction:column}.stageTop,.stageFooter{padding:13px 16px}.stageTop{border-bottom:1px solid var(--line);flex-wrap:wrap;gap:7px}.stageTop button{font-size:12px;min-height:31px;padding:4px 10px}.scene{flex:1;position:relative;min-height:435px;background:radial-gradient(ellipse at 50% 51%,#193349 0%,#091723 57%,#06111c)}.scene:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#41587077 .7px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,#000,transparent 45%,#000)}.scene canvas{position:absolute;width:100%;height:100%;inset:0}.scene .row{position:absolute;left:17px;right:17px;pointer-events:none;font-size:12px;color:var(--mut)}.top{top:13px}.bottom{bottom:12px}.mint,#now{color:var(--t)}.gold{color:var(--g)}.stageFooter{border-top:1px solid var(--line)}input{accent-color:var(--t);min-width:50px;flex:1}#now{min-width:65px;font-weight:bold;text-align:center}#light{font-weight:bold}.telemetry{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-bottom:1px solid var(--line);margin-bottom:13px;padding-bottom:12px;gap:12px}.telemetry div{padding-left:12px;border-left:1px solid var(--line)}.telemetry div:first-child{padding-left:0;border:none}.telemetry b{display:block;font-size:18px;white-space:nowrap}.results{padding:18px 19px}.results select{max-width:57%}.results h2{white-space:nowrap}.results p{margin:8px 0 12px}.buttons{flex-wrap:wrap}.tabs{display:flex;gap:3px;padding:3px;background:#051523;border-radius:9px}.tabs button{flex:1;min-height:31px;font-size:12px;padding:4px;border-color:transparent;background:none;color:#a5bac9;white-space:nowrap}.tabs button[aria-pressed=true]{background:#224650;color:#b4fff1}.chart{position:relative;margin:12px 0 4px}.chart canvas{width:100%;display:block;height:218px;cursor:crosshair;touch-action:pan-y}.keys{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mut)}.keys span:before{content:"";display:inline-block;width:14px;height:2px;background:currentColor;margin-right:5px;vertical-align:middle}.keys .gold:before{background:none;border-top:2px dashed}.keys .zone:before{height:9px;background:#1c4346}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:right;padding:8px 3px;border-bottom:1px solid var(--line);font-weight:500}th{font-size:12px;color:var(--mut)}td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}.results .row.score{margin-top:17px;padding-top:12px;border-top:1px solid var(--line)}.score small{font-size:12px}.results #why{color:#c4d9e5;background:#102635;padding:11px 13px;margin:9px 0 0;border-radius:8px;line-height:1.65}.section{padding:17px 20px}.below{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.section p{margin-top:8px}.section .caption{font-size:12px;margin-top:10px}.section strong{color:#deecf5}.section .row{flex-wrap:wrap}.section table{margin-top:5px}.notes{margin-top:15px}summary{cursor:pointer;font-weight:bold;color:#c8ddea}.notes p{max-width:98ch}#verdict{font-size:13px}.mobile{display:none}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1.2fr) minmax(380px,1fr)}.telemetry b{font-size:15px}.telemetry small{font-size:11px}.telemetry div{padding-left:5px}.telemetry{gap:4px}.results{padding:15px}.keys{gap:10px}.scene{min-height:375px}}
+@media(max-width:885px){.layout,.below{grid-template-columns:1fr}.tools{gap:9px}.scene{min-height:clamp(300px,70vw,465px)}.stageTop,.stageFooter{padding:10px 13px}header{gap:12px}.stageTop h2{font-size:14px}.section{padding:14px}.chart canvas{height:230px}}
+@media(max-width:560px){main{padding:13px 9px 30px}.mark{gap:10px}.tools{display:grid;grid-template-columns:auto auto 1fr;width:100%;gap:7px}.tools label{display:flex;flex-direction:column;font-size:11px}.tools select{margin:2px 0 0;padding:5px 3px;font-size:12px;max-width:100%}.buttons{gap:4px}.stageTop button{padding:3px 6px}.stageTop,.stageFooter{padding:10px}.scene .row{font-size:10px;left:11px;right:11px}.telemetry{grid-template-columns:1fr 1fr;gap:7px;padding-bottom:8px;margin-bottom:9px}.telemetry div,.telemetry div:first-child{display:flex;justify-content:space-between;align-items:center;border:0;padding:0 5px}.telemetry b{font-size:14px}.seek button,.seek select{padding:4px 6px;font-size:12px}.seek{gap:4px}#now{font-size:12px;min-width:56px}#play{min-width:42px}.results{padding:13px}.results h2{font-size:15px}.keys{font-size:11px;gap:8px}th,td{font-size:12px}#verdict{font-size:12px}.score small{display:none}.desktop{display:none}.mobile{display:inline}.tag{font-size:10px}.results select{font-size:12px;padding:5px}.chart canvas{height:192px}.section h2{font-size:15px}}
+@media(max-width:365px){.stageTop h2{display:none}.telemetry div{display:block}.mark svg{height:31px;width:31px}.buttons{width:100%;justify-content:space-between}.tools select{font-size:11px}h1{font-size:19px}.seek input{width:40px;min-width:25px}#export{font-size:11px}.results{padding:10px}th,td{font-size:11px}}
+@media(max-width:560px){.seek{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:6px}.seek #scrub{order:-1;grid-column:1/-1;width:100%;height:22px;min-width:0;margin:0}.seek #now{text-align:left}.seek #play{min-width:52px}}
+</style>
+<main>
+<header>
+ <div class="mark"><svg width="42" height="46" viewBox="0 0 42 46" fill="none" stroke="#72efd3" stroke-width="1.5" aria-hidden="true"><path d="m21 2 18 10v21L21 44 3 33V12Z M3 12l18 11 18-11 M21 23v21 M3 23l18 11 18-11 M12 7l18 11v20 M30 7 12 18v20"/></svg><div><div class="tag">LUNA 60　/　BODY STUDY　106</div><h1>光で姿勢を戻す身体</h1></div></div>
+ <div class="tools">
+ <label>受光網<select id="length"><option value="24">24 mm</option><option value="4">4 mm</option></select></label>
+ <label>初期位置<select id="side"><option value="2000">前方 2 km</option><option value="-2000">後方 2 km</option></select></label>
+ <label>試験<select id="scene"><option value="spinKick">速度 ＋ 回転外乱</option><option value="design">速度外乱のみ</option><option value="lateKick">遅い外乱</option><option value="long">長期 160 周</option><option value="roll">ロール 1°</option></select></label>
+ </div>
+</header>
+<div class="layout">
+ <section class="panel stage">
+  <div class="row stageTop"><h2>身体 3D</h2><div class="buttons">
+   <button id="explode" aria-pressed="false">分解表示</button><button id="rays" aria-pressed="true">光路</button><button id="labels" aria-pressed="true">部位名</button><button id="plus" aria-label="拡大">＋</button><button id="minus" aria-label="縮小">−</button><button id="home" aria-label="視点を戻す">↺</button>
+  </div></div>
+  <div class="scene">
+   <canvas id="body" aria-label="中央の反射鱗、受光網と前後の質量球。ドラッグまたは矢印キーで回転"></canvas>
+   <div class="row top"><span>月周回　100 km　 /　数値試験</span><span id="light"></span></div>
+   <div class="row bottom"><span>51.2 mm　 /　10 g　 /　60 枚</span><span>ドラッグで回転<span class="desktop">　・　ホイールで拡縮</span></span></div>
+  </div>
+  <div class="stageFooter">
+    <div class="telemetry">
+      <div><small>鱗 A</small><b class="gold" id="bankA"></b></div><div><small>鱗 B</small><b id="bankB" style="color:#8ecfff"></b></div>
+      <div><small>太陽軸の傾き</small><b id="axis"></b></div><div><small>網の受光中心移動</small><b id="shift"></b></div>
+    </div>
+    <div class="seek"><button id="play">▶ 再生</button><span id="now"></span><input id="scrub" type="range" min="0" value="0" aria-label="経過周回"><button id="kick">外乱へ</button><select id="rate" aria-label="再生倍率"><option>120×</option><option>1200×</option><option selected>7200×</option><option>36000×</option></select><button id="export">CSV</button></div>
+  </div>
+ </section>
+ <section class="panel results">
+   <div class="row"><h2>応答の比較</h2><select id="comparison" aria-label="対照実験"><option value="locked">受光中心を固定</option><option value="silent">軌道用の熱記憶を読まない</option><option value="replay">外乱なしの配光を再生</option></select></div>
+   <p id="scenario"></p>
+   <div class="tabs" id="metric"><button data-m="3" aria-pressed="true">傾き</button><button data-m="1">位置ずれ</button><button data-m="2">速度差</button><button data-m="4">鱗への配光</button><button data-m="5">記憶温度差</button></div>
+   <div class="chart"><canvas id="plot" aria-label="周回ごとの数値試験結果。タップで時間を選択"></canvas></div>
+   <div class="keys"><span class="mint">提案構造</span><span class="gold" id="against"></span><span class="zone">判定区間</span></div>
+   <div class="row score"><h2>最終10周の最大値</h2><strong id="verdict"></strong></div>
+   <table><thead><tr><th>指標</th><th class="mint">提案構造</th><th class="gold">対照</th><th>上限</th></tr></thead><tbody id="values"></tbody></table>
+   <p id="why"></p>
+ </section>
+</div>
+<div class="below">
+<section class="panel section">
+ <div class="row"><h2>網の位置と熱応答の組み合わせ</h2><span class="tag">16 CASES</span></div>
+ <p>太陽に向く軸が傾くと、網の対向する辺に蓄える熱量に差が生じ、光圧の作用点が移動するという仮説です。表は姿勢と軌道の両方が基準に入った件数です。</p>
+ <table><thead><tr><th>網の位置</th><th>受光中心固定</th><th>弱い応答</th><th>強い応答</th></tr></thead><tbody id="cross"></tbody></table>
+ <p class="caption">弱・強は受光中心の片軸あたりの移動上限 0.512 mm・3.072 mm。時定数はいずれも 1,100 秒。距離だけの効果は示していません。</p>
+</section>
+<section class="panel section">
+ <div class="row"><h2>別の32条件で再確認</h2><span class="tag" id="variant"></span></div>
+ <table><thead><tr><th>条件</th><th>姿勢</th><th>軌道</th><th>両方</th></tr></thead><tbody id="stress"></tbody></table>
+ <p class="caption">同じ32条件で応答の強さと時定数を変えました。軌道用の熱記憶を読まなくても合否は同じでした。件数は実機の成功確率を示しません。</p>
+</section>
+</div>
+<details class="panel section notes" open><summary>身体の寸法と計算の限界</summary>
+ <p id="dims"></p>
+ <p>太陽軸の傾きとその角速度で姿勢を判定します。軸まわりの回転（ロール）は対象外です。月の点重力、重力傾斜トルク、一定方向の太陽光と円筒状の月影を仮定し、剛体の並進・回転を各3自由度で積分しました。</p>
+ <p>網の熱応答と軌道用の熱記憶は別の仕組みです。軌道の推定には影の出入りと太陽側の通過時刻、理想時計、前回の推定値を使います。時計や配光の保持、温度差の読取りを材料だけで実現できるかは未確認です。</p>
+ <p>3Dは身体に固定した模式図で、温度と鱗の開きは計算値です。線の太さ、分解時の間隔と光路は図示用です。網の微細な変形や天体に対する回転そのものは描いていません。グラフは各周の最大値または出影時の値、CSVは提案構造の間引き時系列です。判定は約2秒刻みの全計算点を使います。</p>
+</details>
+</main>
+<script>/*BODY*/</script>
+<script>const DATA=/*FLIGHTS*/;</script>
+<script>/*VIEW*/</script>
+</html>

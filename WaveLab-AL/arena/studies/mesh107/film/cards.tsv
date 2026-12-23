@@ -1,0 +1,46 @@
+hero	光を記憶する帆	A sail that remembers light	宇宙モジホコリ	Space Slime Mold	一枚の帆が、姿勢を戻せるか	Can a sail steady itself?	月周回シミュレーション	Lunar orbit simulation
+orbit	舞台は月のまわり	Our test track around the Moon	月面からの高度	Height above the Moon	100 km	100 km	軌道と機体は模式表示	Orbit and craft shown to scale separately
+body	体のつくりが、動きを決める	A body that responds to its surroundings	光を受ける	Sense the light	熱をためる	Store heat	体を動かす	Move
+light	光は帆を押す	Light gives a sail a push	通り抜ける光	Transmitted light	吸収される光	Absorbed light	光の進む向きに力が働く	A push along the beam
+door	どこを押すと回りやすい？	Where would you push?	押す力は同じ	The same push	回転軸からの距離	Distance from the hinge	遠いほど回しやすい	Farther out, more turning force
+balance	帆のどこに光を当てるか	Shifting the push across the sail	右を強く押す	Push harder on the right	左を強く押す	Push harder on the left	回転の向きが変わる	The turn reverses
+explode	光を受ける網はどこにある？	Where is the mesh?	機体の幅	Sail width	51.2 mm	51.2 mm	重心から網まで  24 mm	Mesh offset from mass center   24 mm
+mesh	四つの辺で光を感じる	Four sensing edges	辺ごとに 1 組	One pair per edge	4 × 2	4 × 2	受光部は合計 8 個	Eight heat-sensitive patches
+unit	ひとつの受光部を拡大する	Inside one sensing unit	開口の幅	Opening width	0.30 mm	0.30 mm	受光面まで  1.25 mm	Gap to the two patches   1.25 mm
+split	光が少し傾くと	One degree changes the split	入射角	Angle of the beam	0°   →   1°	0°   →   1°	光点の移動  21.8 µm	Light shifts by 21.8 µm
+slit	光の量に差が生まれる	One side receives more light	左の受光部	Left patch	右の受光部	Right patch	開口を通った光の割合	Share of light through the opening
+warm	明るい側が温まる	The brighter side warms up	左右の温度差	Temperature difference	17.4 °C	17.4 °C	入射角 1° を維持	Angle held at 1°
+bend	伸び方が違うと、曲がる	Two layers bend together	梁の長さ	Strip length	1.375 mm	1.375 mm	二層の厚さ  5.5 µm	Combined thickness   5.5 µm
+gate	温度の差で窓を動かす	Heat slides the blade	左右の曲がり方	Two strips bend	傾きの差	Different amounts	黒い吸収板を動かす	One sliding blade
+port	窓の広さで光圧が変わる	The window controls the push	窓を覆う	Cover more of the window	光を多く吸収	Absorb more light	対辺の窓は開く	The opposite window opens
+centroid	小さな力をひとつにまとめる	One point for all the little pushes	網の受光中心	Mesh center of pressure	中心からの移動	Shift from the middle	点の移動を 30 倍に拡大	Dot travel magnified 30×
+travel	動く距離を比べる	Two very different distances	吸収板の移動	Blade travel	受光中心の移動	Pressure center shift	入射角 1° を維持	Angle held at 1°
+leverage	網の両端で力の配分を変える	Moving the push between opposite edges	片側の吸収が増える	One edge absorbs more	対辺では減る	The other absorbs less	網の位置はそのまま	The mesh stays put
+switch	光の向きを反転させる	What happens when the light flips?	単体試験	Mesh in isolation	3 h	3 h	母材の温度を 250 K に固定	Frame held at 250 K
+reversal	光が変わった、その瞬間	At the instant of reversal	入射角	Beam angle	受光中心	Pressure center	反転は 90 分後	Switch at 90 min
+zero	光の反転から、中心を通るまで	How long until the dot crosses?	反転後の経過時間	Time since reversal	約 9 分 36 秒	About 9 min 36 s	左右の温度が等しくなる	The two temperatures meet
+memory	温度に残る、直前の光	A memory written in temperature	先ほどの光	Earlier light	今の温度	Temperatures now	次の動き	The next movement
+thermal	熱を分け合う仕組み	A bridge between the patches	熱は温かい側から	Heat leaves the warm side	冷たい側へ	It flows to the cool side	つながりの強さを変える	Adjust the heat flow
+network	体の中で行う小さな計算	A simple physical calculation	光の分配	Light distribution	8 個の温度	Eight temperatures	4 枚の吸収板	Four movable blades
+fit	熱のたまり方と伝わり方	Choosing how heat is stored and shared	設計の組み合わせ	Design combinations	221	221	設計時に調整。飛行中の学習なし	Tuned before flight
+target	選んだのは設計 C	Design C follows the target curve	1° での目標	Target at 1°	0.25 mm	0.25 mm	ゆっくり立ち上がる応答	A gradual response
+damping	同じ力でも、タイミングが大切	The timing of a push matters	動きと同じ向き	With the motion	動きと逆向き	Against the motion	揺れが変わる	The swing changes
+phase	揺れを小さくする熱の遅れ	A delay that can calm the wobble	後ろの網が姿勢を戻す	The rear mesh aligns the sail	熱の応答が遅れる	Heat responds with a lag	行き過ぎを抑える	Smaller overshoots
+flight	月周回で試す	A flight around the Moon	飛行期間	Test duration	80 周	80 orbits	位置を 2 km、軸を 1° ずらす	2 km off target, tilted by 1°
+kick	40 周後に、ひと押し	A push and a twist after 40 orbits	進む速さの変化	Change in speed	+1 mm/s	+1 mm/s	回転に +0.00015°/s	Spin added   +0.00015°/s
+settle	反対側へ揺れ返す	The sail swings past center	傾き	Tilt angle	太陽の方向を 0° とする	Sun alignment is zero	正負は傾きの向き	Sign indicates direction
+timing	再び安定するまで	Time to settle again	外乱から	After the disturbance	約 4.1 周	About 4.1 orbits	外乱後の最大移動  0.086 mm	Peak shift afterward   0.086 mm
+locked	吸収板を固定したら？	What if the blades are locked?	動かせる吸収板	Movable blades	固定した吸収板	Locked blades	同じ外乱で比較	Identical disturbance
+criteria	向きと、軌道。二つの判定	Pointing and orbit are separate tests	判定期間	Scoring window	最後の 10 周	Final 10 orbits	期間を通して判定	All samples must pass
+results	条件を変えた 64 回の飛行	Sixty-four different flights	姿勢が安定	Settled	軌道も合格	Also passed the orbit test	同じ機体に異なる外乱	Same design, different disturbances
+failures	残る 5 件では何が起きた？	What happened in the other five?	位置は 1 km 以内	Position within 1 km	速度差が上限を超えた	Velocity error too high	上限  5 cm/s	Limit   5 cm/s
+fabricate	開口の位置がずれていたら？	What if the opening is off center?	開口位置の誤差	Opening offset	±1 µm	±1 µm	1 µm は 1 mm の千分の一	One thousandth of a millimeter
+tolerance	左右の熱の通り道を切る	Disconnecting the heat bridge	姿勢が安定	Settled	28 / 64	28 / 64	開口 ±1 µm、作動倍率 ±5%	Opening ±1 µm, response ±5%
+bridge	同じ誤差で、熱をつなぐ	Same imperfections, bridge restored	姿勢が安定	Settled	63 / 64	63 / 64	同じ 64 条件で比較	The same 64 cases
+interpret	熱を伝える量には加減がある	How much heat should travel?	偏りを和らげる	Reduce false signals	伝えすぎると	Too much transfer	本当の差も弱くなる	Real signals weaken too
+long	160 周まで延長すると	Extending the flight to 160 orbits	終盤の最大速度差	Peak final velocity error	73.1 mm/s	73.1 mm/s	上限  50 mm/s	Limit   50 mm/s
+blind	この網の死角	What the mesh cannot see	太陽の方向を軸に回転	Roll around the sunlight axis	検出できない	Undetected	初期傾き 5° でも復帰せず	A 5° start also failed
+clock	軌道の修正に必要な情報	What orbit correction still needs	月の影の通過時刻	Eclipse timing	理想的な時計	An ideal clock	位置の推定	A position estimate
+test	次は 1 組だけ作る	Start with a single pair	試作で測りたいもの	Measurements to make	左右の温度差	Temperature difference	吸収板の移動距離	Blade travel
+prediction	現物でも、熱は残るか？	Will a real blade remember?	検証する予測	Predicted crossing time	約 9 分 36 秒	About 9 min 36 s	実機での測定はこれから	Hardware test still to come
+outro	光を記憶する帆	A sail that remembers light	光を感じる	Sense light	熱として覚える	Remember through heat	自ら姿勢を整える	Steady the body

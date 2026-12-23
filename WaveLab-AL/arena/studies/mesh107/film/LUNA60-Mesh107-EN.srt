@@ -1,0 +1,807 @@
+1
+00:00:01,067 --> 00:00:04,533
+Imagine a tiny sail circling the Moon.
+
+2
+00:00:04,533 --> 00:00:06,758
+If something knocks it off balance,
+
+3
+00:00:06,758 --> 00:00:10,697
+could the sail itself feel
+which way it's leaning, and steady itself?
+
+4
+00:00:11,300 --> 00:00:14,588
+We’re about a hundred kilometers
+above the lunar surface.
+
+5
+00:00:14,588 --> 00:00:18,202
+The Moon, the orbit,
+and the experimental sail you see here
+
+6
+00:00:18,202 --> 00:00:20,670
+are all part of a computer simulation.
+
+7
+00:00:21,233 --> 00:00:23,967
+We call this project Space Slime Mold.
+
+8
+00:00:23,967 --> 00:00:27,418
+We’re exploring an idea
+inspired by living things.
+
+9
+00:00:27,418 --> 00:00:29,962
+Could the structure of a body
+sense changes around it
+
+10
+00:00:29,962 --> 00:00:32,373
+and respond through its own movement?
+
+11
+00:00:33,543 --> 00:00:36,873
+Out in space,
+there’s no breeze to fill a sail.
+
+12
+00:00:36,873 --> 00:00:38,957
+So what gives it a push? Light does.
+
+13
+00:00:38,957 --> 00:00:41,362
+When a surface absorbs light,
+
+14
+00:00:41,362 --> 00:00:45,683
+it receives a tiny push
+in the direction the light was traveling.
+
+15
+00:00:46,233 --> 00:00:48,092
+Think about opening a door.
+
+16
+00:00:48,092 --> 00:00:51,698
+Push close to the hinges,
+and the door barely moves.
+
+17
+00:00:51,698 --> 00:00:54,386
+Now push just as hard near the handle.
+
+18
+00:00:54,386 --> 00:00:56,583
+The door swings much more easily.
+
+19
+00:00:57,143 --> 00:00:59,576
+The sail works on the same principle.
+
+20
+00:00:59,576 --> 00:01:04,205
+Let the right side absorb more light,
+and that side gets a stronger push.
+
+21
+00:01:04,205 --> 00:01:08,593
+Move the extra push to the left,
+and the sail tends to turn the other way.
+
+22
+00:01:09,800 --> 00:01:12,786
+Our sail is about five centimeters across.
+
+23
+00:01:12,786 --> 00:01:15,827
+In the middle are tiny reflective scales.
+
+24
+00:01:15,827 --> 00:01:19,370
+Behind them, twenty-four millimeters
+from the center of mass,
+
+25
+00:01:19,370 --> 00:01:21,640
+sits a mesh that catches sunlight.
+
+26
+00:01:22,233 --> 00:01:24,413
+Look at the four edges of the mesh.
+
+27
+00:01:24,413 --> 00:01:28,825
+Each one carries a device that responds
+to the direction of incoming light.
+
+28
+00:01:28,825 --> 00:01:30,953
+Let’s zoom in on just one of them.
+
+29
+00:01:31,533 --> 00:01:35,908
+There’s an opening in the top plate,
+just three tenths of a millimeter wide.
+
+30
+00:01:35,908 --> 00:01:39,213
+Beneath it sit two patches, side by side.
+
+31
+00:01:39,213 --> 00:01:41,533
+Both warm up when they absorb light.
+
+32
+00:01:42,700 --> 00:01:46,243
+Shine light straight down,
+and each patch gets half.
+
+33
+00:01:46,243 --> 00:01:49,059
+Now tilt the beam by just one degree.
+
+34
+00:01:49,059 --> 00:01:51,900
+See how the patch of light
+slides a little to the right?
+
+35
+00:01:52,467 --> 00:01:57,008
+In the model, the right side now gets
+about fifty-seven percent of the light,
+
+36
+00:01:57,008 --> 00:01:59,578
+and the left gets forty-three percent.
+
+37
+00:01:59,578 --> 00:02:03,497
+A small change in direction
+has become a difference in brightness.
+
+38
+00:02:04,100 --> 00:02:05,783
+Keep the light at that angle,
+
+39
+00:02:05,783 --> 00:02:07,619
+and the brighter side eventually gets
+
+40
+00:02:07,619 --> 00:02:11,112
+about seventeen degrees Celsius
+warmer than its neighbor.
+
+41
+00:02:11,112 --> 00:02:14,780
+Now we need a way to turn
+that difference into motion.
+
+42
+00:02:15,967 --> 00:02:18,480
+Take two thin layers of material.
+
+43
+00:02:18,480 --> 00:02:21,591
+One expands more
+than the other as it warms.
+
+44
+00:02:21,591 --> 00:02:22,862
+Bond them together,
+
+45
+00:02:22,862 --> 00:02:26,243
+and the longer layer has
+to take the outside of a curve.
+
+46
+00:02:26,243 --> 00:02:27,717
+The strip bends.
+
+47
+00:02:28,300 --> 00:02:30,519
+Each patch has its own strip.
+
+48
+00:02:30,519 --> 00:02:34,439
+A linkage responds to the difference
+in how far they bend.
+
+49
+00:02:34,439 --> 00:02:37,554
+It slides a dark blade
+across part of a window
+
+50
+00:02:37,554 --> 00:02:39,900
+that would otherwise
+let light pass through.
+
+51
+00:02:40,533 --> 00:02:44,120
+In this model, light going straight
+through the window
+
+52
+00:02:44,120 --> 00:02:45,547
+gives the sail no push.
+
+53
+00:02:45,547 --> 00:02:48,387
+Light absorbed by the blade does.
+
+54
+00:02:48,387 --> 00:02:53,153
+As one window closes a little,
+the window on the opposite edge opens.
+
+55
+00:02:54,310 --> 00:02:59,732
+Imagine gathering all the little pushes
+on the mesh into one equivalent push.
+
+56
+00:02:59,732 --> 00:03:02,889
+The moving dot shows where that push acts.
+
+57
+00:03:02,889 --> 00:03:05,980
+We’ll call this point
+the mesh’s center of pressure.
+
+58
+00:03:06,543 --> 00:03:08,494
+With the light held at one degree,
+
+59
+00:03:08,494 --> 00:03:11,564
+the blade travels
+about sixty-five micrometers.
+
+60
+00:03:11,564 --> 00:03:14,008
+That’s less than a tenth of a millimeter.
+
+61
+00:03:14,008 --> 00:03:17,973
+The center of pressure on the mesh
+shifts by a quarter of a millimeter.
+
+62
+00:03:18,567 --> 00:03:20,801
+Why is the second number larger?
+
+63
+00:03:20,801 --> 00:03:25,067
+We’re redistributing the push
+between two edges a long way apart.
+
+64
+00:03:25,067 --> 00:03:28,947
+The whole mesh stays in place
+while the balance of forces moves.
+
+65
+00:03:30,133 --> 00:03:32,941
+What happens if we move the light
+to the other side?
+
+66
+00:03:32,941 --> 00:03:37,393
+Let’s isolate the mesh and watch
+a three-hour experiment in fast forward.
+
+67
+00:03:38,000 --> 00:03:39,770
+Ninety minutes have passed.
+
+68
+00:03:39,770 --> 00:03:43,739
+We switch the light from
+plus one degree to minus one degree.
+
+69
+00:03:43,739 --> 00:03:46,294
+The brighter side changes immediately.
+
+70
+00:03:46,294 --> 00:03:49,590
+But watch the dot.
+It’s still on the original side.
+
+71
+00:03:50,167 --> 00:03:53,498
+The side that was bright
+a moment ago is still warm.
+
+72
+00:03:53,498 --> 00:03:57,225
+In our calculation, it takes about
+nine minutes and thirty-six seconds
+
+73
+00:03:57,225 --> 00:04:00,317
+after the switch
+for the dot to cross the middle.
+
+74
+00:04:00,900 --> 00:04:02,867
+That’s what memory means here.
+
+75
+00:04:02,867 --> 00:04:07,316
+The effect of earlier light lingers
+in the temperatures of the two patches.
+
+76
+00:04:07,316 --> 00:04:10,681
+How long it lasts depends on
+how much heat they store,
+
+77
+00:04:10,681 --> 00:04:12,390
+and how quickly they lose it.
+
+78
+00:04:13,567 --> 00:04:17,029
+We also connect the two patches
+with a narrow bridge.
+
+79
+00:04:17,029 --> 00:04:20,159
+Heat flows from the warmer side
+to the cooler one.
+
+80
+00:04:20,159 --> 00:04:22,183
+Changing the bridge’s thickness changes
+
+81
+00:04:22,183 --> 00:04:25,197
+how strongly the two sides
+influence each other.
+
+82
+00:04:25,767 --> 00:04:29,797
+Two patches on each of four edges
+give us eight in total.
+
+83
+00:04:29,797 --> 00:04:33,637
+The incoming light and the heat
+already stored in those patches
+
+84
+00:04:33,637 --> 00:04:36,015
+determine what the blades do next.
+
+85
+00:04:36,015 --> 00:04:39,127
+That’s a simple calculation
+carried out by the body.
+
+86
+00:04:39,700 --> 00:04:42,778
+It’s an early step toward
+a physical neural network.
+
+87
+00:04:42,778 --> 00:04:45,025
+We tested two hundred and twenty-one
+
+88
+00:04:45,025 --> 00:04:47,805
+combinations of heat storage
+and heat transfer.
+
+89
+00:04:47,805 --> 00:04:50,192
+Those settings are chosen before flight.
+
+90
+00:04:50,192 --> 00:04:52,560
+The sail doesn’t learn as it flies.
+
+91
+00:04:53,133 --> 00:04:56,636
+We chose design C to match
+a particular response.
+
+92
+00:04:56,636 --> 00:04:58,816
+For a one-degree change in the light,
+
+93
+00:04:58,816 --> 00:05:01,841
+we wanted a shift
+of about a quarter of a millimeter,
+
+94
+00:05:01,841 --> 00:05:05,103
+with a gradual response
+that builds over several minutes.
+
+95
+00:05:06,267 --> 00:05:10,325
+Why would a delay be useful?
+Picture a playground swing.
+
+96
+00:05:10,325 --> 00:05:13,709
+A push at the right moment
+can make the swing go higher.
+
+97
+00:05:13,709 --> 00:05:16,729
+A push against its motion
+can slow it down.
+
+98
+00:05:16,729 --> 00:05:18,147
+Timing matters.
+
+99
+00:05:18,733 --> 00:05:21,648
+Here, the rear mesh
+already tends to turn
+
+100
+00:05:21,648 --> 00:05:23,901
+the tilted body back toward alignment.
+
+101
+00:05:23,901 --> 00:05:26,800
+As the center of pressure
+responds with a delay,
+
+102
+00:05:26,800 --> 00:05:30,273
+it can help keep the sail
+from swinging too far past the middle.
+
+103
+00:05:31,467 --> 00:05:34,209
+Now let’s fly eighty orbits
+around the Moon.
+
+104
+00:05:34,209 --> 00:05:36,773
+Each lap takes just under two hours.
+
+105
+00:05:36,773 --> 00:05:40,313
+We start two kilometers
+from the target position along the orbit,
+
+106
+00:05:40,313 --> 00:05:42,487
+with the body tilted by one degree.
+
+107
+00:05:43,067 --> 00:05:46,155
+Just as the sail finishes
+its fortieth orbit,
+
+108
+00:05:46,155 --> 00:05:49,156
+we give it a small extra push
+along its path
+
+109
+00:05:49,156 --> 00:05:51,823
+and a tiny twist at the same instant.
+
+110
+00:05:51,823 --> 00:05:55,567
+We’ve magnified the tilt
+fifteen times so you can see it.
+
+111
+00:05:56,110 --> 00:05:59,051
+The green line shows
+how far the sail tilts
+
+112
+00:05:59,051 --> 00:06:01,467
+to either side
+of the direction of sunlight.
+
+113
+00:06:01,467 --> 00:06:05,807
+After the disturbance,
+the sail swings one way, then the other.
+
+114
+00:06:05,807 --> 00:06:08,460
+Over time, the swings get smaller.
+
+115
+00:06:09,033 --> 00:06:11,833
+In this example it takes
+about four more orbits
+
+116
+00:06:11,833 --> 00:06:14,336
+for both the tilt
+and the rate of tilting
+
+117
+00:06:14,336 --> 00:06:15,941
+to stay within our limits.
+
+118
+00:06:15,941 --> 00:06:19,271
+After the disturbance,
+the center of pressure on the mesh
+
+119
+00:06:19,271 --> 00:06:21,823
+moves at most
+about eighty-six micrometers.
+
+120
+00:06:23,033 --> 00:06:27,582
+For comparison, we run the same test
+with the dark blades locked in place.
+
+121
+00:06:27,582 --> 00:06:29,147
+That’s the orange line.
+
+122
+00:06:29,147 --> 00:06:33,003
+Even at the end of orbit eighty,
+the sail is still rocking.
+
+123
+00:06:33,600 --> 00:06:36,528
+Pointing the right way
+and being in the right place
+
+124
+00:06:36,528 --> 00:06:38,410
+are two different challenges.
+
+125
+00:06:38,410 --> 00:06:40,333
+Over the final ten orbits,
+
+126
+00:06:40,333 --> 00:06:43,720
+we also check how far the sail is
+from its moving target,
+
+127
+00:06:43,720 --> 00:06:46,240
+and how closely its velocity matches.
+
+128
+00:06:46,833 --> 00:06:50,334
+We varied the direction and timing
+of the disturbances
+
+129
+00:06:50,334 --> 00:06:51,794
+across sixty-four trials.
+
+130
+00:06:51,794 --> 00:06:54,575
+The sail settled in all sixty-four.
+
+131
+00:06:54,575 --> 00:06:59,203
+In fifty-nine of those, it also passed
+the position and velocity tests.
+
+132
+00:06:59,767 --> 00:07:01,873
+The other five still stayed within
+
+133
+00:07:01,873 --> 00:07:05,299
+the one-kilometer position limit
+during the final ten orbits.
+
+134
+00:07:05,299 --> 00:07:07,229
+The problem was velocity.
+
+135
+00:07:07,229 --> 00:07:11,287
+At times, the mismatch was
+more than five centimeters per second.
+
+136
+00:07:12,467 --> 00:07:13,987
+There’s another question.
+
+137
+00:07:13,987 --> 00:07:17,602
+Can we build every opening
+in exactly the right spot?
+
+138
+00:07:17,602 --> 00:07:19,825
+To explore small imperfections,
+
+139
+00:07:19,825 --> 00:07:23,156
+we let each opening shift
+by up to one micrometer.
+
+140
+00:07:23,156 --> 00:07:25,617
+That’s one thousandth of a millimeter.
+
+141
+00:07:26,167 --> 00:07:30,310
+We also let the mechanical response
+vary by up to five percent.
+
+142
+00:07:30,310 --> 00:07:33,443
+With the thermal bridge
+between the two patches removed,
+
+143
+00:07:33,443 --> 00:07:36,557
+only twenty-eight
+of the sixty-four sails settled.
+
+144
+00:07:37,133 --> 00:07:41,459
+Now we put the bridge back,
+keeping exactly the same imperfections.
+
+145
+00:07:41,459 --> 00:07:45,383
+This time, sixty-three
+of the sixty-four sails settled.
+
+146
+00:07:45,967 --> 00:07:49,069
+An off-center opening
+can warm one side more,
+
+147
+00:07:49,069 --> 00:07:51,253
+even when the light comes straight in.
+
+148
+00:07:51,253 --> 00:07:54,181
+Sharing heat reduces that false signal.
+
+149
+00:07:54,181 --> 00:07:55,346
+But share too much,
+
+150
+00:07:55,346 --> 00:07:59,077
+and the sail becomes less sensitive
+to a real tilt as well.
+
+151
+00:08:00,267 --> 00:08:01,778
+There are limits.
+
+152
+00:08:01,778 --> 00:08:05,560
+When we extended our example
+to a hundred and sixty orbits,
+
+153
+00:08:05,560 --> 00:08:08,015
+the sail still pointed the right way.
+
+154
+00:08:08,015 --> 00:08:10,806
+But the velocity error
+in the final ten orbits
+
+155
+00:08:10,806 --> 00:08:12,507
+was now above our limit.
+
+156
+00:08:13,100 --> 00:08:14,832
+There’s a blind spot, too.
+
+157
+00:08:14,832 --> 00:08:17,631
+Spin the sail around
+the direction of the sunlight,
+
+158
+00:08:17,631 --> 00:08:20,065
+and the mesh can’t detect that rotation.
+
+159
+00:08:20,065 --> 00:08:21,450
+In a separate trial,
+
+160
+00:08:21,450 --> 00:08:25,590
+the sail also failed to recover
+from a starting tilt of five degrees.
+
+161
+00:08:26,167 --> 00:08:30,443
+To correct its position in orbit,
+the model still relies on timing,
+
+162
+00:08:30,443 --> 00:08:34,115
+including when the sail enters
+and leaves the Moon’s shadow.
+
+163
+00:08:34,115 --> 00:08:38,087
+It assumes an ideal clock
+and a way of estimating position.
+
+164
+00:08:38,667 --> 00:08:41,141
+The next experiment can start small.
+
+165
+00:08:41,141 --> 00:08:43,558
+Build just one pair of patches.
+
+166
+00:08:43,558 --> 00:08:46,976
+Change the angle of the light,
+and measure the temperature difference
+
+167
+00:08:46,976 --> 00:08:49,327
+and the motion of the blade
+at the same time.
+
+168
+00:08:49,900 --> 00:08:53,708
+The moment to watch is the instant
+the light switches sides.
+
+169
+00:08:53,708 --> 00:08:56,171
+Will the blade stay
+on the old side for a while,
+
+170
+00:08:56,171 --> 00:08:58,258
+even after the brightness has changed?
+
+171
+00:08:58,258 --> 00:09:01,340
+That prediction is still
+waiting for a physical test.
+
+172
+00:09:01,933 --> 00:09:03,952
+Sense the direction of light.
+
+173
+00:09:03,952 --> 00:09:06,088
+Hold a trace of it as heat.
+
+174
+00:09:06,088 --> 00:09:08,468
+Then use that heat to move.
+
+175
+00:09:08,468 --> 00:09:09,973
+Our goal for Space Slime Mold
+
+176
+00:09:09,973 --> 00:09:13,566
+is to bring these small
+physical responses together
+
+177
+00:09:13,566 --> 00:09:15,603
+in a body that can steady itself.

@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data: blob:">
+<title>LUNA 60 ｜ 光で動く鱗と月周回</title>
+<style>*{box-sizing:border-box}
+:root{font-family:"Segoe UI","Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;color-scheme:dark;color:#ebf5ff;background:#070e16;--dim:#93a8bc;--border:#223546;--grid:#1d3142;--mint:#56e7c7;--gold:#ffcb79;--sky:#83cdff;--bg:#0d1a27;font-variant-numeric:tabular-nums;font-size:14px}
+body{margin:0;background:radial-gradient(90% 90% at 28% 9%,#102334 0,transparent 86%);min-height:100vh}
+button,select,input{font:inherit;font-variant-numeric:tabular-nums;color:inherit}
+button,select{cursor:pointer;background:#10202f;border:1px solid #2b4052;border-radius:7px;padding:0 12px;height:34px;font-weight:550;font-size:12px;white-space:nowrap}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover,select:hover{background:#1c3548;border-color:#5e7c91}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button[aria-pressed=true]{background:#173c40;color:#85ffdf;border-color:#368c80}
+svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+.highlight,#play{background:var(--mint);border-color:transparent;color:#062322;font-weight:700}
+.highlight:hover,#play:hover{background:#8ff5db}
+h1,h2,h3,p{margin:0}
+h1{font-size:21px;letter-spacing:.04em;line-height:1.4}
+h2{font-size:15px;letter-spacing:.04em}
+h3{font-size:14px;margin:20px 0 8px;color:var(--mint)}
+.lab{max-width:1680px;margin:auto;padding:0 clamp(12px,2vw,34px)}
+header,.actions,.viewheads,.switch,.sect,.legend,.quick,#transport,.split,.dialogHead,.dialogFoot,.presets,footer{display:flex;align-items:center}
+header{padding:18px 0;gap:12px}
+.logo{width:42px;height:42px;color:var(--mint)}
+.brand div{font-weight:650;color:var(--mint);font-size:10px;letter-spacing:.17em;display:flex;gap:9px;align-items:center;margin-bottom:2px}
+.brand i{height:8px;width:1px;background:#516b79;transform:skewX(-20deg)}
+.actions{gap:8px;margin-left:auto}
+.actions button{height:37px;padding:0 14px;font-size:13px}
+main{display:grid;gap:14px;grid-template-columns:minmax(0,1.88fr) minmax(365px,1fr)}
+.panel,dialog{background:linear-gradient(135deg,#0e1d2c,#0b1723);border:1px solid var(--border);border-radius:14px;box-shadow:0 6px 24px #0001;overflow:hidden;min-width:0}
+.scene{display:flex;flex-direction:column}
+.space{flex:1;position:relative;min-height:395px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 60% 49%,#122b3f66,transparent 60%),radial-gradient(ellipse at 0% 17%,#ac653b28,transparent 45%),linear-gradient(132deg,#111b29,#070f1c 46%,#071421)}
+.space.dark{background:linear-gradient(135deg,#0e1d2f,#040a14)}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+[hidden]{display:none!important}
+#body{cursor:grab;touch-action:none}
+.viewheads{position:absolute;left:15px;right:15px;top:14px;justify-content:space-between;pointer-events:none}
+.switch{padding:3px;gap:2px;background:#061320d9;border:1px solid #26384a;border-radius:9px;pointer-events:auto}
+.switch button{flex:1;border-radius:6px;border-color:transparent;color:var(--dim);height:28px;background:transparent;font-size:12px}
+.switch button[aria-pressed=true]{background:#193942;color:#9afce4;border-color:#2d6b67}
+.switch button:hover{color:#fff}
+#sunState,#incident,#hint,#dims,#tools{display:flex;align-items:center;font-size:11px;letter-spacing:.02em;color:var(--dim);gap:6px}
+#sunState{color:var(--gold);font-size:12px;background:#191c21db;padding:5px 10px;border-radius:18px;border:1px solid #625337}
+#sunState i,.greenDot,.goldDot,.legend i{width:7px;height:7px;background:currentColor;border-radius:50%;display:inline-block}
+#sunState i{box-shadow:0 0 9px currentColor}
+.dark #sunState{color:#abcaed;background:#0d1b2a;border-color:#29415b}
+#incident,#hint,#dims,#tools{position:absolute}
+#incident,#hint,#dims{pointer-events:none}
+#incident{left:19px;top:66px;color:#ffda9b}
+#tools{right:14px;bottom:15px;gap:4px}
+#tools button{background:#0d1b29cf;width:30px;height:30px;padding:0;font-size:16px}
+#tools #rays{font-size:11px;width:44px;margin-right:4px}
+#hint{bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#dims{bottom:20px;left:65px}
+.playback{padding:13px 18px 11px;border-top:1px solid var(--grid)}
+#transport{gap:8px;color:#d8e9fb}
+#transport button{width:32px;height:32px;padding:0}
+#transport select{height:30px;padding:0 7px;font-size:12px}
+#clock{font-size:17px;letter-spacing:.04em}
+.muted,.quick,.split,.metricLabel,#plotUnit,.legend,.compare span,footer{font-size:12px;color:var(--dim)}
+.spacer{flex:1}
+input[type=range]{width:100%;margin:0;display:block;appearance:none;-webkit-appearance:none;cursor:pointer;height:20px;background:transparent;border:0;--track:#24384b}
+input[type=range]::-webkit-slider-runnable-track{height:5px;background:var(--track);border-radius:5px}
+input[type=range]::-moz-range-track{height:5px;background:var(--track);border-radius:5px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;height:14px;width:14px;background:#ecfffb;border-radius:50%;margin-top:-4.5px;border:2px solid var(--mint);box-shadow:0 1px 6px #0006}
+input[type=range]::-moz-range-thumb{height:11px;width:11px;background:#ecfffb;border-radius:50%;border:2px solid var(--mint)}
+#balanceSlider::-webkit-slider-thumb{border-color:white;box-shadow:0 0 0 2px #10202f}
+#seek{margin:6px 0 2px}
+.quick{gap:14px;font-size:11px}
+.quick i{display:inline-block;border-radius:2px;width:10px;height:9px;background:#354e6a;margin-right:3px}
+.quick button,.sect button{background:none;border:0;font-size:11px;padding:0 2px;color:#a6c4d5;height:22px;font-weight:500}
+.quick button:hover,.sect button:hover{color:var(--mint)}
+.quick #finish{margin-left:auto;color:var(--mint)}
+aside{display:flex;flex-direction:column;gap:14px;min-width:0}
+.response,.history{padding:17px 19px}
+.sect,.split,.dialogHead,footer{justify-content:space-between}
+.split{margin-top:14px;font-size:11px}
+.split b{font-size:14px}
+.gold,.goldDot{color:var(--gold)}
+.blue{color:var(--sky)}
+.greenDot{color:var(--mint)}
+.dual{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;padding:7px 0 15px}
+.dual div:first-child{text-align:left}
+.dual div:last-child{text-align:right}
+.dual strong{font-size:clamp(25px,2.2vw,33px);font-weight:550;line-height:1.25}
+.dual small{font-size:12px;display:block;color:#b7cbd9;margin-top:4px}
+.metricLabel{font-size:11px;line-height:2}
+.metricLabel span{font-size:10px}
+.forces{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--border);padding-top:12px;text-align:center}
+.forces div{font-size:11px;color:var(--dim)}
+.forces div+div{border-left:1px solid #253748}
+.forces strong{display:block;color:#e2f1ff;font-weight:550;font-size:clamp(14px,1.16vw,19px);padding-top:3px}
+.forces b{color:#b0c2d4;font-size:10px}
+.history{flex:1;display:flex;flex-direction:column;min-height:246px}
+.tabs{margin-top:13px}
+.tabs button{padding:0 4px}
+.tabs button:last-child{flex:1.24}
+.chart{position:relative;flex:1;min-height:clamp(125px,calc(100vh - 690px),265px);margin-top:11px}
+.chart canvas{cursor:crosshair;touch-action:pan-y}
+.legend{gap:17px;flex-wrap:wrap;margin-top:6px;font-size:11px}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:12px;height:3px;border-radius:3px}
+.compare{margin-top:14px;display:grid;grid-template-columns:1.24fr .8fr .8fr 1.2fr;align-items:center;padding:14px 20px}
+.compare span{font-size:11.5px}
+.compTitle span{display:block;margin-top:6px}
+.result{border-left:1px solid var(--border);padding-left:clamp(14px,2vw,36px)}
+.result span{display:flex;gap:7px;align-items:center;height:24px}
+.result strong{display:block;font-size:21px;font-weight:600;margin-top:2px}
+.result:nth-child(2) strong{color:var(--mint)}
+.result:nth-child(3) strong{color:var(--gold)}
+#fixed{font-size:12px;height:23px;padding:0 4px;color:#fae1b5}
+#both{display:flex;gap:9px;align-items:center;font-size:18px}
+#both em{font-style:normal;color:var(--mint)}
+#both em+em{color:var(--gold)}
+footer{font-size:11px;padding:13px 2px 16px;line-height:1.7}
+dialog{width:min(600px,94vw);padding:0;max-height:91dvh;color:inherit}
+dialog[open],#params{display:flex;flex-direction:column;min-height:0}
+dialog::backdrop{background:#020914bc;backdrop-filter:blur(4px)}
+.dialogHead,.dialogFoot{padding:12px 19px;gap:8px}
+.dialogHead{border-bottom:1px solid var(--border)}
+.dialogHead button{font-size:20px;padding:0;width:33px}
+.dialogFoot{justify-content:flex-end;border-top:1px solid var(--border)}
+.scroll{overflow:auto;padding:15px 21px 22px;color:#bbcfde;line-height:1.85;font-size:13px}
+.scroll h3:first-child{margin-top:0}
+.scroll p+p{margin-top:8px}
+.scroll code{display:block;padding:8px 12px;background:#08141f;border-radius:6px;color:#ebe3c9;font-family:monospace;font-size:12px;margin:10px 0}
+.presets{gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.presets button{height:30px;padding:0 9px;font-size:12px}
+#inputs{display:grid;grid-template-columns:1fr 1fr;gap:9px 17px}
+#inputs h3{grid-column:1/-1;margin:7px 0 0}
+#inputs label{display:flex;flex-direction:column;gap:3px;font-size:12px}
+#inputs input{border:1px solid #355068;border-radius:6px;padding:6px 9px;background:#07131e;width:100%;font-size:14px}
+@media(min-width:1380px){.response,.history{padding:21px 23px}.dual{padding:12px 0 17px}.forces{padding-top:16px}}
+@media(max-width:1120px){#hint{display:none}.compare{padding:13px 14px}.result strong{font-size:18px}#both{font-size:16px}.compTitle span{font-size:10px}.result{padding-left:15px}.compare span{font-size:10.5px}}
+@media(max-width:890px){
+  main{display:flex;flex-direction:column;gap:11px}
+  .space{min-height:clamp(330px,54vw,460px)}
+  aside{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .compare{grid-template-columns:1fr 1fr 1.25fr;gap:9px}
+  .compTitle{grid-column:1/-1;display:flex;gap:16px;align-items:center}
+  .compTitle span{margin:0}
+  .result:nth-child(2){padding:0;border:0}
+  .history,.response{padding:14px}
+  footer{flex-wrap:wrap}
+}
+@media(max-width:715px){
+  header{padding:14px 0;gap:8px}h1{font-size:17px}
+  .brand div{font-size:8px;gap:6px}
+  .logo{width:31px;height:33px}
+  .actions{gap:4px}
+  .actions button{font-size:11px;padding:0 8px;height:32px;gap:3px}
+  .actions svg{display:none}
+  aside{display:flex}
+  .compare{margin-top:11px}
+  .compare span{font-size:10px}
+  .chart{min-height:152px}
+  #both{gap:6px;flex-wrap:wrap}
+  .result{padding-left:10px}
+  .result strong{font-size:17px}
+  .history,.response{padding:15px 17px}
+  #dims{left:54px;font-size:10px}
+}
+@media(max-width:490px){
+  .lab{padding:0 8px}
+  .logo{display:none}
+  h1{font-size:15px}
+  .actions button{padding:0 7px}
+  .viewheads{top:10px;left:10px;right:10px}
+  .viewheads button{height:26px}
+  .playback{padding:11px}
+  .quick{gap:9px}
+  #transport{gap:5px}
+  #transport select{font-size:11px;padding:0 4px}
+  #transport .muted{font-size:10px}
+  #clock{font-size:14px}
+  #transport button{width:27px;height:29px}
+  #incident{top:51px;font-size:10px;left:14px}
+  #tools{right:9px;bottom:9px}
+  #tools button{height:27px;width:27px}
+  .compare{grid-template-columns:1fr 1fr;padding:12px;gap:10px}
+  .compTitle{display:block}.compTitle span{margin-top:4px}
+  .result:last-child{grid-column:1/-1;padding:6px 0 0;border-left:none;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+  #both{margin:0;font-size:14px}
+  .scroll{padding:15px}
+  .scroll p{font-size:12px}
+  .result span,.compare span{font-size:11px}
+}
+@media(max-width:365px){#transport .muted,#dims{display:none}.actions button{padding:0 5px}h1{font-size:13px}.brand div{letter-spacing:.08em}.quick{gap:5px}}
+</style>
+</head>
+<body>
+<div class="lab">
+<header>
+  <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m24 3 18 10v22L24 45 6 35V13zM6 13l18 11 18-11M24 24v21M15 8v22l18 10M33 8v22L15 40M6 24l18 11 18-11"/></g><path d="M9 13 24 5l6 3-15 9z" fill="currentColor"/></svg>
+  <div class="brand"><div>LUNA 60 <i></i> ORBIT LAB <i></i> 097</div><h1>光で動く鱗と月周回</h1></div>
+  <div class="actions">
+    <button id="notes"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 14v-5m0-3v1"/></svg>モデル</button>
+    <button id="csv"><svg viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>CSV</button>
+    <button id="options" class="highlight"><svg viewBox="0 0 20 20"><path d="M2 6h4m4 0h8M2 14h9m4 0h3"/><circle cx="8" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>試験条件</button>
+  </div>
+</header>
+<main>
+<section class="panel scene">
+  <div class="space" id="space">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <canvas id="body" tabindex="0" aria-label="回転できる鱗の立体図。矢印で回転、プラスとマイナスで拡縮、Homeで戻す"></canvas>
+    <canvas id="section" hidden aria-label="左右の鱗の向きと光路の断面"></canvas>
+    <canvas id="moon" hidden aria-label="月と円軌道、個体の位置"></canvas>
+    <div class="viewheads"><div class="switch" id="views"><button data-view="body" aria-pressed="true">個体 3D</button><button data-view="section" aria-pressed="false">鱗の断面</button><button data-view="moon" aria-pressed="false">月周回</button></div>
+      <div id="sunState"><i></i><span>日照</span></div>
+    </div>
+    <div class="lightsource" id="incident"><svg viewBox="0 0 19 19"><circle cx="9.5" cy="9.5" r="3.6"/><path d="M9.5 1v2m0 13v2M1 9.5h2m13 0h2M3.5 3.5 5 5m9 9 1.5 1.5m-12 0L5 14m9-9 1.5-1.5"/></svg><span id="sunValue"></span></div>
+    <div id="tools"><button id="rays" aria-pressed="true">光路</button><button id="plus" aria-label="拡大">＋</button><button id="minus" aria-label="縮小">−</button><button id="home" aria-label="視点を戻す"><svg viewBox="0 0 20 20"><path d="M3 8a7 7 0 1 1 .7 6M3 3v5h5"/></svg></button></div>
+    <div id="hint">ドラッグで回転　·　スクロールで拡縮</div>
+    <div id="dims">51.2 mm　/　10 g</div>
+  </div>
+  <div class="playback">
+    <div id="transport">
+      <button id="play" aria-label="再生"><svg viewBox="0 0 20 20"><path d="M5 3v14l11-7z" fill="currentColor"/></svg></button>
+      <button id="back" aria-label="最初に戻る" title="最初に戻る"><svg viewBox="0 0 20 20"><path d="M4 4v12M15 4 6 10l9 6z" fill="currentColor"/></svg></button>
+      <strong id="clock"></strong><span class="muted">/ <span id="endTime"></span></span>
+      <div class="spacer"></div>
+      <select id="speed" title="再生倍率" aria-label="再生倍率"><option value="1">1×</option><option value="10">10×</option><option value="60">60×</option><option value="120" selected>120×</option><option value="300">300×</option><option value="1200">1,200×</option><option value="3600">3,600×</option></select>
+      <select id="laps" aria-label="周回数"><option value="1">1 周</option><option value="3">3 周</option><option value="10">10 周</option><option value="30">30 周</option></select>
+    </div>
+    <input id="seek" type="range" min="0" max="10000" step="1" aria-label="シミュレーションの時刻">
+    <div class="quick"><span><i></i> 月の影</span><button id="entry">影に入る</button><button id="exit">日照に戻る</button><button id="finish">終点へ ›</button></div>
+  </div>
+</section>
+<aside>
+<section class="panel response">
+  <div class="sect"><h2>光の分配と熱応答</h2><button id="balance">均等に配分</button></div>
+  <div class="split"><b class="gold">A <span id="aRatio"></span></b><span>ヒンジへの配光</span><b class="blue"><span id="bRatio"></span> B</b></div>
+  <input type="range" aria-label="Aへの配光率（%）" id="balanceSlider" min="0" max="100" step="1">
+  <div class="dual">
+    <div><strong id="aAng" class="gold"></strong><small id="aHeat"></small></div>
+    <div class="metricLabel">開き角<br><span>温度・加熱</span></div>
+    <div><strong id="bAng" class="blue"></strong><small id="bHeat"></small></div>
+  </div>
+  <div class="forces"><div>光圧の力 <b>+X</b><strong id="forceX"></strong></div><div>横方向 <b>Y</b><strong id="forceY"></strong></div><div>直進透過率<strong id="through"></strong></div></div>
+</section>
+<section class="panel history">
+  <div class="sect"><h2>時間変化</h2><span id="plotUnit"></span></div>
+  <div class="switch tabs" id="metrics"><button data-key="angle" aria-pressed="true">開き角</button><button data-key="temp" aria-pressed="false">温度</button><button data-key="force" aria-pressed="false">力</button><button data-key="error" aria-pressed="false">軌道のずれ</button></div>
+  <div class="chart"><canvas id="chart" aria-label="シミュレーション推移グラフ。クリックで移動"></canvas></div>
+  <div class="legend" id="legend"></div>
+</section>
+</aside>
+</main>
+<section class="panel compare">
+  <div class="compTitle"><h2>基準軌道からのずれ</h2><span>高度 100 km・光圧なしの円軌道が基準</span></div>
+  <div class="result"><span><i class="greenDot"></i>熱で動く鱗</span><strong id="moving"></strong></div>
+  <div class="result"><span><i class="goldDot"></i>固定 <select id="fixed" aria-label="対照の固定角度"></select></span><strong id="locked"></strong></div>
+  <div class="result"><span id="finalLabel"></span><strong id="both"></strong></div>
+</section>
+<footer><span>簡略モデル　·　軌道面内 2 次元　·　太陽に正対　·　実測値なし</span><span>単体の受動応答を試験中　/　自律復元制御なし</span></footer>
+</div>
+<dialog id="settings"><form id="params">
+  <div class="dialogHead"><h2>試験条件</h2><button type="button" data-close aria-label="閉じる">×</button></div>
+  <div class="scroll">
+    <div class="presets"><button type="button" data-set="base">標準</button><button type="button" data-set="thin">細い網 0.1%</button><button type="button" data-set="insulated">細い網＋低放射</button><button type="button" data-set="none">熱変形なし</button><button type="button" data-set="flip">配光を反転</button></div>
+    <p>試作の仮定値です。AとBにはそれぞれ32枚の鱗があります。0°では鱗の薄い縁が太陽を向き、90°で正面を向きます。</p>
+    <div id="inputs"></div>
+  </div>
+  <div class="dialogFoot"><button type="button" data-close>キャンセル</button><button type="submit" class="highlight">この条件で再計算</button></div>
+</form></dialog>
+<dialog id="info">
+  <div class="dialogHead"><h2>モデルと読み方</h2><button data-close aria-label="閉じる">×</button></div>
+  <div class="scroll">
+    <h3>最初の実験</h3>
+    <p>「最初に戻る」から再生すると、集光、ヒンジ加熱、反射面の回転、月の影での冷却を追えます。AとBの配光を逆にすると、左右の温度と力の向きがどう変わるか調べられます。条件変更後は同じ経過時刻まで最初から再計算します。</p>
+    <h3>1　光の分配</h3>
+    <p>太陽光は慣性系の +X に進みます。51.2 mm角・10 g の個体は太陽に正対し、支持網は指定された面積率の光をすべて吸収します。うち一部を光学的にヒンジに集め、残りを本体の熱にします。配光率は固定の設計値です。回折・散乱、反射の再入射や個々の繊維内の伝搬は解いていません。</p>
+    <h3>2　温度と変形</h3>
+    <p>A・Bのヒンジ群と本体の3つに分け、内部の熱伝導と真空中の放射を計算します。鱗の吸収熱は本体に入ります。初期温度は190 K、背景の有効温度は150 Kと仮定しました。</p>
+    <code>Cᵢ dTᵢ/dt = Pᵢ + Σ Gᵢⱼ(Tⱼ − Tᵢ) − εAᵢσ(Tᵢ⁴ − T背景⁴)</code>
+    <p>標準では、ヒンジの有効放射面積 εA は片群28 mm²、本体900 mm²。熱コンダクタンスは群間10 µW/K、各群から本体へ20 µW/K、本体の熱容量は6 J/K。「細い網＋低放射」はヒンジの εA を4 mm²に仮定し、熱を逃がしにくくした比較用です。実現性や温度限界は未検証です。</p>
+    <code>β目標 = β₀ + 1.5 Δα (T − 215 K) L / h</code>
+    <p>等厚・等弾性率の二層片の自由曲率を積分した近似です。角度は式中ではrad。0〜90°に制限し、一次遅れで追従します。反射膜とヒンジは別の部品です。熱応力、塑性、疲労、接合部の強度、製造性は未評価です。</p>
+    <h3>3　光圧と比較条件</h3>
+    <code>μ = sin β　　n = (μ, ±cos β)<br>F = (P網/c) eₓ + Σ (P鱗/c) [(1 − ρ)eₓ + 2ρμn]</code>
+    <p>P鱗は投影後の入射電力です。網を除いた面積に占める鱗の面積率を指定します。鱗は不透明で鏡面反射し、残りを吸収。隙間は光を直進させます。再放射は対称と仮定しました。直進透過率は網と隙間を含む面全体の値で、無照射時は定義しません。</p>
+    <p>固定対照は両群を同じ角度に拘束し、支持網を含めて同条件で飛ばします。0°固定でも支持網の吸収による力が残ります。表示するずれは同時刻の光圧なし円軌道上の点との距離です。小さい値だけで復元能力を判定できません。</p>
+    <h3>4　月周回と限界</h3>
+    <p>月の半径1,737.4 km、重力定数 μ = 4.9028 × 10¹² m³/s²。日照側から同じ位置・速度で開始し、月の点質量重力、円筒状の影、固定太陽方向で計算します。最大刻み2秒、熱は中点法、軌道は回転座標系の非線形方程式をRK4で積分。影の境界では刻みを分割します。</p>
+    <p>軌道面内の短期比較です。太陽追尾に必要な姿勢制御、回転トルク、月の重力場の偏り、地球の潮汐、軌道誤差の検知、群体通信は含みません。3D表示では網やヒンジの太さ、光線、温度色を見やすく強調しています。図の光線は方向の例です。</p>
+    <h3>参考</h3><p>Timoshenko (1925), Analysis of Bi-Metal Thermostats, DOI 10.1364/JOSA.11.000233。光熱駆動の実験例は Micromachines (2021), DOI 10.3390/mi12040428。関連実験とは照射・構造条件が異なり、ここでの物性値は仮説です。</p>
+  </div>
+</dialog>
+<script>// Planar Moon point mass. SI units. The Sun is fixed at -X, rays propagate along +X.
+const LunarOrbit = (() => {
+  'use strict';
+  const moon = 1737400, radius = moon + 100000, mu = 4.9028e12;
+  const n2 = mu / radius ** 3, n = Math.sqrt(n2), period = 2 * Math.PI / n;
+
+  // r, s are projections of the position error on the outward and prograde
+  // axes of the unperturbed reference. u, v are their rotating-frame rates.
+  function init() { return {r: 0, s: 0, u: 0, v: 0}; }
+
+  function sample({r, s, u, v}, t) {
+    const c = Math.cos(n * t), d = Math.sin(n * t);
+    return {
+      x: -(radius + r) * c + s * d, y: -(radius + r) * d - s * c,
+      along: s, radial: r, error: Math.hypot(r, s),
+      speed: Math.hypot(u - n * s, v + n * r)
+    };
+  }
+
+  function isLit(state, t) {
+    const {x, y} = sample(state, t);
+    return x <= 0 || Math.abs(y) >= moon;
+  }
+
+  // For short steps (nominally 2 s) crossing at most one limb, predict
+  // the boundary time with a local quadratic. Light acceleration is omitted
+  // only for locating the shadow edge. This does not advance the state.
+  function lightFraction(state, t, dt) {
+    const {x, y} = sample(state, t);
+    const {r, s, u, v} = state;
+    const vy = -(u - n * s) * Math.sin(n * t) - (v + n * (radius + r)) * Math.cos(n * t);
+    const ay = -mu * y / (x * x + y * y) ** 1.5;
+    const yEnd = y + dt * (vy + 0.5 * dt * ay);
+    if (x <= 0) return 1;
+    const lit = Math.abs(y) >= moon;
+    if (lit === (Math.abs(yEnd) >= moon)) return Number(lit);
+    const delta = Math.sign(y) * moon - y;
+    // Rationalized quadratic root continuous as ay tends to zero.
+    const crossing = 2 * delta / (vy + Math.sign(vy) * Math.sqrt(vy * vy + 2 * ay * delta));
+    const f = Math.max(0, Math.min(1, crossing / dt));
+    return lit ? f : 1 - f;
+  }
+
+  // Exact centrifugal + central gravity coefficient n² - mu/|position|³.
+  // Evaluating the small difference via log1p/expm1 preserves weak forces.
+  function gravity(r, s) {
+    const q = (r * (2 * radius + r) + s * s) / (radius * radius);
+    return -n2 * Math.expm1(-1.5 * Math.log1p(q));
+  }
+
+  // Classical RK4 in the rotating frame. Light acceleration is specified in
+  // inertial axes and is held constant over dt. The caller handles shadowing.
+  function step(state, t, dt, ax = 0, ay = 0) {
+    const {r, s, u, v} = state;
+    const h = dt / 2;
+    const c = Math.cos(n * t), d = Math.sin(n * t);
+    const g = gravity(r, s);
+    const ar = 2 * n * v + g * (radius + r) - ax * c - ay * d;
+    const as = -2 * n * u + g * s + ax * d - ay * c;
+
+    const cm = Math.cos(n * (t + h)), dm = Math.sin(n * (t + h));
+    const am = -ax * cm - ay * dm, bm = ax * dm - ay * cm;
+    const r2 = r + h * u, s2 = s + h * v, u2 = u + h * ar, v2 = v + h * as;
+    const g2 = gravity(r2, s2);
+    const ar2 = 2 * n * v2 + g2 * (radius + r2) + am;
+    const as2 = -2 * n * u2 + g2 * s2 + bm;
+
+    const r3 = r + h * u2, s3 = s + h * v2, u3 = u + h * ar2, v3 = v + h * as2;
+    const g3 = gravity(r3, s3);
+    const ar3 = 2 * n * v3 + g3 * (radius + r3) + am;
+    const as3 = -2 * n * u3 + g3 * s3 + bm;
+
+    const ce = Math.cos(n * (t + dt)), de = Math.sin(n * (t + dt));
+    const r4 = r + dt * u3, s4 = s + dt * v3, u4 = u + dt * ar3, v4 = v + dt * as3;
+    const g4 = gravity(r4, s4);
+    const ar4 = 2 * n * v4 + g4 * (radius + r4) - ax * ce - ay * de;
+    const as4 = -2 * n * u4 + g4 * s4 + ax * de - ay * ce;
+    state.r += dt / 6 * (u + 2 * (u2 + u3) + u4);
+    state.s += dt / 6 * (v + 2 * (v2 + v3) + v4);
+    state.u += dt / 6 * (ar + 2 * (ar2 + ar3) + ar4);
+    state.v += dt / 6 * (as + 2 * (as2 + as3) + as4);
+  }
+
+  return {period, radius, init, isLit, lightFraction, step, sample};
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = LunarOrbit;
+</script>
+<script>// Thermal scales on a lunar orbiter. SI units internally, angles in radians.
+const ScaleModel = ((orb) => {
+  'use strict';
+  const c = 299792458, sigma = 5.670374419e-8, rad = Math.PI/180;
+  const area = .0512**2, mass = .010;
+  // Model parameters, not a fit to a material. UI units: percent, ppm/K, µm, mm, seconds.
+  const defaults = Object.freeze({sun:1361, web:1.2, route:68, efficiency:78, cover:42,
+    rho:86, alpha:15, h:6, length:2, capacity:20, ea:28, contact:20, lag:8, cold:0, fixed:45, laps:1});
+  const limits = {sun:[0,1600],web:[0,8],route:[0,100],efficiency:[0,100],cover:[0,64],
+    rho:[0,100],alpha:[0,25],h:[3,15],length:[.5,3],capacity:[5,80],lag:[0,180],
+    ea:[3,60],contact:[0,100],cold:[0,90],fixed:[0,90],laps:[1,30]};
+  const env=150, Tref=215, Tstart=190, bankEA=defaults.ea*1e-6, baseEA=.0009;
+  const Cbase=6, Gbase=defaults.contact*1e-6, Gcross=10e-6;
+  const clamp=(x,l,u)=>Math.min(u,Math.max(l,x));
+  function prepare(values={}) {
+    const p={...defaults,...values};
+    for(const [k,[a,b]] of Object.entries(limits)) {
+      if (!Number.isFinite(p[k]) || p[k]<a || p[k]>b) throw new RangeError(k);
+    }
+    if (!Number.isInteger(p.laps)) throw new RangeError('laps');
+    const power=area*p.sun, webP=power*p.web/100;
+    return {p,power,webP,baseFoil:(power-webP)*p.cover/200,r:p.rho/100,
+      ea:p.ea*1e-6, contact:p.contact*1e-6,
+      C:p.capacity/1000, gain:1.5*p.alpha*1e-6*(p.length*1e-3)/(p.h*1e-6),
+      heatA:webP*p.efficiency*.01*p.route*.01, heatB:webP*p.efficiency*.01*(1-p.route*.01)};
+  }
+  const target=(k,T)=>clamp(k.p.cold*rad+k.gain*(T-Tref),0,Math.PI/2);
+  function initial(k) {
+    return {ta:Tstart,tb:Tstart,tc:Tstart,a:target(k,Tstart),b:target(k,Tstart)};
+  }
+  // Sun rays travel along +X. The two banks have normals (sin q, +/-cos q).
+  // The web absorbs its share, the plates are opaque; unused area transmits straight through.
+  function optics(k,a,b,light=1) {
+    const sa=Math.sin(a),sb=Math.sin(b),pa=light*k.baseFoil*sa,pb=light*k.baseFoil*sb;
+    const web=light*k.webP, foilAbs=(1-k.r)*(pa+pb), absorbed=web+foilAbs;
+    const fx=(absorbed+2*k.r*(pa*sa*sa+pb*sb*sb))/c;
+    const fy=2*k.r*(pa*sa*Math.cos(a)-pb*sb*Math.cos(b))/c;
+    return {fx,fy,web,foilAbs,absorbed,reflected:k.r*(pa+pb),passed:light*k.power-web-pa-pb,
+      ha:light*k.heatA,hb:light*k.heatB};
+  }
+  function rates(k,s,q) {
+    const ac=k.contact*(s.ta-s.tc),bc=k.contact*(s.tb-s.tc),ab=Gcross*(s.ta-s.tb);
+    const ra=sigma*k.ea*(s.ta**4-env**4), rb=sigma*k.ea*(s.tb**4-env**4);
+    const rc=sigma*baseEA*(s.tc**4-env**4);
+    return {ta:(q.ha-ac-ab-ra)/k.C, tb:(q.hb-bc+ab-rb)/k.C,
+      tc:(q.absorbed-q.ha-q.hb+ac+bc-rc)/Cbase, radiated:ra+rb+rc};
+  }
+  // Explicit midpoint for heat; exact first-order relaxation for a frozen angle command.
+  function advance(k,s,light,dt) {
+    const start=optics(k,s.a,s.b,light), d=rates(k,s,start);
+    const ta=s.ta+d.ta*dt/2,tb=s.tb+d.tb*dt/2,tc=s.tc+d.tc*dt/2;
+    const relax=k.p.lag>0?-Math.expm1(-dt/(2*k.p.lag)):1;
+    const da=target(k,ta)-s.a,db=target(k,tb)-s.b;
+    const a=s.a+da*relax,b=s.b+db*relax;
+    const mid=optics(k,a,b,light), v=rates(k,{ta,tb,tc},mid);
+    s.ta+=dt*v.ta;s.tb+=dt*v.tb;s.tc+=dt*v.tc;
+    s.a=k.p.lag>0?s.a+da*relax*(2-relax):target(k,s.ta);
+    s.b=k.p.lag>0?s.b+db*relax*(2-relax):target(k,s.tb);
+    return mid;
+  }
+  function run(values={}, maxStep=2) {
+    if (!(maxStep>=.1 && maxStep<=2)) throw new RangeError('step');
+    const k=prepare(values), p=k.p, sim=orb.init(), ctrl=orb.init(), body=initial(k);
+    const period=orb.period, end=p.laps*period;
+    // At most 18k recorded samples, independent of the internal integration step.
+    const count=Math.ceil(period/maxStep), dt=period/count;
+    const skip=Math.max(1,Math.ceil(count*p.laps/18000));
+    const series=[], events=[];
+    const fixed=optics(k,rad*p.fixed,rad*p.fixed);
+    let peak=0, peakFixed=0, maxA=0, maxB=0, maxT=0, lastLight=true;
+    for (let j=0;j<=count*p.laps;j++) {
+      const t=j*dt, lit=orb.isLit(sim,t),sunCtrl=orb.isLit(ctrl,t);
+      const changed=lastLight!==lit;
+      if (changed) events.push({lit,t});
+      lastLight=lit;
+      const dyn=orb.sample(sim,t), ref=orb.sample(ctrl,t);
+      peak=Math.max(peak,dyn.error);peakFixed=Math.max(peakFixed,ref.error);
+      maxA=Math.max(maxA,body.a);maxB=Math.max(maxB,body.b);maxT=Math.max(maxT,body.ta,body.tb);
+      if (!(j%skip) || changed || j===count*p.laps) {
+        const q=optics(k,body.a,body.b,Number(lit));
+        series.push({t,lit:Number(lit),...body,...q, ...dyn, control:ref.error, ctrlAlong:ref.along,
+          ctrlRadial:ref.radial, ctrlSpeed:ref.speed, ctrlLit:Number(sunCtrl), ctrlFx:sunCtrl?fixed.fx:0,
+          sep:Math.hypot(dyn.along-ref.along,dyn.radial-ref.radial)});
+      }
+      if(j===count*p.laps) break;
+      // Split at each eclipse boundary. Both trajectories have their own shadow times.
+      const f=orb.lightFraction(sim,t,dt), fc=orb.lightFraction(ctrl,t,dt);
+      function move(time,h,litNow) {
+        if(h<=0)return;
+        const m=advance(k,body,Number(litNow),h);
+        orb.step(sim,time,h,m.fx/mass,m.fy/mass);
+      }
+      const first=dt*(lit?f:1-f);
+      move(t,first,lit); move(t+first,dt-first,!lit);
+      const head=dt*(sunCtrl?fc:1-fc);
+      if(head>0)orb.step(ctrl,t,head,sunCtrl?fixed.fx/mass:0,0);
+      if(dt>head)orb.step(ctrl,t+head,dt-head,sunCtrl?0:fixed.fx/mass,0);
+    }
+    return {series,events,p,end,period,dt,peak,peakFixed,maxA,maxB,maxT};
+  }
+  return {defaults,limits,prepare,initial,advance,optics,rates,run,target,area,mass,c,rad,Cbase,Gbase,Gcross,env,Tref,Tstart,bankEA,baseEA};
+})(typeof module!=='undefined' && module.exports ? require('./orbit.js'):LunarOrbit);
+if(typeof module!=='undefined' && module.exports)module.exports=ScaleModel;
+</script>
+<script>// Orthographic 3-D projection of hinged plates, fibre grid and in-plane wiring.
+// All dimensions in cell pitches. Canvas2D keeps this usable without a GPU or network.
+const BodyView = (() => {
+  'use strict';
+  const tau=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  function create(canvas,changed) {
+    const ctx=canvas.getContext('2d'), fingers=new Map();
+    let tilt,spin,zoom,roll;
+    function reset(){tilt=.77;spin=1.14;zoom=1;roll=1.015}
+    reset();
+    function magnify(f){zoom=clamp(zoom*f,.55,2.7);changed()}
+    function gap(){const [a,b]=[...fingers.values()];return Math.hypot(b.x-a.x,b.y-a.y)}
+    canvas.addEventListener('pointerdown',e=>{
+      canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      canvas.style.cursor='grabbing';
+    });
+    canvas.addEventListener('pointermove',e=>{
+      if(!fingers.has(e.pointerId))return;
+      const a=fingers.get(e.pointerId),g0=fingers.size===2?gap():0;
+      fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(g0>1){magnify(gap()/g0);return}
+      spin+=(e.clientX-a.x)*.008; tilt+=(e.clientY-a.y)*.008;
+      changed();
+    });
+    function release(e){fingers.delete(e.pointerId);canvas.style.cursor='grab'}
+    ['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,release));
+    canvas.addEventListener('wheel',e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0013))},{passive:false});
+    canvas.addEventListener('keydown',e=>{
+      if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','+','-'].includes(e.key))return;
+      e.preventDefault();
+      if(e.key==='Home')reset();
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight')spin+=e.key==='ArrowLeft'?-.12:.12;
+      if(e.key==='ArrowUp'||e.key==='ArrowDown')tilt+=e.key==='ArrowUp'?-.12:.12;
+      if(e.key==='+'||e.key==='-')magnify(e.key==='+'?1.1:.9);
+      changed();
+    });
+    function draw(run,s,paths) {
+      const W=canvas.clientWidth,H=canvas.clientHeight;
+      if(!W||!H)return;
+      const dpr=Math.min(2.5,window.devicePixelRatio||1.2);
+      if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){
+        canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+      }
+      const C=ctx, cos=Math.cos,sin=Math.sin;
+      C.setTransform(dpr,0,0,dpr,0,0);C.clearRect(0,0,W,H);
+      const ox=W*.5,oy=H*.5+6;
+      const S=Math.min((W-24)/10.6,(H-108)/7.96)*zoom;
+      function proj(x,y,z) {
+        const a=cos(spin)*y+sin(spin)*z,b=-sin(spin)*y+cos(spin)*z;
+        const l=sin(tilt)*x+cos(tilt)*a;
+        return [ox+(cos(roll)*l-sin(roll)*b)*S,oy+(sin(roll)*l+cos(roll)*b)*S,-cos(tilt)*x+sin(tilt)*a];
+      }
+      function path(arr,close=false){
+        C.beginPath();arr.forEach(([x,y],i)=>i?C.lineTo(x,y):C.moveTo(x,y));if(close)C.closePath();
+      }
+      function stroke(arr,color,w=1){path(arr);C.strokeStyle=color;C.lineWidth=w;C.stroke()}
+      function dot(p,r,color){C.beginPath();C.arc(p[0],p[1],r,0,tau);C.fillStyle=color;C.fill()}
+      function grad(a,b,colors) {
+        const g=C.createLinearGradient(a[0],a[1],b[0],b[1]);
+        colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));return g;
+      }
+      function glow([x,y],R,rgb,opacity) {
+        const g=C.createRadialGradient(x,y,0,x,y,R);
+        g.addColorStop(0,'rgba('+rgb+','+opacity+')');g.addColorStop(1,'rgba('+rgb+',0)');
+        C.fillStyle=g;C.fillRect(x-R,y-R,2*R,2*R);
+      }
+      const unit=clamp(S/44,.64,2), web=run.p.web>0, hot=!!(s.lit&&run.p.sun);
+      C.lineJoin='round';C.lineCap='round';
+      // Three families of line primitives are depth-sorted with the plates.
+      const items=[];
+      function item(p,fn){items.push([p[2],fn])}
+      function wire(a,b,edge=false,power=0) {
+        const p=proj(...a),q=proj(...b);
+        item([0,0,(p[2]+q[2])*.5],()=>{
+          const w=(edge?2.45:1.28)*unit;
+          stroke([p,q],'#06131e',w+1.6);
+          stroke([p,q],edge?'#597583':'#42647b',w);
+          stroke([p,q],edge?'#ceedea':'#89b6c6',w*.35);
+          if(hot&&power&&paths) {
+            const f=(s.t/86+power)%1;
+            stroke([p,q],'#64ffdc9c',.92*unit);
+            dot([p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f],1.35*unit,'#cdfff4');
+          }
+        });
+      }
+      if(hot&&paths) {
+        // Incoming parallel sunlight. Only the direction of the rays is physical.
+        for(let j=-3;j<=3;j+=2) {
+          const p=proj(0,-4,j),q=proj(-26,-4,j);
+          const dir=[q[0]-p[0],q[1]-p[1]],l=Math.hypot(...dir);
+          if(l<10)continue;
+          const at=d=>[p[0]+dir[0]*d/l,p[1]+dir[1]*d/l];
+          const o=at(W*.58);
+          stroke([o,p],grad(o,p,['#ffcd7600','#ffda8b38','#fff1bd90']),.95);
+          const d=(1-((s.t/95+(j+4)*.2)%1))*W*.27;
+          stroke([at(d+S*.95),at(d)],grad(at(d+S*.95),at(d),['#ffe39f00','#fff9c4ed']),1.35);
+          glow(p,14*unit,'255,191,91',.4);
+        }
+      }
+      if(web)for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){
+        if(i<4)wire([0,i,j],[0,i+1,j],Math.abs(j)===4,(i+5)*.19+j*.07+.3);
+        if(j<4)wire([0,i,j],[0,i,j+1],Math.abs(i)===4||i===0);
+        const p=proj(0,i,j);
+        item(p,()=>{
+          const size=(Math.abs(i)===4||Math.abs(j)===4?2.55:1.6)*unit;
+          dot(p,size+1,'#101f2d');dot(p,size,'#628398');dot([p[0]-.38,p[1]-.55],size*.52,hot?'#e3fcff':'#94bed3');
+        });
+      }
+      const plateScale=Math.sqrt(run.p.cover/100*(1-run.p.web/100)/.42);
+      for(let i=-4;i<4;i++) for(let j=-4;j<4;j++) {
+        const y=i+.5,z=j+.5,side=i<0?1:-1,angle=side===1?s.a:s.b;
+        const origin=proj(0,y,z),q=sin(angle),v=-side*cos(angle);
+        const width=.552*plateScale,height=.788*plateScale;
+        function plate(u,w){return proj(v*u*width,y+q*u*width,z+w*height)}
+        const heat=clamp(((side===1?s.ta:s.tb)-195)/136,0,1);
+        const warm=side===1;
+        if (web) {
+          const p=proj(0,y,j),b=proj(0,y,j+1);
+          item(origin,()=>{
+            stroke([p,b],'#284452',1.8*unit);stroke([p,b],warm?'#ddbe82':'#9addee',.73*unit);
+          });
+        }
+        if(!plateScale)continue;
+        item([0,0,origin[2]+.003],()=>{
+          const points=[[-.5,-.39],[-.38,-.5],[.35,-.5],[.5,-.34],[.5,.32],[.33,.5],[-.35,.5],[-.5,.39]];
+          const corners=points.map(([u,w])=>plate(u,w));
+          const bright=warm?'#ffedbd':'#d7f6ff', dark=warm?'#80522c':'#244762';
+          const gleam=sin(i*11+j*3.1+angle*6+spin*2)*.085;
+          const fill=grad(plate(-.5,-.42+gleam),plate(.55,.49+gleam),
+            warm?['#694822','#dea653','#fff1c2','#d4a65e','#946429','#ffd17f','#775537']
+                :['#224261','#75aabe','#e0faff','#73aecf','#396084','#a3dbed','#375b7a']);
+          path(corners,true);C.fillStyle=fill;C.fill();C.strokeStyle='#061222';C.lineWidth=2.3*unit;C.stroke();
+          path(corners,true);C.strokeStyle=bright;C.lineWidth=.9*unit;C.stroke();
+          const inset=points.map(([u,w])=>plate(.86*u,.89*w));
+          path(inset,true);C.strokeStyle=dark+'a0';C.lineWidth=.78*unit;C.stroke();
+          stroke([plate(-.42,-.27),plate(.42,-.27)],'#ffffff77',.65*unit);
+          stroke([plate(-.4,.32),plate(.4,.32)],dark+'90',.63*unit);
+          for(let k=-2;k<=2;k++)stroke([plate(k*.145,-.37),plate(k*.145,.37)],'#fff8ef39',.55*unit);
+          if(!hot){path(corners,true);C.fillStyle='#0516387b';C.fill()}
+          const a=plate(0,-.23),b=plate(0,.23);
+          stroke([a,b],'#172632',3.6*unit);
+          stroke([a,b],heat>.25?'#ff9c43':'#779eb0',1.95*unit);
+          if (heat>.02) {
+            glow(origin,unit*10,'255,95,20',heat*.68);
+            stroke([a,b],'rgba(255,228,121,'+heat+')',1.12*unit);
+          }
+        });
+      }
+      items.sort((a,b)=>a[0]-b[0]);for(const [,paint] of items)paint();
+      if(paths&&hot&&run.p.cover&&run.p.rho) {
+        // Outgoing specular direction k - 2 (k dot n) n for two example plates.
+        for(const side of [1,-1]){
+          const a=side>0?s.a:s.b,mu=sin(a);
+          if(mu<.05)continue;
+          const y=side>0?-3.5:3.5,z=side>0?-1.5:1.5;
+          const p=proj(0,y,z),q=proj(5*(1-2*mu*mu),y-10*mu*cos(a)*side,z);
+          C.globalAlpha=clamp(mu*run.p.rho/48,0,1);
+          stroke([p,q],grad(p,q,['#d9fffa','#a1ffe299','#aaffff00']),1.5*unit);
+          glow(p,11*unit,'224,255,242',.8);C.globalAlpha=1;
+        }
+      }
+      // Axis triad
+      const base=[30,H-38];
+      for(const [v,name,color] of [[[1,0,0],'X','#efb96d'],[[0,1,0],'Y','#64dbc9'],[[0,0,1],'Z','#91baff']]){
+        const p=proj(...v),dx=(p[0]-ox)/S,dy=(p[1]-oy)/S;
+        stroke([base,[base[0]+dx*21,base[1]+dy*21]],color,1.3);
+        C.font='10px Arial';C.textAlign='center';C.fillStyle=color;C.fillText(name,base[0]+29*dx,base[1]+29*dy+3);
+      }
+    }
+    return {draw,reset,magnify};
+  }
+  return {create};
+})();
+</script>
+<script>// Cross section in the orbital plane. Incoming light is +X (down), +Y is right.
+const SectionView = (() => {
+  'use strict';
+  function draw(cv,run,s,paths) {
+    const c=cv.getContext('2d'), w=cv.clientWidth,h=cv.clientHeight, d=Math.min(window.devicePixelRatio||1,2.5);
+    if(!w||!h)return;
+    if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+    c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);c.lineJoin='round';c.lineCap='round';
+    const {p}=run, narrow=w<530, light=p.sun>0&&s.lit;
+    const cx=w/2,cy=h*.52, top=narrow?80:89, bottom=h-70, R=Math.min(.142*w,(bottom-top)*.285);
+    const yellow='#ffda87',cyan='#65ebd0',gray='#96b6c9';
+    function line(x,y,X,Y,color,sz=1) {
+      c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=sz;c.stroke();
+    }
+    function arrow(x,y,X,Y,color,sz=1.6) {
+      line(x,y,X,Y,color,sz);
+      const a=Math.atan2(Y-y,X-x);
+      for(const i of [-1,1])line(X,Y,X-6*Math.cos(a+i*.52),Y-6*Math.sin(a+i*.52),color,sz);
+    }
+    function label(x,y,str,color,size=12,bold=false) {
+      c.fillStyle=color;c.font=(bold?'600 ':'')+size+'px "Segoe UI", "Yu Gothic UI", sans-serif';
+      c.textAlign='center';c.textBaseline='middle';c.fillText(str,x,y);
+    }
+    function dot(x,y,r,color) {c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+    const glow=(x,y,R,col)=>{
+      const a=c.createRadialGradient(x,y,0,x,y,R);
+      a.addColorStop(0,col);a.addColorStop(1,'rgba(255,117,34,0)');
+      c.fillStyle=a;c.fillRect(x-R,y-R,2*R,2*R);
+    };
+    const webY=cy+R*.84;
+    if(p.web>0) {
+      line(.09*w,webY,.91*w,webY,'#385971',6);
+      line(.09*w,webY,.91*w,webY,'#c6e5fa',1);
+      if(light&&paths)arrow(cx,top+17,cx,webY-9,yellow,2);
+      dot(cx,webY,8,'#1f5368');dot(cx,webY,5,light?yellow:gray);
+      if(light)glow(cx,webY,18,'#ffc15780');
+      label(cx,webY+20,'集光部',gray,narrow?10:12);
+    }
+    label(cx,top,light?'太陽光  +X ↓':'入射光なし',light?yellow:gray,narrow?11:13,true);
+    for(const side of [1,-1]){
+      const a=side===1,A=a?s.a:s.b,x=cx-side*w*.253,heat=a?s.ha:s.hb,temp=a?s.ta:s.tb;
+      const color=a?'#ffcb79':'#92cdff',cos=Math.cos(A),sin=Math.sin(A);
+      const size=R*.91*Math.sqrt(p.cover/42);
+      c.setLineDash([4,4]);line(x,cy-R*1.1,x,cy+R,gray+'69');c.setLineDash([]);
+      if(p.web>0) {
+        dot(x,webY,5,'#bcd4e5');
+        line(x,webY,x,cy,'#25445b',7);
+        line(x,webY,x,cy,gray,1.8);
+        if(heat>0&&paths){
+          const r=heat/Math.max(1e-12,s.ha+s.hb);
+          arrow(cx-side*10,webY,x+side*6,webY,'#ffbc5e',.8+r*3);
+          const u=(s.t/90)%1;
+          dot((1-u)*cx+u*x,webY,1.9+r*2,'#fff8bc');
+        }
+      }
+      if(size){
+        if(light&&paths&&sin>1e-4){
+          // Use the same representative point on the foil for incident and reflected rays.
+          const hitX=x+side*size*.56*sin,hitY=cy-size*.56*cos;
+          arrow(hitX,top,hitX,hitY-3,yellow);
+          if(p.rho>0){
+            const dx=-2*side*sin*cos,dy=1-2*sin*sin;
+            const len=Math.min((w*.22)/Math.max(.01,Math.abs(dx)),(h*.257)/Math.max(.01,Math.abs(dy)));
+            // Slight offset separates the incoming and returned lines at normal incidence.
+            const x0=hitX-(sin>.997?5*side:0);
+            arrow(x0,hitY,x0+dx*len,hitY+dy*len,cyan,2.1);
+          }
+        }
+        const dx=side*sin*size,dy=-cos*size;
+        line(x-dx,cy-dy,x+dx,cy+dy,'#03101e',10);
+        line(x-dx,cy-dy,x+dx,cy+dy,color,6);
+        line(x-dx,cy-dy,x+dx,cy+dy,'#fffef5',1.6);
+        if(A>.03){
+          c.beginPath();c.arc(x,cy,.38*R,-Math.PI/2,-Math.PI/2+side*A,!a);
+          c.strokeStyle=color;c.lineWidth=1.5;c.stroke();
+        }
+        if(temp>210)glow(x,cy,R*.5,'rgba(255,102,20,'+Math.min(.8,(temp-210)/145)+')');
+        dot(x,cy,8,'#081523');dot(x,cy,5,temp>215?'#ff8c38':gray);dot(x,cy,2.65,temp>215?'#fff2a0':'#d5deef');
+      }
+      label(x,bottom+7,(a?'A   ':'B   ')+(A/ScaleModel.rad).toFixed(1)+'°',color,narrow?15:19,true);
+      label(x,bottom+28,Math.round(temp)+' K   ·   '+(heat*1000).toFixed(1)+' mW','#c9dfe9',narrow?11:13);
+    }
+    label(cx,h-16,'軌道面の断面模式図　 ·　 橙は加熱部、緑は反射光',gray,narrow?10:12);
+  }
+  return {draw};
+})();
+</script>
+<script>// The disk is illustrative procedural terrain, not a map or an elevation model.
+const MoonView = (() => {
+  'use strict';
+  const tau = Math.PI * 2, moon = 1737400;
+  const mint = '#50e5c6', gold = '#f0b65f', gray = '#aec6d6';
+  const family = '"Yu Gothic UI", "Hiragino Sans", system-ui, sans-serif';
+  let texture;
+
+  function surface() {
+    const size = 512, half = size / 2;
+    const disk = document.createElement('canvas');
+    disk.width = disk.height = size;
+    const ctx = disk.getContext('2d'), data = ctx.createImageData(size, size);
+    const tone = new Float32Array(size * size), height = new Float32Array(size * size);
+    let seed = 97109;
+    const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+    // Multiscale albedo and relief. Cache once, independently of animation time.
+    for (let w = 64; w >= 1; w /= 2) {
+      const row = size / w + 1;
+      const field = Float32Array.from({length: row * row}, () => random() - .5);
+      for (let y = 0; y < size; y++) {
+        const v = y % w / w, line = Math.floor(y / w) * row;
+        for (let x = 0; x < size; x++) {
+          const u = x % w / w, p = line + Math.floor(x / w), i = y * size + x;
+          const value = (field[p] * (1-u) + field[p+1] * u) * (1-v)
+                      + (field[p+row] * (1-u) + field[p+row+1] * u) * v;
+          tone[i] += value * (w > 8 ? .25 : .13);
+          height[i] += value * Math.sqrt(w) * .14;
+        }
+      }
+    }
+    for (let j = 0; j < 2450; j++) {
+      const a = random() * tau, d = Math.sqrt(random()) * .995;
+      const ca = Math.cos(a), sa = Math.sin(a), z = Math.sqrt(1-d*d);
+      const cx = half + ca*d*half, cy = half + sa*d*half;
+      const r = j < 24 ? 10 + random()*16 : 1 + 11 * random()**6;
+      for (let y = Math.max(0, Math.floor(cy-r*1.4)); y <= cy+r*1.4 && y < size; y++) {
+        for (let x = Math.max(0, Math.floor(cx-r*1.4)); x <= cx+r*1.4 && x < size; x++) {
+          const dx = x-cx, dy = y-cy;
+          const b = Math.sqrt(((dx*ca+dy*sa)/z)**2 + (dy*ca-dx*sa)**2)/r;
+          if (b > 1.35) continue;
+          const rim = Math.exp(-((b-1)**2)*50), bowl = Math.max(0, 1-b*b);
+          const i = y*size+x;
+          height[i] += r * (.078*rim - .205*bowl);
+          tone[i] += .076*rim - .096*bowl;
+        }
+      }
+    }
+    for (let i = 0; i < tone.length; i++) {
+      const x = ((i % size)+.5)/half-1, y = (Math.floor(i/size)+.5)/half-1;
+      const z2 = 1-x*x-y*y;
+      if (z2 < 0) continue;
+      const z = Math.sqrt(z2);
+      const hx = ((height[i+1] ?? height[i])-(height[i-1] ?? height[i]))/2;
+      const hy = ((height[i+size] ?? height[i])-(height[i-size] ?? height[i]))/2;
+      const inc = Math.max(0, -x+hx*(1-x*x)-hy*x*y) * Math.max(0, Math.min(1,.55-10*x));
+      const albedo = Math.max(.31, Math.min(1.2, .88+tone[i]));
+      const light = 227 * albedo * (.47*inc + .53*inc/(inc+z+.01));
+      const night = (15 + 9*(1-z) + 11*hx)*albedo;
+      data.data[i*4] = night + light;
+      data.data[i*4+1] = 1.55*night + light*.967;
+      data.data[i*4+2] = 2.15*night + light*.91;
+      data.data[i*4+3] = Math.min(255, z2 * half * 128);
+    }
+    ctx.putImageData(data, 0, 0);
+    return disk;
+  }
+
+  function distance(d) {
+    const [x,unit] = d >= 1000 ? [d/1000,'km'] : d >= 1 || d === 0 ? [d,'m']
+      : d >= .001 ? [d*1000,'mm'] : [d*1e6,'µm'];
+    return Number(x.toPrecision(3)) + ' ' + unit;
+  }
+
+  function draw(canvas, run, s) {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h || !s) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 3);
+    const pw = Math.round(w*ratio), ph = Math.round(h*ratio);
+    if (canvas.width !== pw || canvas.height !== ph) {
+      canvas.width = pw;
+      canvas.height = ph;
+    }
+    const g = canvas.getContext('2d');
+    g.setTransform(pw/w, 0, 0, ph/h, 0, 0);
+    g.clearRect(0, 0, w, h);
+    g.save();
+    const compact = w < 515 || h < 316;
+    const available = h-94, pwid = compact ? 0 : Math.min(217, Math.max(166, w*.255));
+    const span = w-pwid, cx = span*.5, cy = 60+(available-(compact ? 54 : 0))*.5;
+    const R = Math.max(1, Math.min(cy-75, span*.5-63));
+    const m = R*moon/LunarOrbit.radius, scale = R/LunarOrbit.radius;
+    function label(str,x,y,color=gray,align='center',size=11,weight=500) {
+      g.font = weight+' '+size+'px '+family;
+      g.textAlign=align; g.textBaseline='middle';
+      g.fillStyle=color; g.fillText(str,x,y);
+    }
+    function line(x,y,u,v,color,width=1) {
+      g.strokeStyle=color;g.lineWidth=width;
+      g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke();
+    }
+    function circle(x,y,r,color,weight=0) {
+      g.beginPath();g.arc(x,y,r,0,tau);
+      if (weight) {g.lineWidth=weight;g.strokeStyle=color;g.stroke();}
+      else {g.fillStyle=color;g.fill();}
+    }
+
+    // Eclipse geometry uses the same cylindrical shadow as the integrator.
+    const shade = g.createLinearGradient(cx,0,w,0);
+    shade.addColorStop(0,'rgba(0,3,13,.90)');shade.addColorStop(1,'rgba(0,3,13,.52)');
+    g.fillStyle=shade; g.fillRect(cx,cy-m,w-cx,2*m);
+    for (const k of [-1,1]) line(cx,cy+k*m,w,cy+k*m,'rgba(142,183,209,.18)');
+    const left = (cx-R)*.48;
+    if (run.p.sun) {
+      const ray = g.createLinearGradient(0,0,cx,0);
+      ray.addColorStop(0,'rgba(241,184,93,.03)');ray.addColorStop(.34,'rgba(241,184,93,.33)');
+      ray.addColorStop(1,'rgba(241,184,93,.06)');
+      for (const j of [-2,-1,1,2]) {
+        const y = cy+m*j*.34, x = left+6;
+        line(0,y,cx,y,ray); line(x-5,y-2,x,y,'#d0a563');line(x-5,y+2,x,y,'#d0a563');
+      }
+    }
+    label(run.p.sun ? '太陽光' : '日射なし',left,cy,gold);
+    if (compact || left>52) label('月の影',span-left,cy,'#8ea4be');
+    if (!texture) texture = surface();
+    g.drawImage(texture,cx-m,cy-m,m*2,m*2);
+    circle(cx,cy,m,'rgba(159,194,222,.22)',.75);
+    circle(cx,cy,R,'rgba(193,219,235,.62)',1);
+    const a = Math.atan2(-s.y,s.x);
+    const x = cx+s.x*scale, y = cy-s.y*scale;
+    // Time runs counterclockwise in the orbital plane. The luminous arc trails it.
+    for (let j=0;j<32;j++) {
+      g.beginPath();g.arc(cx,cy,R,a+j*.028,a+(j+1)*.028+.002);
+      g.strokeStyle='rgba(80,229,198,'+(.92*(1-j/32))+')';g.lineWidth=2.1;g.stroke();
+    }
+    const arrow = a-16/R, ax=cx+R*Math.cos(arrow), ay=cy+R*Math.sin(arrow);
+    g.save(); g.translate(ax,ay);g.rotate(arrow-Math.PI/2);
+    g.fillStyle=mint;g.beginPath();g.moveTo(5,0);g.lineTo(-3,-3);g.lineTo(-3,3);g.fill();g.restore();
+    g.shadowColor=mint;g.shadowBlur=12;
+    circle(x,y,5.3,'#092331');circle(x,y,4.4,mint);g.shadowBlur=0;
+    circle(x,y,2.2,'#f6ffff');circle(x,y,8.5,'rgba(80,229,198,.65)',1.2);
+
+    // The local inset uses a fixed equal scale on both axes for the selected run.
+    const py = compact ? h-79 : cy-Math.min(available-8, pwid+76)/2;
+    const bw = compact ? w-28 : pwid-12, bx = w-bw-14;
+    const bh = compact ? 46 : (cy-py)*2;
+    g.fillStyle='rgba(7,20,33,.92)';g.strokeStyle='rgba(159,205,233,.22)';g.lineWidth=1;
+    g.beginPath();g.roundRect(bx,py,bw,bh,10);g.fill();g.stroke();
+    label('基準点からの距離',bx+12,py+(compact ? 12 : 18),'#dbeaf3','left',compact ? 10 : 12,600);
+    if (!compact) {
+      const side=Math.min(bw-28,bh-102), ox=bx+bw/2, oy=py+39+side/2;
+      const lim=Math.max(1e-9,run.peak,run.peakFixed), factor=side*.46/lim;
+      const half=side/2;
+      line(ox-half,oy,ox+half,oy,'#375064');line(ox,oy-half,ox,oy+half,'#375064');
+      circle(ox,oy,half*.92,'#223747',1);circle(ox,oy,half*.46,'#223747',1);
+      label('外向き ↑',ox-5,oy-half,'#8fa9b9','right',10);
+      label('進行 →',ox+half+5,oy+10,'#8fa9b9','right',10);
+      function trace(u,v,color,r) {
+        g.beginPath();g.moveTo(ox,oy);
+        const stride=Math.ceil(run.series.length/650);
+        for (let j=0;j<run.series.length;j+=stride) {
+          const z=run.series[j];
+          if (z.t>=s.t) break;
+          g.lineTo(ox+factor*z[u],oy-factor*z[v]);
+        }
+        const dx=ox+factor*s[u],dy=oy-factor*s[v];
+        g.lineTo(dx,dy);g.lineWidth=1.5;g.strokeStyle=color;g.stroke();
+        circle(dx,dy,r,color);
+      }
+      trace('ctrlAlong','ctrlRadial',gold,4.6);trace('along','radial',mint,3.1);
+      circle(ox,oy,1.6,'white');
+    }
+    for(let j=0;j<2;j++) {
+      const l=bx+13+(compact ? j*bw/2 : 0), r=l+(compact ? bw/2 : bw)-26;
+      const y=compact ? py+31 : py+bh-39+j*22, c=j ? gold : mint;
+      circle(l+3,y,3,c);label(j?'固定':'可変',l+12,y,c,'left',11);
+      label(distance(j ? s.control : s.error),r,y,'#e9f3fb','right',12,600);
+    }
+    g.restore();
+  }
+  return {draw};
+})();
+</script>
+<script>(() => {
+  'use strict';
+  const $=id=>document.getElementById(id), M=ScaleModel;
+  const text=(id,x)=>$(id).textContent=x, fmt=(x,n=1)=>x.toFixed(n);
+  const distance=d=>d===0?'0 m':d<.1?fmt(d*1000,2)+' mm':d>=1000?fmt(d*.001,3)+' km':fmt(d,2)+' m';
+  const time=t=>{
+    const n=Math.round(t);
+    return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>String(v).padStart(2,'0')).join(':');
+  };
+  const options={
+    sun:['太陽光の強さ','W/m²'],web:['支持網の吸収面積率','%'],route:['Aへの配光','%'],efficiency:['網からの集光効率','%'],
+    cover:['網を除く鱗の面積率','%'],rho:['鱗の鏡面反射率','%'],
+    alpha:['線膨張係数の差','ppm/K'],h:['ヒンジの合計厚さ','µm'],length:['ヒンジの長さ','mm'],capacity:['片群の熱容量','mJ/K'],
+    ea:['片群の有効放射面積 εA','mm²'],contact:['本体への熱コンダクタンス','µW/K'],
+    lag:['角度の応答時定数','秒'],cold:['215 Kでの角度','°'],fixed:['固定対照の角度','°'],laps:['計算する周回数','周']
+  };
+  for(const [k,[label,u]] of Object.entries(options)){
+    const heading={sun:'入射光と支持網',alpha:'二層ヒンジ',fixed:'対照と期間'}[k];
+    if(heading){const h=document.createElement('h3');h.textContent=heading;$('inputs').append(h)}
+    const [lo,hi]=M.limits[k],l=document.createElement('label');
+    l.textContent=label+'（'+u+'）';
+    const i=document.createElement('input');
+    Object.assign(i,{id:'p_'+k,min:lo,max:hi,type:'number',step:['laps','route'].includes(k)?1:'any',required:true,title:lo+' 〜 '+hi+' '+u});
+    l.append(i);$('inputs').append(l);
+  }
+  let run,view='body',metric='angle',paths=true,elapsed=480,playing=false,prev=0,frame=0;
+  const scene=BodyView.create($('body'),render);
+  const dataAt=t=>{
+    const data=run.series;
+    let lo=0,hi=data.length-1;
+    while(lo<hi){const m=(lo+hi+1)>>1;if(data[m].t<=t+1e-7)lo=m;else hi=m-1}
+    return data[lo];
+  };
+  function starField(){
+    const canvas=$('stars'),w=canvas.clientWidth,h=canvas.clientHeight;
+    canvas.width=w*2;canvas.height=h*2;
+    const c=canvas.getContext('2d');c.scale(2,2);
+    let n=237;
+    const rand=()=>((n=Math.imul(1664525,n)+1013904223>>>0)/4294967296);
+    for(let i=0;i<w*h/780;i++){
+      const x=rand()*w,y=rand()*h,r=.23+.85*rand()**4;
+      c.fillStyle='rgba(187,218,255,'+(.2+.66*rand())+')';
+      c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill();
+    }
+  }
+  const gold='#ffcb79',blue='#83cdff',mint='#56e7c7';
+  const plots={
+    angle:{unit:'°',labels:['A','B'],colors:[gold,blue],get:s=>[s.a/M.rad,s.b/M.rad]},
+    temp:{unit:'K',labels:['ヒンジ A','ヒンジ B','本体'],colors:[gold,blue,'#c4a4e5'],get:s=>[s.ta,s.tb,s.tc]},
+    force:{unit:'nN',labels:['X','Y','支持網 X'],colors:[mint,blue,gold],get:s=>[s.fx*1e9,s.fy*1e9,s.web/M.c*1e9]},
+    error:{unit:'m',labels:['熱変形','固定'],colors:[mint,gold],get:s=>[s.error,s.control]}
+  };
+  let plotCache=null;
+  function graph(s) {
+    const p=plots[metric],cv=$('chart'),w=cv.clientWidth,h=cv.clientHeight;
+    if(w<10||h<10)return;
+    const dpi=Math.min(window.devicePixelRatio||1,2.5);
+    if(cv.width!==Math.round(w*dpi)||cv.height!==Math.round(h*dpi)){
+      cv.width=Math.round(w*dpi);cv.height=Math.round(h*dpi);plotCache=null;
+    }
+    const ctx=cv.getContext('2d');
+    if(!plotCache) {
+      const bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;
+      const c=bg.getContext('2d');c.scale(dpi,dpi);
+      let lo=metric==='temp'?Infinity:0,hi=-Infinity;
+      const ys=run.series.map(r=>{const v=p.get(r);lo=Math.min(lo,...v);hi=Math.max(hi,...v);return v});
+      if(hi===lo){lo=0;hi=Math.max(hi,1)}
+      const grid=Math.pow(10,Math.floor(Math.log10(hi-lo)))*.5;
+      hi=Math.ceil(hi/grid)*grid;lo=Math.floor(lo/grid)*grid;
+      const dec=hi-lo>=10?0:Math.min(7,1+Math.max(0,Math.ceil(-Math.log10(hi-lo))));
+      const margin=Math.max(33,Math.max(fmt(hi,dec).length,fmt(lo,dec).length)*6.6+9);
+      const X=t=>margin+(w-margin-10)*t/run.end,Y=v=>h-22-(h-33)*(v-lo)/(hi-lo);
+      c.fillStyle='#1b304580';c.fillRect(margin,11,w-10-margin,h-33);
+      for(let j=0;j<run.events.length;j+=2){
+        c.fillStyle='#020a18bd';const x=X(run.events[j].t);
+        c.fillRect(x,11,X(run.events[j+1].t)-x,h-33);
+      }
+      c.font='10.5px "Segoe UI",sans-serif';c.textAlign='right';
+      for(let i=0;i<=4;i++){
+        const v=lo+(hi-lo)*i/4,y=Y(v);
+        c.fillStyle='#9ab0c4';c.fillText(fmt(v,dec),margin-7,y+3);
+        c.fillStyle='#38506882';c.fillRect(margin,y,w-margin-10,1);
+      }
+      if(lo<0&&hi>0){c.fillStyle='#678393';c.fillRect(margin,Y(0),w-margin-10,1)}
+      const useH=run.p.laps>1;
+      for(let i=0;i<=4;i++){
+        const x=X(run.end*i/4);c.fillStyle='#374b603f';c.fillRect(x,11,1,h-33);
+        c.textAlign=i===4?'right':i===0?'left':'center';c.fillStyle='#91a7bd';
+        if(w>=320 || i!==3)c.fillText(i===0?'0':fmt(run.end*i/(4*(useH?3600:60)),1)+(i===4?(useH?' h':' min'):''),x,h-5);
+      }
+      p.colors.forEach((color,k)=>{
+        c.strokeStyle=color;c.lineWidth=1.7;c.lineJoin='round';c.beginPath();
+        if(k===p.colors.length-1)c.setLineDash([4,3]);
+        run.series.forEach((r,i)=>c.lineTo(X(r.t),Y(ys[i][k])));c.stroke();c.setLineDash([]);
+      });
+      plotCache={bg,X,Y,margin};
+      text('plotUnit',p.unit);
+      $('legend').replaceChildren();
+      p.labels.forEach((label,i)=>{
+        const span=document.createElement('span'),line=document.createElement('i');
+        line.style.background=p.colors[i];span.append(line,document.createTextNode(label));$('legend').append(span);
+      });
+      const span=document.createElement('span');span.textContent='濃紺は月の影';$('legend').append(span);
+    }
+    const {bg,X,Y}=plotCache;
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(bg,0,0);
+    ctx.scale(dpi,dpi);
+    const x=X(s.t);ctx.fillStyle='#d2f4f693';ctx.fillRect(x,7,1,h-25);
+    p.get(s).forEach((v,i)=>{
+      ctx.beginPath();ctx.arc(x,Y(v),3.5,0,2*Math.PI);ctx.fillStyle=p.colors[i];ctx.fill();ctx.strokeStyle='#071521';ctx.lineWidth=1;ctx.stroke();
+    });
+  }
+  function mark(group,key,value) {
+    for(const b of $(group).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset[key]===value));
+  }
+  function setView(v) {
+    view=v;mark('views','view',v);
+    for(const id of ['body','tools','hint','dims'])$(id).hidden=v!=='body';
+    $('section').hidden=v!=='section';$('moon').hidden=v!=='moon';render();
+  }
+  function jump(t){
+    pause();elapsed=Math.max(0,Math.min(run.end,t));render();
+  }
+  function update(p) {
+    const old=run;
+    run=M.run(p);plotCache=null;
+    if(old&&elapsed>=old.end-1e-6)elapsed=run.end;
+    elapsed=Math.min(run.end,elapsed);
+    const opt=(id,v,suffix)=>{
+      if(![...$(id).options].some(o=>+o.value===v))$(id).add(new Option(v+suffix,String(v)));
+      $(id).value=v;
+    };
+    opt('fixed',p.fixed,'°');opt('laps',p.laps,' 周');
+    $('balanceSlider').value=p.route;
+    $('balanceSlider').style.setProperty('--track','linear-gradient(to right,'+gold+' '+p.route+'%,'+blue+' '+p.route+'%)');
+    text('aRatio',p.route+'%');text('bRatio',100-p.route+'%');
+    let bands=['#796a4c 0%'];
+    for(const e of run.events){
+      const x=e.t/run.end*100+'%';bands.push((e.lit?'#354e6a ':'#796a4c ')+x,(e.lit?'#796a4c ':'#354e6a ')+x);
+    }
+    bands.push('#796a4c 100%');
+    $('seek').style.setProperty('--track','linear-gradient(to right,'+bands.join(',')+')');
+    $('seek').max=run.series.length-1;
+    text('endTime',time(run.end));text('finalLabel',p.laps+'周後のずれ（熱変形 / 固定）');
+    const last=run.series.at(-1);$('both').innerHTML='<em>'+distance(last.error)+'</em> / <em>'+distance(last.control)+'</em>';
+    render();
+  }
+  function render(){
+    if(!run)return;
+    const s=dataAt(elapsed),p=run.p,lit=s.lit&&p.sun>0;
+    $('space').classList.toggle('dark',!lit);
+    $('sunState').lastElementChild.textContent=!s.lit?'月の影':lit?'日照':'日射なし';
+    $('incident').hidden=!lit||view!=='body'||!paths;
+    text('sunValue',p.sun.toLocaleString('en-US')+' W/m²');
+    if(view==='body')scene.draw(run,s,paths);
+    else if(view==='section')SectionView.draw($('section'),run,s,true);
+    else MoonView.draw($('moon'),run,s);
+    text('clock',time(s.t));$('seek').value=Math.round(s.t/run.end*(run.series.length-1));
+    $('seek').setAttribute('aria-valuetext',time(s.t));
+    text('aAng',fmt(s.a/M.rad)+'°');text('bAng',fmt(s.b/M.rad)+'°');
+    text('aHeat',fmt(s.ta,0)+' K · '+fmt(s.ha*1000)+' mW');text('bHeat',fmt(s.tb,0)+' K · '+fmt(s.hb*1000)+' mW');
+    text('forceX',fmt(s.fx*1e9,3)+' nN');
+    text('forceY',(s.fy>=.5e-12?'+':'')+fmt(Math.abs(s.fy)<.5e-12?0:s.fy*1e9,3)+' nN');
+    text('through',lit?fmt(s.passed/(p.sun*M.area)*100,2)+' %':'—');
+    text('moving',distance(s.error));text('locked',distance(s.control));graph(s);
+  }
+  function playBtn(){
+    $('play').setAttribute('aria-label',playing?'一時停止':'再生');
+    $('play').querySelector('path').setAttribute('d',playing?'M5 4h3v12H5zM12 4h3v12h-3z':'M5 3v14l11-7z');
+  }
+  function pause(){playing=false;cancelAnimationFrame(frame);playBtn()}
+  function tick(now){
+    if(!playing)return;
+    elapsed=Math.min(run.end,elapsed+Math.min(.25,(now-prev)/1000)*Number($('speed').value));prev=now;
+    if(elapsed>=run.end)pause();
+    render();if(playing)frame=requestAnimationFrame(tick);
+  }
+  $('play').onclick=()=>{
+    if(playing)return pause();
+    if(elapsed>=run.end)elapsed=0;
+    playing=true;prev=performance.now();playBtn();frame=requestAnimationFrame(tick);
+  };
+  $('back').onclick=()=>jump(0);$('finish').onclick=()=>jump(run.end);
+  for(const id of ['entry','exit'])$(id).onclick=()=>{
+    const ee=run.events.filter(e=>e.lit===(id==='exit'));
+    jump((ee.find(e=>e.t>elapsed+1e-4)||ee[0]).t);
+  };
+  for(const angle of [0,15,30,45,60,75,90])$('fixed').add(new Option(angle+'°',String(angle)));
+  $('balance').onclick=()=>update({...run.p,route:50});
+  $('balanceSlider').oninput=e=>update({...run.p,route:+e.target.value});
+  for(const id of ['laps','fixed'])$(id).onchange=e=>update({...run.p,[id]:+e.target.value});
+  $('seek').oninput=e=>jump(run.series[+e.target.value].t);
+  $('chart').onpointerdown=e=>{
+    const rect=e.currentTarget.getBoundingClientRect(),l=plotCache.margin;
+    jump((e.clientX-rect.left-l)/(rect.width-10-l)*run.end);
+  };
+  $('metrics').onclick=e=>{if(e.target.dataset.key){metric=e.target.dataset.key;plotCache=null;mark('metrics','key',metric);render()}};
+  $('views').onclick=e=>{if(e.target.dataset.view)setView(e.target.dataset.view)};
+  $('home').onclick=()=>{scene.reset();render()};
+  $('plus').onclick=()=>scene.magnify(1.18);$('minus').onclick=()=>scene.magnify(1/1.18);
+  $('rays').onclick=()=>{paths=!paths;$('rays').setAttribute('aria-pressed',String(paths));render()};
+  function loadParameters(p){for(const k of Object.keys(options))$('p_'+k).value=p[k]}
+  $('options').onclick=()=>{pause();loadParameters(run.p);$('settings').showModal()};
+  $('notes').onclick=()=>{pause();$('info').showModal()};
+  for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
+  for(const b of document.querySelectorAll('[data-set]'))b.onclick=()=>{
+    const preset=b.dataset.set;
+    if(preset==='flip')$('p_route').value=100-Number($('p_route').value);
+    else loadParameters({...M.defaults,...(preset==='thin'?{web:.1}:preset==='insulated'?{web:.1,ea:4}:preset==='none'?{alpha:0}:{})});
+  };
+  $('params').onsubmit=e=>{
+    e.preventDefault();const p={};for(const k of Object.keys(options))p[k]=Number($('p_'+k).value);
+    update(p);$('settings').close();
+  };
+  $('csv').onclick=()=>{
+    const fields=['sun_W_m2','web_pct','routeA_pct','efficiency_pct','cover_pct','rho_pct','alpha_ppm_K','h_um','length_mm','capacity_mJ_K','ea_mm2','contact_uW_K','lag_s','cold_deg','fixed_deg','laps'];
+    const keys=['t','lit','ta','tb','tc','a','b','ha','hb','web','foilAbs','reflected','passed','fx','fy','x','y','along','radial','error','speed','ctrlLit','ctrlFx','ctrlAlong','ctrlRadial','control','ctrlSpeed','sep'];
+    const names='time_s,sunlit,T_A_K,T_B_K,T_body_K,A_deg,B_deg,heat_A_W,heat_B_W,web_abs_W,foil_abs_W,reflected_W,through_W,Fx_N,Fy_N,x_m,y_m,along_m,radial_m,error_m,relative_speed_m_s,fixed_sunlit,fixed_Fx_N,fixed_along_m,fixed_radial_m,fixed_error_m,fixed_relative_speed_m_s,separation_m';
+    const params=Object.keys(options).map(k=>run.p[k]).join(',');
+    const csv=[names+','+fields.join(','),...run.series.map(s=>keys.map(k=>k==='a'||k==='b'?s[k]/M.rad:s[k]).join(',')+','+params)].join('\r\n');
+    const anchor=document.createElement('a');anchor.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+    anchor.download='LUNA60-Scales097-'+run.p.laps+'lap.csv';anchor.click();setTimeout(()=>URL.revokeObjectURL(anchor.href),5000);
+  };
+  new ResizeObserver(()=>{plotCache=null;starField();render()}).observe(document.querySelector('main'));
+  window.addEventListener('resize',()=>{plotCache=null;starField();render()});
+  update({...M.defaults});starField();
+})();
+</script></body></html>
